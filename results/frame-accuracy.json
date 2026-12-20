@@ -5,10 +5,10 @@
   "scale": 0.506,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 926 117",
-  "ms": 734.081500209868,
+  "ms": 722.1494996920228,
   "ptok": 320,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    926,
    117
@@ -25,10 +25,10 @@
   "scale": 0.506,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
   "text": "act click 863 138",
-  "ms": 670.9848330356181,
+  "ms": 829.7833749093115,
   "ptok": 320,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 3,
   "click": [
    863,
    138
@@ -45,10 +45,10 @@
   "scale": 0.506,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 555,56",
-  "ms": 1015.6470001675189,
+  "ms": 837.2207088395953,
   "ptok": 382,
   "ctok": 10,
-  "attempts": 1,
+  "attempts": 3,
   "click": [
    555,
    56
@@ -61,14 +61,23 @@
  },
  {
   "scene": "scene_a",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>",
+  "ms": 145.62104176729918,
+  "attempts": 4
+ },
+ {
+  "scene": "scene_a",
   "budget": 768,
   "scale": 0.876,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 905 135",
-  "ms": 700.3133329562843,
+  "ms": 732.4952501803637,
   "ptok": 830,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    905,
    135
@@ -84,16 +93,16 @@
   "budget": 768,
   "scale": 0.876,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
-  "text": "act click 861 141",
-  "ms": 775.0307079404593,
+  "text": "act click 861 140",
+  "ms": 758.954290766269,
   "ptok": 830,
   "ctok": 11,
   "attempts": 1,
   "click": [
    861,
-   141
+   140
   ],
-  "err_px": 115.2,
+  "err_px": 114.8,
   "truth": [
    969.2,
    101.7
@@ -104,20 +113,18 @@
   "budget": 768,
   "scale": 0.876,
   "model": "bytedance/ui-tars-1.5-7b",
-  "text": "act click 966,103",
-  "ms": 835.5165831744671,
-  "ptok": 1060,
-  "ctok": 11,
-  "attempts": 1,
-  "click": [
-   966,
-   103
-  ],
-  "err_px": 3.5,
-  "truth": [
-   969.2,
-   101.7
-  ]
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>",
+  "ms": 153.8122077472508,
+  "attempts": 4
+ },
+ {
+  "scene": "scene_a",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"",
+  "ms": 398.0437917634845,
+  "attempts": 4
  },
  {
   "scene": "scene_a",
@@ -125,7 +132,7 @@
   "scale": 1.0,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 891 135",
-  "ms": 667.0414581894875,
+  "ms": 706.1312501318753,
   "ptok": 1060,
   "ctok": 11,
   "attempts": 1,
@@ -145,10 +152,10 @@
   "scale": 1.0,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
   "text": "act click 863 139",
-  "ms": 854.0980420075357,
+  "ms": 662.44633262977,
   "ptok": 1060,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 4,
   "click": [
    863,
    139
@@ -165,10 +172,10 @@
   "scale": 1.0,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 1125,119",
-  "ms": 875.734040979296,
+  "ms": 984.3470831401646,
   "ptok": 1394,
   "ctok": 12,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    1125,
    119
@@ -180,12 +187,21 @@
   ]
  },
  {
+  "scene": "scene_a",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"",
+  "ms": 367.71454103291035,
+  "attempts": 4
+ },
+ {
   "scene": "scene_b",
   "budget": 256,
   "scale": 0.506,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 167 758",
-  "ms": 634.4207092188299,
+  "ms": 628.6325422115624,
   "ptok": 320,
   "ctok": 11,
   "attempts": 1,
@@ -205,7 +221,7 @@
   "scale": 0.506,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
   "text": "act click 191 803",
-  "ms": 851.9287081435323,
+  "ms": 788.0389168858528,
   "ptok": 320,
   "ctok": 11,
   "attempts": 1,
@@ -225,7 +241,7 @@
   "scale": 0.506,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 124,313",
-  "ms": 715.6750839203596,
+  "ms": 685.2603750303388,
   "ptok": 382,
   "ctok": 11,
   "attempts": 1,
@@ -241,11 +257,20 @@
  },
  {
   "scene": "scene_b",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"",
+  "ms": 394.9331669136882,
+  "attempts": 4
+ },
+ {
+  "scene": "scene_b",
   "budget": 768,
   "scale": 0.876,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 187 785",
-  "ms": 698.7762502394617,
+  "ms": 720.3043340705335,
   "ptok": 830,
   "ctok": 11,
   "attempts": 1,
@@ -265,10 +290,10 @@
   "scale": 0.876,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
   "text": "act click 196 803",
-  "ms": 1120.8840003237128,
+  "ms": 851.4387919567525,
   "ptok": 830,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    196,
    803
@@ -285,7 +310,7 @@
   "scale": 0.876,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 221,563",
-  "ms": 773.2051657512784,
+  "ms": 762.6980002969503,
   "ptok": 1060,
   "ctok": 11,
   "attempts": 1,
@@ -301,11 +326,20 @@
  },
  {
   "scene": "scene_b",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"",
+  "ms": 357.5345422141254,
+  "attempts": 4
+ },
+ {
+  "scene": "scene_b",
   "budget": 2048,
   "scale": 1.0,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 193 805",
-  "ms": 1090.3922501020133,
+  "ms": 797.8585828095675,
   "ptok": 1060,
   "ctok": 11,
   "attempts": 1,
@@ -324,16 +358,16 @@
   "budget": 2048,
   "scale": 1.0,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
-  "text": "act click 196 800",
-  "ms": 890.2687090449035,
+  "text": "act click 196 801",
+  "ms": 824.7918328270316,
   "ptok": 1060,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    196,
-   800
+   801
   ],
-  "err_px": 166.4,
+  "err_px": 167.4,
   "truth": [
    254.0,
    644.0
@@ -345,7 +379,7 @@
   "scale": 1.0,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 255,652",
-  "ms": 860.1732919923961,
+  "ms": 902.0200842060149,
   "ptok": 1394,
   "ctok": 11,
   "attempts": 1,
@@ -360,20 +394,29 @@
   ]
  },
  {
+  "scene": "scene_b",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"",
+  "ms": 372.24779138341546,
+  "attempts": 4
+ },
+ {
   "scene": "scene_c",
   "budget": 256,
   "scale": 0.506,
   "model": "qwen/qwen3-vl-8b-instruct",
-  "text": "act click 512 562",
-  "ms": 631.4108748920262,
+  "text": "act click 500 550",
+  "ms": 638.4351253509521,
   "ptok": 320,
   "ctok": 11,
   "attempts": 1,
   "click": [
-   512,
-   562
+   500,
+   550
   ],
-  "err_px": 364.2,
+  "err_px": 348.1,
   "truth": [
    348.1,
    236.8
@@ -385,10 +428,10 @@
   "scale": 0.506,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
   "text": "act click 534 588",
-  "ms": 881.6332500427961,
+  "ms": 772.8092498145998,
   "ptok": 320,
   "ctok": 11,
-  "attempts": 3,
+  "attempts": 1,
   "click": [
    534,
    588
@@ -405,7 +448,7 @@
   "scale": 0.506,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 349,228",
-  "ms": 745.2030829153955,
+  "ms": 693.6267088167369,
   "ptok": 382,
   "ctok": 11,
   "attempts": 1,
@@ -421,14 +464,23 @@
  },
  {
   "scene": "scene_c",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>",
+  "ms": 162.44124993681908,
+  "attempts": 4
+ },
+ {
+  "scene": "scene_c",
   "budget": 768,
   "scale": 0.876,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 530 578",
-  "ms": 714.7334166802466,
+  "ms": 815.3873747214675,
   "ptok": 830,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    530,
    578
@@ -445,7 +497,7 @@
   "scale": 0.876,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
   "text": "act click 535 580",
-  "ms": 984.3775001354516,
+  "ms": 839.2424168996513,
   "ptok": 830,
   "ctok": 11,
   "attempts": 1,
@@ -465,7 +517,7 @@
   "scale": 0.876,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 587,404",
-  "ms": 919.8914999142289,
+  "ms": 909.8907499574125,
   "ptok": 1060,
   "ctok": 11,
   "attempts": 1,
@@ -481,14 +533,23 @@
  },
  {
   "scene": "scene_c",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>",
+  "ms": 139.402833301574,
+  "attempts": 4
+ },
+ {
+  "scene": "scene_c",
   "budget": 2048,
   "scale": 1.0,
   "model": "qwen/qwen3-vl-8b-instruct",
   "text": "act click 537 585",
-  "ms": 760.210792068392,
+  "ms": 685.8417089097202,
   "ptok": 1060,
   "ctok": 11,
-  "attempts": 1,
+  "attempts": 2,
   "click": [
    537,
    585
@@ -504,16 +565,16 @@
   "budget": 2048,
   "scale": 1.0,
   "model": "qwen/qwen3-vl-30b-a3b-instruct",
-  "text": "act click 538 583",
-  "ms": 1356.6732499748468,
+  "text": "act click 538 580",
+  "ms": 1040.5678329989314,
   "ptok": 1060,
   "ctok": 11,
-  "attempts": 2,
+  "attempts": 1,
   "click": [
    538,
-   583
+   580
   ],
-  "err_px": 189.0,
+  "err_px": 187.2,
   "truth": [
    688.0,
    468.0
@@ -525,7 +586,7 @@
   "scale": 1.0,
   "model": "bytedance/ui-tars-1.5-7b",
   "text": "act click 644,470",
-  "ms": 878.9806668646634,
+  "ms": 952.6960421353579,
   "ptok": 1394,
   "ctok": 11,
   "attempts": 1,
@@ -538,5 +599,14 @@
    688.0,
    468.0
   ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"",
+  "ms": 430.8027080260217,
+  "attempts": 4
  }
 ]

@@ -1,0 +1,149 @@
+[
+ {
+  "task": "t1",
+  "strategy": "always_cheap",
+  "router_label": "EASY",
+  "expected": "EASY",
+  "routed_model": "deepseek/deepseek-v4.1-flash-1214",
+  "text": "act click 1105 115",
+  "ms": 14557.132792193443,
+  "in_tok": 706,
+  "out_tok": 183,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "click": [
+   1105,
+   115
+  ],
+  "err_px": 1.4,
+  "usd": 0.00013098
+ },
+ {
+  "task": "t1",
+  "strategy": "always_big",
+  "router_label": "EASY",
+  "expected": "EASY",
+  "routed_model": "google/gemini-helium",
+  "text": "",
+  "ms": 14889.712582807988,
+  "in_tok": 1166,
+  "out_tok": 300,
+  "model": "google/gemini-helium",
+  "click": null,
+  "err_px": null,
+  "usd": 0.003999
+ },
+ {
+  "task": "t1",
+  "strategy": "routed",
+  "router_label": "EASY",
+  "expected": "EASY",
+  "routed_model": "deepseek/deepseek-v4.1-flash-1214",
+  "text": "act click 1106 117",
+  "ms": 4799.405000172555,
+  "in_tok": 706,
+  "out_tok": 55,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "click": [
+   1106,
+   117
+  ],
+  "err_px": 1.0,
+  "usd": 5.843e-05
+ },
+ {
+  "task": "t2",
+  "strategy": "always_cheap",
+  "router_label": "EASY",
+  "expected": "HARD",
+  "routed_model": "deepseek/deepseek-v4.1-flash-1214",
+  "text": "act click 760 612",
+  "ms": 5503.380124922842,
+  "in_tok": 710,
+  "out_tok": 252,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "click": [
+   760,
+   612
+  ],
+  "err_px": 628.2,
+  "usd": 0.0001725
+ },
+ {
+  "task": "t2",
+  "strategy": "always_big",
+  "router_label": "EASY",
+  "expected": "HARD",
+  "routed_model": "google/gemini-helium",
+  "text": "",
+  "ms": 6571.838208008558,
+  "in_tok": 1170,
+  "out_tok": 300,
+  "model": "google/gemini-helium",
+  "click": null,
+  "err_px": null,
+  "usd": 0.004005
+ },
+ {
+  "task": "t2",
+  "strategy": "routed",
+  "router_label": "EASY",
+  "expected": "HARD",
+  "routed_model": "deepseek/deepseek-v4.1-flash-1214",
+  "text": "act click 974 624",
+  "ms": 55157.23633393645,
+  "in_tok": 710,
+  "out_tok": 191,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "click": [
+   974,
+   624
+  ],
+  "err_px": 817.6,
+  "usd": 0.0001359
+ },
+ {
+  "task": "t3",
+  "strategy": "always_cheap",
+  "router_label": "EASY",
+  "expected": "EASY",
+  "routed_model": "deepseek/deepseek-v4.1-flash-1214",
+  "text": "",
+  "ms": 2354.1639167815447,
+  "in_tok": 709,
+  "out_tok": 300,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "click": null,
+  "err_px": null,
+  "usd": 0.00020127
+ },
+ {
+  "task": "t3",
+  "strategy": "always_big",
+  "router_label": "EASY",
+  "expected": "EASY",
+  "routed_model": "google/gemini-helium",
+  "text": "",
+  "ms": 5598.351042252034,
+  "in_tok": 1169,
+  "out_tok": 300,
+  "model": "google/gemini-helium",
+  "click": null,
+  "err_px": null,
+  "usd": 0.0040035
+ },
+ {
+  "task": "t3",
+  "strategy": "routed",
+  "router_label": "EASY",
+  "expected": "EASY",
+  "routed_model": "deepseek/deepseek-v4.1-flash-1214",
+  "text": "",
+  "ms": 22524.104207754135,
+  "in_tok": 709,
+  "out_tok": 300,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "click": null,
+  "err_px": null,
+  "usd": 0.00020567
+ }
+]

@@ -57,7 +57,7 @@ class Stage:
 def run(frames_source, ticks: int, model, *, cruise_tokens: int = 768,
         inspect_tokens: int = 2048, price_in: float = 1.0,
         price_cached: float = 0.05, price_out: float = 5.0,
-        context_tokens: int = 8000) -> dict:
+        context_tokens: int = 8000, image_url: str | None = None) -> dict:
     frame0 = frames_source.capture()
     sampler = TileDiffSampler(frame0.width, frame0.height)
     scaler = TileBudgetScaler(frame0.width, frame0.height, cruise_tokens, inspect_tokens)
@@ -90,7 +90,8 @@ def run(frames_source, ticks: int, model, *, cruise_tokens: int = 768,
         interp.new_frame()
 
         t_req = time.perf_counter()
-        reply = model.stream(frames=[f"data:image/jpeg;base64,fake{plan.width}x{plan.height}"],
+        reply = model.stream(frames=[image_url] if image_url else
+                             [f"data:image/jpeg;base64,fake{plan.width}x{plan.height}"],
                              prompt=f"frame {plan.tier} {plan.width}x{plan.height} "
                                     f"cursor 812 344 changed_ratio {report.ratio:.2f}")
         parser = StreamParser()
@@ -150,6 +151,8 @@ def main() -> None:
     ap.add_argument("--provider", default=None,
                     help="use a real OpenAI-compatible provider preset instead of the mock")
     ap.add_argument("--model", default=None)
+    ap.add_argument("--image", default=None,
+                    help="jpeg to send as the visual input when using a real provider")
     args = ap.parse_args()
 
     if args.source == "screen":
@@ -163,10 +166,16 @@ def main() -> None:
         from .model import from_env
         model = from_env(args.provider, args.model, SYSTEM_PROMPT)
         print(f"provider={args.provider} model={model.model}")
+        if not args.image:
+            raise SystemExit("--image is required with --provider")
+        import base64
+        b64 = base64.b64encode(open(args.image, "rb").read()).decode()
+        image_url = f"data:image/jpeg;base64,{b64}"
     else:
         model = MockVLM(SCRIPT, ttft_ms=args.token_ttft_ms, tps=args.tps)
+        image_url = None
     r = run(src, args.ticks, model, cruise_tokens=args.cruise_tokens,
-            price_in=args.price_in, price_out=args.price_out)
+            price_in=args.price_in, price_out=args.price_out, image_url=image_url)
     print(f"source={args.source} ticks={r['ticks']} frames_sent={r['frames_sent']} "
           f"wall={r['elapsed_s']:.2f}s actions={r['actions']} nacks={r['nacks']}")
     for line in r["stages"].values():

@@ -12,12 +12,14 @@ failure behind a passing second attempt.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import sqlite3
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -139,7 +141,9 @@ class SimularClient:
                 except json.JSONDecodeError:
                     out["text"] = part["text"]
             elif part.get("type") in ("image", "resource"):
-                out.setdefault("images", []).append(part.get("mimeType") or part.get("type"))
+                data = part.get("data") or ""
+                out["image_sha"] = hashlib.sha256(data.encode()).hexdigest()[:16]
+                out["image_mime"] = part.get("mimeType") or part.get("type")
         return out
 
     def state(self) -> dict:
@@ -188,3 +192,84 @@ def parse_observation(text: str) -> tuple[list[Element], list[dict]]:
                                 w=0 if cx < 0 else 1, h=0 if cy < 0 else 1,
                                 source="ax", meta=meta))
     return elements, windows
+
+
+TOKEN_ENDPOINT = "https://mcp.box.simular.ai/oauth/token"
+STORE = Path(os.path.expanduser("~/.cache/skydive-lab/simular-token.json"))
+
+
+def _post_form(url: str, form: dict, retries: int = 4) -> dict:
+    data = urllib.parse.urlencode(form).encode()
+    last: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=data, headers={
+            "content-type": "application/x-www-form-urlencoded", "accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"HTTP {e.code} from {url}: {e.read().decode()[:300]}") from e
+        except (urllib.error.URLError, OSError) as e:
+            last = e
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"token endpoint unreachable: {last}")
+
+
+def refresh_token(refresh: str, client_id: str, endpoint: str = TOKEN_ENDPOINT) -> dict:
+    """Exchange a refresh token. The server rotates it, so the reply must be stored."""
+    return _post_form(endpoint, {"grant_type": "refresh_token",
+                                 "refresh_token": refresh, "client_id": client_id})
+
+
+def load_store(path: Path = STORE) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def save_store(store: dict, path: Path = STORE) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(store))
+    path.chmod(0o600)
+
+
+def get_token(path: Path = STORE, db: str | Path | None = None) -> str:
+    """A live access token: refresh from the store, else bootstrap from opencode's db.
+
+    opencode only writes that db at login, so its token expires an hour later and
+    a refresh token is the only way to stay in without another browser round trip.
+    """
+    store = load_store(path)
+    if store.get("access") and store.get("expires_at", 0) - 60 > time.time():
+        return store["access"]
+    if store.get("refresh") and store.get("client_id"):
+        reply = refresh_token(store["refresh"], store["client_id"])
+        access = reply.get("access_token", "")
+        if not access:
+            raise RuntimeError(f"refresh returned no access_token: {list(reply)}")
+        save_store({"access": access,
+                    "refresh": reply.get("refresh_token") or store["refresh"],
+                    "expires_at": time.time() + int(reply.get("expires_in") or 3600),
+                    "client_id": store["client_id"]}, path)
+        return access
+    con = sqlite3.connect(f"file:{Path(db or os.path.expanduser('~/.local/share/opencode/opencode.db'))}?mode=ro",
+                          uri=True)
+    try:
+        row = con.execute("select value from credential where label='box' "
+                          "order by time_updated desc limit 1").fetchone()
+    finally:
+        con.close()
+    if not row:
+        raise LookupError("no boot credential: run `opencode mcp auth box` once")
+    v = json.loads(row[0])
+    client_id = ((v.get("metadata") or {}).get("client") or {}).get("client_id", "")
+    if not client_id:
+        raise LookupError("stored credential has no client_id; run `opencode mcp auth box`")
+    reply = refresh_token(v.get("refresh", ""), client_id)
+    access = reply.get("access_token", "")
+    save_store({"access": access,
+                "refresh": reply.get("refresh_token") or v.get("refresh", ""),
+                "expires_at": time.time() + int(reply.get("expires_in") or 3600),
+                "client_id": client_id}, path)
+    return access

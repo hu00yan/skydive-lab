@@ -25,9 +25,11 @@ class LoopResult:
 
 class AgentLoop:
     def __init__(self, observe, planner, *, dry_run: bool = True,
-                 max_steps: int = 6, max_failures: int = 2, min_score: float = 30.0):
+                 max_steps: int = 6, max_failures: int = 2, min_score: float = 30.0,
+                 act=None):
         self.observe = observe          # () -> (elements, screenshot path)
         self.planner = planner
+        self.act = act                  # (kind, element, text) -> dict; None = local mouse
         self.dry_run = dry_run
         self.max_steps = max_steps
         self.max_failures = max_failures
@@ -61,7 +63,10 @@ class AgentLoop:
                 log.append(f"step {n}: resolved {hit.why} -> {element}")
 
             before = shot
-            result = perform(Action(step.action, element, step.text, self.dry_run))
+            if self.act is None:
+                result = perform(Action(step.action, element, step.text, self.dry_run))
+            else:
+                result = self.act(step.action, element, step.text)
             log.append(f"step {n}: {result['did']} {step.action} on {element.label!r}")
             history.add(step, "dry-run" if self.dry_run else "ok")
 

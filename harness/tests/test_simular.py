@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from harness.elements import Element
 from harness.planners import History, McpPlanner
 from harness.simular import parse_body, parse_observation
 from harness.target import resolve
@@ -107,3 +108,53 @@ class McpPlannerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BoxHandsTests(unittest.TestCase):
+    class Client:
+        ready = True
+
+        def __init__(self):
+            self.calls = []
+
+        def state(self):
+            return {"text": REPORT, "image_sha": "abc"}
+
+        def call(self, name, **arguments):
+            self.calls.append((name, arguments))
+            return {}
+
+    def test_one_observe_is_one_frame_and_an_accessible_element_list(self):
+        from harness.box import BoxHands
+        hands = BoxHands(self.Client())
+        elements, digest = hands.observe()
+        self.assertEqual(digest, "abc")
+        self.assertEqual(hands.frames, 1)
+        self.assertEqual(hands.cost()["frame_tokens"], 874)
+        self.assertTrue(any(e.label == "Save As..." for e in elements))
+
+    def test_act_addresses_the_element_by_index_not_by_coordinates(self):
+        from harness.box import BoxHands
+        hands = BoxHands(self.Client())
+        elements, _ = hands.observe()
+        save_as = [e for e in elements if e.label == "Save As..."][0]
+        hands.act("click", save_as)
+        name, args = hands.client.calls[-1]
+        self.assertEqual(name, "computer_act")
+        self.assertEqual(args["element"], 9)
+        self.assertNotIn("x", args)
+
+
+class BoxJudgeTests(unittest.TestCase):
+    def test_menu_item_and_dialog_are_judged_from_the_observation(self):
+        from harness.box_baseline import judge
+        wrap = [Element("menu item", "Word Wrap", 1, 1, 1, 1, "ax")]
+        cancel = [Element("push button", "Cancel", 1, 1, 1, 1, "ax")]
+        self.assertTrue(judge("b1-open-menu", wrap, []))
+        self.assertTrue(judge("b2-save-as", cancel, []))
+        self.assertFalse(judge("b3-open-cancel", cancel, []))
+
+    def test_a_leftover_save_window_fails_the_cancel_task(self):
+        from harness.box_baseline import judge
+        windows = [{"title": "Save As", "app": "Mousepad"}]
+        self.assertFalse(judge("b3-open-cancel", [], windows))

@@ -48,3 +48,6 @@ pipecat ≈18k / livekit/agents ≈16k / TEN Framework / qwen-audio-agent ≈3k 
 - omni/实时向（qwen3.8-omni-flash）：187 px、TTFT 2.7 s，最差组合——实时模型不是用来点准的。
 - 组合实验：纯文本路由器 3 题判错 1 题（恰好是唯一难的那道），且便宜模型在"选较小的按钮"上崩到 628 px。
   结论：路由必须由**看图**的快模型做，或靠"动作校验失败再升级"，文本分类器路由等于没路由。
+- 重复实验（`results/stability.md`，每格 3 次）：deepseek-v4.1-flash 单目标 0–2 px 稳定，
+  但两个按钮选小的连错三次（818 px）；mistral-5-nano 同样 807 px 连错；UI-TARS 四场景 11/11 命中。
+  **能确定性地选出目标（OCR / AX 树 / 代码）就别让模型选。**

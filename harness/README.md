@@ -18,7 +18,7 @@ escalate()  失败两次即停，交回人类
 python3 -m harness.cli --task "click save" --steps "Save,Email"   # dry-run
 python3 -m harness.cli --task probe --observe-only                # 看当前屏幕能识别到什么
 python3 -m harness.cli --task "click save" --live                 # 真的点
-python3 -m unittest discover -s harness/tests -v                  # 10 个测试
+python3 -m unittest discover -s harness/tests -t . -v             # 25 个测试
 ```
 
 ## 权限
@@ -30,6 +30,11 @@ python3 -m unittest discover -s harness/tests -v                  # 10 个测试
 
 ## 外部对照组
 
-`planners.McpPlanner` 接的是 `relay.simular.cloud/mcp`（Simular 的 CUA）。它需要先
-`opencode mcp auth box` 做一次 OAuth，然后把 token 给到 `SIMULAR_MCP_TOKEN`；
-没有 token 时它明确报错，而不是假装模型失败。
+`planners.McpPlanner` + `simular.SimularClient` 接的是 `relay.simular.cloud/mcp`
+（Simular 的 CUA，工具面见 `docs/simular-surface.md`）。先 `opencode mcp auth box` 做一次
+OAuth，token 二选一：`simular.token_from_opencode_db()`（直接读库，必须带 WAL）或
+`SIMULAR_MCP_TOKEN`。没有 token 时明确报错，而不是假装模型失败。
+
+它不接受"一步一 tick"：`plan(steps)` 一次跑完整份无障碍树计划，`observe()` 拿一次观察。
+`simular.parse_observation()` 把它的观察报告转成我们的 `Element` 列表，于是同一个
+`target.resolve()` 可以同时吃两边的观察——对照的是**定位**，不是两套坐标系。

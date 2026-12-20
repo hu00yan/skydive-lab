@@ -147,6 +147,9 @@ def main() -> None:
     ap.add_argument("--cruise-tokens", type=int, default=768)
     ap.add_argument("--price-in", type=float, default=1.0)
     ap.add_argument("--price-out", type=float, default=5.0)
+    ap.add_argument("--provider", default=None,
+                    help="use a real OpenAI-compatible provider preset instead of the mock")
+    ap.add_argument("--model", default=None)
     args = ap.parse_args()
 
     if args.source == "screen":
@@ -156,7 +159,12 @@ def main() -> None:
         from .frames import SyntheticScene
         src = SyntheticScene()
 
-    model = MockVLM(SCRIPT, ttft_ms=args.token_ttft_ms, tps=args.tps)
+    if args.provider:
+        from .model import from_env
+        model = from_env(args.provider, args.model, SYSTEM_PROMPT)
+        print(f"provider={args.provider} model={model.model}")
+    else:
+        model = MockVLM(SCRIPT, ttft_ms=args.token_ttft_ms, tps=args.tps)
     r = run(src, args.ticks, model, cruise_tokens=args.cruise_tokens,
             price_in=args.price_in, price_out=args.price_out)
     print(f"source={args.source} ticks={r['ticks']} frames_sent={r['frames_sent']} "

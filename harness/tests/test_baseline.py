@@ -25,7 +25,7 @@ class BaselineTests(unittest.TestCase):
                               tasks=[{"id": "t1", "task": "click save", "success": "nope", "steps": 1}])
             self.assertEqual(len(res), 1)
             self.assertTrue(out.exists())
-            self.assertIn("1/1 tasks", summarise(res).replace("1/1 tasks", "1/1 tasks") if res[0].ok else "0/1 tasks")
+            self.assertIn("0/1 tasks", summarise(res))  # dry-run changes nothing observable
 
     def test_missing_target_counts_as_failure(self):
         with tempfile.TemporaryDirectory() as d:

@@ -14,7 +14,7 @@ from typing import Callable
 
 from .loop import AgentLoop
 from .planners import History, Step
-from .target import resolve
+from .target import EXACT_WEIGHT, resolve
 
 # Success is defined by an observable end state, not by "the agent said ok".
 TASKS = [
@@ -41,10 +41,15 @@ class TaskResult:
 
 
 def judge(task: dict, elements, screenshot_before, screenshot_after) -> bool:
-    """Deterministic success check. No model in the loop."""
+    """Deterministic success check. No model in the loop.
+
+    Success specs must match an element label exactly: a fuzzy match on a long
+    sentence would let "Save button is no longer focused" pass against a button
+    that is still there.
+    """
     if screenshot_after != screenshot_before:
         return True
-    return resolve(task["success"], elements).ok
+    return resolve(task["success"], elements, min_score=EXACT_WEIGHT).ok
 
 
 def run_backend(name: str, planner_factory: Callable[[], object], *,

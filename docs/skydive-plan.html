@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive 复刻方案评估</title>
+<style>
+/* capy:page:start */
+/* Standalone page base stylesheet (inlined by scripts/inline.mjs).
+   Colors resolve from the viewer's theme variables first, then default light/dark tokens via light-dark(). */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: var(--capy-bg, light-dark(#ffffff, #09090a));
+  --panel: var(--capy-panel, light-dark(#f6f6f8, #121213));
+  --card: var(--capy-card, light-dark(#ffffff, #18181a));
+  --card-hover: var(--capy-card-hover, light-dark(#f4f4f6, #1f1f20));
+  --popover: var(--capy-popover, light-dark(#ffffff, #222223));
+  --secondary: var(--capy-secondary, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
+  --section: var(--capy-section, light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04)));
+  --popover-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.065));
+  --input: var(--capy-input, var(--card));
+  --button: var(--capy-button, light-dark(#ffffff, rgba(255, 255, 255, 0.07)));
+  --button-hover: var(--capy-button-hover, light-dark(#f4f4f6, rgba(255, 255, 255, 0.1)));
+  --fill-strong: light-dark(#e1e1e3, #353537);
+  --overlay: light-dark(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65));
+
+  --text: var(--capy-text, light-dark(#18181b, #ebebec));
+  --muted-1: var(--capy-muted-foreground-1, light-dark(#626268, #a3a3a6));
+  --muted-2: var(--capy-muted-foreground-2, light-dark(#76767c, #8e8e93));
+  --muted-3: var(--capy-muted-foreground-3, light-dark(#a4a4a8, #5d5d60));
+  --icon-muted: var(--capy-icon-muted, light-dark(#8d8d91, #5f5f62));
+
+  --border-1: var(--capy-border-1, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)));
+  --border-2: var(--capy-border-2, light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.14)));
+  --border-3: var(--capy-border-3, light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.2)));
+
+  --primary: var(--capy-primary, light-dark(#3b5de8, #456af6));
+  --primary-ink: var(--capy-primary-ink, light-dark(#3550d6, #7699fb));
+  --primary-text: var(--capy-primary-text, #ffffff);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --ring: var(--primary);
+  --destructive: var(--capy-destructive, light-dark(#c7332f, #e5534b));
+  --success: var(--capy-success, light-dark(#1f9d3a, #3fb950));
+  --warning: var(--capy-warning-fg, light-dark(#946900, #e8c547));
+  --warning-fg: var(--warning);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 18%, transparent);
+  --info: var(--capy-info, light-dark(#0b7fe0, #4aa3f5));
+
+  --chart-1: var(--capy-chart-1, var(--primary));
+  --chart-2: var(--capy-chart-2, light-dark(#c9c9cf, #5a5a64));
+  --chart-grid: var(--border-1);
+
+  --sh-plate: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --sh-card:
+    0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.07)),
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+  --sh-overlay:
+    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-card: 10px;
+  --radius-panel: 10px;
+
+  --font-sans:
+    Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 450;
+  font-feature-settings: "cv01", "cv05", "cv08", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 560;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+strong,
+b {
+  font-weight: 560;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted-1);
+}
+
+/* Charts drawn by chart.js; sit directly on the page canvas. */
+.chart {
+  padding: 8px 0 4px;
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+.chart-head h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.chart-head p {
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+.chart .plot {
+  font-size: 12px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .zero {
+  stroke: var(--border-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .axis {
+  fill: var(--muted-2);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.chart .legend {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 1em;
+}
+.chart .bar {
+  fill: var(--chart-2);
+}
+.chart .bar.hot {
+  fill: var(--chart-1);
+}
+.chart .line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .line.muted {
+  stroke: var(--chart-2);
+}
+.chart .area {
+  fill: color-mix(in srgb, var(--chart-1) 10%, transparent);
+}
+.chart .dot {
+  fill: var(--chart-1);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.chart .label {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.chart .label.muted {
+  fill: light-dark(#525259, #c4c4ca);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Capy page stylesheet: documents, reports, dashboards, comparisons. Goes under style.css in the same <style>. */
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 40px 96px;
+}
+.page.wide {
+  max-width: 1200px;
+}
+.prose,
+.doc-head,
+.page > p,
+.page > ul,
+.page > ol,
+section > p,
+section > ul,
+section > ol,
+section > h2,
+section > h3,
+section > .intro {
+  max-width: 680px;
+}
+
+.doc-head {
+  margin: 0 0 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head:has(+ .contents),
+.doc-head:has(+ .stats),
+.doc-head:has(+ section > .stats:first-child) {
+  margin-bottom: 28px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.kicker {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--muted-1);
+}
+.title {
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+.lede {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted-1);
+}
+.lede strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.byline {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+
+section {
+  margin-top: 56px;
+  scroll-margin-top: 28px;
+}
+.doc-head + section,
+.contents + section {
+  margin-top: 0;
+}
+section > h2,
+.h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+section > h2 + *,
+.h2 + * {
+  margin-top: 14px;
+}
+.intro,
+section > .lede {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  margin: 32px 0 0;
+  scroll-margin-top: 28px;
+}
+h3 + * {
+  margin-top: 8px;
+}
+section > p + p,
+.prose > p + p,
+section > :is(ul, ol, pre, blockquote) + p {
+  margin-top: 16px;
+}
+section ul,
+section ol,
+.prose ul,
+.prose ol {
+  margin: 16px 0 0;
+  padding-left: 1.3em;
+}
+section li + li,
+.prose li + li {
+  margin-top: 8px;
+}
+li::marker {
+  color: var(--muted-3);
+}
+section > * + .block,
+.block + * {
+  margin-top: 32px;
+}
+.block {
+  margin-top: 32px;
+}
+
+:not(pre) > code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--secondary);
+  font-size: 0.86em;
+}
+pre {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+blockquote {
+  margin: 24px 0 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--border-2);
+  color: var(--muted-1);
+  font-size: 17px;
+}
+hr {
+  margin: 44px 0;
+  border: 0;
+  border-top: 1px solid var(--border-1);
+}
+
+.contents {
+  max-width: 680px;
+  margin: 0 0 48px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head + .contents {
+  margin-top: 0;
+}
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  columns: 2;
+  column-gap: 48px;
+  counter-reset: c;
+}
+.contents li {
+  break-inside: avoid;
+  counter-increment: c;
+}
+.contents a {
+  display: flex;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted-1);
+  text-decoration: none;
+}
+.contents a::before {
+  content: counter(c, decimal-leading-zero);
+  flex: none;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+}
+.contents a:hover {
+  color: var(--text);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px 44px;
+}
+.cols.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.col {
+  min-width: 0;
+}
+.col > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.col > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.col > * + * {
+  margin-top: 6px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+}
+.card > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.card > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.card > * + * {
+  margin-top: 6px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.cards.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.note {
+  max-width: 680px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.note > strong:first-child {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-weight: 560;
+}
+.note[data-kind="warning"] > strong:first-child {
+  color: var(--warning);
+}
+.note[data-kind="danger"] > strong:first-child {
+  color: var(--destructive);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.stat {
+  min-width: 0;
+}
+.stat .label {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted-1);
+}
+.stat .value {
+  margin-top: 8px;
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat .value small,
+.stat .value .unit {
+  margin-left: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted-1);
+}
+.stat .delta {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.good,
+.up,
+.compare td.good,
+.compare td.up {
+  color: var(--success);
+}
+.bad,
+.down,
+.compare td.bad,
+.compare td.down {
+  color: var(--destructive);
+}
+
+.table {
+  overflow-x: auto;
+}
+.table.card {
+  padding: 8px 20px 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+th {
+  padding: 12px 16px 10px 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-1);
+  border-bottom: 1px solid var(--border-2);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 16px 13px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-1);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted-2);
+}
+td.lead {
+  font-weight: 500;
+}
+.caption,
+figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+
+.compare th.pick,
+.compare td.pick {
+  color: var(--text);
+}
+.compare th.pick {
+  color: var(--primary-ink);
+}
+.compare td {
+  color: var(--muted-1);
+}
+.compare td.lead {
+  color: var(--text);
+}
+
+figure {
+  margin: 0;
+}
+.diagram {
+  padding: 8px 0;
+  overflow-x: auto;
+}
+.diagram .node {
+  fill: var(--panel);
+  stroke: var(--border-3);
+  stroke-width: 1;
+}
+.diagram .node.hot {
+  stroke: var(--primary);
+}
+.diagram .node.warn {
+  stroke: var(--warning);
+}
+.diagram .node.danger {
+  stroke: var(--destructive);
+}
+.diagram .edge {
+  fill: none;
+  stroke: var(--muted-3);
+  stroke-width: 1.25;
+}
+.diagram .edge.hot {
+  stroke: var(--primary);
+}
+.diagram .edge.warn {
+  stroke: var(--warning);
+}
+.diagram .edge.danger {
+  stroke: var(--destructive);
+}
+.diagram .arrow {
+  fill: var(--muted-3);
+}
+.diagram .arrow.hot {
+  fill: var(--primary);
+}
+.diagram .arrow.warn {
+  fill: var(--warning);
+}
+.diagram .arrow.danger {
+  fill: var(--destructive);
+}
+.diagram .t {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+.diagram .s {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+}
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.shot-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+dialog.lightbox {
+  max-width: min(94vw, 1320px);
+  max-height: 92vh;
+  padding: 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--sh-overlay);
+}
+dialog.lightbox::backdrop {
+  background: var(--overlay);
+}
+dialog.lightbox img {
+  max-height: 82vh;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+.on-dark {
+  display: none;
+}
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+:root[data-theme="dark"] .on-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .on-light {
+    display: none;
+  }
+  :root:not([data-theme]) .on-dark {
+    display: block;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--section);
+}
+.tabs button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-1);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    background var(--duration-fast);
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"],
+.tabs button[aria-pressed="true"],
+.tabs button.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--sh-plate);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-1);
+}
+.timeline li:last-child {
+  border-bottom: 1px solid var(--border-1);
+}
+.timeline .when {
+  font-size: 14px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.timeline .what {
+  font-weight: 560;
+}
+.timeline .detail {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--muted-1);
+}
+.timeline li[data-state="current"] .when {
+  color: var(--primary-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--badge-dot, var(--muted-3));
+}
+.badge[data-color="accent"] {
+  --badge-dot: var(--primary);
+}
+.badge[data-color="success"] {
+  --badge-dot: var(--success);
+}
+.badge[data-color="warning"] {
+  --badge-dot: var(--warning);
+}
+.badge[data-color="danger"] {
+  --badge-dot: var(--destructive);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow:
+    0 0 0 0.5px var(--border-2),
+    0 1px 0 var(--border-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footnotes {
+  max-width: 680px;
+  margin-top: 56px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.page > footer {
+  max-width: 680px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-1);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.footnotes li + li {
+  margin-top: 6px;
+}
+sup {
+  line-height: 0;
+  font-size: 11px;
+}
+sup a {
+  text-decoration: none;
+  padding: 0 1px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .cols.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 40px 20px 80px;
+  }
+  .doc-head {
+    margin-bottom: 40px;
+  }
+  .title {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: 17px;
+  }
+  section {
+    margin-top: 48px;
+  }
+  section > h2,
+  .h2 {
+    font-size: 22px;
+  }
+  .contents {
+    display: none;
+  }
+  .split,
+  .shot-pair,
+  .cols.two,
+  .cols.three,
+  .cols.four,
+  .cards.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding: 18px 0;
+  }
+  .stat .value {
+    font-size: 28px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .table.card {
+    padding: 4px 16px;
+  }
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline .detail {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .stats,
+  .chart,
+  .diagram,
+  .note,
+  .card,
+  pre {
+    break-inside: avoid;
+  }
+  section > h2,
+  h3 {
+    break-after: avoid;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+  @page {
+    margin: 0.75in;
+  }
+}
+/* capy:page:end */
+</style>
+<style>
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px 18px; margin-top: 18px; }
+.calc label { display: block; font-size: 13px; color: var(--muted-1); }
+.calc input { width: 100%; margin-top: 6px; padding: 6px 8px; font: inherit; font-size: 14px; color: var(--text); background: var(--field); border: 1px solid var(--border-2); border-radius: 6px; }
+.bars { display: grid; gap: 10px; margin-top: 4px; }
+.barrow { display: grid; grid-template-columns: minmax(150px, 220px) 1fr 64px; align-items: center; gap: 12px; font-size: 14px; }
+.barrow .bl { color: var(--muted-1); }
+.barrow .bt { height: 14px; background: var(--secondary); border-radius: 3px; overflow: hidden; }
+.barrow .bf { display: block; height: 100%; background: var(--chart-2); border-radius: 3px; }
+.barrow .bf.pick { background: var(--chart-1); }
+.barrow .bv { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .barrow { grid-template-columns: 1fr 60px; } .barrow .bt { display: none; } }
+.calc-out { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-1); font-size: 15px; }
+.calc-out b { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="doc-head">
+  <p class="kicker">调研 · 实时桌面 Computer Use</p>
+  <h1 class="title">Skydive 的实时感，八成不在模型</h1>
+  <p class="lede">读完 <strong>Skydive-Research</strong> 这份逆向研究仓，加上在你这台 Mac 上跑通的最小流水线，我的结论是：<strong>贵的是「持续」，不是「实时」</strong>。跳过实时音视频 API，用变更驱动的视觉采样 + 本地小 ASR + 流式动作执行，首动作可以做到 <strong>240–540 ms</strong>，成本 <strong>约 $0.9/活跃小时</strong>，而照搬持续视频流是 $5.5–16.6。</p>
+  <p class="byline">2026-12-20 · 基于 leezhuuuuu/Skydive-Research 全仓 13 篇文档，与本地实测（表见「实测」一节）</p>
+</header>
+
+<section id="repo">
+  <h2>这个仓库到底是什么</h2>
+  <p class="intro">不是官方代码，也不是可运行的复刻。它是一份把 Skydive 拆到字节级的逆向工程报告，以及一份「净室复刻」规范。</p>
+
+  <p>仓库正文约 12 万字符，分五块：产品与基准（纯官方口径）、核心架构（媒体/推理/输入/安全四篇）、2026 全双工模型横评、净室复刻蓝图与线协议规范、开源模型实验设计。它自己维护了一套证据分级，这点最值得学：<code>[P1]</code> 官方一手、<code>[P2]</code> 论文与开源仓库、<code>[O1]</code> 客户端二进制只读观测、<code>[I1]</code> 作者推演。</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th>结论</th><th>证据等级</th><th>怎么用</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">17× / 26× 提速、OSWorld 2.1 从 11 分钟到 2 分钟、额度 5 小时/周</td><td>[P1]</td><td>当事实。产品定位与成本结构的基准线</td></tr>
+        <tr><td class="lead">客户端复用原版 LiveKitWebRTC、Swift/SwiftUI/Metal 原生、ScreenCaptureKit 采屏</td><td>[P2]</td><td>当事实。说明这条路不需要私有技术</td></tr>
+        <tr><td class="lead">768 / 2048 双档视觉预算、活 KV-Cache 帧注入、双 SEI 同步、反向焦点路由</td><td>[O1]</td><td>当设计参考，<em>不当规格</em>。数字是观测加推断，不保证是真实值</td></tr>
+        <tr><td class="lead">Tier 1/2/3 演进路线与三阶段排期</td><td>[I1]</td><td>当路线图。与你的实际资源对齐后再用</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note"><strong>它最有价值的一句话</strong>在复刻蓝图第 1 节：体感差距里约 85% 来自工程底座（采集、合成、缩放、传输、动作执行、标注），只有 15% 来自模型本身。这直接决定了你的投入顺序——先做流水线，再谈换模型。</p>
+</section>
+
+<section id="cost">
+  <h2>贵的是「持续」，不是「实时」</h2>
+  <p class="intro">你担心的实时 API 成本，来源不是「实时」这两个字，而是「每一帧都送上去」这个策略。</p>
+
+  <p>官方额度已经给了答案：Pro 100 一周的全部算力只够跑约 5 小时 Default 档，而且<strong>仅仅开着监听就算消耗</strong>。这是持续视频流的必然结果——按 32×32 像素一个视觉 token 算，2560×1440 桌面原生就是 3,600 token，压到 768 token 的巡航帧，2 fps 也是 5.53M token/小时。</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th>策略</th><th class="num">帧/小时</th><th class="num">视觉 token/小时</th><th class="num">输入成本</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">持续 2 fps（Skydive 式「一直在看」）</td><td class="num">7,200</td><td class="num">5.53M</td><td class="num">$5.53 <span class="sub">按 $1/M</span></td></tr>
+        <tr><td class="lead">同上，但走 Live API 视频价 $3/M</td><td class="num">7,200</td><td class="num">5.53M</td><td class="num">$16.6 <span class="sub">官方额度换算的来源</span></td></tr>
+        <tr><td class="lead">变更驱动 10 帧/分（推荐）</td><td class="num">600</td><td class="num">0.36M</td><td class="num">$0.36</td></tr>
+        <tr><td class="lead">变更驱动 20 帧/分（高频操作）</td><td class="num">1,200</td><td class="num">0.72M</td><td class="num">$0.72</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>把语音也加进来，推荐策略的完整账：视觉 0.36M × $1/M = $0.36；每帧重发的 8k 前缀走缓存价 $0.05/M，600 帧约 $0.24；语音走 <code>qwen3-asr-flash</code> 的 $0.000032/秒 ≈ $0.12/小时；动作输出约 1,000 步 × 30 token × $5/M ≈ $0.15。合计<strong>约 $0.87/活跃小时</strong>，是持续流方案的 1/6 到 1/19。</p>
+
+  <p>而 Skydive 本身根本不播语音：它用<strong>纯上行音频 + 屏上文字与标注</strong>回应，官方明说屏上文字比回合制语音迭代更快。也就是说你不需要双向音频、不需要 TTS 常开、更不需要全双工模型才能「感觉实时」——全双工买到的是插话打断，而那件事本地 VAD 20 ms 就能做。</p>
+
+  <figure class="chart">
+    <div class="chart-head"><h3>每活跃小时成本</h3><p>输入 $1/M，缓存 $0.05/M，输出 $5/M；持续策略按全帧 768 token，变更驱动按混合均值 600 token；自托管按 1×H100 云价估算</p></div>
+    <div class="bars">
+      <div class="barrow"><span class="bl">持续 2 fps · Live API</span><span class="bt"><span class="bf" style="width:100%"></span></span><span class="bv">$16.60</span></div>
+      <div class="barrow"><span class="bl">持续 2 fps · 普通 API</span><span class="bt"><span class="bf" style="width:33%"></span></span><span class="bv">$5.53</span></div>
+      <div class="barrow"><span class="bl">自托管 9B / 1×H100</span><span class="bt"><span class="bf" style="width:16%"></span></span><span class="bv">$2.60</span></div>
+      <div class="barrow"><span class="bl">变更驱动 10 帧/分</span><span class="bt"><span class="bf pick" style="width:5.2%"></span></span><span class="bv">$0.87</span></div>
+    </div>
+    <figcaption>自托管与变更驱动的交叉点在每天约 3 小时以上高频使用；低于这个量级，API 更便宜。</figcaption>
+  </figure>
+</section>
+
+<section id="latency">
+  <h2>把「实时感」拆成四段延迟</h2>
+  <p class="intro">Skydive 快的不是模型，是它把每一段都压到了阈值以下，并且让第 3、4 段重叠起来。</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th>段</th><th>传统截图轮询</th><th>Skydive 式</th><th>你的可复刻目标</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">① 感知：变化 → 帧可用</td><td>用户提问后才截图，1–2 s</td><td>持续流 + 注入边界按需编码</td><td class="good">变更驱动采样，5–15 ms</td></tr>
+        <tr><td class="lead">② 决策：帧 → 首个 token</td><td>2–5 s（大图 + 长 prompt）</td><td>768 token 巡航帧进活缓存</td><td>180–400 ms（小 VLM + 前缀缓存）</td></tr>
+        <tr><td class="lead">③ 表达：首 token → 首个动作</td><td>等完整 JSON 函数调用</td><td>行式 DSL 边解码边执行</td><td class="good">≈ TTFT，首行即执行</td></tr>
+        <tr><td class="lead">④ 修正：动作 → 下一帧确认</td><td>下一轮重新截图，2–6 s</td><td>动作回执立刻触发关键帧</td><td class="good">30–60 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>第 ③ 段是纯软件收益，也是最容易被忽略的一段：把输出从 JSON 函数调用换成分行指令（<code>act click 812 344</code>），解析到第一行就执行，首动作延迟等于 TTFT，而不是「TTFT + 生成完整个响应」。这一条不需要更强的模型，只需要改协议。</p>
+  <p>第 ④ 段决定「连贯感」：每次动作后立刻抓一张关键帧回看，模型才知道自己点中了没有。截屏轮询方案的慢，一半浪费在「每轮都从零开始截图 + 重新编码上图」。</p>
+</section>
+
+<section id="routes">
+  <h2>三条路线，选哪条</h2>
+  <p class="intro">你提到「有的依赖全双工模型，有的不需要」——这正是分水岭，但它决定的是插话体验，不是每步速度。</p>
+
+  <div class="table">
+    <table class="compare">
+      <thead><tr><th>路线</th><th class="num">首动作</th><th class="num">$/活跃小时</th><th>工程量</th><th>失败模式</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">A 全双工实时 API<br><span class="sub">Gemini Live / Qwen-Omni / gpt-realtime</span></td><td class="num">300–800 ms</td><td class="num bad">$8–17</td><td>最低：接 SDK 就能跑</td><td>成本随开麦时长线性，静默也在烧；视频清晰度被服务端压；动作精度要自己补</td></tr>
+        <tr><td class="lead">B 变更驱动级联<br><span class="sub">tile-diff + 小 VLM + 流式 DSL + 小 ASR</span></td><td class="num good">240–540 ms</td><td class="num good">$0.6–1.5</td><td>中：要自己做采样、预算、执行器</td><td>变化检测误判会「看不见」；长任务上下文要自己压缩</td></tr>
+        <tr><td class="lead">C 自托管 GUI VLM<br><span class="sub">Qwen3.5-VL / UI-TARS + vLLM/SGLang</span></td><td class="num">250–700 ms</td><td class="num">$2–3 固定</td><td>高：推理栈、权重、并发、运维</td><td>定位精度要微调；显存与并发成本刚性</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>我的建议：从 B 起步，把 C 留作降本选项，A 只用来做对照实验。</strong>理由是三者里只有 B 的成本结构和使用时长解耦——你不说话、屏幕不动的时候它真的不花钱。而 A 的「实时」你其实用不上：Skydive 快 17 倍靠的是管线重叠，不是靠模型能听出你话说到一半。</p>
+  <p>什么时候 A 会赢：纯对话式助手（不需要看屏幕）、或者你要做「随时打断、边说边改」的教学场景，那全双工的原生 barge-in 确实省事。什么时候 C 会赢：每天 4 小时以上高频使用，或者你的场景必须私有化部署。</p>
+</section>
+
+<section id="bench">
+  <h2>实测：这条流水线在这台 Mac 上跑多快</h2>
+  <p class="intro">我按上面的设计写了一个零依赖参考实现（<code>skydive-lite/</code>，14 个单测通过），用合成桌面 + 固定 320 ms TTFT 的 mock 模型量了每一段。</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th>阶段</th><th class="num">p50</th><th class="num">p95</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">采集 + 解析</td><td class="num">2.9 ms</td><td class="num">10.4 ms</td><td>合成源；真机 SCStream 首帧有 150–300 ms 冷启动，需预热</td></tr>
+        <tr><td class="lead">32 px tile 差分（2560×1440）</td><td class="num">12.6 ms</td><td class="num">15.5 ms</td><td>纯 Python 稀疏采样；GPU 上并入缩放可 &lt;2 ms</td></tr>
+        <tr><td class="lead">预算规划（768/2048 双档）</td><td class="num">0.0 ms</td><td class="num">0.1 ms</td><td>纯算术</td></tr>
+        <tr><td class="lead">模型 TTFT（mock）</td><td class="num">325.1 ms</td><td class="num">331.0 ms</td><td>设定值 320 ms，验证测量链路无额外开销</td></tr>
+        <tr><td class="lead">首个动作执行</td><td class="num good">325.2 ms</td><td class="num">331.3 ms</td><td>与 TTFT 只差 0.1 ms：DSL 首行即执行</td></tr>
+        <tr><td class="lead">完整响应（6 条指令）</td><td class="num">663.0 ms</td><td class="num">665.3 ms</td><td>后半段与执行重叠，用户感知不到</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>把 mock 换成真实小 VLM（$1/M 输入档，600 token 图 + 命中前缀缓存）TTFT 通常在 180–400 ms，因此端到端首动作落在 <strong>240–540 ms</strong>。这跟 Skydive 官方 17×（相对 2–6 s 的轮询）在同一量级，而且不含任何实时音频 API。</p>
+  <p class="note"><strong>测不到的部分要说清楚</strong>：这台机器上 <code>screencapture</code> 没有屏幕录制权限，真机采集路径没跑通，上面的采集数字来自合成源。上行链路与真实模型 TTFT 也依赖你的网络和账号，我在报告里给的是预算区间，不是实测值。</p>
+</section>
+
+<section id="cross">
+  <h2>Mac、Windows、以后手机怎么共用一套</h2>
+  <p class="intro">能共用的只有三件事：采样策略、动作协议、模型适配层。采集与注入必须原生化，这是平台税，躲不掉。</p>
+
+  <div class="table">
+    <table>
+      <thead><tr><th>平台</th><th>采集</th><th>注入</th><th>真正的坑</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">macOS</td><td>ScreenCaptureKit（SCStream），VideoToolbox 硬编</td><td>CGEvent / IOHIDPostEvent</td><td>屏幕录制权限首次弹窗；首帧编码冷启动；蓝牙耳机 HFP 降级（只在开播/放音时才有）</td></tr>
+        <tr><td class="lead">Windows</td><td>DXGI Desktop Duplication 或 WGC，Media Foundation / NVENC</td><td>SendInput、UI Automation</td><td>多显卡与 DPI 混排；独占全屏抓不到；UAC 提权窗口无法注入</td></tr>
+        <tr><td class="lead">iOS</td><td>ReplayKit Broadcast Upload Extension（需用户手动开启广播）</td><td><strong>只能在自己 App 内</strong>，系统级注入不可行</td><td>没有全局注入 = 无法做「电脑操作」；现实形态是「App 内助手 + 语音」</td></tr>
+        <tr><td class="lead">Android</td><td>MediaProjection（每次授权）+ 前台服务</td><td>AccessibilityService</td><td>上架必须申报无障碍用途；后台被系统杀；厂商 ROM 差异大</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>所以手机的定位要提前想清楚：<strong>手机上做「另一个 Skydive」不成立</strong>（没有跨 App 注入权限），成立的是「语音 + 读屏树 + 单步截图」的窄助手，或者把手机当麦克风与远程控制器去操作桌面。桌面端的核心可以抽成一个 Rust crate（采集 → tile 差分 → 缩放 → 编码 → 传输），两个桌面平台共用，移动端只复用协议与网关。</p>
+</section>
+
+<section id="stack">
+  <h2>我会选的具体组合</h2>
+  <p class="intro">不是为了炫技，是因为每一层都有「换掉它要重写多少」的判断。</p>
+
+  <pre><code>端（原生壳 + 共享核心）
+  macOS     SwiftUI + ScreenCaptureKit + VideoToolbox
+  Windows   WinUI3 / WPF + DXGI Duplication + Media Foundation
+  共享核心  Rust crate: capture → tile-diff → budget-scale → encode → transport
+  传输      LiveKit WebRTC（要 NAT/弱网/多端）或 WebTransport over QUIC（自建、更简单）
+
+网关（一台机器就能起步）
+  Rust axum + 帧环形缓冲 + 会话状态机 + 流式 DSL 解析器 + 动作回执
+  模型适配层一个接口，三档实现：托管 API / 自托管 vLLM / 全双工实验
+
+模型与语音
+  视觉   任一 OpenAI 兼容小多模态（$1/M 档），开前缀缓存，图片按 tile 预算缩放
+  语音   本地 whisper.cpp / Core ML 做 VAD+转写（$0 边际成本），或 qwen3-asr-flash-realtime
+  播报   默认关闭；需要时 qwen3-tts-flash 流式（约 ¥0.8/万字符）
+
+观测
+  capture → send → ttft → first_action → ack 五段打点，p50/p95 面板
+  没有这个面板，你无法判断是模型慢还是管线慢</code></pre>
+
+  <p>刻意不选的：Electron 主程序（采集与编码拿不到硬件路径）、通用 MCP 截图轮询（就是被 Skydive 淘汰的那代）、以及一上来就自研全双工模型（15% 的收益，80% 的成本）。</p>
+</section>
+
+<section id="plan">
+  <h2>四周怎么排</h2>
+  <ol class="timeline">
+    <li><strong>第 1 周 · 闭环</strong><span>macOS 采集 + 缩放 + 坐标换算 + 动作注入，模型先用 mock 脚本。目标是「脚本能点中我指定的按钮」，把 Retina 逻辑点与画面像素的换算一次性做对。</span></li>
+    <li><strong>第 2 周 · 真模型</strong><span>接第一个小 VLM，落地流式 DSL 与执行器、动作回执触发关键帧。目标：首动作 p50 &lt; 500 ms，同一任务连续 20 步不跑偏。</span></li>
+    <li><strong>第 3 周 · 第二个平台</strong><span>抽 Rust 核心，Windows 用 DXGI + SendInput 复刻同一套行为，协议零改动。这一步会暴露所有「平台假设写死在核心里」的地方。</span></li>
+    <li><strong>第 4 周 · 语音与韧性</strong><span>VAD + 流式 ASR 做「边说边做」（不必等整句），补幂等、NACK、stale 帧守卫、失败重试，以及五段延迟面板。</span></li>
+  </ol>
+</section>
+
+<section id="calc">
+  <h2>用你自己的单价算一遍</h2>
+  <p class="intro">单价各家差异很大，公式比结论耐用。改数字即可。</p>
+
+  <div class="card">
+    <div class="calc">
+      <label>持续策略帧率（fps）<input id="fps" type="number" value="2" min="0.2" step="0.5"></label>
+      <label>变更驱动（帧/分钟）<input id="fpm" type="number" value="10" min="1" step="1"></label>
+      <label>每帧视觉 token（混合均值）<input id="tpf" type="number" value="600" min="100" step="50"></label>
+      <label>输入单价 $/M<input id="pin" type="number" value="1" min="0.01" step="0.05"></label>
+      <label>输出单价 $/M<input id="pout" type="number" value="5" min="0.1" step="0.5"></label>
+      <label>每小时动作步数<input id="steps" type="number" value="1000" min="10" step="100"></label>
+    </div>
+    <p class="calc-out" id="out"></p>
+  </div>
+</section>
+
+<section id="traps">
+  <h2>会翻车的八件事</h2>
+  <p class="intro">前五条来自仓库的「必避深坑」，后三条是我在实现时踩到的。</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>坑</th><th>后果</th><th>处理</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">WebRTC 默认 macOS 音频设备</td><td>蓝牙耳机掉进 HFP 电话音质，与采屏抢设备</td><td>自定义 audio device 并置空播放；纯上行时干脆不用音频轨</td></tr>
+        <tr><td class="lead">静态桌面带宽估计塌缩</td><td>静止几秒后画面糊成马赛克，模型直接失明</td><td>开 screenshare BWE probing + 静默填充，或换 WebTransport</td></tr>
+        <tr><td class="lead">焦点逻辑做反</td><td>AI 抢焦点后人类打字全乱，自己打断自己</td><td>目标 App 保持焦点，事件打魔数标记，选择性释放</td></tr>
+        <tr><td class="lead">坐标与视频拆两条通道</td><td>多屏/拖拽时模型看到的画面和坐标错位</td><td>坐标随帧原子到达（SEI 或同一消息里的 seq）</td></tr>
+        <tr><td class="lead">依赖私有 SPI</td><td>系统升级即崩，无法公证分发</td><td>只用公开 API，验收清单里写死这条</td></tr>
+        <tr><td class="lead">逻辑点 vs 画面像素混用</td><td>Retina 上点击全部偏移一半，看起来像模型不准</td><td>全链路两套坐标显式命名，prompt 里给出换算系数</td></tr>
+        <tr><td class="lead">「实时」= 提高帧率</td><td>成本线性涨，模型 300 ms 才决策一次，收益接近零</td><td>按变化与动作事件采样，帧率只作为上限</td></tr>
+        <tr><td class="lead">动作不幂等</td><td>重试导致重复点击、重复发送</td><td>每步带 seq 与已执行回执，网关去重</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>数字的来源</h2>
+  <ul>
+    <li>官方 17×/26×、OSWorld 11 分钟→2 分钟、5 小时/周额度、屏上文字快于语音：仓库 <code>docs/01-overview/product-and-benchmarks.md</code>（溯至 [P1] OpenAI 发布页与帮助中心）。</li>
+    <li>模型与传输细节（LiveKitWebRTC、6 项 Field Trials、双 SEI、768/2048 预算、反向焦点路由）：<code>docs/02-architecture/</code> 与 <code>docs/04-clean-room-replication/</code>，其中 768/2048 属 [O1] 观测，按设计参考而非规格使用。</li>
+    <li>价格锚点：<code>gpt-6.1-terra</code> $1/$0.05/$5 per M（输入/缓存/输出）；Gemini 视频图像输入 $1/M、Live API 视频 $3/M；<code>qwen3-asr-flash</code> $0.000032/秒、<code>qwen3-asr-flash-realtime</code> $0.000047/秒；<code>qwen3-tts-flash</code> ¥0.8/万字符。</li>
+    <li>本地实测数据：本机 <code>skydive-lite/</code> 的 <code>python3 -m agentpipeline.bench</code> 输出（27 帧合成源，mock 模型 TTFT 320 ms）。</li>
+  </ul>
+  <p class="note"><strong>未验证项</strong>：真机 ScreenCaptureKit 采集耗时、真实 API 的 TTFT 与图像计费口径、Windows 端注入时延。这三项需要你在目标机器和目标账号上跑一遍再定稿。</p>
+</section>
+
+<footer class="footnotes">
+  <p>报告与参考实现都在工作区：<code>research/skydive-repo/</code>（仓库镜像）与 <code>skydive-lite/</code>（可运行骨架 + 单测）。</p>
+</footer>
+
+</main>
+<script>
+(function () {
+  var ids = ["fps","fpm","tpf","pin","pout","steps"];
+  var out = document.getElementById("out");
+  function val(id) { return parseFloat(document.getElementById(id).value) || 0; }
+  function money(x) { return "$" + x.toFixed(2); }
+  function render() {
+    var streamFrames = val("fps") * 3600;
+    var changeFrames = val("fpm") * 60;
+    var tpf = val("tpf"), pin = val("pin"), pout = val("pout");
+    var steps = val("steps");
+    var outTok = steps * 30;
+    var cacheTok = 8000 * 0.05;
+    var streamCost = streamFrames * tpf * pin / 1e6 + outTok * pout / 1e6;
+    var changeCost = changeFrames * tpf * pin / 1e6 + changeFrames * cacheTok / 1e6 + outTok * pout / 1e6 + 0.12;
+    out.innerHTML =
+      "持续策略：<b>" + Math.round(streamFrames).toLocaleString() + "</b> 帧/小时 → <b>" + money(streamCost) + "/小时</b>" +
+      "　·　变更驱动：<b>" + Math.round(changeFrames).toLocaleString() + "</b> 帧/小时 → <b>" + money(changeCost) + "/小时</b>" +
+      "　·　倍数 <b>" + (changeCost > 0 ? (streamCost / changeCost).toFixed(1) : "—") + "×</b>" +
+      "　·　每天 4 小时、每月 22 天：" + money(streamCost * 88) + " vs " + money(changeCost * 88) +
+      "（含语音 $0.12/h）";
+  }
+  ids.forEach(function (id) { document.getElementById(id).addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>

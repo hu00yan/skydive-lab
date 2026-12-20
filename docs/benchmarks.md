@@ -50,5 +50,12 @@ Skydive 官方在这套基准上的说法是"准确率与旧版持平、单任�
 
 ## 还没接上的基准
 
-`relay.simular.cloud/mcp`（Simular 的 CUA）实测返回 401，需要 OAuth。
+`relay.simular.cloud/mcp`（Simular 的 CUA）目前接不上，原因已定位：
+
+- MCP 端点返回 **401**；
+- opencode 里存的 `box` 凭据：access token **2026-11-04 就已过期**，refresh token 再刷新返回
+  `invalid_grant`（"the code or refresh token is invalid, expired, spent, or for another client"）；
+- 所以 `opencode mcp auth box` 会提示 "already has valid credentials. Re-authenticate?"，
+  **必须选 Yes 走一次新的 OAuth**，旧凭据已经不可用。
+
 接上之后它可以作为外部 harness 的对照组：同一批任务，比较"我们的确定性壳"与"他们的 CUA"。

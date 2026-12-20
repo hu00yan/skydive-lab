@@ -1,0 +1,36 @@
+{"scene": "scene_a", "model": "bytedance/ui-tars-1.5-7b", "rep": 0, "truth": [1106.0, 116.0], "text": "act click 1125,119", "ms": 882.6340832747519, "attempts": 4, "click": [1125, 119], "err_px": 19.2}
+{"scene": "scene_a", "model": "bytedance/ui-tars-1.5-7b", "rep": 1, "truth": [1106.0, 116.0], "text": "act click 1125,119", "ms": 1049.980292096734, "attempts": 6, "click": [1125, 119], "err_px": 19.2}
+{"scene": "scene_a", "model": "bytedance/ui-tars-1.5-7b", "rep": 2, "truth": [1106.0, 116.0], "text": "act click 1125,119", "ms": 879.6669580042362, "attempts": 1, "click": [1125, 119], "err_px": 19.2}
+{"scene": "scene_a", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 0, "truth": [1106.0, 116.0], "text": "act click 1105 115", "ms": 1247.8773752227426, "attempts": 2, "click": [1105, 115], "err_px": 1.4}
+{"scene": "scene_a", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 1, "truth": [1106.0, 116.0], "text": "act click 1105 115", "ms": 1229.0751659311354, "attempts": 1, "click": [1105, 115], "err_px": 1.4}
+{"scene": "scene_a", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 2, "truth": [1106.0, 116.0], "text": "act click 1105 115", "ms": 1504.837749991566, "attempts": 2, "click": [1105, 115], "err_px": 1.4}
+{"scene": "scene_a", "model": "mistralai/mistral-5-nano", "rep": 0, "truth": [1106.0, 116.0], "text": "act click 1105 112", "ms": 1149.1555417887866, "attempts": 1, "click": [1105, 112], "err_px": 4.1}
+{"scene": "scene_a", "model": "mistralai/mistral-5-nano", "rep": 1, "truth": [1106.0, 116.0], "text": "act click 1105 115", "ms": 1763.4410844184458, "attempts": 2, "click": [1105, 115], "err_px": 1.4}
+{"scene": "scene_a", "model": "mistralai/mistral-5-nano", "rep": 2, "truth": [1106.0, 116.0], "text": "act click 1112 114", "ms": 1282.207083888352, "attempts": 2, "click": [1112, 114], "err_px": 6.3}
+{"scene": "scene_b", "model": "bytedance/ui-tars-1.5-7b", "rep": 0, "truth": [254.0, 644.0], "text": "act click 255,653", "ms": 913.4332076646388, "attempts": 4, "click": [255, 653], "err_px": 9.1}
+{"scene": "scene_b", "model": "bytedance/ui-tars-1.5-7b", "rep": 1, "truth": [254.0, 644.0], "text": "act click 230,652", "ms": 964.7535420954227, "attempts": 4, "click": [230, 652], "err_px": 25.3}
+{"scene": "scene_b", "model": "bytedance/ui-tars-1.5-7b", "rep": 2, "truth": [254.0, 644.0], "text": "act click 230,652", "ms": 921.3650827296078, "attempts": 1, "click": [230, 652], "err_px": 25.3}
+{"scene": "scene_b", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 0, "truth": [254.0, 644.0], "text": "act click 254 644", "ms": 1143.810291774571, "attempts": 1, "click": [254, 644], "err_px": 0.0}
+{"scene": "scene_b", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 1, "truth": [254.0, 644.0], "text": "act click 255 645", "ms": 1634.7682080231607, "attempts": 2, "click": [255, 645], "err_px": 1.4}
+{"scene": "scene_b", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 2, "truth": [254.0, 644.0], "text": "act click 255 645", "ms": 1367.261208128184, "attempts": 4, "click": [255, 645], "err_px": 1.4}
+{"scene": "scene_b", "model": "mistralai/mistral-5-nano", "rep": 0, "truth": [254.0, 644.0], "text": "act click 254 623", "ms": 1129.7653331421316, "attempts": 1, "click": [254, 623], "err_px": 21.0}
+{"scene": "scene_b", "model": "mistralai/mistral-5-nano", "rep": 1, "truth": [254.0, 644.0], "text": "act click 254 625", "ms": 1169.2904168739915, "attempts": 3, "click": [254, 625], "err_px": 19.0}
+{"scene": "scene_b", "model": "mistralai/mistral-5-nano", "rep": 2, "truth": [254.0, 644.0], "text": "act click 253 635", "ms": 1175.4387500695884, "attempts": 1, "click": [253, 635], "err_px": 9.1}
+{"scene": "scene_c", "model": "bytedance/ui-tars-1.5-7b", "rep": 0, "truth": [688.0, 468.0], "text": "act click 678 479", "ms": 1205.288208089769, "attempts": 1, "click": [678, 479], "err_px": 14.9}
+{"scene": "scene_c", "model": "bytedance/ui-tars-1.5-7b", "rep": 1, "truth": [688.0, 468.0], "text": "act click 678 479", "ms": 1009.847457986325, "attempts": 2, "click": [678, 479], "err_px": 14.9}
+{"scene": "scene_c", "model": "bytedance/ui-tars-1.5-7b", "rep": 2, "truth": [688.0, 468.0], "text": "act click 678 479", "ms": 920.2970000915229, "attempts": 1, "click": [678, 479], "err_px": 14.9}
+{"scene": "scene_c", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 0, "truth": [688.0, 468.0], "text": "act click 688 468", "ms": 1943.8938749954104, "attempts": 1, "click": [688, 468], "err_px": 0.0}
+{"scene": "scene_c", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 1, "truth": [688.0, 468.0], "text": "act click 688 468", "ms": 1716.6035827249289, "attempts": 3, "click": [688, 468], "err_px": 0.0}
+{"scene": "scene_c", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 2, "truth": [688.0, 468.0], "text": "act click 688 470", "ms": 1636.681541800499, "attempts": 1, "click": [688, 470], "err_px": 2.0}
+{"scene": "scene_c", "model": "mistralai/mistral-5-nano", "rep": 0, "truth": [688.0, 468.0], "text": "act click 687 457", "ms": 1328.6567921750247, "attempts": 1, "click": [687, 457], "err_px": 11.0}
+{"scene": "scene_c", "model": "mistralai/mistral-5-nano", "rep": 1, "truth": [688.0, 468.0], "text": "act click 540 471", "ms": 1153.791083022952, "attempts": 2, "click": [540, 471], "err_px": 148.0}
+{"scene": "scene_c", "model": "mistralai/mistral-5-nano", "rep": 2, "truth": [688.0, 468.0], "text": "act click 688 450", "ms": 1156.2663330696523, "attempts": 1, "click": [688, 450], "err_px": 18.0}
+{"scene": "scene_d", "model": "bytedance/ui-tars-1.5-7b", "rep": 0, "truth": [248, 248], "text": "act click 234 252", "ms": 926.8669579178095, "attempts": 1, "click": [234, 252], "err_px": 14.6}
+{"scene": "scene_d", "model": "bytedance/ui-tars-1.5-7b", "rep": 1, "truth": [248, 248], "text": "act click 234 255", "ms": 867.1114589087665, "attempts": 2, "click": [234, 255], "err_px": 15.7}
+{"scene": "scene_d", "model": "bytedance/ui-tars-1.5-7b", "rep": 2, "truth": [248, 248], "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:114", "attempts": 6}
+{"scene": "scene_d", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 0, "truth": [248, 248], "text": "act click 974 624", "ms": 2618.5444588772953, "attempts": 5, "click": [974, 624], "err_px": 817.6}
+{"scene": "scene_d", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 1, "truth": [248, 248], "text": "act click 974 624", "ms": 1906.9636249914765, "attempts": 2, "click": [974, 624], "err_px": 817.6}
+{"scene": "scene_d", "model": "deepseek/deepseek-v4.1-flash-1214", "rep": 2, "truth": [248, 248], "text": "act click 1025 625", "ms": 2488.370583858341, "attempts": 1, "click": [1025, 625], "err_px": 863.6}
+{"scene": "scene_d", "model": "mistralai/mistral-5-nano", "rep": 0, "truth": [248, 248], "text": "act click 973 605", "ms": 1629.8609166406095, "attempts": 1, "click": [973, 605], "err_px": 808.1}
+{"scene": "scene_d", "model": "mistralai/mistral-5-nano", "rep": 1, "truth": [248, 248], "text": "act click 975 599", "ms": 1397.6559159345925, "attempts": 1, "click": [975, 599], "err_px": 807.3}
+{"scene": "scene_d", "model": "mistralai/mistral-5-nano", "rep": 2, "truth": [248, 248], "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:114", "attempts": 6}

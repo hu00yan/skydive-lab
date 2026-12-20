@@ -91,24 +91,46 @@ class ModelPlanner:
 
 
 class McpPlanner:
-    """External CUA baseline (Simular box and friends) over MCP.
+    """External CUA baseline: Simular's `box` desktop over MCP.
 
-    The remote endpoint needs OAuth: run `opencode mcp auth box` once, then the
-    token lives outside this process. Until then this planner stays inert so a
-    missing credential cannot look like a model failure.
+    box does not hand out one step at a time. Its cheapest correct tier is a
+    whole accessibility-tree plan in a single call (`gui_plan`), with a script
+    tier and a single-observation tier below it; see docs/simular-surface.md.
+    So a "step" here is one tier decision, and the planner is driven per task
+    rather than per loop tick.
     """
 
-    def __init__(self, url: str, token: str | None = None):
-        self.url = url
-        self.token = token or os.environ.get("SIMULAR_MCP_TOKEN", "")
+    def __init__(self, client=None, url: str = "https://relay.simular.cloud/mcp",
+                 token: str | None = None, box: str = "main"):
+        if client is None:
+            from .simular import SimularClient
+            client = SimularClient(url, token if token is not None
+                                   else os.environ.get("SIMULAR_MCP_TOKEN", ""), box)
+        self.client = client
+        self.box = box
 
     @property
     def ready(self) -> bool:
-        return bool(self.token)
+        return bool(getattr(self.client, "ready", False))
 
-    def next_step(self, task: str, history: History) -> Step | None:
+    def plan(self, steps: list[dict], save: str | None = None) -> dict:
+        """Run a whole GUI plan in one call; returns {ok, done, ms, trace}."""
         if not self.ready:
             raise RuntimeError(
-                "Simular MCP needs OAuth: run `opencode mcp auth box` first, "
-                "then export SIMULAR_MCP_TOKEN or wire the OAuth client here.")
-        raise NotImplementedError("wire tools/call against the MCP endpoint")
+                "Simular MCP needs OAuth: run `opencode mcp auth box`, then "
+                "SimularClient(token=token_from_opencode_db()) or SIMULAR_MCP_TOKEN.")
+        args = {"steps": steps}
+        if save:
+            args["save"] = save
+        return self.client.call("gui_plan", **args)
+
+    def observe(self) -> dict:
+        """One observation: windows plus accessibility elements and centers."""
+        if not self.ready:
+            raise RuntimeError("Simular MCP needs OAuth: run `opencode mcp auth box`")
+        return self.client.state()
+
+    def next_step(self, task: str, history: History) -> Step | None:
+        """Not supported: box plans a task, it does not tick a loop."""
+        raise NotImplementedError(
+            "box plans a whole task per call; use plan(steps) or observe() instead")

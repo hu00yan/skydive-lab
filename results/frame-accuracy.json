@@ -1,0 +1,542 @@
+[
+ {
+  "scene": "scene_a",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 926 117",
+  "ms": 734.081500209868,
+  "ptok": 320,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   926,
+   117
+  ],
+  "err_px": 371.0,
+  "truth": [
+   559.6,
+   58.7
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 863 138",
+  "ms": 670.9848330356181,
+  "ptok": 320,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   863,
+   138
+  ],
+  "err_px": 313.6,
+  "truth": [
+   559.6,
+   58.7
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 555,56",
+  "ms": 1015.6470001675189,
+  "ptok": 382,
+  "ctok": 10,
+  "attempts": 1,
+  "click": [
+   555,
+   56
+  ],
+  "err_px": 5.3,
+  "truth": [
+   559.6,
+   58.7
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 905 135",
+  "ms": 700.3133329562843,
+  "ptok": 830,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   905,
+   135
+  ],
+  "err_px": 72.4,
+  "truth": [
+   969.2,
+   101.7
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 861 141",
+  "ms": 775.0307079404593,
+  "ptok": 830,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   861,
+   141
+  ],
+  "err_px": 115.2,
+  "truth": [
+   969.2,
+   101.7
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 966,103",
+  "ms": 835.5165831744671,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   966,
+   103
+  ],
+  "err_px": 3.5,
+  "truth": [
+   969.2,
+   101.7
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 891 135",
+  "ms": 667.0414581894875,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   891,
+   135
+  ],
+  "err_px": 215.8,
+  "truth": [
+   1106.0,
+   116.0
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 863 139",
+  "ms": 854.0980420075357,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   863,
+   139
+  ],
+  "err_px": 244.1,
+  "truth": [
+   1106.0,
+   116.0
+  ]
+ },
+ {
+  "scene": "scene_a",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 1125,119",
+  "ms": 875.734040979296,
+  "ptok": 1394,
+  "ctok": 12,
+  "attempts": 1,
+  "click": [
+   1125,
+   119
+  ],
+  "err_px": 19.2,
+  "truth": [
+   1106.0,
+   116.0
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 167 758",
+  "ms": 634.4207092188299,
+  "ptok": 320,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   167,
+   758
+  ],
+  "err_px": 433.9,
+  "truth": [
+   128.5,
+   325.8
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 191 803",
+  "ms": 851.9287081435323,
+  "ptok": 320,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   191,
+   803
+  ],
+  "err_px": 481.2,
+  "truth": [
+   128.5,
+   325.8
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 124,313",
+  "ms": 715.6750839203596,
+  "ptok": 382,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   124,
+   313
+  ],
+  "err_px": 13.6,
+  "truth": [
+   128.5,
+   325.8
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 187 785",
+  "ms": 698.7762502394617,
+  "ptok": 830,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   187,
+   785
+  ],
+  "err_px": 223.5,
+  "truth": [
+   222.6,
+   564.4
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 196 803",
+  "ms": 1120.8840003237128,
+  "ptok": 830,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   196,
+   803
+  ],
+  "err_px": 240.1,
+  "truth": [
+   222.6,
+   564.4
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 221,563",
+  "ms": 773.2051657512784,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   221,
+   563
+  ],
+  "err_px": 2.1,
+  "truth": [
+   222.6,
+   564.4
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 193 805",
+  "ms": 1090.3922501020133,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   193,
+   805
+  ],
+  "err_px": 172.2,
+  "truth": [
+   254.0,
+   644.0
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 196 800",
+  "ms": 890.2687090449035,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   196,
+   800
+  ],
+  "err_px": 166.4,
+  "truth": [
+   254.0,
+   644.0
+  ]
+ },
+ {
+  "scene": "scene_b",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 255,652",
+  "ms": 860.1732919923961,
+  "ptok": 1394,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   255,
+   652
+  ],
+  "err_px": 8.1,
+  "truth": [
+   254.0,
+   644.0
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 512 562",
+  "ms": 631.4108748920262,
+  "ptok": 320,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   512,
+   562
+  ],
+  "err_px": 364.2,
+  "truth": [
+   348.1,
+   236.8
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 534 588",
+  "ms": 881.6332500427961,
+  "ptok": 320,
+  "ctok": 11,
+  "attempts": 3,
+  "click": [
+   534,
+   588
+  ],
+  "err_px": 397.4,
+  "truth": [
+   348.1,
+   236.8
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 256,
+  "scale": 0.506,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 349,228",
+  "ms": 745.2030829153955,
+  "ptok": 382,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   349,
+   228
+  ],
+  "err_px": 8.8,
+  "truth": [
+   348.1,
+   236.8
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 530 578",
+  "ms": 714.7334166802466,
+  "ptok": 830,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   530,
+   578
+  ],
+  "err_px": 183.0,
+  "truth": [
+   602.9,
+   410.1
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 535 580",
+  "ms": 984.3775001354516,
+  "ptok": 830,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   535,
+   580
+  ],
+  "err_px": 182.9,
+  "truth": [
+   602.9,
+   410.1
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 768,
+  "scale": 0.876,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 587,404",
+  "ms": 919.8914999142289,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   587,
+   404
+  ],
+  "err_px": 17.1,
+  "truth": [
+   602.9,
+   410.1
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "text": "act click 537 585",
+  "ms": 760.210792068392,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   537,
+   585
+  ],
+  "err_px": 191.0,
+  "truth": [
+   688.0,
+   468.0
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "text": "act click 538 583",
+  "ms": 1356.6732499748468,
+  "ptok": 1060,
+  "ctok": 11,
+  "attempts": 2,
+  "click": [
+   538,
+   583
+  ],
+  "err_px": 189.0,
+  "truth": [
+   688.0,
+   468.0
+  ]
+ },
+ {
+  "scene": "scene_c",
+  "budget": 2048,
+  "scale": 1.0,
+  "model": "bytedance/ui-tars-1.5-7b",
+  "text": "act click 644,470",
+  "ms": 878.9806668646634,
+  "ptok": 1394,
+  "ctok": 11,
+  "attempts": 1,
+  "click": [
+   644,
+   470
+  ],
+  "err_px": 44.0,
+  "truth": [
+   688.0,
+   468.0
+  ]
+ }
+]

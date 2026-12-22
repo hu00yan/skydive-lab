@@ -1,0 +1,797 @@
+"""macOS hands and eyes, through ApplicationServices and CoreGraphics only.
+
+Nothing to install: the accessibility tree, pointer, keyboard and scroll come
+from `ctypes` bindings to the frameworks that ship with the OS, and screenshots
+come from `screencapture`. What the process can actually do is asked of the OS
+(`AXIsProcessTrusted`, a real capture attempt) rather than assumed, because a
+denied permission and a blank screen look identical from the inside.
+
+Two TCC grants matter, and they belong to *this* process tree:
+
+    Accessibility      reading the tree, posting clicks and keys
+    Screen Recording   taking screenshots
+
+Both are per-process. A child of the app that holds the grants inherits them;
+`osascript` does not, which is why the AppleScript path in `screen.py` reports
+"not allowed assistive access" on a machine where accessibility is in fact on.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import ctypes
+import shutil
+import subprocess
+import tempfile
+import time
+from ctypes import (POINTER, Structure, byref, c_bool, c_char_p, c_double,
+                    c_int32, c_int64, c_long, c_uint16, c_uint32, c_void_p)
+from pathlib import Path
+
+from .driver import Capabilities, Driver, Unsupported
+from .elements import Element
+
+_AS_PATH = "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices"
+_CF_PATH = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+_CG_PATH = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
+UTF8 = 0x08000100
+
+kCGEventLeftMouseDown = 1
+kCGEventLeftMouseUp = 2
+kCGEventRightMouseDown = 3
+kCGEventRightMouseUp = 4
+kCGEventMouseMoved = 5
+kCGEventLeftMouseDragged = 6
+kCGHIDEventTap = 0
+kCGScrollEventUnitLine = 1
+kAXValueCGPointType = 1
+kAXValueCGSizeType = 2
+
+
+class CGPoint(Structure):
+    _fields_ = [("x", c_double), ("y", c_double)]
+
+
+class CGSize(Structure):
+    _fields_ = [("width", c_double), ("height", c_double)]
+
+
+class CGRect(Structure):
+    _fields_ = [("origin", CGPoint), ("size", CGSize)]
+
+
+_LIBS: dict[str, ctypes.CDLL] = {}
+
+
+def _libs():
+    if not _LIBS:
+        asx = ctypes.cdll.LoadLibrary(_AS_PATH)
+        cf = ctypes.cdll.LoadLibrary(_CF_PATH)
+        cg = ctypes.cdll.LoadLibrary(_CG_PATH)
+
+        cf.CFStringCreateWithCString.restype = c_void_p
+        cf.CFStringCreateWithCString.argtypes = [c_void_p, c_char_p, c_uint32]
+        cf.CFStringGetCString.restype = c_bool
+        cf.CFStringGetCString.argtypes = [c_void_p, c_char_p, c_long, c_uint32]
+        cf.CFGetTypeID.restype = c_long
+        cf.CFGetTypeID.argtypes = [c_void_p]
+        cf.CFStringGetTypeID.restype = c_long
+        cf.CFArrayGetTypeID.restype = c_long
+        cf.CFBooleanGetTypeID.restype = c_long
+        cf.CFNumberGetTypeID.restype = c_long
+        cf.CFBooleanGetValue.restype = c_bool
+        cf.CFBooleanGetValue.argtypes = [c_void_p]
+        cf.CFArrayGetCount.restype = c_long
+        cf.CFArrayGetCount.argtypes = [c_void_p]
+        cf.CFArrayGetValueAtIndex.restype = c_void_p
+        cf.CFArrayGetValueAtIndex.argtypes = [c_void_p, c_long]
+        cf.CFDictionaryGetValue.restype = c_void_p
+        cf.CFDictionaryGetValue.argtypes = [c_void_p, c_void_p]
+        cf.CFNumberGetValue.restype = c_bool
+        cf.CFNumberGetValue.argtypes = [c_void_p, c_int32, c_void_p]
+        cf.CFRelease.argtypes = [c_void_p]
+        cf.CFRelease.restype = None
+
+        asx.AXIsProcessTrusted.restype = c_bool
+        asx.AXUIElementCreateApplication.restype = c_void_p
+        asx.AXUIElementCreateApplication.argtypes = [c_int32]
+        asx.AXUIElementCreateSystemWide.restype = c_void_p
+        asx.AXUIElementGetTypeID.restype = c_long
+        asx.AXUIElementCopyAttributeValue.restype = c_int32
+        asx.AXUIElementCopyAttributeValue.argtypes = [c_void_p, c_void_p, POINTER(c_void_p)]
+        asx.AXUIElementCopyActionNames.restype = c_int32
+        asx.AXUIElementCopyActionNames.argtypes = [c_void_p, POINTER(c_void_p)]
+        asx.AXUIElementPerformAction.restype = c_int32
+        asx.AXUIElementPerformAction.argtypes = [c_void_p, c_void_p]
+        asx.AXValueGetType.restype = c_int32
+        asx.AXValueGetType.argtypes = [c_void_p]
+        asx.AXValueGetTypeID.restype = c_long
+        asx.AXValueGetValue.restype = c_bool
+        asx.AXValueGetValue.argtypes = [c_void_p, c_int32, c_void_p]
+
+        cg.CGWindowListCopyWindowInfo.restype = c_void_p
+        cg.CGWindowListCopyWindowInfo.argtypes = [c_uint32, c_uint32]
+        cg.CGEventCreateMouseEvent.restype = c_void_p
+        cg.CGEventCreateMouseEvent.argtypes = [c_void_p, c_uint32, CGPoint, c_uint32]
+        cg.CGEventCreateKeyboardEvent.restype = c_void_p
+        cg.CGEventCreateKeyboardEvent.argtypes = [c_void_p, c_uint16, c_bool]
+        cg.CGEventCreateScrollWheelEvent.restype = c_void_p
+        cg.CGEventSetFlags.restype = None
+        cg.CGEventSetFlags.argtypes = [c_void_p, c_int64]
+        cg.CGEventSetIntegerValueField.restype = None
+        cg.CGEventSetIntegerValueField.argtypes = [c_void_p, c_uint32, c_int64]
+        cg.CGEventKeyboardSetUnicodeString.restype = None
+        cg.CGEventKeyboardSetUnicodeString.argtypes = [c_void_p, c_long, POINTER(c_uint16)]
+        cg.CGEventPost.restype = None
+        cg.CGEventPost.argtypes = [c_uint32, c_void_p]
+        cg.CGEventCreate.restype = c_void_p
+        cg.CGEventGetLocation.restype = CGPoint
+        cg.CGEventGetLocation.argtypes = [c_void_p]
+        cg.CGMainDisplayID.restype = c_uint32
+        cg.CGDisplayPixelsWide.restype = ctypes.c_size_t
+        cg.CGDisplayPixelsWide.argtypes = [c_uint32]
+        cg.CGDisplayBounds.restype = CGRect
+        cg.CGDisplayBounds.argtypes = [c_uint32]
+        cg.CGDisplayCopyDisplayMode.restype = c_void_p
+        cg.CGDisplayCopyDisplayMode.argtypes = [c_uint32]
+        cg.CGDisplayModeGetPixelWidth.restype = ctypes.c_size_t
+        cg.CGDisplayModeGetPixelWidth.argtypes = [c_void_p]
+        cg.CGDisplayModeGetWidth.restype = ctypes.c_size_t
+        cg.CGDisplayModeGetWidth.argtypes = [c_void_p]
+        _LIBS.update(asx=asx, cf=cf, cg=cg)
+    return _LIBS
+
+
+def _kCFBooleanTrue():
+    cf = _libs()["cf"]
+    cf.kCFBooleanTrue.restype = c_void_p
+    try:
+        return ctypes.c_void_p.in_dll(cf, "kCFBooleanTrue").value
+    except ValueError:
+        return None
+
+
+def _cfstr(text: str):
+    return _libs()["cf"].CFStringCreateWithCString(None, text.encode(), UTF8)
+
+
+def _to_str(value) -> str | None:
+    if not value:
+        return None
+    buf = ctypes.create_string_buffer(4096)
+    if _libs()["cf"].CFStringGetCString(value, buf, 4096, UTF8):
+        return buf.value.decode("utf-8", "replace")
+    return None
+
+
+ROLE_MAP = {
+    "AXButton": "button",
+    "AXStaticText": "text",
+    "AXTextField": "field",
+    "AXTextArea": "editor",
+    "AXMenuItem": "menuitem",
+    "AXMenu": "menu",
+    "AXMenuBar": "menubar",
+    "AXMenuBarItem": "menubaritem",
+    "AXCheckBox": "checkbox",
+    "AXRadioButton": "radio",
+    "AXPopUpButton": "popup",
+    "AXComboBox": "combo",
+    "AXRow": "row",
+    "AXCell": "cell",
+    "AXLink": "link",
+    "AXWindow": "window",
+    "AXTabGroup": "tabgroup",
+    "AXSlider": "slider",
+    "AXScrollArea": "scroll",
+    "AXToolbar": "toolbar",
+    "AXTable": "table",
+    "AXOutline": "outline",
+}
+
+
+def normalise_role(role: str | None) -> str:
+    if not role:
+        return "ax"
+    return ROLE_MAP.get(role, (role[2:].lower() if role.startswith("AX") else role.lower()))
+
+
+class CtypesAX:
+    """The accessibility tree, as the OS exposes it. Swappable for tests."""
+
+    def trusted(self) -> bool:
+        return bool(_libs()["asx"].AXIsProcessTrusted())
+
+    def app(self, pid: int):
+        return _libs()["asx"].AXUIElementCreateApplication(int(pid))
+
+    def system_wide(self):
+        return _libs()["asx"].AXUIElementCreateSystemWide()
+
+    def attr(self, element, name: str):
+        """One attribute, converted to a Python value: str, bool, tuple, list."""
+        asx, cf = _libs()["asx"], _libs()["cf"]
+        out = c_void_p()
+        err = asx.AXUIElementCopyAttributeValue(element, _cfstr(name), byref(out))
+        if err != 0 or not out.value:
+            return None
+        value = out.value
+        tid = cf.CFGetTypeID(value)
+        if tid == cf.CFStringGetTypeID():
+            return _to_str(value)
+        if tid == cf.CFBooleanGetTypeID():
+            return bool(cf.CFBooleanGetValue(value))
+        if tid == cf.CFArrayGetTypeID():
+            n = cf.CFArrayGetCount(value)
+            return [cf.CFArrayGetValueAtIndex(value, i) for i in range(n)]
+        if tid == cf.CFNumberGetTypeID():
+            num = c_double()
+            return num.value if cf.CFNumberGetValue(value, 13, byref(num)) else None
+        if tid == asx.AXValueGetTypeID():
+            kind = asx.AXValueGetType(value)
+            if kind == kAXValueCGPointType:
+                p = CGPoint()
+                if asx.AXValueGetValue(value, kind, byref(p)):
+                    return ("point", int(p.x), int(p.y))
+                return None
+            if kind == kAXValueCGSizeType:
+                s = CGSize()
+                if asx.AXValueGetValue(value, kind, byref(s)):
+                    return ("size", int(s.width), int(s.height))
+                return None
+            return None
+        if tid == asx.AXUIElementGetTypeID():
+            return value
+        return None
+
+    def children(self, element) -> list:
+        kids = self.attr(element, "AXChildren")
+        return kids if isinstance(kids, list) else []
+
+    def actions(self, element) -> list[str]:
+        asx, cf = _libs()["asx"], _libs()["cf"]
+        out = c_void_p()
+        if asx.AXUIElementCopyActionNames(element, byref(out)) != 0 or not out.value:
+            return []
+        n = cf.CFArrayGetCount(out.value)
+        names = []
+        for i in range(n):
+            name = _to_str(cf.CFArrayGetValueAtIndex(out.value, i))
+            if name:
+                names.append(name)
+        return names
+
+    def perform(self, element, action: str = "AXPress") -> int:
+        return _libs()["asx"].AXUIElementPerformAction(element, _cfstr(action))
+
+    def focus(self, element) -> int:
+        asx = _libs()["asx"]
+        asx.AXUIElementSetAttributeValue.restype = c_int32
+        asx.AXUIElementSetAttributeValue.argtypes = [c_void_p, c_void_p, c_void_p]
+        return asx.AXUIElementSetAttributeValue(element, _cfstr("AXFocused"), _kCFBooleanTrue())
+
+    def window_list(self) -> list[dict]:
+        """On-screen windows, front to back, with owner pid and name."""
+        cf = _libs()["cf"]
+        raw = _libs()["cg"].CGWindowListCopyWindowInfo(1, 0)
+        if not raw:
+            return []
+        out = []
+        for i in range(cf.CFArrayGetCount(raw)):
+            entry = cf.CFArrayGetValueAtIndex(raw, i)
+            layer = c_int32()
+            pid = c_int32()
+            wid = c_int32()
+            cf.CFNumberGetValue(cf.CFDictionaryGetValue(entry, _cfstr("kCGWindowLayer")), 3, byref(layer))
+            cf.CFNumberGetValue(cf.CFDictionaryGetValue(entry, _cfstr("kCGWindowOwnerPID")), 3, byref(pid))
+            cf.CFNumberGetValue(cf.CFDictionaryGetValue(entry, _cfstr("kCGWindowNumber")), 3, byref(wid))
+            out.append({"layer": layer.value, "pid": pid.value, "id": wid.value,
+                        "owner": _to_str(cf.CFDictionaryGetValue(entry, _cfstr("kCGWindowOwnerName"))),
+                        "title": _to_str(cf.CFDictionaryGetValue(entry, _cfstr("kCGWindowName")))})
+        return out
+
+    def front_pid(self) -> int | None:
+        """The frontmost application: first ordinary window layer, front to back."""
+        for win in self.window_list():
+            if win["layer"] == 0 and win["owner"] not in ("Dock", "WindowManager"):
+                return win["pid"]
+        return None
+
+    def pid_named(self, name: str) -> int | None:
+        wanted = name.lower()
+        for win in self.window_list():
+            owner = (win["owner"] or "").lower()
+            if owner and wanted in owner and win["layer"] == 0:
+                return win["pid"]
+        found = subprocess.run(["pgrep", "-ix", name], capture_output=True, text=True)
+        if found.stdout.strip():
+            return int(found.stdout.split()[0])
+        return None
+
+
+KEYCODES = {
+    "return": 36, "enter": 36, "tab": 48, "escape": 53, "esc": 53, "space": 49,
+    "delete": 51, "backspace": 51, "forwarddelete": 117, "left": 123, "right": 124,
+    "down": 125, "up": 126, "home": 115, "end": 119, "pageup": 116, "pagedown": 121,
+}
+CHARS = {
+    "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9,
+    "b": 11, "q": 12, "w": 13, "e": 14, "r": 15, "y": 16, "t": 17, "1": 18, "2": 19,
+    "3": 20, "4": 21, "6": 22, "5": 23, "=": 24, "9": 25, "7": 26, "-": 27, "8": 28,
+    "0": 29, "]": 30, "o": 31, "u": 32, "[": 33, "i": 34, "p": 35, "l": 37, "j": 38,
+    "'": 39, "k": 40, ";": 41, "\\": 42, ",": 43, "/": 44, "n": 45, "m": 46, ".": 47,
+    "`": 50,
+}
+SHIFTED = {"!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7",
+           "*": "8", "(": "9", ")": "0", "_": "-", "+": "=", "{": "[", "}": "]",
+           "|": "\\", ":": ";", '"': "'", "<": ",", ">": ".", "?": "/", "~": "`"}
+MODIFIERS = {"cmd": 0x100000, "command": 0x100000, "shift": 0x200000,
+             "alt": 0x80000, "option": 0x80000, "opt": 0x80000,
+             "ctrl": 0x40000, "control": 0x40000, "fn": 0x800000}
+
+BUTTONS = {"left": (kCGEventLeftMouseDown, kCGEventLeftMouseUp, 0),
+           "right": (kCGEventRightMouseDown, kCGEventRightMouseUp, 1)}
+
+
+def parse_combo(combo: str) -> tuple[int, int]:
+    """'cmd+shift+s' -> (keycode 1, flags 0x300000). Raises on an unknown key.
+
+    A bare capital ('S') means shift; every modifier name is case-insensitive.
+    """
+    parts = [p.strip() for p in combo.split("+") if p.strip()]
+    if not parts:
+        raise ValueError("empty key combo")
+    flags = 0
+    while len(parts) > 1 and parts[0].lower() in MODIFIERS:
+        flags |= MODIFIERS[parts.pop(0).lower()]
+    if len(parts) > 1:
+        raise ValueError(f"unknown modifier {parts[0]!r} in combo {combo!r}")
+    name = parts[-1]
+    if name.lower() in KEYCODES:
+        return KEYCODES[name.lower()], flags
+    if name in CHARS:
+        return CHARS[name], flags
+    if len(name) == 1 and name.lower() in CHARS:
+        return CHARS[name.lower()], flags | 0x200000
+    raise ValueError(f"unknown key {name!r} in combo {combo!r}")
+
+
+def keycode_for(char: str) -> tuple[int, bool] | None:
+    """US-layout keycode and whether shift is needed; None for non-ASCII."""
+    if char in SHIFTED:
+        return CHARS[SHIFTED[char]], True
+    if char in CHARS:
+        return CHARS[char], False
+    lower = char.lower()
+    if lower != char and lower in CHARS:
+        return CHARS[lower], True
+    return None
+
+
+class CtypesEvents:
+    """Pointer, keyboard and scroll events, posted at the HID tap."""
+
+    def click(self, x: int, y: int, *, button: str = "left", double: bool = False) -> dict:
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        down, up, mask = BUTTONS.get(button, BUTTONS["left"])
+        point = CGPoint(float(x), float(y))
+        for typ in (kCGEventMouseMoved, down, up):
+            event = cg.CGEventCreateMouseEvent(None, typ, point, mask)
+            cg.CGEventSetIntegerValueField(event, 1, 2 if double else 1)
+            cg.CGEventPost(kCGHIDEventTap, event)
+            cf.CFRelease(event)
+            time.sleep(0.01)
+        return {"x": x, "y": y, "button": button, "double": double}
+
+    def move(self, x: int, y: int) -> dict:
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        event = cg.CGEventCreateMouseEvent(None, kCGEventMouseMoved, CGPoint(float(x), float(y)), 0)
+        cg.CGEventPost(kCGHIDEventTap, event)
+        cf.CFRelease(event)
+        return {"x": x, "y": y}
+
+    def pointer(self) -> tuple[int, int]:
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        event = cg.CGEventCreate(None)
+        point = cg.CGEventGetLocation(event)
+        cf.CFRelease(event)
+        return int(point.x), int(point.y)
+
+    def type_text(self, text: str) -> dict:
+        """Per-character key events, keycodes first and unicode only as fallback.
+
+        Posting one unicode event per character loses characters and mangled
+        the first one in testing; real keycodes with an explicit shift flag
+        are what the apps actually see. Non-ASCII falls back to unicode
+        events, which is the one part of this path still unproven.
+        """
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        posted, unicode_chars = 0, 0
+        for char in text:
+            mapped = keycode_for(char)
+            if mapped is None:
+                units = char.encode("utf-16-le")
+                count = len(units) // 2
+                buf = (c_uint16 * count).from_buffer_copy(units)
+                for down in (True, False):
+                    event = cg.CGEventCreateKeyboardEvent(None, 0, down)
+                    cg.CGEventKeyboardSetUnicodeString(event, count, buf)
+                    cg.CGEventPost(kCGHIDEventTap, event)
+                    cf.CFRelease(event)
+                unicode_chars += 1
+            else:
+                code, shift = mapped
+                for down in (True, False):
+                    event = cg.CGEventCreateKeyboardEvent(None, code, down)
+                    if shift:
+                        cg.CGEventSetFlags(event, 0x200000)
+                    cg.CGEventPost(kCGHIDEventTap, event)
+                    cf.CFRelease(event)
+                time.sleep(0.012)
+            posted += 1
+        return {"typed": text, "characters": posted, "unicode_fallback": unicode_chars}
+
+    def key(self, combo: str) -> dict:
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        code, flags = parse_combo(combo)
+        for down in (True, False):
+            event = cg.CGEventCreateKeyboardEvent(None, code, down)
+            if flags:
+                cg.CGEventSetFlags(event, flags)
+            cg.CGEventPost(kCGHIDEventTap, event)
+            cf.CFRelease(event)
+            time.sleep(0.01)
+        return {"key": combo, "keycode": code, "flags": flags}
+
+    def scroll(self, dy: int, dx: int = 0) -> dict:
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        cg.CGEventCreateScrollWheelEvent.restype = c_void_p
+        cg.CGEventCreateScrollWheelEvent.argtypes = [c_void_p, c_uint32, c_uint32, c_int32, c_int32]
+        event = cg.CGEventCreateScrollWheelEvent(None, kCGScrollEventUnitLine, 2, int(dy), int(dx))
+        cg.CGEventPost(kCGHIDEventTap, event)
+        cf.CFRelease(event)
+        return {"dy": dy, "dx": dx}
+
+
+class ForegroundBusy(Unsupported):
+    """The machine is being used; taking the foreground now would interrupt someone."""
+
+
+class CtypesIdle:
+    """How long since the last HID event, in whole seconds.
+
+    `ioreg -c IOHIDSystem` is the only non-privileged reading of this. Note that
+    our own posted events reset the counter, so this is a gate on *starting*
+    foreground work, not on continuing it.
+    """
+
+    def idle_seconds(self) -> int | None:
+        try:
+            out = subprocess.run(["ioreg", "-c", "IOHIDSystem"], capture_output=True,
+                                 text=True, timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        for line in out.stdout.splitlines():
+            if "HIDIdleTime" in line and "=" in line:
+                try:
+                    return int(int(line.split("=")[-1].strip()) / 1_000_000_000)
+                except ValueError:
+                    return None
+        return None
+
+
+class CtypesDisplay:
+    """Points (accessibility, mouse) against pixels (screenshots)."""
+
+    def scale(self) -> float:
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        main = cg.CGMainDisplayID()
+        mode = cg.CGDisplayCopyDisplayMode(main)
+        if mode:
+            pixels, points = cg.CGDisplayModeGetPixelWidth(mode), cg.CGDisplayModeGetWidth(mode)
+            cf.CFRelease(mode)
+            if points:
+                return round(pixels / points, 3)
+        bounds = cg.CGDisplayBounds(main)
+        return round(cg.CGDisplayPixelsWide(main) / (bounds.size.width or 1.0), 3)
+
+    def size(self) -> tuple[int, int]:
+        bounds = _libs()["cg"].CGDisplayBounds(_libs()["cg"].CGMainDisplayID())
+        return int(bounds.size.width), int(bounds.size.height)
+
+
+SYNTHETIC_LABELS = {"editor": "editable area", "field": "text field"}
+
+
+def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) -> list[Element]:
+    """Depth-first walk of an accessibility tree into labelled Elements.
+
+    Containers without a name are skipped, the same rule the AppleScript path
+    used: an unlabelled box can never be resolved by text, and keeping it only
+    makes lists longer.
+    """
+    out: list[Element] = []
+
+    def visit(node, level: int) -> None:
+        if len(out) >= limit or level > depth:
+            return
+        role = normalise_role(ax.attr(node, "AXRole"))
+        title = ax.attr(node, "AXTitle")
+        desc = ax.attr(node, "AXDescription")
+        value = ax.attr(node, "AXValue")
+        label = title or desc or (value if isinstance(value, str) else "")
+        if not label and role in SYNTHETIC_LABELS:
+            # An empty text area is still the one thing you must click into
+            # before typing; keep it addressable instead of dropping it.
+            label = SYNTHETIC_LABELS[role]
+        point = ax.attr(node, "AXPosition")
+        size = ax.attr(node, "AXSize")
+        if (isinstance(point, tuple) and point[0] == "point"
+                and isinstance(size, tuple) and size[0] == "size"
+                and label and size[1] > 0 and size[2] > 0):
+            out.append(Element(role, str(label), point[1], point[2], size[1], size[2],
+                               "ax", 1.0,
+                               {"handle": node, "app": app_name,
+                                "actions": ax.actions(node)}))
+        for kid in ax.children(node):
+            visit(kid, level + 1)
+
+    for root in roots:
+        visit(root, 1)
+    return out
+
+
+class MacDriver(Driver):
+    """The real thing on this Mac, with every OS call injectable for tests."""
+
+    name = "macos"
+
+    def __init__(self, ax=None, events=None, display=None, idle=None, *, settle: float = 0.15,
+                 probe_capture: bool = True, allow_foreground: bool = False,
+                 min_idle: int = 120):
+        self.ax = ax if ax is not None else CtypesAX()
+        self.events = events if events is not None else CtypesEvents()
+        self.display = display if display is not None else CtypesDisplay()
+        self.idle = idle if idle is not None else CtypesIdle()
+        # Seconds of HID silence required before foreground input may begin.
+        self.min_idle = min_idle
+        self._session: float | None = None
+        self.settle = settle
+        self.probe_capture = probe_capture
+        # Pointer and keyboard input land in whatever is in front, which on a
+        # machine someone is using means stealing their foreground. Off by
+        # default; the caller has to ask for it explicitly.
+        self.allow_foreground = allow_foreground
+        self._caps: Capabilities | None = None
+        self._shot: Path | None = None
+        self.last_app: str = ""
+        self.last_foreground_seconds: float = 0.0
+
+    def capabilities(self) -> Capabilities:
+        if self._caps is not None:
+            return self._caps
+        trusted = bool(self.ax.trusted())
+        can_input = trusted and self.allow_foreground
+        capture_ok = shutil.which("screencapture") is not None
+        reason = []
+        if trusted and not self.allow_foreground:
+            reason.append("input gated off (allow_foreground=False): clicks and keys would "
+                          "take the foreground from whoever is using this machine")
+        elif trusted:
+            reason.append(f"foreground input also needs {self.min_idle}s of HID idle at the "
+                          "moment it starts, and restores the previous app afterwards")
+        if not capture_ok:
+            reason.append("screencapture is not on PATH")
+        if not trusted:
+            reason.append(
+                "Accessibility is not granted to this process (AXIsProcessTrusted() is false): "
+                "System Settings > Privacy & Security > Accessibility, enable the app that "
+                "hosts the shell, then restart it")
+        if capture_ok and self.probe_capture:
+            try:
+                shot = self.capture()
+                capture_ok = shot.stat().st_size > 1024
+                if not capture_ok:
+                    reason.append("screencapture wrote no pixels")
+            except Exception as exc:  # noqa: BLE001 - a denied grant is a capability answer
+                capture_ok = False
+                reason.append(f"screencapture failed: {type(exc).__name__}: {exc}")
+        try:
+            scale = float(self.display.scale())
+        except Exception:  # noqa: BLE001
+            scale = 1.0
+        self._caps = Capabilities("macos", capture_ok, trusted, can_input, scale=scale,
+                                  reason="; ".join(reason))
+        return self._caps
+
+    def capture(self, path: Path | None = None, window: int | None = None) -> Path:
+        """A frame. `window` grabs one window by CGWindowID, without raising it."""
+        target = Path(path) if path else Path(tempfile.mkstemp(suffix=".png")[1])
+        args = ["screencapture", "-x", "-t", "png"]
+        if window:
+            args += ["-l", str(int(window))]
+        args.append(str(target))
+        subprocess.run(args, check=True, timeout=20, capture_output=True)
+        self._shot = target
+        return target
+
+    def window_id(self, app: str | None = None) -> int | None:
+        """CGWindowID of an app's frontmost ordinary window, for `-l` captures."""
+        pid = self.ax.pid_named(app) if app else self.ax.front_pid()
+        if pid is None:
+            return None
+        for win in self.ax.window_list():
+            if win["pid"] == pid and win["layer"] == 0 and win.get("id"):
+                return win["id"]
+        return None
+
+    def _app_element(self, app: str | None = None):
+        if app:
+            pid = self.ax.pid_named(app)
+            if pid is None:
+                raise Unsupported(f"no running application named {app!r}")
+        else:
+            pid = self.ax.front_pid()
+            if pid is None:
+                raise Unsupported("could not identify the frontmost application")
+        return self.ax.app(pid), pid
+
+    def elements(self, *, depth: int = 6, limit: int = 400, app: str | None = None) -> list[Element]:
+        caps = self.capabilities()
+        if not caps.tree:
+            raise Unsupported(caps.reason or "accessibility tree is unavailable")
+        element, _pid = self._app_element(app)
+        name = self.ax.attr(element, "AXTitle") or (app or "")
+        self.last_app = str(name)
+        windows = self.ax.attr(element, "AXWindows")
+        roots = windows if isinstance(windows, list) and windows else [element]
+        return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit)
+
+    def frontmost(self) -> str:
+        pid = self.ax.front_pid()
+        if pid is None:
+            raise Unsupported("could not identify the frontmost application")
+        element = self.ax.app(pid)
+        return str(self.ax.attr(element, "AXTitle") or pid)
+
+    def activate(self, app: str) -> dict:
+        """Bring an app to the front. Only when the caller opted in and idle."""
+        self._guard_foreground()
+        if not self.allow_foreground:
+            raise Unsupported(
+                "activate gated off (allow_foreground=False): raising an app takes the "
+                "foreground from whoever is using this machine")
+        subprocess.run(["open", "-a", app], check=False, timeout=15, capture_output=True)
+        deadline = time.time() + 3.0
+        while time.time() < deadline:
+            try:
+                if app.lower() in self.frontmost().lower():
+                    return {"app": app, "frontmost": True}
+            except Unsupported:
+                pass
+            time.sleep(0.1)
+        return {"app": app, "frontmost": False}
+
+    def open_app(self, name: str) -> dict:
+        """Launch an app in the background (`open -g`): no foreground change."""
+        subprocess.run(["open", "-g", "-a", name], check=False, timeout=15, capture_output=True)
+        deadline = time.time() + 5.0
+        pid = None
+        while time.time() < deadline:
+            pid = self.ax.pid_named(name)
+            if pid:
+                break
+            time.sleep(0.1)
+        if not pid:
+            raise Unsupported(f"{name!r} did not come up")
+        time.sleep(self.settle)
+        return {"opened": name, "pid": pid}
+
+    def idle_seconds(self) -> int | None:
+        """Seconds since the last real HID event, or None if unreadable."""
+        return self.idle.idle_seconds()
+
+    def _guard_foreground(self, *, budget_check: bool = True) -> None:
+        """The one place that decides whether this process may touch the mouse.
+
+        Outside a session it asks how long the machine has been idle and
+        refuses when someone is there. Inside a session the start was already
+        checked (our own events reset the idle clock, so re-checking would
+        fail immediately); only the time budget applies.
+        """
+        if not self.allow_foreground:
+            raise Unsupported(
+                "foreground input gated off (allow_foreground=False): construct "
+                "MacDriver(allow_foreground=True) and run inside driver.foreground()")
+        if self._session is not None:
+            if budget_check and time.monotonic() > self._session:
+                raise ForegroundBusy("foreground budget spent; restore the machine and stop")
+            return
+        idle = self.idle.idle_seconds()
+        if idle is None:
+            raise Unsupported("could not read HID idle time; refusing foreground input blind")
+        if idle < self.min_idle:
+            raise ForegroundBusy(
+                f"machine is in use: HID idle {idle}s < {self.min_idle}s required before "
+                "foreground input; nothing was sent")
+
+    @contextlib.contextmanager
+    def foreground(self, budget: float = 30.0):
+        """A bounded stretch of foreground control that gives the screen back.
+
+        Refuses to start unless the machine is idle, remembers who was in
+        front, and re-activates that app on the way out -- including when the
+        body raises.
+        """
+        self._guard_foreground()
+        previous: str | None = None
+        try:
+            previous = self.frontmost()
+        except Unsupported:
+            previous = None
+        started = time.monotonic()
+        self._session = started + budget
+        try:
+            yield {"previous": previous, "budget": budget}
+        finally:
+            self._session = None
+            elapsed = time.monotonic() - started
+            if previous:
+                with contextlib.suppress(Unsupported, OSError, subprocess.SubprocessError):
+                    self._restore(previous)
+            self.last_foreground_seconds = elapsed
+
+    def _restore(self, app: str) -> dict:
+        """Give the front back. Not gated: returning control is never the risk."""
+        subprocess.run(["open", "-a", app], check=False, timeout=15, capture_output=True)
+        deadline = time.time() + 3.0
+        while time.time() < deadline:
+            with contextlib.suppress(Unsupported):
+                if app.lower() in self.frontmost().lower():
+                    return {"restored": app, "frontmost": True}
+            time.sleep(0.1)
+        return {"restored": app, "frontmost": False}
+
+    def click(self, x: int, y: int, *, button: str = "left", double: bool = False) -> dict:
+        self._guard_foreground()
+        receipt = self.events.click(x, y, button=button, double=double)
+        time.sleep(self.settle)
+        return receipt
+
+    def press(self, element: Element) -> dict:
+        handle = element.meta.get("handle")
+        if handle is None:
+            raise Unsupported(f"{element.label!r} carries no accessibility handle")
+        err = self.ax.perform(handle, "AXPress")
+        if err != 0:
+            raise Unsupported(f"AXPress on {element.label!r} failed with AX error {err}")
+        time.sleep(self.settle)
+        return {"pressed": element.label, "via": "AXPress"}
+
+    def focus(self, element: Element) -> dict:
+        handle = element.meta.get("handle")
+        if handle is None:
+            raise Unsupported(f"{element.label!r} carries no accessibility handle")
+        err = self.ax.focus(handle)
+        if err != 0:
+            raise Unsupported(f"focusing {element.label!r} failed with AX error {err}")
+        time.sleep(self.settle)
+        return {"focused": element.label}
+
+    def type_text(self, text: str) -> dict:
+        self._guard_foreground()
+        receipt = self.events.type_text(text)
+        time.sleep(self.settle)
+        return receipt
+
+    def key(self, combo: str) -> dict:
+        self._guard_foreground()
+        receipt = self.events.key(combo)
+        time.sleep(self.settle)
+        return receipt
+
+    def scroll(self, dy: int, dx: int = 0) -> dict:
+        self._guard_foreground()
+        receipt = self.events.scroll(dy, dx)
+        time.sleep(self.settle)
+        return receipt

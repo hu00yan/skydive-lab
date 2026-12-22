@@ -7,12 +7,16 @@ when labels are ambiguous, for choosing among candidates that already exist.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from .act import Action, perform
 from .elements import Element
 from .planners import History, Step
+from .screen import observe as screen_observe
 from .target import accept_model_point, resolve
+from .verify import same_frame
+
+
+FOCUS_ACTIONS = {"type", "key", "open", "scroll"}
 
 
 @dataclass
@@ -24,9 +28,14 @@ class LoopResult:
 
 
 class AgentLoop:
-    def __init__(self, observe, planner, *, dry_run: bool = True,
+    def __init__(self, observe=None, planner=None, *, dry_run: bool = True,
                  max_steps: int = 6, max_failures: int = 2, min_score: float = 30.0,
-                 act=None):
+                 act=None, driver=None):
+        self.driver = driver
+        self.notes: list[str] = []
+        if driver is not None:
+            observe = observe or (lambda: screen_observe(driver=driver, notes=self.notes))
+            act = act or (lambda kind, element, text: driver.act(kind, element, text))
         self.observe = observe          # () -> (elements, screenshot path)
         self.planner = planner
         self.act = act                  # (kind, element, text) -> dict; None = local mouse
@@ -45,34 +54,41 @@ class AgentLoop:
                     log.append(f"step {n}: planner has nothing further; stopping")
                 break
             elements, shot = self.observe()
-            hit = resolve(step.target, elements, min_score=self.min_score)
-            if not hit.ok:
-                picked = self.planner.choose(step.target, elements)
-                if picked is None:
-                    history.add(step, "unresolved")
-                    log.append(f"step {n}: no deterministic match for {step.target!r} "
-                               f"({hit.why}); planner declined")
-                    if history.failures >= self.max_failures:
-                        log.append("escalation budget exhausted; stopping")
-                        break
-                    continue
-                log.append(f"step {n}: resolved by planner choice -> {picked}")
-                element = picked
+            if step.action in FOCUS_ACTIONS:
+                element = None
+                log.append(f"step {n}: {step.action} acts on focus, no target to resolve")
             else:
-                element = hit.element
-                log.append(f"step {n}: resolved {hit.why} -> {element}")
+                hit = resolve(step.target, elements, min_score=self.min_score)
+                if not hit.ok:
+                    picked = self.planner.choose(step.target, elements)
+                    if picked is None:
+                        history.add(step, "unresolved")
+                        log.append(f"step {n}: no deterministic match for {step.target!r} "
+                                   f"({hit.why}); planner declined")
+                        if history.failures >= self.max_failures:
+                            log.append("escalation budget exhausted; stopping")
+                            break
+                        continue
+                    log.append(f"step {n}: resolved by planner choice -> {picked}")
+                    element = picked
+                else:
+                    element = hit.element
+                    log.append(f"step {n}: resolved {hit.why} -> {element}")
 
             before = shot
-            if self.act is None:
-                result = perform(Action(step.action, element, step.text, self.dry_run))
+            if self.dry_run:
+                result = perform(Action(step.action, element, step.text, True))
+            elif self.act is None:
+                result = perform(Action(step.action, element, step.text, False), self.driver)
             else:
                 result = self.act(step.action, element, step.text)
-            log.append(f"step {n}: {result['did']} {step.action} on {element.label!r}")
+            where = element.label if element is not None else "(focus)"
+            log.append(f"step {n}: {result['did']} {step.action} on {where!r}")
             history.add(step, "dry-run" if self.dry_run else "ok")
 
             if step.expect and not self.dry_run:
                 elements2, shot2 = self.observe()
-                if resolve(step.expect, elements2).ok or shot2 != before:
+                if resolve(step.expect, elements2).ok or not same_frame(before, shot2):
                     log.append(f"step {n}: verified {step.expect!r}")
                 else:
                     log.append(f"step {n}: verification failed for {step.expect!r}")

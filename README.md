@@ -69,7 +69,9 @@ Two things are deliberately conservative:
 - **the foreground is gated off by default.** Reading a tree and grabbing a
   window are safe on someone's working machine; moving their pointer and typing
   into their front window is not. `--foreground` (or
-  `MacDriver(allow_foreground=True)`) is the explicit opt-in.
+  `MacDriver(allow_foreground=True)`) is the opt-in, and even then input only
+  starts when the machine has been idle for 120 s (`ioreg` `HIDIdleTime`), runs
+  inside a time budget, and re-activates whoever was in front on the way out.
 
 Windows is a parity interface, not a claim: the verbs exist behind the same
 contract, the UI Automation plan is written down, and nothing from that driver

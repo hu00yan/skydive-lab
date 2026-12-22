@@ -18,6 +18,7 @@ Both are per-process. A child of the app that holds the grants inherits them;
 
 from __future__ import annotations
 
+import contextlib
 import ctypes
 import shutil
 import subprocess
@@ -452,6 +453,33 @@ class CtypesEvents:
         return {"dy": dy, "dx": dx}
 
 
+class ForegroundBusy(Unsupported):
+    """The machine is being used; taking the foreground now would interrupt someone."""
+
+
+class CtypesIdle:
+    """How long since the last HID event, in whole seconds.
+
+    `ioreg -c IOHIDSystem` is the only non-privileged reading of this. Note that
+    our own posted events reset the counter, so this is a gate on *starting*
+    foreground work, not on continuing it.
+    """
+
+    def idle_seconds(self) -> int | None:
+        try:
+            out = subprocess.run(["ioreg", "-c", "IOHIDSystem"], capture_output=True,
+                                 text=True, timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        for line in out.stdout.splitlines():
+            if "HIDIdleTime" in line and "=" in line:
+                try:
+                    return int(int(line.split("=")[-1].strip()) / 1_000_000_000)
+                except ValueError:
+                    return None
+        return None
+
+
 class CtypesDisplay:
     """Points (accessibility, mouse) against pixels (screenshots)."""
 
@@ -518,11 +546,16 @@ class MacDriver(Driver):
 
     name = "macos"
 
-    def __init__(self, ax=None, events=None, display=None, *, settle: float = 0.15,
-                 probe_capture: bool = True, allow_foreground: bool = False):
+    def __init__(self, ax=None, events=None, display=None, idle=None, *, settle: float = 0.15,
+                 probe_capture: bool = True, allow_foreground: bool = False,
+                 min_idle: int = 120):
         self.ax = ax if ax is not None else CtypesAX()
         self.events = events if events is not None else CtypesEvents()
         self.display = display if display is not None else CtypesDisplay()
+        self.idle = idle if idle is not None else CtypesIdle()
+        # Seconds of HID silence required before foreground input may begin.
+        self.min_idle = min_idle
+        self._session: float | None = None
         self.settle = settle
         self.probe_capture = probe_capture
         # Pointer and keyboard input land in whatever is in front, which on a
@@ -532,6 +565,7 @@ class MacDriver(Driver):
         self._caps: Capabilities | None = None
         self._shot: Path | None = None
         self.last_app: str = ""
+        self.last_foreground_seconds: float = 0.0
 
     def capabilities(self) -> Capabilities:
         if self._caps is not None:
@@ -543,6 +577,9 @@ class MacDriver(Driver):
         if trusted and not self.allow_foreground:
             reason.append("input gated off (allow_foreground=False): clicks and keys would "
                           "take the foreground from whoever is using this machine")
+        elif trusted:
+            reason.append(f"foreground input also needs {self.min_idle}s of HID idle at the "
+                          "moment it starts, and restores the previous app afterwards")
         if not capture_ok:
             reason.append("screencapture is not on PATH")
         if not trusted:
@@ -618,7 +655,8 @@ class MacDriver(Driver):
         return str(self.ax.attr(element, "AXTitle") or pid)
 
     def activate(self, app: str) -> dict:
-        """Bring an app to the front. Only when the caller opted in."""
+        """Bring an app to the front. Only when the caller opted in and idle."""
+        self._guard_foreground()
         if not self.allow_foreground:
             raise Unsupported(
                 "activate gated off (allow_foreground=False): raising an app takes the "
@@ -649,9 +687,73 @@ class MacDriver(Driver):
         time.sleep(self.settle)
         return {"opened": name, "pid": pid}
 
+    def idle_seconds(self) -> int | None:
+        """Seconds since the last real HID event, or None if unreadable."""
+        return self.idle.idle_seconds()
+
+    def _guard_foreground(self, *, budget_check: bool = True) -> None:
+        """The one place that decides whether this process may touch the mouse.
+
+        Outside a session it asks how long the machine has been idle and
+        refuses when someone is there. Inside a session the start was already
+        checked (our own events reset the idle clock, so re-checking would
+        fail immediately); only the time budget applies.
+        """
+        if not self.allow_foreground:
+            raise Unsupported(
+                "foreground input gated off (allow_foreground=False): construct "
+                "MacDriver(allow_foreground=True) and run inside driver.foreground()")
+        if self._session is not None:
+            if budget_check and time.monotonic() > self._session:
+                raise ForegroundBusy("foreground budget spent; restore the machine and stop")
+            return
+        idle = self.idle.idle_seconds()
+        if idle is None:
+            raise Unsupported("could not read HID idle time; refusing foreground input blind")
+        if idle < self.min_idle:
+            raise ForegroundBusy(
+                f"machine is in use: HID idle {idle}s < {self.min_idle}s required before "
+                "foreground input; nothing was sent")
+
+    @contextlib.contextmanager
+    def foreground(self, budget: float = 30.0):
+        """A bounded stretch of foreground control that gives the screen back.
+
+        Refuses to start unless the machine is idle, remembers who was in
+        front, and re-activates that app on the way out -- including when the
+        body raises.
+        """
+        self._guard_foreground()
+        previous: str | None = None
+        try:
+            previous = self.frontmost()
+        except Unsupported:
+            previous = None
+        started = time.monotonic()
+        self._session = started + budget
+        try:
+            yield {"previous": previous, "budget": budget}
+        finally:
+            self._session = None
+            elapsed = time.monotonic() - started
+            if previous:
+                with contextlib.suppress(Unsupported, OSError, subprocess.SubprocessError):
+                    self._restore(previous)
+            self.last_foreground_seconds = elapsed
+
+    def _restore(self, app: str) -> dict:
+        """Give the front back. Not gated: returning control is never the risk."""
+        subprocess.run(["open", "-a", app], check=False, timeout=15, capture_output=True)
+        deadline = time.time() + 3.0
+        while time.time() < deadline:
+            with contextlib.suppress(Unsupported):
+                if app.lower() in self.frontmost().lower():
+                    return {"restored": app, "frontmost": True}
+            time.sleep(0.1)
+        return {"restored": app, "frontmost": False}
+
     def click(self, x: int, y: int, *, button: str = "left", double: bool = False) -> dict:
-        if not self.capabilities().input:
-            raise Unsupported(self.capabilities().reason or "no pointer input")
+        self._guard_foreground()
         receipt = self.events.click(x, y, button=button, double=double)
         time.sleep(self.settle)
         return receipt
@@ -677,22 +779,19 @@ class MacDriver(Driver):
         return {"focused": element.label}
 
     def type_text(self, text: str) -> dict:
-        if not self.capabilities().input:
-            raise Unsupported(self.capabilities().reason or "no keyboard input")
+        self._guard_foreground()
         receipt = self.events.type_text(text)
         time.sleep(self.settle)
         return receipt
 
     def key(self, combo: str) -> dict:
-        if not self.capabilities().input:
-            raise Unsupported(self.capabilities().reason or "no keyboard input")
+        self._guard_foreground()
         receipt = self.events.key(combo)
         time.sleep(self.settle)
         return receipt
 
     def scroll(self, dy: int, dx: int = 0) -> dict:
-        if not self.capabilities().input:
-            raise Unsupported(self.capabilities().reason or "no scroll input")
+        self._guard_foreground()
         receipt = self.events.scroll(dy, dx)
         time.sleep(self.settle)
         return receipt

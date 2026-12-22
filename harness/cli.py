@@ -55,6 +55,8 @@ def main() -> None:
     ap.add_argument("--foreground", action="store_true",
                     help="allow clicks/keys to take the foreground (default: off)")
     ap.add_argument("--window", default="", help="capture only this app's window")
+    ap.add_argument("--budget", type=float, default=30.0,
+                    help="seconds of foreground control allowed with --foreground")
     ap.add_argument("--observe-only", action="store_true")
     ap.add_argument("--doctor", action="store_true", help="report what this host can really do")
     args = ap.parse_args()
@@ -95,7 +97,17 @@ def main() -> None:
         planner = ModelPlanner(args.model)
 
     loop = AgentLoop(planner=planner, dry_run=not args.live, driver=driver)
-    result = loop.run(args.task or "unspecified task")
+    session = None
+    if args.live and hasattr(driver, "foreground"):
+        # Refuses when someone is using the machine, gives the front back after.
+        session = driver.foreground(budget=args.budget)
+    if session is None:
+        result = loop.run(args.task or "unspecified task")
+    else:
+        with session as info:
+            print(json.dumps({"foreground_session": info}))
+            result = loop.run(args.task or "unspecified task")
+        print(json.dumps({"restored_after_seconds": round(driver.last_foreground_seconds, 2)}))
     print("\n".join(loop.notes + result.log))
     print(f"\ndone={result.done} steps={result.steps} failures={result.failures} "
           f"mode={'live' if args.live else 'dry-run'} driver={driver.capabilities().name}")

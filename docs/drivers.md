@@ -82,9 +82,39 @@ screen from them. With the gate closed, `capabilities().input` is `False`,
 `click`/`type`/`key`/`scroll` raise `Unsupported`, and `activate()` refuses.
 `open_app()` launches with `open -g` so it never raises a window.
 
+Opting in is two conditions, not one:
+
+```python
+driver = MacDriver(allow_foreground=True)
+with driver.foreground(budget=30) as session:   # refuses unless the machine is idle
+    driver.act("type", None, "skydive-lab")     # posts real key events
+# on the way out, the app that was in front gets re-activated
+```
+
+1. **Idle, measured now.** Before the first event the driver reads
+   `ioreg -c IOHIDSystem` → `HIDIdleTime` and raises `ForegroundBusy` when the
+   machine has been idle for less than `min_idle` (120 s by default): "nothing
+   was sent". An unreadable idle time also refuses — blind is not allowed.
+2. **Bounded, and given back.** `foreground(budget=…)` remembers the frontmost
+   app, stops further input once the budget is spent, and re-activates the
+   previous app on exit, including when the body raises.
+
+The idle clock is reset by our own posted events, so the check applies to
+*starting* a session, not to every verb inside it — re-checking per keystroke
+would fail on the first one. `press` and `focus` are not gated at all: they are
+accessibility actions on a named element and never touch the pointer or the
+front window.
+
 ```bash
-python3 -m harness.cli --window Calculator --observe-only   # background read + one-window grab
-python3 -m harness.cli --foreground --app Calculator --live  # opt in, on purpose
+python3 -m harness.cli --window Calculator --observe-only    # background read + one-window grab
+python3 -m harness.cli --foreground --budget 30 --app TextEdit --steps "..." --live
+```
+
+`--doctor` reports the idle reading next to the capabilities, so a refusal is
+never a surprise:
+
+```
+"idle": {"ok": true, "seconds": 52, "needed_for_foreground": 120}
 ```
 
 ## Windows (`harness/driver_windows.py`) — unverified
@@ -118,7 +148,8 @@ result.
 | macOS click | live: `7`, `Add`, `8`, `Equals` through `AgentLoop` took the display from `0` to `15`, verified against the tree |
 | macOS window capture | live: `screencapture -l` of the Calculator window shows `7+8` and `15` |
 | macOS `AXPress`, `focus` | live: `AXPress` on `Equals` computed `15`; `AXPress` on a dialog's `Cancel` dismissed the sheet without raising the app |
-| macOS typing | keycode path unit-tested (`keycode_for`); posting real keycodes live was **not** confirmed — the earlier unicode-event attempt inserted `Abc` for `abc`, which is why the keycode path replaced it |
+| macOS typing | keycode path unit-tested (`keycode_for`); posting real keycodes live was **not** confirmed — the earlier unicode-event attempt inserted `Abc` for `abc`, which is why the keycode path replaced it. The idle gate blocked the retry: the machine was in use (45–52 s idle against a 120 s threshold) |
+| foreground gate | unit-tested: busy machine refused with zero events sent, unreadable idle refused, session budget enforced, previous app restored on exit and on exception |
 | macOS keys (`cmd+n`) | live, but the same run showed keystrokes going to whichever window held focus, so treat the verb as verified and its targeting as the caller's job |
 | Windows | nothing; no Windows host |
 

@@ -290,4 +290,8 @@ def doctor(driver: Driver | None = None) -> dict:
         report["probes"]["frontmost"] = {"ok": True, "app": d.frontmost()}
     except Exception as exc:  # noqa: BLE001
         report["probes"]["frontmost"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+    if hasattr(d, "idle_seconds"):
+        idle = d.idle_seconds()
+        report["probes"]["idle"] = {"ok": idle is not None, "seconds": idle,
+                                    "needed_for_foreground": getattr(d, "min_idle", None)}
     return report

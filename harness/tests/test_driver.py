@@ -14,7 +14,8 @@ from pathlib import Path
 from unittest import mock
 
 from harness.driver import (ACTIONS, FakeDriver, NullDriver, doctor, driver_by_name)
-from harness.driver_macos import MacDriver, flatten, keycode_for, parse_combo
+from harness.driver_macos import (ForegroundBusy, MacDriver, flatten, keycode_for,
+                                  parse_combo)
 from harness.driver_windows import UIA_PLAN, WindowsDriver
 from harness.elements import Element
 from harness.loop import AgentLoop
@@ -134,10 +135,24 @@ class FakeDisplay:
         return 2.0
 
 
+class FakeIdle:
+    """HID idle time, scripted: the machine is either free or it is not."""
+
+    def __init__(self, seconds=600):
+        self.seconds = seconds
+        self.reads = 0
+
+    def idle_seconds(self):
+        self.reads += 1
+        return self.seconds
+
+
 def mac_driver(**kw):
     ax = kw.pop("ax", None) or FakeAX()
     events = kw.pop("events", None) or FakeEvents()
-    return MacDriver(ax=ax, events=events, display=FakeDisplay(), probe_capture=False, **kw)
+    idle = kw.pop("idle", None) or FakeIdle()
+    return MacDriver(ax=ax, events=events, display=FakeDisplay(), idle=idle,
+                     probe_capture=False, **kw)
 
 
 class FlattenTests(unittest.TestCase):
@@ -270,6 +285,60 @@ class MacDriverTests(unittest.TestCase):
         self.assertEqual(parse_combo("S"), (1, 0x200000))
         with self.assertRaises(ValueError):
             parse_combo("hyper+q")
+
+
+class ForegroundGateTests(unittest.TestCase):
+    def test_busy_machine_is_refused_before_any_event(self):
+        events = FakeEvents()
+        d = mac_driver(events=events, allow_foreground=True, idle=FakeIdle(5))
+        seven = resolve("7", d.elements(app="Fake")).element
+        with self.assertRaises(ForegroundBusy):
+            d.act("click", seven)
+        with self.assertRaises(ForegroundBusy):
+            d.act("type", None, "hello")
+        with self.assertRaises(ForegroundBusy):
+            with d.foreground():
+                pass
+        self.assertEqual(events.calls, [])
+
+    def test_unreadable_idle_refuses_instead_of_guessing(self):
+        d = mac_driver(allow_foreground=True, idle=FakeIdle(None))
+        with self.assertRaises(Exception):
+            d.act("type", None, "hello")
+
+    def test_idle_machine_opens_a_session_and_restores_the_previous_app(self):
+        events = FakeEvents()
+        d = mac_driver(events=events, allow_foreground=True, idle=FakeIdle(300))
+        with mock.patch("harness.driver_macos.subprocess.run") as run:
+            with d.foreground(budget=30) as session:
+                self.assertEqual(session["previous"], "Fake")
+                d.act("type", None, "skydive-lab")
+            restore_calls = [c for c in run.call_args_list
+                             if c[0][0][:2] == ["open", "-a"]]
+        self.assertEqual(events.calls, [("type", "skydive-lab")])
+        self.assertEqual(restore_calls[0][0][0], ["open", "-a", "Fake"])
+        self.assertGreaterEqual(d.last_foreground_seconds, 0.0)
+
+    def test_session_budget_stops_further_input(self):
+        d = mac_driver(allow_foreground=True, idle=FakeIdle(300))
+        with d.foreground(budget=-1):
+            with self.assertRaises(ForegroundBusy):
+                d.act("type", None, "too late")
+
+    def test_restore_happens_even_when_the_body_raises(self):
+        d = mac_driver(allow_foreground=True, idle=FakeIdle(300))
+        with mock.patch("harness.driver_macos.subprocess.run") as run:
+            with self.assertRaises(RuntimeError):
+                with d.foreground():
+                    raise RuntimeError("boom")
+        self.assertTrue(any(c[0][0][:2] == ["open", "-a"] for c in run.call_args_list))
+
+    def test_press_and_focus_stay_off_the_pointer_path(self):
+        events = FakeEvents()
+        d = mac_driver(events=events)  # input gated off entirely
+        equals = resolve("Equals", d.elements(app="Fake")).element
+        d.act("press", equals)
+        self.assertEqual(events.calls, [])
 
 
 class LoopOnDriverTests(unittest.TestCase):

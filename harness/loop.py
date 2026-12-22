@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 from .act import Action, perform
 from .elements import Element
 from .planners import History, Step
+from .prune import explain as explain_prune
+from .prune import rank as rank_prune
 from .screen import observe as screen_observe
 from .target import accept_model_point, resolve
 from .verify import same_frame
@@ -30,7 +32,8 @@ class LoopResult:
 class AgentLoop:
     def __init__(self, observe=None, planner=None, *, dry_run: bool = True,
                  max_steps: int = 6, max_failures: int = 2, min_score: float = 30.0,
-                 act=None, driver=None):
+                 act=None, driver=None, prune: bool = False,
+                 prune_min_confidence: str = "assumed", pointer=None):
         self.driver = driver
         self.notes: list[str] = []
         if driver is not None:
@@ -43,6 +46,12 @@ class AgentLoop:
         self.max_steps = max_steps
         self.max_failures = max_failures
         self.min_score = min_score
+        # Relational resolution ("the smaller of the two") happens between the
+        # label match and the planner: the tree decides, and the model is asked
+        # only when it cannot. Off by default so existing callers are unchanged.
+        self.prune = prune
+        self.prune_min_confidence = prune_min_confidence
+        self.pointer = pointer
 
     def run(self, task: str) -> LoopResult:
         history = History()
@@ -59,7 +68,12 @@ class AgentLoop:
                 log.append(f"step {n}: {step.action} acts on focus, no target to resolve")
             else:
                 hit = resolve(step.target, elements, min_score=self.min_score)
-                if not hit.ok:
+                if hit.ok:
+                    element = hit.element
+                    log.append(f"step {n}: resolved {hit.why} -> {element}")
+                else:
+                    element = self._prune(step.target, elements, log, n)
+                if element is None:
                     picked = self.planner.choose(step.target, elements)
                     if picked is None:
                         history.add(step, "unresolved")
@@ -71,9 +85,6 @@ class AgentLoop:
                         continue
                     log.append(f"step {n}: resolved by planner choice -> {picked}")
                     element = picked
-                else:
-                    element = hit.element
-                    log.append(f"step {n}: resolved {hit.why} -> {element}")
 
             before = shot
             if self.dry_run:
@@ -98,6 +109,19 @@ class AgentLoop:
                 break
         return LoopResult(done=bool(history.steps), steps=len(history.steps),
                           failures=history.failures, log=log)
+
+    def _prune(self, target: str, elements: list[Element], log: list[str],
+               n: int) -> Element | None:
+        """Ask the relational pruner before the planner, when it is switched on."""
+        if not self.prune:
+            return None
+        pruned = rank_prune(target, elements, pointer=self.pointer)
+        if pruned.resolved and (self.prune_min_confidence == "assumed"
+                                or pruned.confidence == "certain"):
+            log.append(f"step {n}: pruner {explain_prune(pruned)}")
+            return pruned.target
+        log.append(f"step {n}: pruner {explain_prune(pruned)}; asking the planner")
+        return None
 
 
 def guarded_click_from_model(px: int, py: int, candidates: list[Element]) -> Element | None:

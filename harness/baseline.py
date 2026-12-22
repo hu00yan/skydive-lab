@@ -15,6 +15,7 @@ from typing import Callable
 from .loop import AgentLoop
 from .planners import History, Step
 from .target import EXACT_WEIGHT, resolve
+from .verify import same_frame
 
 # Success is defined by an observable end state, not by "the agent said ok".
 TASKS = [
@@ -47,7 +48,7 @@ def judge(task: dict, elements, screenshot_before, screenshot_after) -> bool:
     sentence would let "Save button is no longer focused" pass against a button
     that is still there.
     """
-    if screenshot_after != screenshot_before:
+    if not same_frame(screenshot_before, screenshot_after):
         return True
     return resolve(task["success"], elements, min_score=EXACT_WEIGHT).ok
 

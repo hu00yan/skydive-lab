@@ -81,7 +81,8 @@ def main() -> None:
             wid = driver.window_id(args.window)
             if wid:
                 shot_path = driver.capture(window=wid)
-        elements, shot = observe(image=shot_path, driver=driver, notes=notes)
+        elements, shot = observe(image=shot_path, driver=driver,
+                                 app=args.window or None, notes=notes)
         print(json.dumps({"driver": driver.capabilities().as_dict(),
                           "screenshot": str(shot),
                           "notes": notes,

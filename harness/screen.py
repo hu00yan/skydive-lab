@@ -104,9 +104,13 @@ def screenshot(path: Path | None = None) -> Path:
     return target
 
 
-def observe(image: Path | None = None, *, driver=None,
+def observe(image: Path | None = None, *, driver=None, app: str | None = None,
             notes: list[str] | None = None) -> tuple[list[Element], Path]:
-    """Prefer the driver's tree (structured), fall back to OCR on a fresh frame."""
+    """Prefer the driver's tree (structured), fall back to OCR on a fresh frame.
+
+    `app` names the application to read when it is not the frontmost one, which
+    is how a background window gets observed without raising it.
+    """
     from .driver import platform_driver
 
     d = driver if driver is not None else platform_driver()
@@ -114,6 +118,8 @@ def observe(image: Path | None = None, *, driver=None,
     elements: list[Element] = []
     if caps.tree:
         try:
+            elements = d.elements(app=app) if app else d.elements()
+        except TypeError:
             elements = d.elements()
         except Exception as exc:  # noqa: BLE001 - the note is the deliverable
             _note(notes, f"tree unavailable: {type(exc).__name__}: {exc}")

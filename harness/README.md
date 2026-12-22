@@ -15,11 +15,28 @@ escalate()  失败两次即停，交回人类
 （`harness.loop.guarded_click_from_model`）。
 
 ```bash
-python3 -m harness.cli --task "click save" --steps "Save,Email"   # dry-run
-python3 -m harness.cli --task probe --observe-only                # 看当前屏幕能识别到什么
-python3 -m harness.cli --task "click save" --live                 # 真的点
-python3 -m unittest discover -s harness/tests -t . -v             # 25 个测试
+python3 -m harness.cli --doctor                                    # 这台机器此刻能做什么
+python3 -m harness.cli --task "click save" --steps "Save,Email"    # dry-run
+python3 -m harness.cli --task probe --observe-only                 # 看当前屏幕能识别到什么
+python3 -m harness.cli --window Calculator --observe-only          # 只读一个窗口，不抢焦点
+python3 -m harness.cli --foreground --task "click save" --live     # 真的点（需显式开启）
+python3 -m unittest discover -s harness/tests -t . -v              # 57 个测试，无 GUI
 ```
+
+## 驱动（driver）
+
+`harness/driver.py` 是平台缝：`capabilities / capture / elements / act`，
+`act` 的动词是 `click | press | focus | type | key | scroll | open`。
+
+- `driver_macos.py`：只用 `ctypes`。AXUIElement 读树，CGEvent 发点击与按键，
+  `screencapture -l` 单窗口截图，`AXPress` 走无障碍动作（不碰指针，后台窗口也行）。
+- `driver_windows.py`：同一接口。`SendInput` 写了但没在 Windows 上跑过，
+  UI Automation 只有计划，`capabilities()` 直接报 `verified: False`。
+- `FakeDriver`：测试用的无头后端，`harness/tests/test_driver.py` 全靠它。
+
+默认 `allow_foreground=False`：读树、抓窗口随时可以，移动指针和打字必须显式
+`--foreground` 打开，否则 `capabilities().input` 是 `False`，动词直接拒绝。
+细节与已验/未验清单见 `docs/drivers.md`。
 
 ## 权限
 

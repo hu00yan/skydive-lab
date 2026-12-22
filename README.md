@@ -12,11 +12,16 @@ It is deliberately *not* a Skydive clone. It is the skeleton you swap a real
 model into once the latency budget is understood.
 
 ```bash
-python3 -m unittest discover -s tests -v     # 14 tests, stdlib only
+python3 -m unittest discover -s tests -v     # pipeline tests, stdlib only
+python3 -m unittest discover -s harness/tests -t .   # shell + drivers, headless
 python3 -m agentpipeline.bench --ticks 27    # latency + $/hour, mock model
 python3 -m agentpipeline.bench --source screen   # macOS, needs Screen Recording permission
 python3 -m agentpipeline.providers               # which model endpoints this shell can reach
 python3 -m agentpipeline.bench --provider dashscope --ticks 8   # real model instead of mock
+
+python3 -m harness.cli --doctor                  # what this host can actually do
+python3 -m harness.cli --window Calculator --observe-only   # read + grab one window, no raise
+python3 -m harness.cli --foreground --app Calculator --live  # opt into real input
 ```
 
 Sample output on an M-series MacBook, synthetic 2560x1440 source, mock model
@@ -44,10 +49,34 @@ executes on the first newline, not when the response finishes.
 | `agentpipeline/dsl.py` | streaming line parser (`begin`/`act`/`inspect`/`ready`) plus interpreter with click pacing and stale-context NACK |
 | `agentpipeline/model.py` | `MockVLM` and an OpenAI-compatible streaming adapter (works with local vLLM/SGLang too) |
 | `agentpipeline/bench.py` | end-to-end harness: per-stage p50/p95, frames/hour, tokens/hour, $/active-hour |
+| `harness/driver.py` | the platform seam: `capabilities/capture/elements/act`, plus a headless `FakeDriver` |
+| `harness/driver_macos.py` | macOS hands and eyes: Accessibility tree, CGEvent input, per-window `screencapture`, via `ctypes` only |
+| `harness/driver_windows.py` | the same interface for Windows: `SendInput` written, UI Automation planned, everything reported unverified |
+
+## Input is real now
+
+`harness/` used to observe through `osascript` and had no working input path.
+It now drives a `Driver` (`harness/driver.py`): the macOS implementation reads
+the Accessibility tree and posts CoreGraphics events with `ctypes`, so there is
+nothing to install. It can click, press, focus, type, send keys, scroll, launch
+in the background, and grab a single window without raising it.
+
+Two things are deliberately conservative:
+
+- **capabilities are measured.** `--doctor` prints what the OS admits to right
+  now, including *which* grant is missing and where to give it. An empty element
+  list is never the answer to a denied permission.
+- **the foreground is gated off by default.** Reading a tree and grabbing a
+  window are safe on someone's working machine; moving their pointer and typing
+  into their front window is not. `--foreground` (or
+  `MacDriver(allow_foreground=True)`) is the explicit opt-in.
+
+Windows is a parity interface, not a claim: the verbs exist behind the same
+contract, the UI Automation plan is written down, and nothing from that driver
+may be reported until it has run on a Windows host. See `docs/drivers.md`.
 
 ## What is not here
 
-Transport, UI, input injection, multi-display composition, and model quality.
-Those are the parts that decide whether the thing feels alive, and they are
-platform work rather than algorithm work. `--source screen` is wired but
-returns nothing until the host process holds Screen Recording permission.
+Transport, multi-display composition, and model quality. `--source screen` is
+wired but returns nothing until the host process holds Screen Recording
+permission.

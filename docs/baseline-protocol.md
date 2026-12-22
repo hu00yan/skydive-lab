@@ -45,8 +45,12 @@ Simular box 的分层实测见 `docs/simular-surface.md`：计划层跑无障碍
 
 ## 目前状态
 
-- 我们的壳：`harness/` 21 个测试通过，但本机缺「辅助功能」「屏幕录制」权限，
-  `--observe-only` 目前返回空元素列表。
+- 我们的壳：`harness/` 57 个测试通过（含无头 driver 测试）。**更正**：本机并不缺
+  「辅助功能」「屏幕录制」——持有授权的是托管这个壳的 App；旧的 `osascript` 路径
+  自带 TCC 身份，所以报 `-25211`。改走 `harness/driver_macos.py`（AXUIElement +
+  CGEvent）后树和输入都可用，`--doctor` 如实报告每一种能力。
+  指针与键盘默认关闭（`allow_foreground=False`），跑任务前需显式开启，
+  因为那会占用执行机的焦点。证据与已验/未验清单位于 `docs/drivers.md`。
 - 外部 CUA：OAuth 已完成，工具面 40 个已实测（`docs/simular-surface.md`），
   `harness/simular.py` 能 initialize / tools/list / tools/call，`McpPlanner.plan()` 可直接跑一步实验。
   它不接受"一步一 tick"，所以对照按任务跑：我们出循环，它出一次计划。

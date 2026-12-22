@@ -1,0 +1,382 @@
+"""Driver tests that never touch a screen.
+
+The macOS driver is written against three injectable backends (accessibility,
+events, display), so the whole thing runs headless here: a dict-shaped AX tree
+stands in for the OS, and a recorder stands in for the pointer. The Windows
+driver is checked for the one thing it can promise without a Windows host --
+that it refuses, in the same shape, rather than pretending.
+"""
+
+import inspect
+import subprocess
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from harness.driver import (ACTIONS, FakeDriver, NullDriver, doctor, driver_by_name)
+from harness.driver_macos import MacDriver, flatten, keycode_for, parse_combo
+from harness.driver_windows import UIA_PLAN, WindowsDriver
+from harness.elements import Element
+from harness.loop import AgentLoop
+from harness.planners import ScriptedPlanner, Step
+from harness.target import resolve
+from harness.verify import same_frame
+
+
+def node(role, title=None, desc=None, value=None, pos=(0, 0), size=(10, 10),
+         children=(), actions=("AXPress",)):
+    return {"role": role, "title": title, "desc": desc, "value": value,
+            "pos": pos, "size": size, "children": list(children),
+            "actions": list(actions)}
+
+
+CALCULATOR = node("AXWindow", title="Calculator", pos=(300, 450), size=(230, 408), children=[
+    node("AXGroup", pos=(300, 450), size=(230, 408), children=[
+        node("AXButton", desc="7", pos=(316, 643), size=(48, 48)),
+        node("AXButton", desc="Add", pos=(478, 751), size=(48, 48)),
+        node("AXButton", desc="8", pos=(370, 643), size=(48, 48)),
+        node("AXButton", desc="Equals", pos=(478, 805), size=(48, 48)),
+        node("AXStaticText", value="0", pos=(340, 542), size=(180, 42),
+             actions=()),
+    ]),
+])
+
+
+class FakeAX:
+    """The slice of ApplicationServices the driver actually uses."""
+
+    def __init__(self, root=None, *, trusted=True, pid=4242, name="Fake",
+                 window_id=61671):
+        self.root = root or CALCULATOR
+        self.trusted_flag = trusted
+        self.pid = pid
+        self.name = name
+        self.window_id = window_id
+        self.performed = []
+        self.focused = []
+
+    def trusted(self):
+        return self.trusted_flag
+
+    def app(self, pid):
+        return {"role": "AXApplication", "title": self.name, "desc": None, "value": None,
+                "pos": (0, 0), "size": (0, 0), "children": [self.root], "actions": [],
+                "windows": [self.root]}
+
+    def front_pid(self):
+        return self.pid
+
+    def pid_named(self, name):
+        return self.pid if name.lower() in self.name.lower() else None
+
+    def attr(self, element, name):
+        if name == "AXRole":
+            return element["role"]
+        if name == "AXTitle":
+            return element["title"]
+        if name == "AXDescription":
+            return element["desc"]
+        if name == "AXValue":
+            return element["value"]
+        if name == "AXPosition":
+            return ("point", *element["pos"])
+        if name == "AXSize":
+            return ("size", *element["size"])
+        if name == "AXChildren":
+            return element["children"]
+        if name == "AXWindows":
+            return element.get("windows") or []
+        return None
+
+    def children(self, element):
+        return element["children"]
+
+    def actions(self, element):
+        return element["actions"]
+
+    def perform(self, element, action="AXPress"):
+        self.performed.append((element.get("desc") or element.get("title"), action))
+        return 0
+
+    def focus(self, element):
+        self.focused.append(element.get("desc") or element.get("title"))
+        return 0
+
+    def window_list(self):
+        return [{"layer": 25, "pid": self.pid, "id": 1, "owner": "Window Server", "title": ""},
+                {"layer": 0, "pid": self.pid, "id": self.window_id, "owner": self.name,
+                 "title": self.name}]
+
+
+class FakeEvents:
+    def __init__(self):
+        self.calls = []
+
+    def click(self, x, y, *, button="left", double=False):
+        self.calls.append(("click", x, y, button, double))
+        return {"x": x, "y": y, "button": button}
+
+    def type_text(self, text):
+        self.calls.append(("type", text))
+        return {"typed": text, "characters": len(text)}
+
+    def key(self, combo):
+        self.calls.append(("key", combo))
+        return {"key": combo}
+
+    def scroll(self, dy, dx=0):
+        self.calls.append(("scroll", dy, dx))
+        return {"dy": dy}
+
+
+class FakeDisplay:
+    def scale(self):
+        return 2.0
+
+
+def mac_driver(**kw):
+    ax = kw.pop("ax", None) or FakeAX()
+    events = kw.pop("events", None) or FakeEvents()
+    return MacDriver(ax=ax, events=events, display=FakeDisplay(), probe_capture=False, **kw)
+
+
+class FlattenTests(unittest.TestCase):
+    def test_tree_becomes_labelled_elements(self):
+        els = flatten(FakeAX(), [CALCULATOR], app_name="Calculator")
+        labels = [e.label for e in els]
+        self.assertIn("7", labels)
+        self.assertIn("Equals", labels)
+        self.assertEqual(len(els), 6)  # window + panel + four named controls
+
+    def test_unnamed_container_is_skipped_but_keeps_geometry(self):
+        els = flatten(FakeAX(), [CALCULATOR])
+        self.assertNotIn("AXGroup", [e.label for e in els])
+        group = [e for e in els if e.role == "window"][0]
+        self.assertEqual((group.w, group.h), (230, 408))
+
+    def test_editable_area_without_a_name_stays_addressable(self):
+        tree = node("AXWindow", title="Untitled", size=(400, 300), children=[
+            node("AXTextArea", value="", pos=(10, 40), size=(380, 250), actions=()),
+        ])
+        els = flatten(FakeAX(tree), [tree])
+        editor = [e for e in els if e.role == "editor"]
+        self.assertEqual(len(editor), 1)
+        self.assertEqual(editor[0].label, "editable area")
+        self.assertEqual(resolve("editable area", els).element.label, "editable area")
+
+    def test_roles_are_normalised(self):
+        els = flatten(FakeAX(), [CALCULATOR])
+        self.assertEqual({e.role for e in els} - {"text"}, {"window", "button"})
+
+
+class MacDriverTests(unittest.TestCase):
+    def test_input_is_gated_off_unless_asked(self):
+        caps = mac_driver().capabilities()
+        self.assertTrue(caps.tree)
+        self.assertFalse(caps.input)
+        self.assertIn("gated", caps.reason)
+        self.assertEqual(caps.missing(), ["input"])
+
+    def test_input_opens_when_allowed(self):
+        caps = mac_driver(allow_foreground=True).capabilities()
+        self.assertTrue(caps.input)
+        self.assertTrue(caps.ready)
+
+    def test_untrusted_process_reports_the_grant_to_enable(self):
+        d = mac_driver(ax=FakeAX(trusted=False))
+        caps = d.capabilities()
+        self.assertFalse(caps.tree)
+        self.assertIn("Accessibility", caps.reason)
+        with self.assertRaises(Exception):
+            d.elements()
+
+    def test_elements_read_the_named_app_without_raising_it(self):
+        ax = FakeAX()
+        d = mac_driver(ax=ax)
+        els = d.elements(app="Fake")
+        self.assertEqual(len(els), 6)
+        self.assertEqual(d.last_app, "Fake")
+        self.assertEqual(ax.performed, [])  # reading is not acting
+
+    def test_click_lands_on_the_element_centre(self):
+        events = FakeEvents()
+        d = mac_driver(events=events, allow_foreground=True)
+        seven = resolve("7", d.elements(app="Fake")).element
+        self.assertEqual((seven.cx, seven.cy), (340, 667))
+        d.act("click", seven)
+        self.assertEqual(events.calls[0], ("click", 340, 667, "left", False))
+
+    def test_gated_click_refuses_instead_of_clicking_elsewhere(self):
+        events = FakeEvents()
+        d = mac_driver(events=events)
+        seven = resolve("7", d.elements(app="Fake")).element
+        with self.assertRaises(Exception):
+            d.act("click", seven)
+        self.assertEqual(events.calls, [])
+
+    def test_press_uses_the_accessibility_action_not_the_pointer(self):
+        ax, events = FakeAX(), FakeEvents()
+        d = mac_driver(ax=ax, events=events)
+        equals = resolve("Equals", d.elements(app="Fake")).element
+        receipt = d.act("press", equals)
+        self.assertEqual(ax.performed, [("Equals", "AXPress")])
+        self.assertEqual(events.calls, [])
+        self.assertEqual(receipt["via"], "AXPress")
+
+    def test_type_and_key_reach_the_events_backend(self):
+        events = FakeEvents()
+        d = mac_driver(events=events, allow_foreground=True)
+        d.act("type", None, "skydive")
+        d.act("key", None, "cmd+s")
+        self.assertEqual(events.calls, [("type", "skydive"), ("key", "cmd+s")])
+
+    def test_focus_is_an_ax_attribute_not_a_click(self):
+        ax, events = FakeAX(), FakeEvents()
+        d = mac_driver(ax=ax, events=events)
+        editor = Element("editor", "editable area", 10, 40, 380, 250, "ax",
+                         meta={"handle": node("AXTextArea"), "actions": []})
+        d.act("focus", editor)
+        self.assertEqual(len(ax.focused), 1)
+        self.assertEqual(events.calls, [])
+
+    def test_window_capture_asks_for_one_window(self):
+        d = mac_driver()
+        self.assertEqual(d.window_id("Fake"), 61671)
+        with mock.patch("harness.driver_macos.subprocess.run") as run:
+            d.capture(Path("/tmp/x.png"), window=61671)
+        argv = run.call_args[0][0]
+        self.assertIn("-l", argv)
+        self.assertIn("61671", argv)
+        self.assertEqual(argv[-1], "/tmp/x.png")
+
+    def test_activation_is_refused_without_opt_in(self):
+        d = mac_driver()
+        with self.assertRaises(Exception):
+            d.activate("Calculator")
+        self.assertEqual(subprocess.run(["true"]).returncode, 0)
+
+    def test_typing_maps_characters_to_real_keycodes(self):
+        self.assertEqual(keycode_for("a"), (0, False))
+        self.assertEqual(keycode_for("A"), (0, True))
+        self.assertEqual(keycode_for("7"), (26, False))
+        self.assertEqual(keycode_for("!"), (18, True))
+        self.assertEqual(keycode_for("-"), (27, False))
+        self.assertIsNone(keycode_for("中"))  # falls back to unicode events
+
+    def test_combo_parsing_is_explicit(self):
+        self.assertEqual(parse_combo("cmd+s"), (1, 0x100000))
+        self.assertEqual(parse_combo("cmd+shift+s"), (1, 0x300000))
+        self.assertEqual(parse_combo("Return"), (36, 0))
+        self.assertEqual(parse_combo("S"), (1, 0x200000))
+        with self.assertRaises(ValueError):
+            parse_combo("hyper+q")
+
+
+class LoopOnDriverTests(unittest.TestCase):
+    def test_loop_clicks_and_verifies_against_a_headless_app(self):
+        opened = {"dialog": False}
+
+        def on_act(action, element, text):
+            if action == "click" and element is not None and element.label == "Save":
+                opened["dialog"] = True
+                return [Element("button", "Save", 0, 0, 10, 10, "ax"),
+                        Element("text", "Saved to disk", 0, 20, 100, 12, "ax")]
+            return None
+
+        driver = FakeDriver([Element("button", "Save", 0, 0, 80, 30, "ax")],
+                            on_act=on_act)
+        loop = AgentLoop(planner=ScriptedPlanner([Step("Save", expect="Saved to disk")]),
+                         dry_run=False, driver=driver)
+        result = loop.run("save the file")
+        self.assertTrue(opened["dialog"])
+        self.assertEqual(result.failures, 0)
+        self.assertTrue(any("verified" in line for line in result.log))
+        self.assertEqual(driver.acts[0]["kind"], "click")
+
+    def test_dry_run_never_reaches_the_driver(self):
+        driver = FakeDriver([Element("button", "Save", 0, 0, 80, 30, "ax")])
+        loop = AgentLoop(planner=ScriptedPlanner([Step("Save")]), driver=driver)
+        result = loop.run("save")
+        self.assertEqual(driver.acts, [])
+        self.assertTrue(any("dry-run" in line for line in result.log))
+        self.assertTrue(result.done)
+
+
+class FakeDriverTests(unittest.TestCase):
+    def test_frames_change_after_an_action(self):
+        d = FakeDriver([Element("button", "OK", 0, 0, 10, 10, "ax")])
+        first = d.capture()
+        d.click(5, 5)
+        second = d.capture()
+        self.assertFalse(same_frame(first, second))
+        self.assertTrue(same_frame(first, first))
+
+    def test_registry_by_name(self):
+        self.assertIsInstance(driver_by_name("fake"), FakeDriver)
+        self.assertIsInstance(driver_by_name("windows"), WindowsDriver)
+        with self.assertRaises(ValueError):
+            driver_by_name("plan9")
+
+    def test_doctor_probes_a_headless_driver(self):
+        report = doctor(FakeDriver([Element("button", "OK", 0, 0, 10, 10, "ax")]))
+        self.assertTrue(report["capabilities"]["ready"])
+        self.assertTrue(report["probes"]["capture"]["ok"])
+        self.assertTrue(report["probes"]["tree"]["ok"])
+        self.assertEqual(report["probes"]["frontmost"]["app"], "Fake")
+
+
+class NullAndWindowsTests(unittest.TestCase):
+    def test_null_driver_refuses_with_a_reason(self):
+        d = NullDriver()
+        self.assertFalse(d.capabilities().ready)
+        with self.assertRaises(Exception):
+            d.elements()
+
+    def test_windows_reports_itself_unverified_and_missing(self):
+        caps = WindowsDriver().capabilities()
+        self.assertFalse(caps.tree)
+        self.assertFalse(caps.capture)
+        self.assertIn("Windows", caps.reason)
+        self.assertFalse(caps.ready)
+        # on a Windows host the same call names what is still missing
+        with mock.patch("harness.driver_windows.sys.platform", "win32"):
+            hosted = WindowsDriver().capabilities()
+        self.assertIn("missing", hosted.reason)
+        self.assertFalse(hosted.tree)
+
+    def test_windows_refuses_every_verb_off_windows(self):
+        d = WindowsDriver()
+        with self.assertRaises(Exception):
+            d.elements()
+        with self.assertRaises(Exception):
+            d.act("click", Element("button", "OK", 0, 0, 10, 10, "ax"))
+        with self.assertRaises(Exception):
+            d.act("type", None, "hello")
+
+    def test_windows_documents_the_uia_plan(self):
+        detail = WindowsDriver().describe()
+        self.assertIn("CUIAutomation", detail["uia_plan"])
+        self.assertIsNone(detail["verbs"]["tree"])
+        self.assertEqual(UIA_PLAN.count("->"), 5)
+
+    def test_same_verbs_on_every_driver(self):
+        methods = {"click": "click", "press": "press", "focus": "focus",
+                   "type": "type_text", "key": "key", "scroll": "scroll", "open": "open_app"}
+        for verb in ACTIONS:
+            for driver in (MacDriver, WindowsDriver, FakeDriver):
+                self.assertTrue(hasattr(driver, methods[verb]),
+                                f"{driver.__name__} is missing {verb} -> {methods[verb]}")
+        mac = inspect.signature(MacDriver.act)
+        win = inspect.signature(WindowsDriver.act)
+        fake = inspect.signature(FakeDriver.act)
+        self.assertEqual(list(mac.parameters)[:3], list(win.parameters)[:3])
+        self.assertEqual(list(win.parameters)[:3], list(fake.parameters)[:3])
+
+    def test_capabilities_are_comparable_across_platforms(self):
+        shapes = {tuple(sorted(d().capabilities().as_dict()))
+                  for d in (NullDriver, WindowsDriver, FakeDriver, mac_driver)}
+        self.assertEqual(len(shapes), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

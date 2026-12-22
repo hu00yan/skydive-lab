@@ -97,6 +97,14 @@ Three conditions, all of which must hold to *start* a session:
    aimed at a password field. This is not a heuristic: it is checked, and it
    refuses with `ForegroundBusy("the screen is locked ...")`.
 
+**The gate refuses on exactly three conditions — a locked screen, an idle time
+below `min_idle`, or an idle time it cannot read — and nothing is sent in any
+of them.** "Nothing was sent" is a literal claim: the check happens before the
+first event, so a refusal leaves the machine byte-for-byte as it was found, with
+no window raised, no app launched and no keystroke queued. That is why the
+live check can be handed to someone else to run: it asks the same three
+questions read-only *before* it launches TextEdit.
+
 Inside a session only the time budget applies; when it is spent, further input
 raises `ForegroundBusy` instead of running. On exit — normally or through an
 exception — the previously frontmost app is re-activated, and the elapsed
@@ -247,16 +255,33 @@ refused correctly instead of typing into the login window:
  in the login window; nothing was sent"}
 ```
 
-The run that has to be repeated on an unlocked, idle machine is one command and
-takes about ten seconds:
+The run that has to be repeated on an unlocked, idle machine is one command,
+needs no arguments, and takes about ten seconds:
 
 ```bash
 python3 -m harness.livecheck typing     # new TextEdit document, type, read back, close
 ```
 
-It launches TextEdit with `open -g`, types into a document in a fresh temporary
-directory, verifies through `AXValue`, closes with `cmd+w` and presses the
-discard button through `AXPress`, and re-activates whatever was in front.
+It exits 3 and touches nothing if the gate is closed, 2 if it cannot find the
+text area, 1 if a step failed to verify, 0 only when focus, typing and closing
+all verified. It launches TextEdit with `open -g` **after** the gate opens,
+types into a document in a fresh temporary directory, verifies through
+`AXValue`, closes with `cmd+w` and presses the discard button through
+`AXPress`, and re-activates whatever was in front. `--budget` (seconds of
+foreground, default 25) and `--min-idle` (default 120) exist for testing the
+gate itself; neither is needed for a normal run.
+
+Checked against the locked machine on 2026-12-23:
+
+```console
+$ python3 -m harness.livecheck typing; echo "exit=$?"
+{"step": "refused", "gate": "locked", "idle": 726, "needed": 120, "reason": "the screen is
+ locked: keystrokes would land in the login window; nothing was launched and nothing was sent"}
+exit=3
+```
+
+TextEdit was not launched by that run (`pgrep TextEdit` empty afterwards), which
+is the property that makes it safe to hand over.
 
 Everything in the driver modules is also exercised headless:
 `harness/tests/test_driver.py` and `harness/tests/test_driver_windows.py`

@@ -423,6 +423,26 @@ class ForegroundGateTests(unittest.TestCase):
         self.assertEqual(events.calls, [])
 
 
+class LivecheckGateTests(unittest.TestCase):
+    """The command handed to a person must refuse before it launches anything."""
+
+    def test_preflight_names_the_reason_and_launches_nothing(self):
+        from harness.livecheck import preflight
+
+        seen = []
+        with mock.patch("harness.livecheck.line", lambda step, **kw: seen.append({"step": step, **kw})):
+            self.assertFalse(preflight(mac_driver(allow_foreground=True,
+                                                  session=FakeSession(locked=True))))
+            self.assertFalse(preflight(mac_driver(allow_foreground=True, idle=FakeIdle(5))))
+            self.assertFalse(preflight(mac_driver(allow_foreground=True, idle=FakeIdle(None))))
+            self.assertTrue(preflight(mac_driver(allow_foreground=True, idle=FakeIdle(600))))
+        self.assertEqual([s.get("gate") for s in seen],
+                         ["locked", "busy", "unreadable-idle", "open"])
+        for refusal in seen[:3]:
+            self.assertIn("nothing was", refusal["reason"])
+        self.assertNotIn("reason", seen[3])
+
+
 class LoopOnDriverTests(unittest.TestCase):
     def test_loop_clicks_and_verifies_against_a_headless_app(self):
         opened = {"dialog": False}

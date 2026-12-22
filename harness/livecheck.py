@@ -76,15 +76,46 @@ def windows_left(driver: MacDriver, app: str) -> list[str]:
     return titles
 
 
-def run_typing(app: str, text: str, budget: float) -> int:
+def preflight(driver: MacDriver) -> bool:
+    """Ask the gate before launching anything, so a closed gate touches nothing.
+
+    Same three conditions `_guard_foreground` enforces, asked read-only: this
+    is a courtesy to whoever runs the command, not the authority -- the session
+    start below is still the thing that decides.
+    """
+    idle = driver.idle_seconds()
+    locked = driver.screen_locked()
+    if locked:
+        line("refused", gate="locked", idle=idle, needed=driver.min_idle,
+             reason="the screen is locked: keystrokes would land in the login window; "
+                    "nothing was launched and nothing was sent")
+        return False
+    if idle is None:
+        line("refused", gate="unreadable-idle", idle=None, needed=driver.min_idle,
+             reason="could not read input idle time; refusing foreground input blind: "
+                    "nothing was launched and nothing was sent")
+        return False
+    if idle < driver.min_idle:
+        line("refused", gate="busy", idle=idle, needed=driver.min_idle,
+             reason=f"machine is in use: {idle}s idle < {driver.min_idle}s required; "
+                    "nothing was launched and nothing was sent")
+        return False
+    line("gate", gate="open", idle=idle, needed=driver.min_idle, screen_locked=False,
+         frontmost=driver.frontmost())
+    return True
+
+
+def run_typing(app: str, text: str, budget: float, min_idle: int = 120) -> int:
+    driver = MacDriver(allow_foreground=True, min_idle=min_idle)
+    if not preflight(driver):
+        return 3
+
     workdir = Path(tempfile.mkdtemp(prefix="skydive-livecheck-"))
     document = workdir / "skydive-typing.txt"
     document.write_text("")
     was_running = MacDriver().ax.pid_named(app) is not None
     launch(app, document)
     line("launch", app=app, document=str(document), was_running=was_running)
-
-    driver = MacDriver(allow_foreground=True)
     verified = {"focus": False, "typing": False, "closed": False}
     try:
         with driver.foreground(budget=budget) as session:
@@ -93,6 +124,7 @@ def run_typing(app: str, text: str, budget: float) -> int:
             editor = find_editor(driver, app)
             if editor is None:
                 line("editor", found=False)
+                line("close", **dismiss(driver, app))
                 return 2
             line("editor", found=True, element=str(editor),
                  handle=bool(editor.meta.get("handle")))
@@ -126,9 +158,9 @@ def run_typing(app: str, text: str, budget: float) -> int:
     return 0 if all(verified.values()) else 1
 
 
-def run_focus(app: str, budget: float) -> int:
+def run_focus(app: str, budget: float, min_idle: int = 120) -> int:
     """Focus a text area and prove it, on a document that is thrown away."""
-    return run_typing(app, "", budget)
+    return run_typing(app, "", budget, min_idle)
 
 
 def run_idle() -> int:
@@ -147,6 +179,8 @@ def main() -> int:
     ap.add_argument("--app", default="TextEdit")
     ap.add_argument("--text", default="skydive-lab")
     ap.add_argument("--budget", type=float, default=25.0)
+    ap.add_argument("--min-idle", type=int, default=120,
+                    help="idle seconds required before starting (default 120)")
     args = ap.parse_args()
     if sys.platform != "darwin":
         print(json.dumps({"refused": f"this host is {sys.platform}, not darwin"}))
@@ -154,8 +188,8 @@ def main() -> int:
     if args.verb == "idle":
         return run_idle()
     if args.verb == "typing":
-        return run_typing(args.app, args.text, args.budget)
-    return run_focus(args.app, args.budget)
+        return run_typing(args.app, args.text, args.budget, args.min_idle)
+    return run_focus(args.app, args.budget, args.min_idle)
 
 
 if __name__ == "__main__":

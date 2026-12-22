@@ -1,0 +1,1124 @@
+{
+ "meta": {
+  "started_at": "2026-12-23T02:04:13+0800",
+  "thermal_at_start": "therm=ok",
+  "base_url": "http://127.0.0.1:3425/v1",
+  "calls": 15,
+  "finished_at": "2026-12-23T02:06:11+0800",
+  "thermal_at_end": "therm=ok"
+ },
+ "coverage": {
+  "rows": [
+   {
+    "id": "smaller-of-two",
+    "family": "comparative",
+    "ask": "Click the smaller of the two red buttons.",
+    "expect": [
+     345,
+     260
+    ],
+    "got": [
+     345,
+     260
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "area min of 2 -> button@345,260@345,260",
+    "notes": []
+   },
+   {
+    "id": "larger-of-two",
+    "family": "comparative",
+    "ask": "Click the larger of the two red buttons.",
+    "expect": [
+     910,
+     552
+    ],
+    "got": [
+     910,
+     552
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "area max of 2 -> button@910,552@910,552",
+    "notes": []
+   },
+   {
+    "id": "leftmost",
+    "family": "comparative",
+    "ask": "Click the left button.",
+    "expect": [
+     460,
+     320
+    ],
+    "got": [
+     460,
+     320
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "x min of 3 -> button@460,320@460,320",
+    "notes": []
+   },
+   {
+    "id": "rightmost",
+    "family": "comparative",
+    "ask": "Click the right-most button.",
+    "expect": [
+     780,
+     320
+    ],
+    "got": [
+     780,
+     320
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "x max of 3 -> button@780,320@780,320",
+    "notes": []
+   },
+   {
+    "id": "topmost",
+    "family": "comparative",
+    "ask": "Click the top red button.",
+    "expect": [
+     247,
+     248
+    ],
+    "got": [
+     247,
+     248
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "y min of 2 -> button@247,248@247,248",
+    "notes": []
+   },
+   {
+    "id": "bottommost",
+    "family": "comparative",
+    "ask": "Click the bottom red button.",
+    "expect": [
+     973,
+     623
+    ],
+    "got": [
+     973,
+     623
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "y max of 2 -> button@973,623@973,623",
+    "notes": []
+   },
+   {
+    "id": "nearest-cursor",
+    "family": "comparative",
+    "ask": "Click the red button nearest the cursor.",
+    "expect": [
+     910,
+     552
+    ],
+    "got": [
+     910,
+     552
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "dist min of 2 -> button@910,552@910,552",
+    "notes": []
+   },
+   {
+    "id": "nearest-named",
+    "family": "comparative",
+    "ask": "Click the button nearest the Search field.",
+    "expect": [
+     845,
+     56
+    ],
+    "got": [
+     845,
+     56
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "dist min of 3 -> Save@845,56",
+    "notes": []
+   },
+   {
+    "id": "smallest-role",
+    "family": "superlative",
+    "ask": "Click the smallest button.",
+    "expect": [
+     1050,
+     56
+    ],
+    "got": [
+     1050,
+     56
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "area min of 3 -> Delete@1050,56",
+    "notes": []
+   },
+   {
+    "id": "widest",
+    "family": "superlative",
+    "ask": "Click the widest button.",
+    "expect": [
+     485,
+     112
+    ],
+    "got": [
+     485,
+     112
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "w max of 4 -> Apply@485,112",
+    "notes": []
+   },
+   {
+    "id": "longest-label",
+    "family": "superlative",
+    "ask": "Click the button with the longest label.",
+    "expect": [
+     230,
+     112
+    ],
+    "got": [
+     230,
+     112
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "label_len max of 4 -> Save and close@230,112",
+    "notes": []
+   },
+   {
+    "id": "second-smallest",
+    "family": "superlative+counting",
+    "ask": "Click the second smallest field.",
+    "expect": [
+     220,
+     214
+    ],
+    "got": [
+     220,
+     214
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "area min of 3 -> Email@200,254; number 2 of 3 in reading order",
+    "notes": []
+   },
+   {
+    "id": "not-cancel",
+    "family": "negation",
+    "ask": "Click the button that is not Cancel.",
+    "expect": [
+     845,
+     56
+    ],
+    "got": [
+     845,
+     56
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "the only candidate that matches (Save)",
+    "notes": []
+   },
+   {
+    "id": "not-smaller",
+    "family": "negation",
+    "ask": "Click the red button that is not the smaller one.",
+    "expect": [
+     910,
+     552
+    ],
+    "got": [
+     910,
+     552
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "the only candidate that matches (button@910,552)",
+    "notes": []
+   },
+   {
+    "id": "any-but-approve",
+    "family": "negation",
+    "ask": "Click any button except Approve.",
+    "expect": null,
+    "got": null,
+    "verdict": "refused-correctly",
+    "confidence": "none",
+    "reason": "2 candidates and the instruction does not say which (Reject, Delete); this one is the model's call",
+    "notes": []
+   },
+   {
+    "id": "not-the-red-one",
+    "family": "negation",
+    "ask": "Click the button that is not the red one.",
+    "expect": null,
+    "got": null,
+    "verdict": "refused-correctly",
+    "confidence": "none",
+    "reason": "cannot verify the exclusion 'red': no colour anywhere in the tree",
+    "notes": []
+   },
+   {
+    "id": "third",
+    "family": "counting",
+    "ask": "Click the third button.",
+    "expect": [
+     780,
+     320
+    ],
+    "got": [
+     780,
+     320
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "number 3 of 3 in reading order",
+    "notes": []
+   },
+   {
+    "id": "second-from-left",
+    "family": "counting",
+    "ask": "Click the second button from the left.",
+    "expect": [
+     620,
+     320
+    ],
+    "got": [
+     620,
+     320
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "number 2 of 3 in x order",
+    "notes": []
+   },
+   {
+    "id": "last",
+    "family": "counting",
+    "ask": "Click the last button.",
+    "expect": [
+     485,
+     112
+    ],
+    "got": [
+     485,
+     112
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "last of 4 in reading order",
+    "notes": []
+   },
+   {
+    "id": "bare-red-two",
+    "family": "under-specified",
+    "ask": "Click the red button.",
+    "expect": null,
+    "got": null,
+    "verdict": "refused-correctly",
+    "confidence": "none",
+    "reason": "2 candidates and the instruction does not say which (button@345,260, button@910,552); this one is the model's call",
+    "notes": []
+   },
+   {
+    "id": "bare-red-three",
+    "family": "under-specified",
+    "ask": "Click the red button.",
+    "expect": null,
+    "got": null,
+    "verdict": "refused-correctly",
+    "confidence": "none",
+    "reason": "3 candidates and the instruction does not say which (button@460,320, button@620,320, button@780,320); this one is the model's call",
+    "notes": []
+   },
+   {
+    "id": "tie",
+    "family": "under-specified",
+    "ask": "Click the smaller red button.",
+    "expect": null,
+    "got": null,
+    "verdict": "refused-correctly",
+    "confidence": "none",
+    "reason": "tie on area: ['button@125,125', 'button@325,325']",
+    "notes": []
+   },
+   {
+    "id": "no-such-thing",
+    "family": "under-specified",
+    "ask": "Click the blue button.",
+    "expect": null,
+    "got": null,
+    "verdict": "refused-correctly",
+    "confidence": "none",
+    "reason": "no button matches 'blue'; the pool has ['button@345,260', 'button@910,552']",
+    "notes": []
+   },
+   {
+    "id": "single-red",
+    "family": "single",
+    "ask": "Click the red button.",
+    "expect": [
+     1106,
+     116
+    ],
+    "got": [
+     1106,
+     116
+    ],
+    "verdict": "resolved-correct",
+    "confidence": "certain",
+    "reason": "the only candidate that matches (button@1106,116)",
+    "notes": []
+   }
+  ],
+  "counts": {
+   "resolved-correct": 18,
+   "refused-correctly": 6
+  },
+  "n": 24
+ },
+ "replay": {
+  "pruner": {
+   "target": [
+    973,
+    623
+   ],
+   "confidence": "assumed",
+   "reason": "area min of 2 -> button@973,623@973,623",
+   "notes": [
+    "area picks 150x50, but 98x96 is narrower and taller: \"smaller\" has two readings here"
+   ]
+  },
+  "sweep_label": [
+   247,
+   248
+  ],
+  "cells": [
+   {
+    "model": "group/test",
+    "budget": 256,
+    "scale": 0.506,
+    "click": [
+     483,
+     305
+    ],
+    "sweep_label": [
+     63.2,
+     63.5
+    ],
+    "pruner": [
+     492.3,
+     315.2
+    ],
+    "err_vs_sweep_label": 484.3,
+    "err_vs_pruner": 13.9
+   },
+   {
+    "model": "group/test",
+    "budget": 768,
+    "scale": 0.876,
+    "click": [
+     860,
+     528
+    ],
+    "sweep_label": [
+     189.7,
+     190.4
+    ],
+    "pruner": [
+     852.3,
+     545.7
+    ],
+    "err_vs_sweep_label": 750.6,
+    "err_vs_pruner": 19.3
+   },
+   {
+    "model": "group/test",
+    "budget": 2048,
+    "scale": 1.0,
+    "click": [
+     973,
+     620
+    ],
+    "sweep_label": [
+     247.0,
+     248.0
+    ],
+    "pruner": [
+     973.0,
+     623.0
+    ],
+    "err_vs_sweep_label": 815.8,
+    "err_vs_pruner": 3.0
+   },
+   {
+    "model": "opencode-zen-free/deepseek-v4.1-flash-free",
+    "budget": 256,
+    "scale": 0.506,
+    "click": [
+     486,
+     312
+    ],
+    "sweep_label": [
+     63.2,
+     63.5
+    ],
+    "pruner": [
+     492.3,
+     315.2
+    ],
+    "err_vs_sweep_label": 490.4,
+    "err_vs_pruner": 7.1
+   },
+   {
+    "model": "opencode-zen-free/deepseek-v4.1-flash-free",
+    "budget": 768,
+    "scale": 0.876,
+    "click": [
+     855,
+     545
+    ],
+    "sweep_label": [
+     189.7,
+     190.4
+    ],
+    "pruner": [
+     852.3,
+     545.7
+    ],
+    "err_vs_sweep_label": 754.0,
+    "err_vs_pruner": 2.8
+   },
+   {
+    "model": "opencode-zen-free/subq-savant-1.4-free",
+    "budget": 256,
+    "scale": 0.506,
+    "click": [
+     480,
+     280
+    ],
+    "sweep_label": [
+     63.2,
+     63.5
+    ],
+    "pruner": [
+     492.3,
+     315.2
+    ],
+    "err_vs_sweep_label": 469.6,
+    "err_vs_pruner": 37.3
+   },
+   {
+    "model": "opencode-zen-free/subq-savant-1.4-free",
+    "budget": 768,
+    "scale": 0.876,
+    "click": [
+     860,
+     546
+    ],
+    "sweep_label": [
+     189.7,
+     190.4
+    ],
+    "pruner": [
+     852.3,
+     545.7
+    ],
+    "err_vs_sweep_label": 758.8,
+    "err_vs_pruner": 7.7
+   },
+   {
+    "model": "opencode-zen-free/subq-savant-1.4-free",
+    "budget": 2048,
+    "scale": 1.0,
+    "click": [
+     972,
+     622
+    ],
+    "sweep_label": [
+     247.0,
+     248.0
+    ],
+    "pruner": [
+     973.0,
+     623.0
+    ],
+    "err_vs_sweep_label": 815.8,
+    "err_vs_pruner": 1.4
+   },
+   {
+    "model": "opencode-zen-free/mimo-v2.6-flash-free",
+    "budget": 256,
+    "scale": 0.506,
+    "click": [
+     490,
+     326
+    ],
+    "sweep_label": [
+     63.2,
+     63.5
+    ],
+    "pruner": [
+     492.3,
+     315.2
+    ],
+    "err_vs_sweep_label": 501.0,
+    "err_vs_pruner": 11.0
+   },
+   {
+    "model": "opencode-zen-free/mimo-v2.6-flash-free",
+    "budget": 768,
+    "scale": 0.876,
+    "click": [
+     853,
+     555
+    ],
+    "sweep_label": [
+     189.7,
+     190.4
+    ],
+    "pruner": [
+     852.3,
+     545.7
+    ],
+    "err_vs_sweep_label": 757.0,
+    "err_vs_pruner": 9.3
+   },
+   {
+    "model": "opencode-zen-free/mimo-v2.6-flash-free",
+    "budget": 2048,
+    "scale": 1.0,
+    "click": [
+     972,
+     626
+    ],
+    "sweep_label": [
+     247.0,
+     248.0
+    ],
+    "pruner": [
+     973.0,
+     623.0
+    ],
+    "err_vs_sweep_label": 817.6,
+    "err_vs_pruner": 3.2
+   },
+   {
+    "model": "opencode-zen-free/hy4-flash-free",
+    "budget": 256,
+    "scale": 0.506,
+    "click": [
+     487,
+     317
+    ],
+    "sweep_label": [
+     63.2,
+     63.5
+    ],
+    "pruner": [
+     492.3,
+     315.2
+    ],
+    "err_vs_sweep_label": 493.8,
+    "err_vs_pruner": 5.6
+   },
+   {
+    "model": "opencode-zen-free/hy4-flash-free",
+    "budget": 768,
+    "scale": 0.876,
+    "click": [
+     816,
+     594
+    ],
+    "sweep_label": [
+     189.7,
+     190.4
+    ],
+    "pruner": [
+     852.3,
+     545.7
+    ],
+    "err_vs_sweep_label": 745.1,
+    "err_vs_pruner": 60.4
+   },
+   {
+    "model": "opencode-zen-free/hy4-flash-free",
+    "budget": 2048,
+    "scale": 1.0,
+    "click": [
+     973,
+     624
+    ],
+    "sweep_label": [
+     247.0,
+     248.0
+    ],
+    "pruner": [
+     973.0,
+     623.0
+    ],
+    "err_vs_sweep_label": 817.6,
+    "err_vs_pruner": 1.0
+   }
+  ],
+  "n": 14,
+  "agree_with_sweep_label": 0,
+  "agree_with_pruner": 13
+ },
+ "live": {
+  "rows": [
+   {
+    "model": "group/test",
+    "budget": 256,
+    "scene": "scene_a",
+    "scale": 0.506,
+    "ask": "Click the red button.",
+    "relational": false,
+    "truth": [
+     559.6,
+     58.7
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     483,
+     47
+    ],
+    "solo_err": 77.5,
+    "solo_ok": false,
+    "solo_issue": null,
+    "gated_click": [
+     559.5966547433964,
+     58.69187337272512
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": false,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 256,
+    "scene": "scene_e",
+    "scale": 0.506,
+    "ask": "Click the smaller of the two red buttons.",
+    "relational": true,
+    "truth": [
+     174.6,
+     131.6
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     139,
+     105
+    ],
+    "solo_err": 44.4,
+    "solo_ok": false,
+    "solo_issue": null,
+    "gated_click": [
+     174.55772684129454,
+     131.55075066300458
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": false,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 256,
+    "scene": "scene_f",
+    "scale": 0.506,
+    "ask": "Click the second red button from the left.",
+    "relational": true,
+    "truth": [
+     313.7,
+     161.9
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     310,
+     159
+    ],
+    "solo_err": 4.7,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     313.6979438887032,
+     161.908616200621
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 256,
+    "scene": "scene_g",
+    "scale": 0.506,
+    "ask": "Click the red button.",
+    "relational": false,
+    "truth": null,
+    "pruner": "unresolved",
+    "solo_click": [
+     230,
+     160
+    ],
+    "solo_err": null,
+    "solo_ok": false,
+    "solo_issue": null,
+    "gated_click": [
+     309,
+     158
+    ],
+    "gated_err": null,
+    "gated_ok": false,
+    "gated_by": "model (pruner unresolved)",
+    "gated_calls": 1,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 768,
+    "scene": "scene_a",
+    "scale": 0.876,
+    "ask": "Click the red button.",
+    "relational": false,
+    "truth": [
+     969.2,
+     101.7
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     975,
+     99
+    ],
+    "solo_err": 6.3,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     969.249837761142,
+     101.65730667295884
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 768,
+    "scene": "scene_e",
+    "scale": 0.876,
+    "ask": "Click the smaller of the two red buttons.",
+    "relational": true,
+    "truth": [
+     302.3,
+     227.9
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     304,
+     228
+    ],
+    "solo_err": 1.7,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     302.3428517428517,
+     227.8525839221491
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 768,
+    "scene": "scene_f",
+    "scale": 0.876,
+    "ask": "Click the second red button from the left.",
+    "relational": true,
+    "truth": [
+     543.3,
+     280.4
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     545,
+     284
+    ],
+    "solo_err": 3.9,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     543.3407770451248,
+     280.43394944264503
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 768,
+    "scene": "scene_g",
+    "scale": 0.876,
+    "ask": "Click the red button.",
+    "relational": false,
+    "truth": null,
+    "pruner": "unresolved",
+    "solo_click": [
+     403,
+     280
+    ],
+    "solo_err": null,
+    "solo_ok": false,
+    "solo_issue": null,
+    "gated_click": [
+     549,
+     284
+    ],
+    "gated_err": null,
+    "gated_ok": false,
+    "gated_by": "model (pruner unresolved)",
+    "gated_calls": 1,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 2048,
+    "scene": "scene_a",
+    "scale": 1.0,
+    "ask": "Click the red button.",
+    "relational": false,
+    "truth": [
+     1106.0,
+     116.0
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     1105,
+     115
+    ],
+    "solo_err": 1.4,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     1106.0,
+     116.0
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 2048,
+    "scene": "scene_e",
+    "scale": 1.0,
+    "ask": "Click the smaller of the two red buttons.",
+    "relational": true,
+    "truth": [
+     345.0,
+     260.0
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     345,
+     260
+    ],
+    "solo_err": 0.0,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     345.0,
+     260.0
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 2048,
+    "scene": "scene_f",
+    "scale": 1.0,
+    "ask": "Click the second red button from the left.",
+    "relational": true,
+    "truth": [
+     620.0,
+     320.0
+    ],
+    "pruner": "resolved certain",
+    "solo_click": [
+     620,
+     320
+    ],
+    "solo_err": 0.0,
+    "solo_ok": true,
+    "solo_issue": null,
+    "gated_click": [
+     620.0,
+     320.0
+    ],
+    "gated_err": 0.0,
+    "gated_ok": true,
+    "gated_by": "pruner (certain)",
+    "gated_calls": 0,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   },
+   {
+    "model": "group/test",
+    "budget": 2048,
+    "scene": "scene_g",
+    "scale": 1.0,
+    "ask": "Click the red button.",
+    "relational": false,
+    "truth": null,
+    "pruner": "unresolved",
+    "solo_click": [
+     620,
+     313
+    ],
+    "solo_err": null,
+    "solo_ok": false,
+    "solo_issue": null,
+    "gated_click": [
+     620,
+     321
+    ],
+    "gated_err": null,
+    "gated_ok": false,
+    "gated_by": "model (pruner unresolved)",
+    "gated_calls": 1,
+    "solo_in_a_box": true,
+    "gated_in_a_box": true
+   }
+  ],
+  "summary": [
+   {
+    "scene": "scene_a",
+    "arm": "solo",
+    "n": 3,
+    "hits": 2,
+    "wrong": 1,
+    "no_click": 0,
+    "in_a_box": "",
+    "median_err_px": 6.3,
+    "model_calls": 3
+   },
+   {
+    "scene": "scene_a",
+    "arm": "gated",
+    "n": 3,
+    "hits": 3,
+    "wrong": 0,
+    "no_click": 0,
+    "in_a_box": "",
+    "median_err_px": 0.0,
+    "model_calls": 0
+   },
+   {
+    "scene": "scene_e",
+    "arm": "solo",
+    "n": 3,
+    "hits": 2,
+    "wrong": 1,
+    "no_click": 0,
+    "in_a_box": "",
+    "median_err_px": 1.7,
+    "model_calls": 3
+   },
+   {
+    "scene": "scene_e",
+    "arm": "gated",
+    "n": 3,
+    "hits": 3,
+    "wrong": 0,
+    "no_click": 0,
+    "in_a_box": "",
+    "median_err_px": 0.0,
+    "model_calls": 0
+   },
+   {
+    "scene": "scene_f",
+    "arm": "solo",
+    "n": 3,
+    "hits": 3,
+    "wrong": 0,
+    "no_click": 0,
+    "in_a_box": "",
+    "median_err_px": 3.9,
+    "model_calls": 3
+   },
+   {
+    "scene": "scene_f",
+    "arm": "gated",
+    "n": 3,
+    "hits": 3,
+    "wrong": 0,
+    "no_click": 0,
+    "in_a_box": "",
+    "median_err_px": 0.0,
+    "model_calls": 0
+   },
+   {
+    "scene": "scene_g",
+    "arm": "solo",
+    "n": 3,
+    "hits": "-",
+    "wrong": "-",
+    "no_click": 3,
+    "in_a_box": 3,
+    "median_err_px": null,
+    "model_calls": 3
+   },
+   {
+    "scene": "scene_g",
+    "arm": "gated",
+    "n": 3,
+    "hits": "-",
+    "wrong": "-",
+    "no_click": 3,
+    "in_a_box": 3,
+    "median_err_px": null,
+    "model_calls": 3
+   }
+  ]
+ }
+}

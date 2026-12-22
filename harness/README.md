@@ -5,12 +5,17 @@
 ```
 observe()   无障碍树（osascript）  →  失败则截图 + tesseract OCR
 resolve()   精确 / 前缀 / 模糊，代码与 AX 命中永远压过模型
+prune()     关系型指令（较小的 / 左边那个 / 第二个）在树里算；说不清就交回模型
 act()       osascript 点击 / 输入；默认 dry-run
 verify()    截图哈希变化，或期望文字出现
 escalate()  失败两次即停，交回人类
 ```
 
 模型只做两件事：给出"下一步要动哪个东西"的描述，以及在候选有歧义时**从已有候选里挑一个**。
+`prune()` 不是模型层：`harness/prune.py` 用 bbox 和标签把"较小的 / 最左边的 / 第二个 /
+不是 Cancel 的那个"算成一个元素（`AgentLoop(..., prune=True)` 打开，默认关闭），
+算不出唯一解时返回 `resolved=False` 和理由，这时才轮到模型。
+证据见 `results/relational-pruner.md`。
 坐标永远来自 `Element` 的 bbox，模型自报的点只要不在候选框内就被丢弃
 （`harness.loop.guarded_click_from_model`）。
 

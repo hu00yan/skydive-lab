@@ -93,7 +93,7 @@ class AgentLoop:
                 result = perform(Action(step.action, element, step.text, False), self.driver)
             else:
                 result = self.act(step.action, element, step.text)
-            where = element.label if element is not None else "(focus)"
+            where = (element.label or str(element)) if element is not None else "(focus)"
             log.append(f"step {n}: {result['did']} {step.action} on {where!r}")
             history.add(step, "dry-run" if self.dry_run else "ok")
 

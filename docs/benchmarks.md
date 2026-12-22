@@ -112,6 +112,11 @@ python3 experiments/free_models_sweep.py --budget-seconds 900
 | mimo-v2.6-flash-free | 416 px 错 | 720 px 错 | 818 px 错 |
 | hy4-flash-free | 410 px 错 | 708 px 错 | 818 px 错 |
 
+> **更正（2026-12-23）**：这一格的"较小"本身没有唯一解——98×96 比 150×50 窄但面积更大
+> （9,408 vs 7,500 px²），14 次点击里有 13 次落在面积较小那一个的 40 px 内。所以这不是
+> "不会比较"，是"标签选了两条轴里的一条"。检测与结论见文末
+> [关系型指令：确定性剪枝](#关系型指令确定性剪枝2026-12-23)。
+
 **14 次尝试，0 次点对**；误差 387–818 px，正好是两个按钮之间的距离——它们都点了大的那个。
 和 `results/stability.md` 里付费便宜模型（deepseek 818 px、mistral-5-nano 808 px）是同一个失败，
 所以这不是免费档的问题，是**这一类模型不会做比较**。加预算治不了：2048 比 256 还准不了。
@@ -168,3 +173,74 @@ python3 experiments/free_models_sweep.py --budget-seconds 900
   （通用 27B）才是"专业软件定位"的真实水位。
 - `deepseek-v4.1-flash-free` 的 scene_d@2048 回了 `tool_call` 而不是 DSL，按"未答"记，
   没有替它补跑——补跑就等于挑样本。
+
+---
+
+## 关系型指令：确定性剪枝（2026-12-23）
+
+"点两个红按钮里较小的那个"这类指令，**先由元素树定，定不了才问模型**。
+实现在 `harness/prune.py`，无依赖、无模型、可无头测试；实验在
+`experiments/relational_pruner.py`，数据在 `results/relational-pruner.json`，
+详表在 `results/relational-pruner.md`。
+
+```bash
+python3 experiments/relational_pruner.py --only coverage     # 24 道题，不联网
+python3 experiments/relational_pruner.py --budget-seconds 900
+```
+
+覆盖的四类：比较级（smaller/larger、左/右/上/下、最近/最远）、同级属性上的最高级
+（最小/最宽/标签最长）、否定（不是 Cancel、不是较小那个）、计数（第三个、左起第二个、最后一个）。
+
+### 表 4：关系题覆盖（24 题，零模型调用）
+
+| 类别 | 题数 | 判对 | 判错 | 正确拒绝 |
+| --- | ---: | ---: | ---: | ---: |
+| 比较级 | 8 | 8 | 0 | — |
+| 最高级 | 4 | 4 | 0 | — |
+| 否定 | 2 | 2 | 0 | — |
+| 计数 | 3 | 3 | 0 | — |
+| 单选题 | 1 | 1 | 0 | — |
+| 本来没有唯一解 | 6 | — | 0 | **6** |
+| **合计** | **24** | **18** | **0** | **6** |
+
+拒绝的 6 道都是有理由的：两个/三个红按钮只说 "click the red button"、两个一样大的问"较小"、
+树上没有蓝色按钮、树里没有颜色却要求"不是红色的那个"（否定条件验证不了就不能当没说过）、
+"除了 Approve 任意一个"（剩两个仍然没说是哪个）。
+
+### 表 5：门禁前后（`group/test`，同一张图、同一句 prompt、同一 40 px 判据）
+
+| 场景 | 指令 | 模型单独 | 门禁后 | 门禁后模型调用 |
+| --- | --- | --- | --- | ---: |
+| scene_a（非关系，对照） | Click the red button. | 2/3 | **3/3**，0.0 px | 0 |
+| scene_e（可判定的两按钮） | …the smaller of the two red buttons | 2/3 | **3/3**，0.0 px | 0 |
+| scene_f（三按钮数第二个） | the second red button from the left | 3/3 | **3/3**，0.0 px | 0 |
+| scene_g（说不清的三按钮） | Click the red button. | — | 剪枝器拒绝，**3/3 问模型** | 3 |
+
+模型单独那臂的两次失手都在 256 预算（77.5 px / 44.4 px），768 以上是 0–6 px。
+门禁后 9/9 全对且**没有一次模型调用**：坐标是从树里算的，不是猜的。
+scene_g 证明门禁不是"拒绝干活"——剪枝器说不清时模型照样被叫出来。
+
+为什么这一格只跑了一个模型：`opencode-zen-free/*` 四个模型在运行时全部返回
+`Free usage limit reached`（上午那轮 86 次调用把当日额度用完了），`INTELLECT-4-free` 没有视觉。
+这不是结论的一部分，是额度；恢复后用 `--models a,b,c` 补跑同一条命令。
+
+### 表 6：`scene_d` 的 "较小" 到底是谁
+
+| 按钮 | 尺寸 | 面积 | 结论 |
+| --- | --- | ---: | --- |
+| 标成 "small" 的 (198,200) | 98×96 | 9,408 px² | 更窄、**面积更大** |
+| 标成 "big" 的 (898,598) | 150×50 | 7,500 px² | 更宽、**面积更小** |
+
+拿基准自己的 14 格回放：**0/14** 落在标签 (247,248) 的 40 px 内，**13/14** 落在剪枝器答案
+(973,623) 的 40 px 内（中位 8.5 px；2048 下 1–4 px）。上一轮的 0/14 是**标签没有唯一解**，
+不是模型不会比较。剪枝器对这种题给答案但标 `confidence=assumed`，并把两条轴的分歧写进 note；
+要更严格就用 `prune_min_confidence="certain"`，它会拒绝并要求升级。
+
+### 接线
+
+```python
+AgentLoop(observe, planner, prune=True)                        # 默认关闭
+AgentLoop(observe, planner, prune=True, prune_min_confidence="certain")
+```
+
+顺序不变：精确/前缀标签匹配 → 关系剪枝 → 模型只在剪枝器拒绝时被问，且只能从已有候选里选。

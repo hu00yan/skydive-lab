@@ -29,3 +29,30 @@ drawbox=x=898:y=598:w=150:h=50:color=0xe5484d@1:t=fill" \
   echo "$OUT/$1.png small=198+49,200+48 big=898+75,598+25"
 }
 gend scene_d 1280 800
+
+# scene_e asks scene_d's question with an answer the picture can settle:
+# 90x40 is smaller than 180x64 in width, height and area at once, so "the
+# smaller one" is decidable rather than a matter of which metric you pick.
+gene() { # name
+  ffmpeg -v error -y -f lavfi -i "color=c=0xf2f3f5:s=1280x800" \
+    -vf "drawbox=x=120:y=383:w=760:h=14:color=0xc7ccd4@1:t=fill,\
+drawbox=x=300:y=240:w=90:h=40:color=0xe5484d@1:t=fill,\
+drawbox=x=820:y=520:w=180:h=64:color=0xe5484d@1:t=fill" \
+    -frames:v 1 "$OUT/$1.png"
+  echo "$OUT/$1.png small=300+45,240+20 big=820+90,520+32"
+}
+gene scene_e
+
+# scene_f is the under-specified case on purpose: three identical red buttons,
+# so "click the red button" has no deterministic answer and a pruner has to say
+# so instead of picking one.
+genf() { # name
+  ffmpeg -v error -y -f lavfi -i "color=c=0xf2f3f5:s=1280x800" \
+    -vf "drawbox=x=400:y=300:w=120:h=40:color=0xe5484d@1:t=fill,\
+drawbox=x=560:y=300:w=120:h=40:color=0xe5484d@1:t=fill,\
+drawbox=x=720:y=300:w=120:h=40:color=0xe5484d@1:t=fill" \
+    -frames:v 1 "$OUT/$1.png"
+  echo "$OUT/$1.png a=400+60,300+20 b=560+60,300+20 c=720+60,300+20"
+}
+genf scene_f
+genf scene_g   # same picture, under-specified instruction

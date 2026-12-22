@@ -19,8 +19,10 @@ screenshots are pixels. `Capabilities.scale` is the ratio between them.
 
 from __future__ import annotations
 
+import contextlib
 import sys
 import tempfile
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,6 +34,10 @@ ACTIONS = ("click", "press", "focus", "type", "key", "scroll", "open")
 
 class Unsupported(RuntimeError):
     """This host cannot do that, or cannot prove it can. Never silently faked."""
+
+
+class ForegroundBusy(Unsupported):
+    """The machine is being used; taking the foreground now would interrupt someone."""
 
 
 @dataclass(frozen=True)
@@ -109,6 +115,28 @@ class Driver(ABC):
     def open_app(self, name: str) -> dict:
         raise Unsupported(f"{self.name}: cannot launch applications")
 
+    def focused(self, element: Element) -> bool:
+        """Is keyboard focus on this element right now? A read, never a guess."""
+        raise Unsupported(f"{self.name}: cannot read keyboard focus")
+
+    def verify_focus(self, element: Element) -> dict:
+        ok = bool(self.focused(element))
+        return {"ok": ok,
+                "why": f"{element.label!r} {'has' if ok else 'does not have'} keyboard focus"}
+
+    def read_text(self, element: Element) -> str:
+        """What the control holds right now, when the platform will say.
+
+        Read-back is the only proof a keystroke landed: the receipt from the
+        event backend says what we posted, never what was received.
+        """
+        raise Unsupported(f"{self.name}: cannot read a control's text back")
+
+    def verify_typed(self, element: Element, expected: str) -> dict:
+        seen = self.read_text(element)
+        return {"expected": expected, "seen": seen,
+                "ok": bool(expected) and expected in seen}
+
     def act(self, action: str, element: Element | None = None, text: str = "",
             **kw) -> dict:
         """The single entry point the loop calls. One action, one receipt."""
@@ -138,6 +166,86 @@ class Driver(ABC):
         return {"did": "executed", "action": action, "driver": self.name,
                 "target": str(element) if element is not None else None,
                 "text": text, **receipt}
+
+
+class ForegroundGate:
+    """The one place either platform decides whether it may take the pointer.
+
+    A mixin, not a wrapper, so a driver's click path is visibly gated rather
+    than gated by convention. The subclass supplies `name`, `idle` (something
+    with `idle_seconds()`), `allow_foreground`, `min_idle`, `frontmost()` and
+    `_restore(app)`.
+
+    Two refusal paths, and they differ:
+
+    * outside a session, the machine must be idle *now* -- our own posted
+      events reset the idle clock, so this can only be a check on starting;
+    * inside a session, only the time budget applies, because re-checking
+      idle after the first keystroke would fail on the second.
+    """
+
+    name = "base"
+    allow_foreground = False
+    min_idle = 120
+    idle = None
+    _session: float | None = None
+
+    def idle_seconds(self) -> int | None:
+        return self.idle.idle_seconds() if self.idle is not None else None
+
+    def screen_locked(self) -> bool | None:
+        """Is the console session locked? None when the host cannot tell."""
+        return None
+
+    def _guard_foreground(self, *, budget_check: bool = True) -> None:
+        if not self.allow_foreground:
+            raise Unsupported(
+                f"foreground input gated off (allow_foreground=False): {self.name} "
+                "input would take the foreground from whoever is using this machine")
+        if self._session is not None:
+            if budget_check and time.monotonic() > self._session:
+                raise ForegroundBusy("foreground budget spent; restore the machine and stop")
+            return
+        if self.screen_locked():
+            # A locked console has its own keyboard focus: posted events would
+            # go to the login window, which is the one place they must never go.
+            raise ForegroundBusy("the screen is locked: keystrokes would land in the login "
+                                 "window; nothing was sent")
+        idle = self.idle_seconds()
+        if idle is None:
+            raise Unsupported("could not read input idle time; refusing foreground input blind")
+        if idle < self.min_idle:
+            raise ForegroundBusy(
+                f"machine is in use: {idle}s idle < {self.min_idle}s required before "
+                "foreground input; nothing was sent")
+
+    @contextlib.contextmanager
+    def foreground(self, budget: float = 30.0):
+        """A bounded stretch of foreground control that gives the screen back.
+
+        Refuses to start unless the machine is idle, remembers who was in
+        front, and re-activates that app on the way out -- including when the
+        body raises.
+        """
+        self._guard_foreground()
+        previous: str | None = None
+        try:
+            previous = self.frontmost()
+        except Unsupported:
+            previous = None
+        started = time.monotonic()
+        self._session = started + budget
+        try:
+            yield {"previous": previous, "budget": budget}
+        finally:
+            self._session = None
+            if previous:
+                with contextlib.suppress(Unsupported, OSError, RuntimeError):
+                    self._restore(previous)
+            self.last_foreground_seconds = time.monotonic() - started
+
+    def _restore(self, app: str) -> dict:
+        raise Unsupported(f"{self.name}: cannot give the front back to {app!r}")
 
 
 class NullDriver(Driver):

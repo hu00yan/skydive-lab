@@ -55,6 +55,7 @@ class FakeAX:
         self.window_id = window_id
         self.performed = []
         self.focused = []
+        self.focus_handle = None
 
     def trusted(self):
         return self.trusted_flag
@@ -87,7 +88,17 @@ class FakeAX:
             return element["children"]
         if name == "AXWindows":
             return element.get("windows") or []
+        if name == "AXFocused":
+            return element is self.focus_handle
+        if name == "AXFocusedUIElement":
+            return self.focus_handle
         return None
+
+    def focused_element(self):
+        return self.focus_handle
+
+    def equal(self, a, b):
+        return a is b
 
     def children(self, element):
         return element["children"]
@@ -101,6 +112,7 @@ class FakeAX:
 
     def focus(self, element):
         self.focused.append(element.get("desc") or element.get("title"))
+        self.focus_handle = element
         return 0
 
     def window_list(self):
@@ -147,12 +159,23 @@ class FakeIdle:
         return self.seconds
 
 
+class FakeSession:
+    """The console session: locked (login window owns the keyboard) or not."""
+
+    def __init__(self, locked=False):
+        self.locked = locked
+
+    def screen_locked(self):
+        return self.locked
+
+
 def mac_driver(**kw):
     ax = kw.pop("ax", None) or FakeAX()
     events = kw.pop("events", None) or FakeEvents()
     idle = kw.pop("idle", None) or FakeIdle()
+    session = kw.pop("session", None) or FakeSession()
     return MacDriver(ax=ax, events=events, display=FakeDisplay(), idle=idle,
-                     probe_capture=False, **kw)
+                     session=session, probe_capture=False, **kw)
 
 
 class FlattenTests(unittest.TestCase):
@@ -254,6 +277,40 @@ class MacDriverTests(unittest.TestCase):
         self.assertEqual(len(ax.focused), 1)
         self.assertEqual(events.calls, [])
 
+    def test_focus_is_verified_by_reading_it_back(self):
+        ax = FakeAX()
+        d = mac_driver(ax=ax)
+        editor = Element("editor", "editable area", 10, 40, 380, 250, "ax",
+                         meta={"handle": node("AXTextArea"), "actions": []})
+        self.assertFalse(d.focused(editor))
+        d.act("focus", editor)
+        self.assertTrue(d.focused(editor))
+        self.assertTrue(d.verify_focus(editor)["ok"])
+
+    def test_typing_is_verified_against_the_ax_value(self):
+        tree = node("AXWindow", title="Untitled", size=(400, 300), children=[
+            node("AXTextArea", value="", pos=(10, 40), size=(380, 250), actions=()),
+        ])
+        d = mac_driver(ax=FakeAX(tree))
+        editor = resolve("editable area", d.elements(app="Fake")).element
+        self.assertFalse(d.verify_typed(editor, "skydive-lab")["ok"])
+
+        typed = node("AXTextArea", value="skydive-lab", pos=(10, 40), size=(380, 250),
+                     actions=())
+        written = mac_driver(ax=FakeAX(typed))
+        # Once there is text the area's label is that text, which is why a
+        # caller keeps the element it typed into instead of re-resolving.
+        hit = resolve("skydive-lab", written.elements(app="Fake")).element
+        check = written.verify_typed(hit, "skydive-lab")
+        self.assertTrue(check["ok"], check)
+        self.assertEqual(check["seen"], "skydive-lab")
+
+    def test_a_control_with_no_readable_value_says_so(self):
+        d = mac_driver()
+        button = resolve("Equals", d.elements(app="Fake")).element
+        with self.assertRaises(Exception):
+            d.read_text(button)
+
     def test_window_capture_asks_for_one_window(self):
         d = mac_driver()
         self.assertEqual(d.window_id("Fake"), 61671)
@@ -300,6 +357,31 @@ class ForegroundGateTests(unittest.TestCase):
             with d.foreground():
                 pass
         self.assertEqual(events.calls, [])
+
+    def test_locked_screen_refuses_even_when_the_machine_is_idle(self):
+        events = FakeEvents()
+        d = mac_driver(events=events, allow_foreground=True, idle=FakeIdle(3600),
+                       session=FakeSession(locked=True))
+        with self.assertRaises(ForegroundBusy) as ctx:
+            d.act("type", None, "skydive-lab")
+        self.assertIn("locked", str(ctx.exception))
+        with self.assertRaises(ForegroundBusy):
+            with d.foreground():
+                pass
+        self.assertEqual(events.calls, [])
+
+    def test_unlocked_screen_still_needs_idle(self):
+        d = mac_driver(events=FakeEvents(), allow_foreground=True, idle=FakeIdle(3600),
+                       session=FakeSession(locked=False))
+        with d.foreground():
+            d.act("type", None, "ok")
+
+    def test_unknown_lock_state_does_not_block_but_unknown_idle_does(self):
+        d = mac_driver(allow_foreground=True, idle=FakeIdle(3600),
+                       session=FakeSession(locked=None))
+        self.assertTrue(d.screen_locked() is None)
+        with d.foreground():
+            pass
 
     def test_unreadable_idle_refuses_instead_of_guessing(self):
         d = mac_driver(allow_foreground=True, idle=FakeIdle(None))
@@ -425,7 +507,9 @@ class NullAndWindowsTests(unittest.TestCase):
     def test_windows_documents_the_uia_plan(self):
         detail = WindowsDriver().describe()
         self.assertIn("CUIAutomation", detail["uia_plan"])
-        self.assertIsNone(detail["verbs"]["tree"])
+        # the tree has a code path now, but the COM client behind it does not exist
+        self.assertIn("not written", detail["verbs"]["tree"])
+        self.assertEqual(detail["state"]["tree"], "logic tested, COM missing")
         self.assertEqual(UIA_PLAN.count("->"), 5)
 
     def test_same_verbs_on_every_driver(self):

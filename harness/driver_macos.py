@@ -28,7 +28,7 @@ from ctypes import (POINTER, Structure, byref, c_bool, c_char_p, c_double,
                     c_int32, c_int64, c_long, c_uint16, c_uint32, c_void_p)
 from pathlib import Path
 
-from .driver import Capabilities, Driver, Unsupported
+from .driver import Capabilities, Driver, ForegroundBusy, ForegroundGate, Unsupported  # noqa: F401
 from .elements import Element
 
 _AS_PATH = "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices"
@@ -91,6 +91,8 @@ def _libs():
         cf.CFNumberGetValue.argtypes = [c_void_p, c_int32, c_void_p]
         cf.CFRelease.argtypes = [c_void_p]
         cf.CFRelease.restype = None
+        cf.CFEqual.restype = c_bool
+        cf.CFEqual.argtypes = [c_void_p, c_void_p]
 
         asx.AXIsProcessTrusted.restype = c_bool
         asx.AXUIElementCreateApplication.restype = c_void_p
@@ -263,6 +265,13 @@ class CtypesAX:
 
     def perform(self, element, action: str = "AXPress") -> int:
         return _libs()["asx"].AXUIElementPerformAction(element, _cfstr(action))
+
+    def focused_element(self):
+        """The system-wide focused element, whoever owns it."""
+        return self.attr(self.system_wide(), "AXFocusedUIElement")
+
+    def equal(self, a, b) -> bool:
+        return bool(_libs()["cf"].CFEqual(a, b))
 
     def focus(self, element) -> int:
         asx = _libs()["asx"]
@@ -453,10 +462,6 @@ class CtypesEvents:
         return {"dy": dy, "dx": dx}
 
 
-class ForegroundBusy(Unsupported):
-    """The machine is being used; taking the foreground now would interrupt someone."""
-
-
 class CtypesIdle:
     """How long since the last HID event, in whole seconds.
 
@@ -478,6 +483,33 @@ class CtypesIdle:
                 except ValueError:
                     return None
         return None
+
+
+class CtypesSession:
+    """Console session state, from the one place it is published without root.
+
+    `CGSSessionScreenIsLocked` is authoritative for "the login window owns the
+    keyboard": while it is true, a posted key event is not ours to send.
+    """
+
+    def screen_locked(self) -> bool | None:
+        try:
+            out = subprocess.run(["ioreg", "-n", "Root", "-d1", "-a"], capture_output=True,
+                                 timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        if not out.stdout:
+            return None
+        try:
+            users = subprocess.run(["plutil", "-extract", "IOConsoleUsers", "xml1", "-o", "-", "-"],
+                                   input=out.stdout, capture_output=True, timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        text = users.stdout.decode("utf-8", "replace")
+        if "CGSSessionScreenIsLocked" not in text:
+            return False if "kCGSSessionOnConsoleKey" in text else None
+        after = text.split("CGSSessionScreenIsLocked", 1)[1][:40]
+        return "<true/>" in after
 
 
 class CtypesDisplay:
@@ -541,18 +573,19 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
     return out
 
 
-class MacDriver(Driver):
+class MacDriver(ForegroundGate, Driver):
     """The real thing on this Mac, with every OS call injectable for tests."""
 
     name = "macos"
 
-    def __init__(self, ax=None, events=None, display=None, idle=None, *, settle: float = 0.15,
-                 probe_capture: bool = True, allow_foreground: bool = False,
-                 min_idle: int = 120):
+    def __init__(self, ax=None, events=None, display=None, idle=None, session=None, *,
+                 settle: float = 0.15, probe_capture: bool = True,
+                 allow_foreground: bool = False, min_idle: int = 120):
         self.ax = ax if ax is not None else CtypesAX()
         self.events = events if events is not None else CtypesEvents()
         self.display = display if display is not None else CtypesDisplay()
         self.idle = idle if idle is not None else CtypesIdle()
+        self.session = session if session is not None else CtypesSession()
         # Seconds of HID silence required before foreground input may begin.
         self.min_idle = min_idle
         self._session: float | None = None
@@ -578,8 +611,9 @@ class MacDriver(Driver):
             reason.append("input gated off (allow_foreground=False): clicks and keys would "
                           "take the foreground from whoever is using this machine")
         elif trusted:
-            reason.append(f"foreground input also needs {self.min_idle}s of HID idle at the "
-                          "moment it starts, and restores the previous app afterwards")
+            reason.append(f"foreground input also needs {self.min_idle}s of HID idle and an "
+                          "unlocked screen at the moment it starts, and restores the "
+                          "previous app afterwards")
         if not capture_ok:
             reason.append("screencapture is not on PATH")
         if not trusted:
@@ -687,59 +721,9 @@ class MacDriver(Driver):
         time.sleep(self.settle)
         return {"opened": name, "pid": pid}
 
-    def idle_seconds(self) -> int | None:
-        """Seconds since the last real HID event, or None if unreadable."""
-        return self.idle.idle_seconds()
-
-    def _guard_foreground(self, *, budget_check: bool = True) -> None:
-        """The one place that decides whether this process may touch the mouse.
-
-        Outside a session it asks how long the machine has been idle and
-        refuses when someone is there. Inside a session the start was already
-        checked (our own events reset the idle clock, so re-checking would
-        fail immediately); only the time budget applies.
-        """
-        if not self.allow_foreground:
-            raise Unsupported(
-                "foreground input gated off (allow_foreground=False): construct "
-                "MacDriver(allow_foreground=True) and run inside driver.foreground()")
-        if self._session is not None:
-            if budget_check and time.monotonic() > self._session:
-                raise ForegroundBusy("foreground budget spent; restore the machine and stop")
-            return
-        idle = self.idle.idle_seconds()
-        if idle is None:
-            raise Unsupported("could not read HID idle time; refusing foreground input blind")
-        if idle < self.min_idle:
-            raise ForegroundBusy(
-                f"machine is in use: HID idle {idle}s < {self.min_idle}s required before "
-                "foreground input; nothing was sent")
-
-    @contextlib.contextmanager
-    def foreground(self, budget: float = 30.0):
-        """A bounded stretch of foreground control that gives the screen back.
-
-        Refuses to start unless the machine is idle, remembers who was in
-        front, and re-activates that app on the way out -- including when the
-        body raises.
-        """
-        self._guard_foreground()
-        previous: str | None = None
-        try:
-            previous = self.frontmost()
-        except Unsupported:
-            previous = None
-        started = time.monotonic()
-        self._session = started + budget
-        try:
-            yield {"previous": previous, "budget": budget}
-        finally:
-            self._session = None
-            elapsed = time.monotonic() - started
-            if previous:
-                with contextlib.suppress(Unsupported, OSError, subprocess.SubprocessError):
-                    self._restore(previous)
-            self.last_foreground_seconds = elapsed
+    def screen_locked(self) -> bool | None:
+        """True while the login window owns the keyboard."""
+        return self.session.screen_locked()
 
     def _restore(self, app: str) -> dict:
         """Give the front back. Not gated: returning control is never the risk."""
@@ -777,6 +761,36 @@ class MacDriver(Driver):
             raise Unsupported(f"focusing {element.label!r} failed with AX error {err}")
         time.sleep(self.settle)
         return {"focused": element.label}
+
+    def focused(self, element: Element) -> bool:
+        """System-wide focus identity against the element's own handle.
+
+        AXFocused on the element is the fallback; comparing the system-wide
+        AXFocusedUIElement is the stronger claim, because it says the
+        keystrokes would land here rather than only that the element thinks it
+        is focused.
+        """
+        handle = element.meta.get("handle")
+        if handle is None:
+            raise Unsupported(f"{element.label!r} carries no accessibility handle")
+        current = self.ax.focused_element()
+        if current is not None:
+            return bool(self.ax.equal(current, handle))
+        return bool(self.ax.attr(handle, "AXFocused"))
+
+    def read_text(self, element: Element) -> str:
+        """The control's AXValue: a text area or field answers with its text.
+
+        This is what makes a `type` verifiable instead of merely posted: the
+        receipt from `CtypesEvents` says what was sent, this says what arrived.
+        """
+        handle = element.meta.get("handle")
+        if handle is None:
+            raise Unsupported(f"{element.label!r} carries no accessibility handle")
+        value = self.ax.attr(handle, "AXValue")
+        if isinstance(value, str):
+            return value
+        raise Unsupported(f"{element.label!r} exposes no readable AXValue")
 
     def type_text(self, text: str) -> dict:
         self._guard_foreground()

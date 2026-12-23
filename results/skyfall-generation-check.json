@@ -1,0 +1,34 @@
+[
+  {
+    "scene": "scene_a",
+    "scored_letter": "A",
+    "scored_pick": "Red submit",
+    "gen_reply": "A",
+    "gen_ms": 108,
+    "decide_ms": 121
+  },
+  {
+    "scene": "scene_e",
+    "scored_letter": null,
+    "scored_pick": null,
+    "gen_reply": "none",
+    "gen_ms": 112,
+    "decide_ms": 124
+  },
+  {
+    "scene": "scene_f_second",
+    "scored_letter": null,
+    "scored_pick": null,
+    "gen_reply": "B",
+    "gen_ms": 107,
+    "decide_ms": 123
+  },
+  {
+    "scene": "scene_a_no_colour",
+    "scored_letter": null,
+    "scored_pick": null,
+    "gen_reply": "none",
+    "gen_ms": 104,
+    "decide_ms": 117
+  }
+]

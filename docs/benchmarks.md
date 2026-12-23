@@ -244,3 +244,54 @@ AgentLoop(observe, planner, prune=True, prune_min_confidence="certain")
 ```
 
 顺序不变：精确/前缀标签匹配 → 关系剪枝 → 模型只在剪枝器拒绝时被问，且只能从已有候选里选。
+
+---
+
+## 端侧策略：Skyfall 的 3.19 GB 包，接进我们自己的环（2026-12-23）
+
+第一次有一个模型能在**本机、离线、无 app、无权限**的条件下，用 84–207 ms 做出
+"从树的候选里选哪个元素"的决定。这也第一次给出一个清晰的边界：它的提示词里
+**没有坐标**，所以关系/几何题它结构性地答不了，而视觉接地的价格是 1.29 s。
+
+```bash
+python3 experiments/skyfall_policy.py --repeats 5 --model <...>.litertlm
+python3 -m unittest harness.tests.test_skyfall          # 12 个测试，不需要模型
+```
+
+详表、局限和交叉验证在 `results/skyfall-policy.md`；代码 `harness/skyfall.py`。
+
+### 表 7：三种延迟，和我们的免费档/付费档放一起
+
+| 通道 | 我们测到 | 谁测的 |
+| --- | ---: | --- |
+| 端侧决策（树 5–43 元素，暖） | **84–207 ms** | 本表，M1 Pro，load 22–25 |
+| 端侧 router（8 路由打分，暖） | 92–94 ms | 本表 |
+| 端侧视觉接地（原生 1280×800） | **1.29 s** | 本表，n=25 |
+| 免费 API 模型（单次定位） | 1.8–9.6 s | 表 1 |
+| 付费 UI-TARS | 745–876 ms | `results/stability.md` |
+
+**读法**：树内决策比免费档快一个量级；视觉接地和免费档的下限一样慢，
+精度还不如免费档的 2048 档（0–2 px vs 6.5–13 px）。所以端侧模型买的是
+"语义匹配 + 正确拒绝 + 零成本零网络"，不是"更准的点"。
+
+### 表 8：它答什么、不答什么（同一批 scene_a–g）
+
+| 类别 | 结果 | 原因 |
+| --- | --- | --- |
+| 树里标签能匹配（scene_a/b/c） | **3/3**，P=1.0，0 px | 这是它训练的那个任务 |
+| 树里没有颜色（scene_a_no_colour） | 正确回答 `none`，P=1.0 | 拒绝而不是瞎点 |
+| 关系题（scene_d/e/f，中性标签） | **0/3，全部 `none`** | 提示词只有 `id role "label"`，没有坐标；scene_d 和 scene_e 喂进去是**同一个前缀** |
+| 无唯一解（scene_g） | 正确拒绝，P=0.998 | 和剪枝器一致 |
+| 视觉接地解关系题（scene_e） | 9.2 px 点对 | 树路径不行、像素路径行 |
+
+**结论落到接线上**：关系/几何继续归 `harness/prune.py`（18/18、零模型调用），
+端侧模型只在标签匹配上工作，且只能从候选里选。这和他们自己的设计一致
+（"deterministic rules decide most commands before the model is called"），
+只是他们把规则写死在自己的 app 里，我们把规则写在自己的环里。
+
+### 不能引用的数字
+
+他们发表的 **98.1% router / 100% decide / 100% verify** 是在他们自己的 UiPad
+660 格 held-out split 上、用完整的规则层+路由层+安全检查测的，`.litertlm` 本体、
+Neural Engine 上跑。我们**没有那个 split**，上表每一格都是我们自己的题。
+引用时只能写"他们自报"，不能写成"实测"。

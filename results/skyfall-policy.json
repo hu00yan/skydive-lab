@@ -1,0 +1,960 @@
+{
+  "model": "~/.capy/work/skyfall-eval/models/gemma-4-E2B-skyfall_coreai_4k.litertlm",
+  "repeats": 5,
+  "load_before": [
+    22.6826171875,
+    25.5166015625,
+    18.755859375
+  ],
+  "therm_before": "['Note: No thermal warning level has been recorded', 'Note: No performance warning level has been recorded']",
+  "started": "2026-12-23T07:33:47Z",
+  "load_ms": 1874,
+  "phase1": [
+    {
+      "scene": "scene_a",
+      "family": "colour",
+      "ask": "Click the red button.",
+      "elements": 3,
+      "pick": "Red submit",
+      "centre": [
+        1106,
+        116
+      ],
+      "p": 1.0,
+      "expected": "Red submit",
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_vs_area_reading": null,
+      "abstained": false,
+      "ms_median": 88.4,
+      "ms_all": [
+        538.1,
+        88.4,
+        89.1,
+        86.1,
+        83.7
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": "Red submit",
+          "centre": [
+            1106,
+            116
+          ],
+          "p": 1.0,
+          "ms": 538.1
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            1106,
+            116
+          ],
+          "p": 1.0,
+          "ms": 88.4
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            1106,
+            116
+          ],
+          "p": 1.0,
+          "ms": 89.1
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            1106,
+            116
+          ],
+          "p": 1.0,
+          "ms": 86.1
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            1106,
+            116
+          ],
+          "p": 1.0,
+          "ms": 83.7
+        }
+      ]
+    },
+    {
+      "scene": "scene_b",
+      "family": "colour",
+      "ask": "Click the red button.",
+      "elements": 3,
+      "pick": "Red submit",
+      "centre": [
+        254,
+        644
+      ],
+      "p": 1.0,
+      "expected": "Red submit",
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_vs_area_reading": null,
+      "abstained": false,
+      "ms_median": 82.2,
+      "ms_all": [
+        82.6,
+        82.2,
+        82.3,
+        80.7,
+        79.5
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": "Red submit",
+          "centre": [
+            254,
+            644
+          ],
+          "p": 1.0,
+          "ms": 82.6
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            254,
+            644
+          ],
+          "p": 1.0,
+          "ms": 82.2
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            254,
+            644
+          ],
+          "p": 1.0,
+          "ms": 82.3
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            254,
+            644
+          ],
+          "p": 1.0,
+          "ms": 80.7
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            254,
+            644
+          ],
+          "p": 1.0,
+          "ms": 79.5
+        }
+      ]
+    },
+    {
+      "scene": "scene_c",
+      "family": "colour",
+      "ask": "Click the red button.",
+      "elements": 3,
+      "pick": "Red submit",
+      "centre": [
+        688,
+        468
+      ],
+      "p": 1.0,
+      "expected": "Red submit",
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_vs_area_reading": null,
+      "abstained": false,
+      "ms_median": 81.4,
+      "ms_all": [
+        82.5,
+        81.9,
+        80.5,
+        81.0,
+        81.4
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": "Red submit",
+          "centre": [
+            688,
+            468
+          ],
+          "p": 1.0,
+          "ms": 82.5
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            688,
+            468
+          ],
+          "p": 1.0,
+          "ms": 81.9
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            688,
+            468
+          ],
+          "p": 1.0,
+          "ms": 80.5
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            688,
+            468
+          ],
+          "p": 1.0,
+          "ms": 81.0
+        },
+        {
+          "label": "Red submit",
+          "centre": [
+            688,
+            468
+          ],
+          "p": 1.0,
+          "ms": 81.4
+        }
+      ]
+    },
+    {
+      "scene": "scene_a_no_colour",
+      "family": "no-colour",
+      "ask": "Click the red button.",
+      "elements": 3,
+      "pick": null,
+      "centre": null,
+      "p": 1.0,
+      "expected": null,
+      "correct": true,
+      "err_px": null,
+      "err_px_vs_area_reading": null,
+      "abstained": true,
+      "ms_median": 81.7,
+      "ms_all": [
+        124.4,
+        82.1,
+        81.7,
+        81.6,
+        81.7
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": null,
+          "centre": null,
+          "p": 1.0,
+          "ms": 124.4
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 1.0,
+          "ms": 82.1
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 1.0,
+          "ms": 81.7
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 1.0,
+          "ms": 81.6
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 1.0,
+          "ms": 81.7
+        }
+      ]
+    },
+    {
+      "scene": "scene_d",
+      "family": "relational",
+      "ask": "Click the smaller of the two buttons.",
+      "elements": 4,
+      "pick": null,
+      "centre": null,
+      "p": 0.7906,
+      "expected": null,
+      "correct": null,
+      "err_px": null,
+      "err_px_vs_area_reading": null,
+      "abstained": true,
+      "ms_median": 83.8,
+      "ms_all": [
+        126.7,
+        82.0,
+        84.6,
+        83.8,
+        83.6
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 126.7
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 82.0
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 84.6
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 83.8
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 83.6
+        }
+      ]
+    },
+    {
+      "scene": "scene_e",
+      "family": "relational",
+      "ask": "Click the smaller of the two buttons.",
+      "elements": 4,
+      "pick": null,
+      "centre": null,
+      "p": 0.7906,
+      "expected": "Alpha button",
+      "correct": false,
+      "err_px": null,
+      "err_px_vs_area_reading": null,
+      "abstained": true,
+      "ms_median": 83.3,
+      "ms_all": [
+        83.2,
+        83.3,
+        81.6,
+        84.0,
+        83.3
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 83.2
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 83.3
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 81.6
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 84.0
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.7906,
+          "ms": 83.3
+        }
+      ]
+    },
+    {
+      "scene": "scene_f_second",
+      "family": "relational",
+      "ask": "Click the second button from the left.",
+      "elements": 5,
+      "pick": null,
+      "centre": null,
+      "p": 0.4836,
+      "expected": "Beta button",
+      "correct": false,
+      "err_px": null,
+      "err_px_vs_area_reading": null,
+      "abstained": true,
+      "ms_median": 87.5,
+      "ms_all": [
+        129.9,
+        87.5,
+        86.7,
+        86.0,
+        87.8
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.4836,
+          "ms": 129.9
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.4836,
+          "ms": 87.5
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.4836,
+          "ms": 86.7
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.4836,
+          "ms": 86.0
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.4836,
+          "ms": 87.8
+        }
+      ]
+    },
+    {
+      "scene": "scene_g_ambiguous",
+      "family": "relational",
+      "ask": "Click the button.",
+      "elements": 5,
+      "pick": null,
+      "centre": null,
+      "p": 0.998,
+      "expected": null,
+      "correct": true,
+      "err_px": null,
+      "err_px_vs_area_reading": null,
+      "abstained": true,
+      "ms_median": 87.3,
+      "ms_all": [
+        86.6,
+        88.1,
+        87.3,
+        87.4,
+        86.5
+      ],
+      "stable": true,
+      "picks": [
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.998,
+          "ms": 86.6
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.998,
+          "ms": 88.1
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.998,
+          "ms": 87.3
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.998,
+          "ms": 87.4
+        },
+        {
+          "label": null,
+          "centre": null,
+          "p": 0.998,
+          "ms": 86.5
+        }
+      ]
+    }
+  ],
+  "phase1_latency": {
+    "n": 40,
+    "p50": 83.7,
+    "p95": 126.7,
+    "min": 79.5,
+    "max": 538.1
+  },
+  "phase3": [
+    {
+      "scene": "scene_a",
+      "target": "red button",
+      "truth": [
+        1106,
+        116
+      ],
+      "point": [
+        1119,
+        112
+      ],
+      "err_px": 13.3,
+      "err_px_vs_area_reading": null,
+      "hit_40px": true,
+      "ms_median": 1294.2,
+      "raw": "```json\n[\n  {\"point\": [140, 874]}\n]\n```",
+      "runs": [
+        {
+          "raw": "```json\n[\n  {\"point\": [140, 874]}\n]\n```",
+          "point": [
+            1119,
+            112
+          ],
+          "err_px": 13.3,
+          "err_px_vs_area_reading": null,
+          "ms": 1383.5
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [140, 874]}\n]\n```",
+          "point": [
+            1119,
+            112
+          ],
+          "err_px": 13.3,
+          "err_px_vs_area_reading": null,
+          "ms": 1289.9
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [140, 874]}\n]\n```",
+          "point": [
+            1119,
+            112
+          ],
+          "err_px": 13.3,
+          "err_px_vs_area_reading": null,
+          "ms": 1302.8
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [140, 874]}\n]\n```",
+          "point": [
+            1119,
+            112
+          ],
+          "err_px": 13.3,
+          "err_px_vs_area_reading": null,
+          "ms": 1252.7
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [140, 874]}\n]\n```",
+          "point": [
+            1119,
+            112
+          ],
+          "err_px": 13.3,
+          "err_px_vs_area_reading": null,
+          "ms": 1294.2
+        }
+      ]
+    },
+    {
+      "scene": "scene_b",
+      "target": "red button",
+      "truth": [
+        254,
+        644
+      ],
+      "point": [
+        248,
+        641
+      ],
+      "err_px": 6.5,
+      "err_px_vs_area_reading": null,
+      "hit_40px": true,
+      "ms_median": 1286.9,
+      "raw": "```json\n[\n  {\"point\": [801, 194]}\n]\n```",
+      "runs": [
+        {
+          "raw": "```json\n[\n  {\"point\": [801, 194]}\n]\n```",
+          "point": [
+            248,
+            641
+          ],
+          "err_px": 6.5,
+          "err_px_vs_area_reading": null,
+          "ms": 1395.5
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [801, 194]}\n]\n```",
+          "point": [
+            248,
+            641
+          ],
+          "err_px": 6.5,
+          "err_px_vs_area_reading": null,
+          "ms": 1276.9
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [801, 194]}\n]\n```",
+          "point": [
+            248,
+            641
+          ],
+          "err_px": 6.5,
+          "err_px_vs_area_reading": null,
+          "ms": 1286.9
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [801, 194]}\n]\n```",
+          "point": [
+            248,
+            641
+          ],
+          "err_px": 6.5,
+          "err_px_vs_area_reading": null,
+          "ms": 1286.9
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [801, 194]}\n]\n```",
+          "point": [
+            248,
+            641
+          ],
+          "err_px": 6.5,
+          "err_px_vs_area_reading": null,
+          "ms": 1312.2
+        }
+      ]
+    },
+    {
+      "scene": "scene_c",
+      "target": "red button",
+      "truth": [
+        688,
+        468
+      ],
+      "point": [
+        640,
+        467
+      ],
+      "err_px": 48.0,
+      "err_px_vs_area_reading": null,
+      "hit_40px": false,
+      "ms_median": 1285.7,
+      "raw": "```json\n[\n  {\"point\": [584, 500]}\n]\n```",
+      "runs": [
+        {
+          "raw": "```json\n[\n  {\"point\": [584, 500]}\n]\n```",
+          "point": [
+            640,
+            467
+          ],
+          "err_px": 48.0,
+          "err_px_vs_area_reading": null,
+          "ms": 1257.9
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [584, 500]}\n]\n```",
+          "point": [
+            640,
+            467
+          ],
+          "err_px": 48.0,
+          "err_px_vs_area_reading": null,
+          "ms": 1336.5
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [584, 500]}\n]\n```",
+          "point": [
+            640,
+            467
+          ],
+          "err_px": 48.0,
+          "err_px_vs_area_reading": null,
+          "ms": 1269.9
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [584, 500]}\n]\n```",
+          "point": [
+            640,
+            467
+          ],
+          "err_px": 48.0,
+          "err_px_vs_area_reading": null,
+          "ms": 1285.7
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [584, 500]}\n]\n```",
+          "point": [
+            640,
+            467
+          ],
+          "err_px": 48.0,
+          "err_px_vs_area_reading": null,
+          "ms": 1287.6
+        }
+      ]
+    },
+    {
+      "scene": "scene_d",
+      "target": "smaller of the two red buttons",
+      "truth": [
+        247,
+        248
+      ],
+      "point": [
+        966,
+        618
+      ],
+      "err_px": 809.2,
+      "err_px_vs_area_reading": 8.0,
+      "hit_40px": false,
+      "ms_median": 1280.2,
+      "raw": "```json\n[\n  {\"point\": [773, 755]}\n]\n```",
+      "runs": [
+        {
+          "raw": "```json\n[\n  {\"point\": [773, 755]}\n]\n```",
+          "point": [
+            966,
+            618
+          ],
+          "err_px": 809.2,
+          "err_px_vs_area_reading": 8.0,
+          "ms": 1396.8
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [773, 755]}\n]\n```",
+          "point": [
+            966,
+            618
+          ],
+          "err_px": 809.2,
+          "err_px_vs_area_reading": 8.0,
+          "ms": 1293.2
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [773, 755]}\n]\n```",
+          "point": [
+            966,
+            618
+          ],
+          "err_px": 809.2,
+          "err_px_vs_area_reading": 8.0,
+          "ms": 1280.0
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [773, 755]}\n]\n```",
+          "point": [
+            966,
+            618
+          ],
+          "err_px": 809.2,
+          "err_px_vs_area_reading": 8.0,
+          "ms": 1276.5
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [773, 755]}\n]\n```",
+          "point": [
+            966,
+            618
+          ],
+          "err_px": 809.2,
+          "err_px_vs_area_reading": 8.0,
+          "ms": 1280.2
+        }
+      ]
+    },
+    {
+      "scene": "scene_e",
+      "target": "smaller of the two red buttons",
+      "truth": [
+        345,
+        260
+      ],
+      "point": [
+        351,
+        267
+      ],
+      "err_px": 9.2,
+      "err_px_vs_area_reading": null,
+      "hit_40px": true,
+      "ms_median": 1294.3,
+      "raw": "```json\n[\n  {\"point\": [334, 274]}\n]\n```",
+      "runs": [
+        {
+          "raw": "```json\n[\n  {\"point\": [334, 274]}\n]\n```",
+          "point": [
+            351,
+            267
+          ],
+          "err_px": 9.2,
+          "err_px_vs_area_reading": null,
+          "ms": 1426.8
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [334, 274]}\n]\n```",
+          "point": [
+            351,
+            267
+          ],
+          "err_px": 9.2,
+          "err_px_vs_area_reading": null,
+          "ms": 1274.2
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [334, 274]}\n]\n```",
+          "point": [
+            351,
+            267
+          ],
+          "err_px": 9.2,
+          "err_px_vs_area_reading": null,
+          "ms": 1291.6
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [334, 274]}\n]\n```",
+          "point": [
+            351,
+            267
+          ],
+          "err_px": 9.2,
+          "err_px_vs_area_reading": null,
+          "ms": 1306.3
+        },
+        {
+          "raw": "```json\n[\n  {\"point\": [334, 274]}\n]\n```",
+          "point": [
+            351,
+            267
+          ],
+          "err_px": 9.2,
+          "err_px_vs_area_reading": null,
+          "ms": 1294.3
+        }
+      ]
+    }
+  ],
+  "phase2": [
+    {
+      "task": "t-click-button",
+      "text": "Click the Save button on the frontmost window",
+      "runs": 5,
+      "ok": "5/5",
+      "steps_median": 1,
+      "wall_ms_median": 189,
+      "first": {
+        "ok": true,
+        "steps": 1,
+        "failures": 0,
+        "wall_ms": 294,
+        "calls": [
+          {
+            "kind": "route",
+            "route": "click",
+            "p": 1.0,
+            "ms": 170
+          },
+          {
+            "kind": "decide",
+            "p": 1.0,
+            "ms": 123
+          }
+        ],
+        "log": [
+          "step 1: resolved exact -> button:'Save'@940,54 (80x28, code)",
+          "step 1: executed click on 'Save'",
+          "step 2: planner has nothing further; stopping"
+        ]
+      }
+    },
+    {
+      "task": "t-type-field",
+      "text": "Type 'skydive' into the focused text field",
+      "runs": 5,
+      "ok": "5/5",
+      "steps_median": 1,
+      "wall_ms_median": 294,
+      "first": {
+        "ok": true,
+        "steps": 1,
+        "failures": 0,
+        "wall_ms": 372,
+        "calls": [
+          {
+            "kind": "route",
+            "route": "type",
+            "p": 1.0,
+            "ms": 170
+          },
+          {
+            "kind": "generate",
+            "reply": "type skydive",
+            "ms": 201
+          }
+        ],
+        "log": [
+          "step 1: type acts on focus, no target to resolve",
+          "step 1: executed type on '(focus)'",
+          "step 2: planner has nothing further; stopping"
+        ]
+      }
+    },
+    {
+      "task": "t-two-step",
+      "text": "Open the File menu, then click Save As",
+      "runs": 5,
+      "ok": "0/5",
+      "steps_median": 0,
+      "wall_ms_median": 94,
+      "first": {
+        "ok": false,
+        "steps": 0,
+        "failures": 0,
+        "wall_ms": 165,
+        "calls": [
+          {
+            "kind": "route",
+            "route": "ask",
+            "p": 0.4074,
+            "ms": 165
+          }
+        ],
+        "log": []
+      }
+    }
+  ],
+  "prefills": 8,
+  "cached_prefills": 52,
+  "elapsed_s": 41.7,
+  "load_after": [
+    24.88916015625,
+    25.70654296875,
+    19.13330078125
+  ],
+  "therm_after": "['Note: No thermal warning level has been recorded', 'Note: No performance warning level has been recorded']"
+}

@@ -1,0 +1,364 @@
+{
+ "built": "2026-12-23T16:16:33Z",
+ "steps": {
+  "te_focus": {
+   "step": "te_focus",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "editor",
+    "label": null,
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "editor",
+   "label": "hello",
+   "path": [
+    0,
+    0
+   ],
+   "x": 152,
+   "y": 140,
+   "w": 610,
+   "h": 754,
+   "twins": 1,
+   "note": "",
+   "ignore_label": true,
+   "ask": "Focus the text editor.",
+   "verb": "focus",
+   "family": "semantic",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_type": {
+   "step": "te_type",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "editor",
+    "label": null,
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "editor",
+   "label": "hello",
+   "path": [
+    0,
+    0
+   ],
+   "x": 152,
+   "y": 140,
+   "w": 610,
+   "h": 754,
+   "twins": 1,
+   "note": "",
+   "ignore_label": true,
+   "ask": "Type skydive-lab into the text editor.",
+   "verb": "type",
+   "family": "semantic",
+   "text": "skydive-lab",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_second_checkbox": {
+   "step": "te_second_checkbox",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 1,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "italic",
+   "path": [
+    1,
+    0,
+    1
+   ],
+   "x": 181,
+   "y": 81,
+   "w": 22,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second checkbox from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_leftmost_checkbox": {
+   "step": "te_leftmost_checkbox",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "bold",
+   "path": [
+    1,
+    0,
+    0
+   ],
+   "x": 160,
+   "y": 81,
+   "w": 21,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the leftmost checkbox.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_smallest_button": {
+   "step": "te_smallest_button",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "button",
+    "label": null,
+    "label_contains": null,
+    "order": "area",
+    "index": 0,
+    "require_unique": true
+   },
+   "role": "button",
+   "label": "font size",
+   "path": [
+    1,
+    5,
+    0
+   ],
+   "x": 498,
+   "y": 83,
+   "w": 19,
+   "h": 13,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the smallest button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_file": {
+   "step": "finder_file",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "image",
+    "label": "charlie.txt",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "image",
+   "label": "charlie.txt",
+   "path": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "x": 685,
+   "y": 128,
+   "w": 64,
+   "h": 64,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the file named charlie.txt.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_back": {
+   "step": "finder_back",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": "back",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "back",
+   "path": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "x": 436,
+   "y": 71,
+   "w": 36,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the button that goes back to the previous folder.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_share": {
+   "step": "finder_share",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": "Share",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "Share",
+   "path": [
+    1,
+    3
+   ],
+   "x": 1012,
+   "y": 62,
+   "w": 36,
+   "h": 52,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the button that shares the selected item.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_listview": {
+   "step": "finder_listview",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "radio",
+    "label": "list view",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "radio",
+   "label": "list view",
+   "path": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "x": 829,
+   "y": 71,
+   "w": 40,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the radio button that shows the files as a list.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ },
+ "survivors": [
+  "te_focus",
+  "te_type",
+  "te_second_checkbox",
+  "te_leftmost_checkbox",
+  "te_smallest_button",
+  "finder_file",
+  "finder_back",
+  "finder_share",
+  "finder_listview"
+ ],
+ "dropped": {},
+ "n_steps": 9,
+ "n_survivors": 9
+}

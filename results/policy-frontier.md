@@ -1,0 +1,110 @@
+# Policy frontier — measured 2026-12-24 (Asia/Shanghai)
+
+Snapshot captured `2026-12-23T16:16:33Z`; matrix evaluated `2026-12-23T16:31:18Z`. 9 pinned steps. Every matrix cell ran the same frozen trees; nothing was sent.
+
+## 1. The candidate window, and what actually fixes it
+
+| scope | steps landed (best split) | what the scope is |
+| --- | --- | --- |
+| `visible` | **8/9** (model-first) | ax-visible-model-first-ondevice |
+| `blocked` | **8/9** (hybrid) | ax-blocked-hybrid-ondevice |
+| `visible-relevance` | **8/9** (model-first) | ax-visible-relevance-model-first-ondevice |
+| `relevance` | **7/9** (model-first) | ax-relevance-model-first-ondevice |
+| `global` | **4/9** (hybrid) | ax-global-hybrid-ondevice |
+| `focus` | **4/9** (hybrid) | ax-focus-hybrid-ondevice |
+| `narrowed` | **4/9** (hybrid) | ax-narrowed-hybrid-ondevice |
+
+## 2. Every on-device cell
+
+| cell | landed | decision p50 | model calls/step | task (reactive) | dominated by |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `ax-visible-model-first-ondevice` | 8/9 | 209.0 ms | 1.00 | 7561 ms | **frontier** |
+| `ax-visible-relevance-model-first-ondevice` | 8/9 | 219.1 ms | 1.00 | 8193 ms | `ax-visible-model-first-ondevice` |
+| `ax-blocked-hybrid-ondevice` | 8/9 | 211.5 ms | 0.78 | 8912 ms | `ax-visible-model-first-ondevice` |
+| `ax-blocked-model-first-ondevice` | 8/9 | 213.5 ms | 1.00 | 9156 ms | `ax-visible-model-first-ondevice` |
+| `both-visible-model-first-ondevice` | 8/9 | 209.7 ms | 1.11 | 9271 ms | `ax-visible-model-first-ondevice` |
+| `both-visible-relevance-model-first-ondevice` | 8/9 | 362.2 ms | 1.11 | 10002 ms | `ax-visible-model-first-ondevice` |
+| `both-blocked-hybrid-ondevice` | 8/9 | 628.8 ms | 0.89 | 10832 ms | `ax-visible-model-first-ondevice` |
+| `both-blocked-model-first-ondevice` | 8/9 | 634.9 ms | 1.11 | 10956 ms | `ax-visible-model-first-ondevice` |
+| `ax-relevance-model-first-ondevice` | 7/9 | 216.7 ms | 1.00 | 8208 ms | `ax-visible-model-first-ondevice` |
+| `both-relevance-model-first-ondevice` | 7/9 | 370.9 ms | 1.22 | 11616 ms | `ax-visible-model-first-ondevice` |
+| `ax-visible-model-ondevice` | 6/9 | 209.0 ms | 1.00 | 7561 ms | `ax-visible-model-first-ondevice` |
+| `ax-visible-relevance-model-ondevice` | 6/9 | 219.1 ms | 1.00 | 8195 ms | `ax-visible-model-ondevice` |
+| `ax-blocked-model-ondevice` | 6/9 | 219.0 ms | 1.00 | 9126 ms | `ax-visible-model-ondevice` |
+| `both-visible-model-ondevice` | 6/9 | 225.1 ms | 1.33 | 11863 ms | `ax-visible-model-ondevice` |
+| `both-visible-relevance-model-ondevice` | 6/9 | 371.2 ms | 1.33 | 12683 ms | `ax-visible-model-ondevice` |
+| `both-blocked-model-ondevice` | 6/9 | 641.4 ms | 1.33 | 13427 ms | `ax-visible-model-ondevice` |
+| `ax-relevance-model-ondevice` | 5/9 | 216.0 ms | 1.00 | 8210 ms | `ax-visible-model-ondevice` |
+| `both-relevance-model-ondevice` | 5/9 | 381.2 ms | 1.44 | 14294 ms | `ax-visible-model-ondevice` |
+| `ax-relevance-hybrid-ondevice` | 4/9 | 212.3 ms | 0.78 | 7416 ms | **frontier** |
+| `ax-narrowed-hybrid-ondevice` | 4/9 | 216.4 ms | 0.78 | 7421 ms | `ax-relevance-hybrid-ondevice` |
+| `ax-focus-hybrid-ondevice` | 4/9 | 219.0 ms | 0.78 | 7424 ms | `ax-narrowed-hybrid-ondevice` |
+| `ax-visible-hybrid-ondevice` | 4/9 | 217.9 ms | 0.78 | 7430 ms | `ax-focus-hybrid-ondevice` |
+| `ax-visible-relevance-hybrid-ondevice` | 4/9 | 221.8 ms | 0.78 | 7438 ms | `ax-focus-hybrid-ondevice` |
+| `ax-global-hybrid-ondevice` | 4/9 | 216.9 ms | 0.78 | 7440 ms | `ax-focus-hybrid-ondevice` |
+| `ax-focus-model-first-ondevice` | 4/9 | 219.7 ms | 1.00 | 7634 ms | `ax-global-hybrid-ondevice` |
+| `ax-global-model-first-ondevice` | 4/9 | 218.9 ms | 1.00 | 7641 ms | `ax-global-hybrid-ondevice` |
+| `ax-narrowed-model-first-ondevice` | 4/9 | 217.2 ms | 1.00 | 7840 ms | `ax-global-hybrid-ondevice` |
+| `both-narrowed-hybrid-ondevice` | 4/9 | 1627.1 ms | 1.33 | 14953 ms | `ax-global-hybrid-ondevice` |
+| `both-global-model-first-ondevice` | 4/9 | 1509.5 ms | 1.56 | 14972 ms | `ax-global-hybrid-ondevice` |
+| `both-relevance-hybrid-ondevice` | 4/9 | 1515.5 ms | 1.33 | 14975 ms | `ax-global-hybrid-ondevice` |
+| `both-visible-relevance-hybrid-ondevice` | 4/9 | 1544.8 ms | 1.33 | 14985 ms | `ax-global-hybrid-ondevice` |
+| `both-focus-hybrid-ondevice` | 4/9 | 1617.0 ms | 1.33 | 15018 ms | `ax-global-hybrid-ondevice` |
+| `both-visible-hybrid-ondevice` | 4/9 | 1666.5 ms | 1.33 | 15086 ms | `ax-global-hybrid-ondevice` |
+| `both-focus-model-first-ondevice` | 4/9 | 1506.0 ms | 1.56 | 15092 ms | `ax-global-hybrid-ondevice` |
+| `both-global-hybrid-ondevice` | 4/9 | 1606.3 ms | 1.33 | 15132 ms | `ax-global-hybrid-ondevice` |
+| `both-narrowed-model-first-ondevice` | 4/9 | 1566.6 ms | 1.56 | 15408 ms | `ax-global-hybrid-ondevice` |
+| `ax-narrowed-rules-ondevice` | 2/9 | 0.2 ms | 0.00 | 5819 ms | **frontier** |
+| `ax-focus-rules-ondevice` | 2/9 | 0.2 ms | 0.00 | 5820 ms | `ax-narrowed-rules-ondevice` |
+| `ax-visible-rules-ondevice` | 2/9 | 0.2 ms | 0.00 | 5820 ms | `ax-narrowed-rules-ondevice` |
+| `ax-blocked-rules-ondevice` | 2/9 | 0.2 ms | 0.00 | 5820 ms | `ax-narrowed-rules-ondevice` |
+| `ax-relevance-rules-ondevice` | 2/9 | 0.2 ms | 0.00 | 5820 ms | `ax-narrowed-rules-ondevice` |
+| `ax-visible-relevance-rules-ondevice` | 2/9 | 0.2 ms | 0.00 | 5820 ms | `ax-narrowed-rules-ondevice` |
+| `ax-global-rules-ondevice` | 2/9 | 1.3 ms | 0.00 | 5828 ms | `ax-focus-rules-ondevice` |
+| `ax-focus-model-ondevice` | 2/9 | 212.5 ms | 1.00 | 7609 ms | `ax-global-rules-ondevice` |
+| `ax-narrowed-model-ondevice` | 2/9 | 226.1 ms | 1.00 | 7865 ms | `ax-global-rules-ondevice` |
+| `ax-global-model-ondevice` | 2/9 | 220.0 ms | 1.00 | 8091 ms | `ax-global-rules-ondevice` |
+| `both-visible-relevance-rules-ondevice` | 2/9 | 1407.1 ms | 0.78 | 16457 ms | `ax-global-rules-ondevice` |
+| `both-global-rules-ondevice` | 2/9 | 1425.8 ms | 0.78 | 16472 ms | `ax-global-rules-ondevice` |
+| `both-focus-rules-ondevice` | 2/9 | 1351.0 ms | 0.78 | 16473 ms | `ax-global-rules-ondevice` |
+| `both-blocked-rules-ondevice` | 2/9 | 1333.8 ms | 0.78 | 16476 ms | `ax-global-rules-ondevice` |
+| `both-relevance-rules-ondevice` | 2/9 | 1390.4 ms | 0.78 | 16542 ms | `ax-global-rules-ondevice` |
+| `both-visible-rules-ondevice` | 2/9 | 1413.4 ms | 0.78 | 16629 ms | `ax-global-rules-ondevice` |
+| `both-global-model-ondevice` | 2/9 | 1520.5 ms | 1.78 | 17500 ms | `ax-global-rules-ondevice` |
+| `both-focus-model-ondevice` | 2/9 | 1574.7 ms | 1.78 | 17673 ms | `ax-global-rules-ondevice` |
+| `both-narrowed-rules-ondevice` | 2/9 | 1523.8 ms | 0.78 | 17712 ms | `ax-global-rules-ondevice` |
+| `both-narrowed-model-ondevice` | 2/9 | 1653.3 ms | 1.78 | 18877 ms | `ax-global-rules-ondevice` |
+| `vision-focus-hybrid-ondevice` | 0/9 | 1369.6 ms | 1.00 | 18885 ms | `ax-global-rules-ondevice` |
+| `vision-focus-model-ondevice` | 0/9 | 1354.7 ms | 1.00 | 18900 ms | `ax-global-rules-ondevice` |
+| `vision-focus-model-first-ondevice` | 0/9 | 1389.5 ms | 1.00 | 18990 ms | `ax-global-rules-ondevice` |
+| `vision-focus-rules-ondevice` | 0/9 | 1372.0 ms | 1.00 | 19106 ms | `ax-global-rules-ondevice` |
+
+## 4. Notification-driven vs polling
+
+| | notification | poll |
+| --- | ---: | ---: |
+| reads over 8.58 s | 0 callbacks | 9 full reads |
+| read cost p50 | — | 885.3 ms |
+| effective period | event-driven | 953.5 ms |
+
+## 5. Cost
+
+| combination | $ per step | tokens per step | observation per step | decision p50 |
+| --- | ---: | ---: | ---: | ---: |
+| `ax-visible-model-first-ondevice` | 0.00 | 0 | 840 ms | 209.0 ms |
+| `ax-blocked-hybrid-ondevice` | 0.00 | 0 | 990 ms | 211.5 ms |
+| `ax-blocked-model-first-ondevice` | 0.00 | 0 | 1017 ms | 213.5 ms |
+| `ax-visible-relevance-model-first-ondevice` | 0.00 | 0 | 910 ms | 219.1 ms |
+| `both-visible-model-first-ondevice` | 0.00 | 0 | 1030 ms | 209.7 ms |
+| `both-blocked-hybrid-ondevice` | 0.00 | 0 | 1204 ms | 628.8 ms |
+| `both-blocked-model-first-ondevice` | 0.00 | 0 | 1217 ms | 634.9 ms |
+| `both-visible-relevance-model-first-ondevice` | 0.00 | 0 | 1111 ms | 362.2 ms |
+| `ax-relevance-model-first-ondevice` | 0.00 | 0 | 912 ms | 216.7 ms |
+| `both-relevance-model-first-ondevice` | 0.00 | 0 | 1291 ms | 370.9 ms |
+| `ax-visible-model-ondevice` | 0.00 | 0 | 840 ms | 209.0 ms |
+| `ax-blocked-model-ondevice` | 0.00 | 0 | 1014 ms | 219.0 ms |
+| `ax-visible-relevance-model-ondevice` | 0.00 | 0 | 911 ms | 219.1 ms |
+| `both-visible-model-ondevice` | 0.00 | 0 | 1318 ms | 225.1 ms |
+| `both-blocked-model-ondevice` | 0.00 | 0 | 1492 ms | 641.4 ms |
+| `both-visible-relevance-model-ondevice` | 0.00 | 0 | 1409 ms | 371.2 ms |
+

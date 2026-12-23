@@ -1,0 +1,47 @@
+{
+ "app": "Finder",
+ "window": "Hybrid Folder",
+ "interval": 0.4,
+ "started": "2026-12-23T16:25:52Z",
+ "notifications": {
+  "added": 72,
+  "refused": 12
+ },
+ "notify": {
+  "events": [],
+  "summary": {
+   "pid": 788,
+   "added": 72,
+   "refused": 12,
+   "events": 0,
+   "first_ms": null,
+   "names": [],
+   "min_gap_ms": null
+  }
+ },
+ "actions": [
+  {
+   "label": "list view",
+   "press_ms": 253.7,
+   "press_at": 3096391.133204041,
+   "ok": true,
+   "notify_latency_ms": null
+  },
+  {
+   "label": "icon view",
+   "press_ms": 260.3,
+   "press_at": 3096393.736369291,
+   "ok": true,
+   "notify_latency_ms": null
+  }
+ ],
+ "poll": {
+  "ticks": 9,
+  "seconds": 8.58,
+  "period_ms": 953.5,
+  "read_ms_p50": 885.3,
+  "read_ms_max": 1358.3,
+  "duty": 1.0,
+  "detections": []
+ }
+}

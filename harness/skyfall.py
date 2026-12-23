@@ -162,6 +162,8 @@ class Decision:
     # 51 letters, so a tree bigger than that is truncated, and "the model said
     # none" then means "none of these 51" -- worth being able to see.
     labels: list[str] = field(default_factory=list)
+    calls: int = 1         # scoring passes spent; >1 only when scoring in blocks
+    margin: float | None = None   # best candidate's score minus `none`'s
 
 
 class SkyfallModel:
@@ -252,7 +254,46 @@ class SkyfallModel:
         best, p = softmax_best(scores)
         index = None if best + 1 == len(scores) else order[best]
         return Decision(index=index, p=p, ms=ms, scores=scores,
-                        labels=[c[2] for c in candidates])
+                        labels=[c[2] for c in candidates],
+                        margin=scores[best] - scores[-1])
+
+    def decide_blocks(self, task: str, elements: list[Element], *,
+                      size: int = 51) -> Decision:
+        """Score *every* element, `size` ids at a time, and keep the best margin.
+
+        The alphabet is 51 ids, so a 196-element tree used to be truncated and
+        "none" meant "none of the first 51". Blocks remove the truncation. The
+        comparison across blocks uses `score - score(none)`, a pairwise margin,
+        not the softmax `p`: `p` spreads over whatever happened to be in the
+        block, so a block of eight candidates would always look more confident
+        than a block of fifty-one.
+        """
+        ids = model_ids()
+        size = min(size, len(ids))
+        best: dict | None = None
+        scores_all: list[float] = []
+        started = time.perf_counter()
+        for start in range(0, len(elements), size):
+            block = list(range(start, min(start + size, len(elements))))
+            candidates = [(ids[pos], elements[i].role, elements[i].label)
+                          for pos, i in enumerate(block)]
+            prefix = prefix_text(prefix_lines(candidates))
+            targets = [c[0] for c in candidates] + ["none"]
+            scores = self._score(prefix, suffix_text(task), targets, "decide")
+            scores_all.extend(scores[:-1])
+            best_local = max(range(len(block)), key=lambda k: scores[k])
+            margin = scores[best_local] - scores[-1]
+            if best is None or margin > best["margin"]:
+                best = {"margin": margin, "index": block[best_local],
+                        "p": softmax_best(scores)[1], "none": scores[-1]}
+        ms = (time.perf_counter() - started) * 1000
+        calls = max(1, (len(elements) + size - 1) // size)
+        if best is None or best["margin"] <= 0:
+            return Decision(index=None, p=best["p"] if best else 0.0, ms=ms,
+                            scores=scores_all, labels=[], calls=calls,
+                            margin=best["margin"] if best else None)
+        return Decision(index=best["index"], p=best["p"], ms=ms, scores=scores_all,
+                        labels=[], calls=calls, margin=best["margin"])
 
     def route(self, task: str, elements: list[Element], app_name: str | None = None) -> tuple[str, float, float]:
         """One of the eight routes, by the same scoring mechanism."""

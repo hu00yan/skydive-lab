@@ -1,0 +1,9737 @@
+{
+ "captured": "2026-12-23T16:16:33Z",
+ "screen": [
+  1512,
+  982
+ ],
+ "scale": 2.0,
+ "surfaces": {
+  "rich.rtf": {
+   "app": "TextEdit",
+   "title": "rich.rtf",
+   "frame": [
+    152,
+    40,
+    627,
+    877
+   ],
+   "nodes": [
+    {
+     "path": [],
+     "role": "window",
+     "label": "rich.rtf",
+     "x": 152,
+     "y": 40,
+     "w": 627,
+     "h": 877,
+     "depth": 1,
+     "actions": [
+      "AXRaise"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0
+     ],
+     "role": "editor",
+     "label": "hello",
+     "x": 152,
+     "y": 140,
+     "w": 610,
+     "h": 754,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1
+     ],
+     "role": "group",
+     "label": "Formatting",
+     "x": 152,
+     "y": 72,
+     "w": 627,
+     "h": 36,
+     "depth": 2,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      0,
+      0
+     ],
+     "role": "checkbox",
+     "label": "bold",
+     "x": 160,
+     "y": 81,
+     "w": 21,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      0,
+      1
+     ],
+     "role": "checkbox",
+     "label": "italic",
+     "x": 181,
+     "y": 81,
+     "w": 22,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      0,
+      2
+     ],
+     "role": "checkbox",
+     "label": "underline",
+     "x": 203,
+     "y": 81,
+     "w": 21,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      0,
+      3
+     ],
+     "role": "checkbox",
+     "label": "strikethrough",
+     "x": 225,
+     "y": 81,
+     "w": 22,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      1
+     ],
+     "role": "button",
+     "label": "text color",
+     "x": 249,
+     "y": 79,
+     "w": 22,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXPress",
+      "Name:Show color panel\nTarget:0x0\nSelector:(null)"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      2
+     ],
+     "role": "button",
+     "label": "text background color",
+     "x": 274,
+     "y": 79,
+     "w": 22,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXPress",
+      "Name:Show color panel\nTarget:0x0\nSelector:(null)"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      3
+     ],
+     "role": "popup",
+     "label": "typeface",
+     "x": 299,
+     "y": 79,
+     "w": 82,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      4
+     ],
+     "role": "popup",
+     "label": "style",
+     "x": 384,
+     "y": 79,
+     "w": 82,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      5
+     ],
+     "role": "combo",
+     "label": "font size",
+     "x": 469,
+     "y": 79,
+     "w": 52,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXConfirm"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      5,
+      0
+     ],
+     "role": "button",
+     "label": "font size",
+     "x": 498,
+     "y": 83,
+     "w": 19,
+     "h": 13,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      6,
+      0
+     ],
+     "role": "checkbox",
+     "label": "align left",
+     "x": 525,
+     "y": 81,
+     "w": 24,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      6,
+      1
+     ],
+     "role": "checkbox",
+     "label": "align center",
+     "x": 550,
+     "y": 81,
+     "w": 24,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      6,
+      2
+     ],
+     "role": "checkbox",
+     "label": "align right",
+     "x": 574,
+     "y": 81,
+     "w": 24,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      6,
+      3
+     ],
+     "role": "checkbox",
+     "label": "fully justify",
+     "x": 599,
+     "y": 81,
+     "w": 24,
+     "h": 20,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      7
+     ],
+     "role": "menubutton",
+     "label": "list style",
+     "x": 625,
+     "y": 79,
+     "w": 48,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      8
+     ],
+     "role": "popup",
+     "label": "line spacing",
+     "x": 676,
+     "y": 79,
+     "w": 53,
+     "h": 22,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      5
+     ],
+     "role": "menubutton",
+     "label": "document actions",
+     "x": 301,
+     "y": 47,
+     "w": 12,
+     "h": 18,
+     "depth": 2,
+     "actions": [
+      "AXPress",
+      "AXShowMenu"
+     ],
+     "enabled": false
+    },
+    {
+     "path": [
+      6
+     ],
+     "role": "image",
+     "label": "rich.rtf",
+     "x": 233,
+     "y": 46,
+     "w": 18,
+     "h": 18,
+     "depth": 2,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      7
+     ],
+     "role": "text",
+     "label": "rich.rtf",
+     "x": 252,
+     "y": 48,
+     "w": 50,
+     "h": 16,
+     "depth": 2,
+     "actions": [],
+     "enabled": true
+    }
+   ],
+   "shot": "results/snapshots/TextEdit-rich_rtf.png",
+   "window_id": 63339
+  },
+  "Hybrid Folder": {
+   "app": "Finder",
+   "title": "Hybrid Folder",
+   "frame": [
+    235,
+    62,
+    940,
+    464
+   ],
+   "nodes": [
+    {
+     "path": [],
+     "role": "window",
+     "label": "Hybrid Folder",
+     "x": 235,
+     "y": 62,
+     "w": 940,
+     "h": 464,
+     "depth": 1,
+     "actions": [
+      "AXRaise"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0
+     ],
+     "role": "outline",
+     "label": "sidebar",
+     "x": 234,
+     "y": 113,
+     "w": 177,
+     "h": 844,
+     "depth": 4,
+     "actions": [
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Recents",
+     "x": 280,
+     "y": 121,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "clock",
+     "x": 253,
+     "y": 125,
+     "w": 22,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Shared",
+     "x": 280,
+     "y": 153,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Two people",
+     "x": 249,
+     "y": 157,
+     "w": 29,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Favorites",
+     "x": 250,
+     "y": 190,
+     "w": 157,
+     "h": 21,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "AirDrop",
+     "x": 280,
+     "y": 217,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "AirDrop concentric radio waves",
+     "x": 252,
+     "y": 221,
+     "w": 23,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Recents",
+     "x": 280,
+     "y": 249,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "clock",
+     "x": 253,
+     "y": 253,
+     "w": 22,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      5,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Applications",
+     "x": 280,
+     "y": 281,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      5,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "App Store letter A icon",
+     "x": 252,
+     "y": 285,
+     "w": 22,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Downloads",
+     "x": 280,
+     "y": 313,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      6,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Arrow Down Circle",
+     "x": 253,
+     "y": 317,
+     "w": 22,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      7,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Desktop",
+     "x": 280,
+     "y": 345,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      7,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Menu bar with dock on a rectangle",
+     "x": 251,
+     "y": 349,
+     "w": 25,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      8,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Documents",
+     "x": 280,
+     "y": 377,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      8,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Document page",
+     "x": 254,
+     "y": 381,
+     "w": 20,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Locations",
+     "x": 250,
+     "y": 414,
+     "w": 157,
+     "h": 21,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "iCloud Drive",
+     "x": 280,
+     "y": 441,
+     "w": 94,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      10,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "iCloud",
+     "x": 251,
+     "y": 445,
+     "w": 26,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      11,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Google Drive",
+     "x": 280,
+     "y": 473,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      11,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "move",
+     "x": 251,
+     "y": 477,
+     "w": 25,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      12,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "user",
+     "x": 280,
+     "y": 505,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      12,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "home",
+     "x": 251,
+     "y": 509,
+     "w": 26,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      13,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "AirDrop",
+     "x": 280,
+     "y": 537,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      13,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "AirDrop concentric radio waves",
+     "x": 252,
+     "y": 541,
+     "w": 23,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      14,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "OrbStack",
+     "x": 280,
+     "y": 569,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      14,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Mac",
+     "x": 251,
+     "y": 573,
+     "w": 26,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      14,
+      0,
+      2
+     ],
+     "role": "button",
+     "label": "Eject",
+     "x": 485,
+     "y": 567,
+     "w": 19,
+     "h": 17,
+     "depth": 7,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      15,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Network",
+     "x": 280,
+     "y": 601,
+     "w": 94,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      15,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Network nodes connected by lines",
+     "x": 253,
+     "y": 605,
+     "w": 22,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      16,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Trash",
+     "x": 280,
+     "y": 633,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      16,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "trash",
+     "x": 253,
+     "y": 637,
+     "w": 21,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      17,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Tags",
+     "x": 250,
+     "y": 670,
+     "w": 157,
+     "h": 21,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      18,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "绿色",
+     "x": 280,
+     "y": 697,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      18,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge",
+     "x": 253,
+     "y": 697,
+     "w": 21,
+     "h": 17,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      19,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "橙色",
+     "x": 280,
+     "y": 729,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      19,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge, filled",
+     "x": 255,
+     "y": 733,
+     "w": 18,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      20,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Red",
+     "x": 280,
+     "y": 761,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      20,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge, filled",
+     "x": 255,
+     "y": 765,
+     "w": 18,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      21,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Orange",
+     "x": 280,
+     "y": 793,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      21,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge, filled",
+     "x": 255,
+     "y": 797,
+     "w": 18,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      22,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Yellow",
+     "x": 280,
+     "y": 825,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      22,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge, filled",
+     "x": 255,
+     "y": 829,
+     "w": 18,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      23,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Green",
+     "x": 280,
+     "y": 857,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      23,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge, filled",
+     "x": 255,
+     "y": 861,
+     "w": 18,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "Blue",
+     "x": 280,
+     "y": 889,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      24,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Small circle badge, filled",
+     "x": 255,
+     "y": 893,
+     "w": 18,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      25,
+      0,
+      0
+     ],
+     "role": "text",
+     "label": "All Tags…",
+     "x": 280,
+     "y": 921,
+     "w": 113,
+     "h": 18,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      0,
+      0,
+      25,
+      0,
+      1
+     ],
+     "role": "image",
+     "label": "Two small circle badges",
+     "x": 252,
+     "y": 925,
+     "w": 22,
+     "h": 11,
+     "depth": 7,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      0,
+      0
+     ],
+     "role": "list",
+     "label": "icon view",
+     "x": 427,
+     "y": 114,
+     "w": 508,
+     "h": 384,
+     "depth": 5,
+     "actions": [
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "role": "image",
+     "label": "alpha.txt",
+     "x": 461,
+     "y": 128,
+     "w": 64,
+     "h": 64,
+     "depth": 8,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "role": "image",
+     "label": "bravo.txt",
+     "x": 573,
+     "y": 128,
+     "w": 64,
+     "h": 64,
+     "depth": 8,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "role": "image",
+     "label": "charlie.txt",
+     "x": 685,
+     "y": 128,
+     "w": 64,
+     "h": 64,
+     "depth": 8,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      1,
+      0
+     ],
+     "role": "text",
+     "label": "3 items, 68.65 GB available",
+     "x": 598,
+     "y": 532,
+     "w": 155,
+     "h": 16,
+     "depth": 5,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      1,
+      1
+     ],
+     "role": "slider",
+     "label": "resize icon",
+     "x": 838,
+     "y": 532,
+     "w": 82,
+     "h": 16,
+     "depth": 5,
+     "actions": [
+      "AXIncrement",
+      "AXDecrement"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      2
+     ],
+     "role": "list",
+     "label": "path",
+     "x": 432,
+     "y": 497,
+     "w": 494,
+     "h": 30,
+     "depth": 4,
+     "actions": [
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      2,
+      0
+     ],
+     "role": "text",
+     "label": "Macintosh HD",
+     "x": 433,
+     "y": 498,
+     "w": 107,
+     "h": 28,
+     "depth": 5,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      2,
+      1
+     ],
+     "role": "text",
+     "label": "private",
+     "x": 540,
+     "y": 498,
+     "w": 70,
+     "h": 28,
+     "depth": 5,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "role": "text",
+     "label": "tmp",
+     "x": 610,
+     "y": 498,
+     "w": 54,
+     "h": 28,
+     "depth": 5,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      2,
+      3
+     ],
+     "role": "text",
+     "label": "skydive-live",
+     "x": 664,
+     "y": 498,
+     "w": 96,
+     "h": 28,
+     "depth": 5,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      0,
+      2,
+      2,
+      4
+     ],
+     "role": "text",
+     "label": "Hybrid Folder",
+     "x": 760,
+     "y": 498,
+     "w": 100,
+     "h": 28,
+     "depth": 5,
+     "actions": [
+      "AXOpen",
+      "AXShowMenu"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      0,
+      0
+     ],
+     "role": "group",
+     "label": "Back/Forward",
+     "x": 434,
+     "y": 69,
+     "w": 75,
+     "h": 38,
+     "depth": 4,
+     "actions": [],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "role": "button",
+     "label": "back",
+     "x": 436,
+     "y": 71,
+     "w": 36,
+     "h": 36,
+     "depth": 5,
+     "actions": [
+      "AXPress",
+      "AXShowMenu"
+     ],
+     "enabled": false
+    },
+    {
+     "path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "role": "button",
+     "label": "forward",
+     "x": 472,
+     "y": 71,
+     "w": 37,
+     "h": 36,
+     "depth": 5,
+     "actions": [
+      "AXPress",
+      "AXShowMenu"
+     ],
+     "enabled": false
+    },
+    {
+     "path": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "role": "radio",
+     "label": "icon view",
+     "x": 789,
+     "y": 71,
+     "w": 40,
+     "h": 36,
+     "depth": 5,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "role": "radio",
+     "label": "list view",
+     "x": 829,
+     "y": 71,
+     "w": 40,
+     "h": 36,
+     "depth": 5,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "role": "radio",
+     "label": "column view",
+     "x": 870,
+     "y": 71,
+     "w": 40,
+     "h": 36,
+     "depth": 5,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      1,
+      0,
+      3
+     ],
+     "role": "radio",
+     "label": "gallery view",
+     "x": 910,
+     "y": 71,
+     "w": 40,
+     "h": 36,
+     "depth": 5,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      2
+     ],
+     "role": "menubutton",
+     "label": "Group",
+     "x": 957,
+     "y": 62,
+     "w": 47,
+     "h": 52,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXPress",
+      "Name:Move previous\nTarget:0x0\nSelector:(null)",
+      "Name:Move next\nTarget:0x0\nSelector:(null)",
+      "Name:Remove from toolbar\nTarget:0x0\nSelector:(null)"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      3
+     ],
+     "role": "button",
+     "label": "Share",
+     "x": 1012,
+     "y": 62,
+     "w": 36,
+     "h": 52,
+     "depth": 3,
+     "actions": [
+      "AXPress",
+      "Name:Move previous\nTarget:0x0\nSelector:(null)",
+      "Name:Move next\nTarget:0x0\nSelector:(null)",
+      "Name:Remove from toolbar\nTarget:0x0\nSelector:(null)"
+     ],
+     "enabled": false
+    },
+    {
+     "path": [
+      1,
+      4
+     ],
+     "role": "button",
+     "label": "Edit Tags",
+     "x": 1048,
+     "y": 62,
+     "w": 38,
+     "h": 52,
+     "depth": 3,
+     "actions": [
+      "AXPress",
+      "Name:Move previous\nTarget:0x0\nSelector:(null)",
+      "Name:Move next\nTarget:0x0\nSelector:(null)",
+      "Name:Remove from toolbar\nTarget:0x0\nSelector:(null)"
+     ],
+     "enabled": false
+    },
+    {
+     "path": [
+      1,
+      5
+     ],
+     "role": "menubutton",
+     "label": "Action",
+     "x": 1086,
+     "y": 62,
+     "w": 37,
+     "h": 52,
+     "depth": 3,
+     "actions": [
+      "AXShowMenu",
+      "AXPress",
+      "Name:Move previous\nTarget:0x0\nSelector:(null)",
+      "Name:Move next\nTarget:0x0\nSelector:(null)",
+      "Name:Remove from toolbar\nTarget:0x0\nSelector:(null)"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      1,
+      6,
+      0
+     ],
+     "role": "button",
+     "label": "Search",
+     "x": 1130,
+     "y": 69,
+     "w": 38,
+     "h": 38,
+     "depth": 4,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    },
+    {
+     "path": [
+      5
+     ],
+     "role": "text",
+     "label": "Hybrid Folder",
+     "x": 512,
+     "y": 62,
+     "w": 273,
+     "h": 52,
+     "depth": 2,
+     "actions": [
+      "AXPress"
+     ],
+     "enabled": true
+    }
+   ],
+   "shot": "results/snapshots/Finder-Hybrid_Folder.png",
+   "window_id": 63338
+  }
+ },
+ "app_wide": {
+  "TextEdit": [
+   {
+    "path": [],
+    "role": "window",
+    "label": "rich.rtf",
+    "x": 152,
+    "y": 40,
+    "w": 627,
+    "h": 877,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "editor",
+    "label": "hello",
+    "x": 152,
+    "y": 140,
+    "w": 610,
+    "h": 754,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "Formatting",
+    "x": 152,
+    "y": 72,
+    "w": 627,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "bold",
+    "x": 160,
+    "y": 81,
+    "w": 21,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "italic",
+    "x": 181,
+    "y": 81,
+    "w": 22,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "underline",
+    "x": 203,
+    "y": 81,
+    "w": 21,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "strikethrough",
+    "x": 225,
+    "y": 81,
+    "w": 22,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "text color",
+    "x": 249,
+    "y": 79,
+    "w": 22,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "text background color",
+    "x": 274,
+    "y": 79,
+    "w": 22,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "popup",
+    "label": "typeface",
+    "x": 299,
+    "y": 79,
+    "w": 82,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "popup",
+    "label": "style",
+    "x": 384,
+    "y": 79,
+    "w": 82,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "combo",
+    "label": "font size",
+    "x": 469,
+    "y": 79,
+    "w": 52,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "font size",
+    "x": 498,
+    "y": 83,
+    "w": 19,
+    "h": 13,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "align left",
+    "x": 525,
+    "y": 81,
+    "w": 24,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "align center",
+    "x": 550,
+    "y": 81,
+    "w": 24,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "align right",
+    "x": 574,
+    "y": 81,
+    "w": 24,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "fully justify",
+    "x": 599,
+    "y": 81,
+    "w": 24,
+    "h": 20,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "list style",
+    "x": 625,
+    "y": 79,
+    "w": 48,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "popup",
+    "label": "line spacing",
+    "x": 676,
+    "y": 79,
+    "w": 53,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "document actions",
+    "x": 301,
+    "y": 47,
+    "w": 12,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "rich.rtf",
+    "x": 233,
+    "y": 46,
+    "w": 18,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "rich.rtf",
+    "x": 252,
+    "y": 48,
+    "w": 50,
+    "h": 16,
+    "depth": 0
+   }
+  ],
+  "Finder": [
+   {
+    "path": [],
+    "role": "window",
+    "label": "Hybrid Folder",
+    "x": 235,
+    "y": 62,
+    "w": 940,
+    "h": 464,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "outline",
+    "label": "sidebar",
+    "x": 234,
+    "y": 113,
+    "w": 177,
+    "h": 844,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 280,
+    "y": 121,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 253,
+    "y": 125,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Shared",
+    "x": 280,
+    "y": 153,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two people",
+    "x": 249,
+    "y": 157,
+    "w": 29,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Favorites",
+    "x": 250,
+    "y": 190,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 280,
+    "y": 217,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 252,
+    "y": 221,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 280,
+    "y": 249,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 253,
+    "y": 253,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Applications",
+    "x": 280,
+    "y": 281,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "App Store letter A icon",
+    "x": 252,
+    "y": 285,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 280,
+    "y": 313,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Arrow Down Circle",
+    "x": 253,
+    "y": 317,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Desktop",
+    "x": 280,
+    "y": 345,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Menu bar with dock on a rectangle",
+    "x": 251,
+    "y": 349,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Documents",
+    "x": 280,
+    "y": 377,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Document page",
+    "x": 254,
+    "y": 381,
+    "w": 20,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Locations",
+    "x": 250,
+    "y": 414,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "iCloud Drive",
+    "x": 280,
+    "y": 441,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "iCloud",
+    "x": 251,
+    "y": 445,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Google Drive",
+    "x": 280,
+    "y": 473,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "move",
+    "x": 251,
+    "y": 477,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 280,
+    "y": 505,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "home",
+    "x": 251,
+    "y": 509,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 280,
+    "y": 537,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 252,
+    "y": 541,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "OrbStack",
+    "x": 280,
+    "y": 569,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Mac",
+    "x": 251,
+    "y": 573,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Eject",
+    "x": 485,
+    "y": 567,
+    "w": 19,
+    "h": 17,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Network",
+    "x": 280,
+    "y": 601,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Network nodes connected by lines",
+    "x": 251,
+    "y": 605,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Trash",
+    "x": 280,
+    "y": 633,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "trash",
+    "x": 253,
+    "y": 637,
+    "w": 21,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Tags",
+    "x": 250,
+    "y": 670,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "绿色",
+    "x": 280,
+    "y": 697,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge",
+    "x": 255,
+    "y": 701,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "橙色",
+    "x": 280,
+    "y": 729,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 255,
+    "y": 733,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Red",
+    "x": 280,
+    "y": 761,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 255,
+    "y": 765,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Orange",
+    "x": 280,
+    "y": 793,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 255,
+    "y": 797,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Yellow",
+    "x": 280,
+    "y": 825,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 255,
+    "y": 829,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Green",
+    "x": 280,
+    "y": 857,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 255,
+    "y": 861,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Blue",
+    "x": 280,
+    "y": 889,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 255,
+    "y": 893,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "All Tags…",
+    "x": 280,
+    "y": 921,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two small circle badges",
+    "x": 252,
+    "y": 925,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "icon view",
+    "x": 427,
+    "y": 114,
+    "w": 508,
+    "h": 384,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "alpha.txt",
+    "x": 461,
+    "y": 128,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "bravo.txt",
+    "x": 573,
+    "y": 128,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "charlie.txt",
+    "x": 685,
+    "y": 128,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "3 items, 68.65 GB available",
+    "x": 598,
+    "y": 532,
+    "w": 155,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "slider",
+    "label": "resize icon",
+    "x": 838,
+    "y": 532,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "path",
+    "x": 432,
+    "y": 497,
+    "w": 494,
+    "h": 30,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Macintosh HD",
+    "x": 433,
+    "y": 498,
+    "w": 107,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "private",
+    "x": 540,
+    "y": 498,
+    "w": 70,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "tmp",
+    "x": 610,
+    "y": 498,
+    "w": 54,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "skydive-live",
+    "x": 664,
+    "y": 498,
+    "w": 96,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Hybrid Folder",
+    "x": 760,
+    "y": 498,
+    "w": 100,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "Back/Forward",
+    "x": 434,
+    "y": 69,
+    "w": 75,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "back",
+    "x": 436,
+    "y": 71,
+    "w": 36,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "forward",
+    "x": 472,
+    "y": 71,
+    "w": 37,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "icon view",
+    "x": 789,
+    "y": 71,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "list view",
+    "x": 829,
+    "y": 71,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "column view",
+    "x": 870,
+    "y": 71,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "gallery view",
+    "x": 910,
+    "y": 71,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Group",
+    "x": 957,
+    "y": 62,
+    "w": 47,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Share",
+    "x": 1012,
+    "y": 62,
+    "w": 36,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Edit Tags",
+    "x": 1048,
+    "y": 62,
+    "w": 38,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Action",
+    "x": 1086,
+    "y": 62,
+    "w": 37,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Search",
+    "x": 1130,
+    "y": 69,
+    "w": 38,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Hybrid Folder",
+    "x": 512,
+    "y": 62,
+    "w": 273,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "window",
+    "label": "Latin",
+    "x": 137,
+    "y": 33,
+    "w": 1374,
+    "h": 876,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "outline",
+    "label": "sidebar",
+    "x": 136,
+    "y": 66,
+    "w": 177,
+    "h": 844,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 74,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 78,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Shared",
+    "x": 182,
+    "y": 106,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two people",
+    "x": 151,
+    "y": 110,
+    "w": 29,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Favorites",
+    "x": 152,
+    "y": 143,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 170,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 174,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 202,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 206,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Applications",
+    "x": 182,
+    "y": 234,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "App Store letter A icon",
+    "x": 154,
+    "y": 238,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 182,
+    "y": 266,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Arrow Down Circle",
+    "x": 155,
+    "y": 270,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Desktop",
+    "x": 182,
+    "y": 298,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Menu bar with dock on a rectangle",
+    "x": 153,
+    "y": 302,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Documents",
+    "x": 182,
+    "y": 330,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Document page",
+    "x": 156,
+    "y": 334,
+    "w": 20,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Locations",
+    "x": 152,
+    "y": 367,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "iCloud Drive",
+    "x": 182,
+    "y": 394,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "iCloud",
+    "x": 153,
+    "y": 398,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Google Drive",
+    "x": 182,
+    "y": 426,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "move",
+    "x": 153,
+    "y": 430,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 182,
+    "y": 458,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "home",
+    "x": 153,
+    "y": 462,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 490,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 494,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "OrbStack",
+    "x": 182,
+    "y": 522,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Mac",
+    "x": 153,
+    "y": 526,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Eject",
+    "x": 278,
+    "y": 526,
+    "w": 14,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Network",
+    "x": 182,
+    "y": 554,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Network nodes connected by lines",
+    "x": 155,
+    "y": 558,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Trash",
+    "x": 182,
+    "y": 586,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "trash",
+    "x": 155,
+    "y": 590,
+    "w": 21,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Tags",
+    "x": 152,
+    "y": 623,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "绿色",
+    "x": 182,
+    "y": 650,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge",
+    "x": 157,
+    "y": 654,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "橙色",
+    "x": 182,
+    "y": 682,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 686,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Red",
+    "x": 182,
+    "y": 714,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 718,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Orange",
+    "x": 182,
+    "y": 746,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 750,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Yellow",
+    "x": 182,
+    "y": 778,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 782,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Green",
+    "x": 182,
+    "y": 810,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 814,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Blue",
+    "x": 182,
+    "y": 842,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 846,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "All Tags…",
+    "x": 182,
+    "y": 874,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two small circle badges",
+    "x": 154,
+    "y": 878,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "icon view",
+    "x": 329,
+    "y": -65,
+    "w": 925,
+    "h": 946,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": -41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": 75,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": 191,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": 307,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": 423,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Previous Page",
+    "x": 935,
+    "y": 576,
+    "w": 24,
+    "h": 24,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Next Page",
+    "x": 966,
+    "y": 576,
+    "w": 24,
+    "h": 24,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": 539,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 931,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1045,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1159,
+    "y": 655,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 359,
+    "y": 771,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 473,
+    "y": 771,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 588,
+    "y": 771,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 702,
+    "y": 771,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 816,
+    "y": 771,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 693,
+    "y": 915,
+    "w": 202,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "slider",
+    "label": "resize icon",
+    "x": 1174,
+    "y": 915,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "path",
+    "x": 334,
+    "y": 880,
+    "w": 928,
+    "h": 30,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Macintosh HD",
+    "x": 335,
+    "y": 881,
+    "w": 107,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Users",
+    "x": 442,
+    "y": 881,
+    "w": 64,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 506,
+    "y": 881,
+    "w": 79,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 585,
+    "y": 881,
+    "w": 91,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Latin",
+    "x": 676,
+    "y": 881,
+    "w": 59,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 735,
+    "y": 881,
+    "w": 371,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Page 1",
+    "x": 1300,
+    "y": 95,
+    "w": 180,
+    "h": 290,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Previous Page",
+    "x": 1355,
+    "y": 338,
+    "w": 32,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Next Page",
+    "x": 1395,
+    "y": 338,
+    "w": 32,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 1281,
+    "y": 387,
+    "w": 220,
+    "h": 44,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "PDF document - 17.1 MB",
+    "x": 1280,
+    "y": 433,
+    "w": 222,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Information",
+    "x": 1280,
+    "y": 457,
+    "w": 75,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Created",
+    "x": 1280,
+    "y": 481,
+    "w": 45,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 1331,
+    "y": 481,
+    "w": 171,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Modified",
+    "x": 1280,
+    "y": 504,
+    "w": 49,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 1335,
+    "y": 504,
+    "w": 166,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Last opened",
+    "x": 1280,
+    "y": 527,
+    "w": 68,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 1354,
+    "y": 527,
+    "w": 147,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Tags",
+    "x": 1280,
+    "y": 558,
+    "w": 32,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "field",
+    "label": "tag editor",
+    "x": 1280,
+    "y": 580,
+    "w": 222,
+    "h": 35,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Markup",
+    "x": 1330,
+    "y": 854,
+    "w": 46,
+    "h": 41,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "More…",
+    "x": 1408,
+    "y": 854,
+    "w": 42,
+    "h": 41,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "Back/Forward",
+    "x": 336,
+    "y": 40,
+    "w": 75,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "back",
+    "x": 338,
+    "y": 42,
+    "w": 36,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "forward",
+    "x": 374,
+    "y": 42,
+    "w": 37,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "icon view",
+    "x": 836,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "list view",
+    "x": 876,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "column view",
+    "x": 917,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "gallery view",
+    "x": 957,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Group",
+    "x": 1004,
+    "y": 33,
+    "w": 47,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Share",
+    "x": 1059,
+    "y": 33,
+    "w": 36,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Add Tags",
+    "x": 1095,
+    "y": 33,
+    "w": 38,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Action",
+    "x": 1133,
+    "y": 33,
+    "w": 37,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "field",
+    "label": "text field",
+    "x": 1177,
+    "y": 40,
+    "w": 327,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "search",
+    "x": 1181,
+    "y": 41,
+    "w": 29,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Latin",
+    "x": 414,
+    "y": 33,
+    "w": 418,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "window",
+    "label": "Downloads",
+    "x": 137,
+    "y": 33,
+    "w": 1374,
+    "h": 876,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "outline",
+    "label": "sidebar",
+    "x": 136,
+    "y": 84,
+    "w": 177,
+    "h": 844,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 92,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 96,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Shared",
+    "x": 182,
+    "y": 124,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two people",
+    "x": 151,
+    "y": 128,
+    "w": 29,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Favorites",
+    "x": 152,
+    "y": 161,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 188,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 192,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 220,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 224,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Applications",
+    "x": 182,
+    "y": 252,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "App Store letter A icon",
+    "x": 154,
+    "y": 256,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 182,
+    "y": 284,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Arrow Down Circle",
+    "x": 155,
+    "y": 288,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Desktop",
+    "x": 182,
+    "y": 316,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Menu bar with dock on a rectangle",
+    "x": 153,
+    "y": 320,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Documents",
+    "x": 182,
+    "y": 348,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Document page",
+    "x": 156,
+    "y": 352,
+    "w": 20,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Locations",
+    "x": 152,
+    "y": 385,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "iCloud Drive",
+    "x": 182,
+    "y": 412,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "iCloud",
+    "x": 153,
+    "y": 416,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Google Drive",
+    "x": 182,
+    "y": 444,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "move",
+    "x": 153,
+    "y": 448,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 182,
+    "y": 476,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "home",
+    "x": 153,
+    "y": 480,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 508,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 512,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "OrbStack",
+    "x": 182,
+    "y": 540,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Mac",
+    "x": 153,
+    "y": 544,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Eject",
+    "x": 278,
+    "y": 544,
+    "w": 14,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Network",
+    "x": 182,
+    "y": 572,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Network nodes connected by lines",
+    "x": 155,
+    "y": 576,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Trash",
+    "x": 182,
+    "y": 604,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "trash",
+    "x": 155,
+    "y": 608,
+    "w": 21,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Tags",
+    "x": 152,
+    "y": 641,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "绿色",
+    "x": 182,
+    "y": 668,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge",
+    "x": 157,
+    "y": 672,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "橙色",
+    "x": 182,
+    "y": 700,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 704,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Red",
+    "x": 182,
+    "y": 732,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 736,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Orange",
+    "x": 182,
+    "y": 764,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 768,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Yellow",
+    "x": 182,
+    "y": 796,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 800,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Green",
+    "x": 182,
+    "y": 828,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 832,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Blue",
+    "x": 182,
+    "y": 860,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 864,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "All Tags…",
+    "x": 182,
+    "y": 892,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two small circle badges",
+    "x": 154,
+    "y": 896,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "icon view",
+    "x": 329,
+    "y": -2151,
+    "w": 925,
+    "h": 3060,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "November",
+    "x": 329,
+    "y": -1769,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "November",
+    "x": 347,
+    "y": -1668,
+    "w": 76,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1163,
+    "y": -1665,
+    "w": 73,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -1765,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "October",
+    "x": 329,
+    "y": -1599,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "October",
+    "x": 347,
+    "y": -1498,
+    "w": 61,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1159,
+    "y": -1495,
+    "w": 77,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -1595,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "September",
+    "x": 329,
+    "y": -1429,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "September",
+    "x": 347,
+    "y": -1328,
+    "w": 82,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1161,
+    "y": -1325,
+    "w": 75,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -1425,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "August",
+    "x": 329,
+    "y": -1259,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "August",
+    "x": 347,
+    "y": -1158,
+    "w": 53,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1163,
+    "y": -1155,
+    "w": 73,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -1255,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "July",
+    "x": 329,
+    "y": -1089,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "July",
+    "x": 329,
+    "y": -993,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -1085,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "June",
+    "x": 329,
+    "y": -919,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "June",
+    "x": 329,
+    "y": -823,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -915,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -915,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -915,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -915,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -915,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "May",
+    "x": 329,
+    "y": -749,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "May",
+    "x": 329,
+    "y": -653,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -745,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "April",
+    "x": 329,
+    "y": -579,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "April",
+    "x": 329,
+    "y": -483,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -575,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -575,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -575,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -575,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -575,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "March",
+    "x": 329,
+    "y": -409,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "March",
+    "x": 329,
+    "y": -313,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -405,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -405,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "February",
+    "x": 329,
+    "y": -239,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "February",
+    "x": 347,
+    "y": -138,
+    "w": 67,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1161,
+    "y": -135,
+    "w": 75,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -235,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "January",
+    "x": 329,
+    "y": -69,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "January",
+    "x": 347,
+    "y": 32,
+    "w": 60,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1160,
+    "y": 35,
+    "w": 76,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2025",
+    "x": 329,
+    "y": 85,
+    "w": 925,
+    "h": 142,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2025",
+    "x": 347,
+    "y": 90,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 93,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2024",
+    "x": 329,
+    "y": 229,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2024",
+    "x": 347,
+    "y": 234,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 237,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2023",
+    "x": 329,
+    "y": 399,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2023",
+    "x": 347,
+    "y": 404,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 407,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2022",
+    "x": 329,
+    "y": 569,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2022",
+    "x": 347,
+    "y": 574,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1159,
+    "y": 577,
+    "w": 77,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2021",
+    "x": 329,
+    "y": 739,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2021",
+    "x": 329,
+    "y": 739,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "May",
+    "x": 347,
+    "y": -648,
+    "w": 32,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2022",
+    "x": 347,
+    "y": 574,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1159,
+    "y": 577,
+    "w": 77,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "April",
+    "x": 347,
+    "y": -478,
+    "w": 36,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2021",
+    "x": 347,
+    "y": 744,
+    "w": 38,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "November",
+    "x": 347,
+    "y": -1668,
+    "w": 76,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1163,
+    "y": -1665,
+    "w": 73,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "March",
+    "x": 347,
+    "y": -308,
+    "w": 47,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "October",
+    "x": 347,
+    "y": -1498,
+    "w": 61,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1159,
+    "y": -1495,
+    "w": 77,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "February",
+    "x": 347,
+    "y": -138,
+    "w": 67,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1161,
+    "y": -135,
+    "w": 75,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "September",
+    "x": 347,
+    "y": -1328,
+    "w": 82,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1161,
+    "y": -1325,
+    "w": 75,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "January",
+    "x": 347,
+    "y": 32,
+    "w": 60,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1160,
+    "y": 35,
+    "w": 76,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "August",
+    "x": 347,
+    "y": -1158,
+    "w": 53,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1163,
+    "y": -1155,
+    "w": 73,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2025",
+    "x": 347,
+    "y": 90,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 93,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "July",
+    "x": 347,
+    "y": -988,
+    "w": 32,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2024",
+    "x": 347,
+    "y": 234,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 237,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "June",
+    "x": 347,
+    "y": -818,
+    "w": 37,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2023",
+    "x": 347,
+    "y": 404,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 407,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 710,
+    "y": 915,
+    "w": 169,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "slider",
+    "label": "resize icon",
+    "x": 1174,
+    "y": 915,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "path",
+    "x": 334,
+    "y": 880,
+    "w": 928,
+    "h": 30,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Macintosh HD",
+    "x": 335,
+    "y": 881,
+    "w": 107,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Users",
+    "x": 442,
+    "y": 881,
+    "w": 64,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 506,
+    "y": 881,
+    "w": 79,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 585,
+    "y": 881,
+    "w": 86,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "Back/Forward",
+    "x": 336,
+    "y": 40,
+    "w": 75,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "back",
+    "x": 338,
+    "y": 42,
+    "w": 36,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "forward",
+    "x": 374,
+    "y": 42,
+    "w": 37,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "icon view",
+    "x": 836,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "list view",
+    "x": 876,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "column view",
+    "x": 917,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "gallery view",
+    "x": 957,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Group",
+    "x": 1004,
+    "y": 33,
+    "w": 47,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Share",
+    "x": 1059,
+    "y": 33,
+    "w": 36,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Edit Tags",
+    "x": 1095,
+    "y": 33,
+    "w": 38,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Action",
+    "x": 1133,
+    "y": 33,
+    "w": 37,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "field",
+    "label": "text field",
+    "x": 1177,
+    "y": 40,
+    "w": 327,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "search",
+    "x": 1181,
+    "y": 41,
+    "w": 29,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 414,
+    "y": 33,
+    "w": 418,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "window",
+    "label": "Searching “This Mac”",
+    "x": 137,
+    "y": 33,
+    "w": 1374,
+    "h": 876,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "outline",
+    "label": "sidebar",
+    "x": 136,
+    "y": 84,
+    "w": 177,
+    "h": 844,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 92,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 96,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Shared",
+    "x": 182,
+    "y": 124,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two people",
+    "x": 151,
+    "y": 128,
+    "w": 29,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Favorites",
+    "x": 152,
+    "y": 161,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 188,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 192,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 220,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 224,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Applications",
+    "x": 182,
+    "y": 252,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "App Store letter A icon",
+    "x": 154,
+    "y": 256,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 182,
+    "y": 284,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Arrow Down Circle",
+    "x": 155,
+    "y": 288,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Desktop",
+    "x": 182,
+    "y": 316,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Menu bar with dock on a rectangle",
+    "x": 153,
+    "y": 320,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Documents",
+    "x": 182,
+    "y": 348,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Document page",
+    "x": 156,
+    "y": 352,
+    "w": 20,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Locations",
+    "x": 152,
+    "y": 385,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "iCloud Drive",
+    "x": 182,
+    "y": 412,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "iCloud",
+    "x": 153,
+    "y": 416,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Google Drive",
+    "x": 182,
+    "y": 444,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "move",
+    "x": 153,
+    "y": 448,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 182,
+    "y": 476,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "home",
+    "x": 153,
+    "y": 480,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 508,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 512,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "OrbStack",
+    "x": 182,
+    "y": 540,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Mac",
+    "x": 153,
+    "y": 544,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Eject",
+    "x": 278,
+    "y": 544,
+    "w": 14,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Network",
+    "x": 182,
+    "y": 572,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Network nodes connected by lines",
+    "x": 155,
+    "y": 576,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Trash",
+    "x": 182,
+    "y": 604,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "trash",
+    "x": 155,
+    "y": 608,
+    "w": 21,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Tags",
+    "x": 152,
+    "y": 641,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "绿色",
+    "x": 182,
+    "y": 668,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge",
+    "x": 157,
+    "y": 672,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "橙色",
+    "x": 182,
+    "y": 700,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 704,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Red",
+    "x": 182,
+    "y": 732,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 736,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Orange",
+    "x": 182,
+    "y": 764,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 768,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Yellow",
+    "x": 182,
+    "y": 796,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 800,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Green",
+    "x": 182,
+    "y": 828,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 832,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Blue",
+    "x": 182,
+    "y": 860,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 864,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "All Tags…",
+    "x": 182,
+    "y": 892,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two small circle badges",
+    "x": 154,
+    "y": 896,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "icon view",
+    "x": 329,
+    "y": 117,
+    "w": 942,
+    "h": 764,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "0 items",
+    "x": 770,
+    "y": 915,
+    "w": 49,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "slider",
+    "label": "resize icon",
+    "x": 1174,
+    "y": 915,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "path",
+    "x": 334,
+    "y": 880,
+    "w": 928,
+    "h": 30,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Search:",
+    "x": 338,
+    "y": 92,
+    "w": 48,
+    "h": 17,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "This Mac",
+    "x": 390,
+    "y": 90,
+    "w": 76,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "“Desktop”",
+    "x": 466,
+    "y": 90,
+    "w": 86,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Save",
+    "x": 1178,
+    "y": 90,
+    "w": 49,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "checkbox",
+    "label": "hide search criteria",
+    "x": 1228,
+    "y": 90,
+    "w": 34,
+    "h": 22,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "Back/Forward",
+    "x": 336,
+    "y": 40,
+    "w": 75,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "back",
+    "x": 338,
+    "y": 42,
+    "w": 36,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "forward",
+    "x": 374,
+    "y": 42,
+    "w": 37,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "icon view",
+    "x": 836,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "list view",
+    "x": 876,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "column view",
+    "x": 917,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "gallery view",
+    "x": 957,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Group",
+    "x": 1004,
+    "y": 33,
+    "w": 47,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Share",
+    "x": 1059,
+    "y": 33,
+    "w": 36,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Edit Tags",
+    "x": 1095,
+    "y": 33,
+    "w": 38,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Action",
+    "x": 1133,
+    "y": 33,
+    "w": 37,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "field",
+    "label": "text field",
+    "x": 1177,
+    "y": 40,
+    "w": 327,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "search",
+    "x": 1181,
+    "y": 41,
+    "w": 29,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Searching “This Mac”",
+    "x": 414,
+    "y": 33,
+    "w": 418,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "window",
+    "label": "Downloads",
+    "x": 137,
+    "y": 33,
+    "w": 1374,
+    "h": 876,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "outline",
+    "label": "sidebar",
+    "x": 136,
+    "y": 84,
+    "w": 177,
+    "h": 844,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 92,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 96,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Shared",
+    "x": 182,
+    "y": 124,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two people",
+    "x": 151,
+    "y": 128,
+    "w": 29,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Favorites",
+    "x": 152,
+    "y": 161,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 188,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 192,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Recents",
+    "x": 182,
+    "y": 220,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "clock",
+    "x": 155,
+    "y": 224,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Applications",
+    "x": 182,
+    "y": 252,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "App Store letter A icon",
+    "x": 154,
+    "y": 256,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 182,
+    "y": 284,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Arrow Down Circle",
+    "x": 155,
+    "y": 288,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Desktop",
+    "x": 182,
+    "y": 316,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Menu bar with dock on a rectangle",
+    "x": 153,
+    "y": 320,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Documents",
+    "x": 182,
+    "y": 348,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Document page",
+    "x": 156,
+    "y": 352,
+    "w": 20,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Locations",
+    "x": 152,
+    "y": 385,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "iCloud Drive",
+    "x": 182,
+    "y": 412,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "iCloud",
+    "x": 153,
+    "y": 416,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Google Drive",
+    "x": 182,
+    "y": 444,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "move",
+    "x": 153,
+    "y": 448,
+    "w": 25,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 182,
+    "y": 476,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "home",
+    "x": 153,
+    "y": 480,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "AirDrop",
+    "x": 182,
+    "y": 508,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "AirDrop concentric radio waves",
+    "x": 154,
+    "y": 512,
+    "w": 23,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "OrbStack",
+    "x": 182,
+    "y": 540,
+    "w": 94,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Mac",
+    "x": 153,
+    "y": 544,
+    "w": 26,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Eject",
+    "x": 278,
+    "y": 544,
+    "w": 14,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Network",
+    "x": 182,
+    "y": 572,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Network nodes connected by lines",
+    "x": 155,
+    "y": 576,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Trash",
+    "x": 182,
+    "y": 604,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "trash",
+    "x": 155,
+    "y": 608,
+    "w": 21,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Tags",
+    "x": 152,
+    "y": 641,
+    "w": 157,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "绿色",
+    "x": 182,
+    "y": 668,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge",
+    "x": 157,
+    "y": 672,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "橙色",
+    "x": 182,
+    "y": 700,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 704,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Red",
+    "x": 182,
+    "y": 732,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 736,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Orange",
+    "x": 182,
+    "y": 764,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 768,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Yellow",
+    "x": 182,
+    "y": 796,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 800,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Green",
+    "x": 182,
+    "y": 828,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 832,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Blue",
+    "x": 182,
+    "y": 860,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Small circle badge, filled",
+    "x": 157,
+    "y": 864,
+    "w": 18,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "All Tags…",
+    "x": 182,
+    "y": 892,
+    "w": 113,
+    "h": 18,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "Two small circle badges",
+    "x": 154,
+    "y": 896,
+    "w": 22,
+    "h": 11,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "icon view",
+    "x": 329,
+    "y": -2151,
+    "w": 925,
+    "h": 3060,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "January",
+    "x": 329,
+    "y": -69,
+    "w": 925,
+    "h": 128,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "January",
+    "x": 347,
+    "y": 32,
+    "w": 60,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1160,
+    "y": 35,
+    "w": 76,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": -65,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2025",
+    "x": 329,
+    "y": 85,
+    "w": 925,
+    "h": 142,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2025",
+    "x": 347,
+    "y": 90,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 93,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 105,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2024",
+    "x": 329,
+    "y": 229,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2024",
+    "x": 347,
+    "y": 234,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 237,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 275,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2023",
+    "x": 329,
+    "y": 399,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2023",
+    "x": 347,
+    "y": 404,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 407,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 445,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2022",
+    "x": 329,
+    "y": 569,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2022",
+    "x": 347,
+    "y": 574,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1159,
+    "y": 577,
+    "w": 77,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1269,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1383,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1497,
+    "y": 615,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "2021",
+    "x": 329,
+    "y": 739,
+    "w": 925,
+    "h": 168,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2021",
+    "x": 329,
+    "y": 739,
+    "w": 925,
+    "h": 32,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 357,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 471,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 585,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 699,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 813,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 927,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1041,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1155,
+    "y": 785,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "January",
+    "x": 347,
+    "y": 32,
+    "w": 60,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1160,
+    "y": 35,
+    "w": 76,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2024",
+    "x": 347,
+    "y": 234,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 237,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2022",
+    "x": 347,
+    "y": 574,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1159,
+    "y": 577,
+    "w": 77,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2025",
+    "x": 347,
+    "y": 90,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 93,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2023",
+    "x": 347,
+    "y": 404,
+    "w": 40,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "item",
+    "x": 1154,
+    "y": 407,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "2021",
+    "x": 347,
+    "y": 744,
+    "w": 38,
+    "h": 21,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "item",
+    "x": 710,
+    "y": 915,
+    "w": 169,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "slider",
+    "label": "resize icon",
+    "x": 1174,
+    "y": 915,
+    "w": 82,
+    "h": 16,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "list",
+    "label": "path",
+    "x": 334,
+    "y": 880,
+    "w": 928,
+    "h": 30,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Macintosh HD",
+    "x": 335,
+    "y": 881,
+    "w": 107,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Users",
+    "x": 442,
+    "y": 881,
+    "w": 64,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "user",
+    "x": 506,
+    "y": 881,
+    "w": 79,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 585,
+    "y": 881,
+    "w": 86,
+    "h": 28,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "Back/Forward",
+    "x": 336,
+    "y": 40,
+    "w": 75,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "back",
+    "x": 338,
+    "y": 42,
+    "w": 36,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "forward",
+    "x": 374,
+    "y": 42,
+    "w": 37,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "icon view",
+    "x": 836,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "list view",
+    "x": 876,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "column view",
+    "x": 917,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "radio",
+    "label": "gallery view",
+    "x": 957,
+    "y": 42,
+    "w": 40,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Group",
+    "x": 1004,
+    "y": 33,
+    "w": 47,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Share",
+    "x": 1059,
+    "y": 33,
+    "w": 36,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "Edit Tags",
+    "x": 1095,
+    "y": 33,
+    "w": 38,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "menubutton",
+    "label": "Action",
+    "x": 1133,
+    "y": 33,
+    "w": 37,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "field",
+    "label": "text field",
+    "x": 1177,
+    "y": 40,
+    "w": 327,
+    "h": 38,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "button",
+    "label": "search",
+    "x": 1181,
+    "y": 41,
+    "w": 29,
+    "h": 36,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "text",
+    "label": "Downloads",
+    "x": 414,
+    "y": 33,
+    "w": 418,
+    "h": 52,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "scroll",
+    "label": "desktop",
+    "x": 0,
+    "y": 0,
+    "w": 1512,
+    "h": 982,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "group",
+    "label": "desktop",
+    "x": 0,
+    "y": 0,
+    "w": 1512,
+    "h": 982,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1414,
+    "y": 41,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   },
+   {
+    "path": [],
+    "role": "image",
+    "label": "item",
+    "x": 1414,
+    "y": 153,
+    "w": 64,
+    "h": 64,
+    "depth": 0
+   }
+  ]
+ }
+}

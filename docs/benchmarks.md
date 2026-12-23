@@ -418,3 +418,124 @@ python3 experiments/hybrid_live.py --modes pruner,model,hybrid --min-idle 0 --bu
 **一句话结论**：并集是真的——几何 0.2 ms、0 px，语义 0.3 s、0 px，混合在同一份
 脚本上把两边的漏都补上（2/7 + 3/7 的重叠只有 0 格）；但并集的上限被**候选窗口**
 卡住（51 个 id / 132 个元素），下一步该修的是那个窗口，不是策略顺序。
+
+---
+
+## 策略前沿：机械真值、候选窗口、执行形态（2026-12-24）
+
+上一节留下的那句话是「要补这一格得给模型做候选窗口，而不是调策略顺序」。
+这一节把窗口修掉，并且先把**预测**写下来再跑（预测写于 2026-12-24 02:0x
+Asia/Shanghai，本地矩阵跑于 02:1x，真机对照跑在之后；预测一字未改）。
+
+### 一、真值改成机械的（先修尺子）
+
+真值不再是句子，而是 `harness/pins.py` 里的一枚 pin：**role + label + 从窗口根
+的树路径 + 矩形**，在建脚本时从活树上取一次，跑的时候对着新树复验。pin 还记住
+选出它的那条**机械规则**（"checkbox，从左起第二个"），规则必须仍然指向同一个
+节点，否则这一步直接判 `stale` 丢弃，不算失误。
+
+`experiments/policy_steps.py` 是冻结的九步脚本，`results/policy-pins.json` 是
+建脚本时的 pin 表：
+
+| 步 | 机械规则 | pin | role:label | 路径 |
+| --- | --- | --- | --- | --- |
+| `te_focus` | 唯一 editor | 0 | editor:`hello` | (0,0) |
+| `te_type` | 唯一 editor | 0 | 同上（label 就是正文，故 pin 忽略 label） | (0,0) |
+| `te_second_checkbox` | checkbox 按 x 排序取 1 | — | checkbox:`italic` | (1,0,1) |
+| `te_leftmost_checkbox` | checkbox 按 x 排序取 0 | — | checkbox:`bold` | (1,0,0) |
+| `te_smallest_button` | **role 恰好是 button**，面积最小且唯一 | — | button:`font size` | (1,5,0) |
+| `finder_file` | image:`charlie.txt` | — | image:`charlie.txt` | (0,2,0,0,0,3,0) |
+| `finder_back` | button:`back` | — | button:`back` | (1,0,0,0) |
+| `finder_share` | button:`Share` | — | button:`Share` | (1,3) |
+| `finder_listview` | radio:`list view` | — | radio:`list view` | (1,1,0,1) |
+
+**9/9 通过机械这条线**（预测 6/8，错了，而且错得有意义）：`te_smallest_button`
+之所以以前是 ambiguous，是因为句子 "the smallest button" 可以读成"含 menubutton"，
+那样最小的是 12×18 的 `document actions`；把 role 钉死成 `button`，最小的是
+19×13 的 `font size`，唯一、可复现。**同一句话的两种读法指向两个节点，这就是
+标签漂移本身**——上一轮报的 12×18 menubutton 就是那次漂移。两种读法都留在
+`harness/tests/test_pins.py` 里（`test_smallest_button_ignores_menubuttons` /
+`..._read_the_loose_way_is_a_different_node`），谁也不再靠回忆。
+
+排除规则写进代码而不是写进人脑：面积并列 → 拒绝（`require_unique=True` 时返回
+`tie`，不是随便挑一个）；同 role+label 出现孪生且路径消失 → `ambiguous`；规则
+不指向 pin → `stale`；树上没有 → `missing`。只有 `path`/`moved`/`shifted` 三种算
+可用，其余三步一律**排除**并记在日志里。
+
+### 二、修候选窗口（`harness/candidates.py`）
+
+五种取法，语义各不相同：
+
+| scope | 含义 |
+| --- | --- |
+| `global` | 整个 app 的树（旧行为），树序，前 51 |
+| `focus` | 只取目标窗口，树序，前 51 |
+| `visible` | 目标窗口 ∩ 窗口矩形 ∩ 屏幕，树序，前 51 |
+| `blocked` | 目标窗口全部元素，每 51 个一块打分，按 `score - score(none)` 边际比较 |
+| `narrowed` | 剪枝器打过分的候选排前面，其余按树序 |
+| `relevance` | 按指令词与 label 的词袋重合排序（刻意做得很笨，用来证伪） |
+| `visible-relevance` | 先裁可见，再按词袋排 |
+
+`blocked` 的跨块比较用的是**边际**而不是 softmax `p`：`p` 在块内归一化，8 个候选
+的块天然比 51 个候选的块显得更自信，拿 `p` 比块就是拿两把尺子量。
+
+### 三、预测（跑之前写下）
+
+1. 补窗口的**正解是排序/裁剪，不是多打分**：`visible` 用一次打分拿到结果，
+   `blocked` 拿到同样的结果但要付 ~3 倍的打分时间，因此 `blocked` 被支配。
+2. `narrowed` 会比 `focus` 好（剪枝器至少能把语义候选往前推）。
+3. 混合在 `blocked` 上能到 8/9（只有几何那一步它自己对），模型单独到 6/9。
+4. 真机上：`reactive-visible-model` 能落 ≥7/9；`plan-once` 的每任务墙钟比
+   `reactive` 省下约 (9−2) 次树读取（≈8 s），但会**在自己的动作改变树之后**
+   失手至少一次（点 list view 之后再点别的），因此 `plan-once-replan` 应该把
+   那一步救回来、代价是额外一次观测。
+5. 通知驱动：AX 通知 < 50 ms 送达，轮询（400 ms 目标）在这台机器上实际周期
+   ≥ 900 ms（因为一次 Finder 树读取就要 0.9–1.4 s），因此"400 ms 轮询"是
+   名不副实的。
+
+### 四、矩阵实测（快照，未动作）
+
+`results/policy-matrix.json`：60 格，同一批冻结的树与 pin，全部记为
+`basis: snapshot`——决策真跑了，什么都没发送。
+
+| scope | 最好落地 | 最好那格 |
+| --- | ---: | --- |
+| `visible` | **8/9** | `model-first`（剪枝器只在前 4 步后补位） |
+| `blocked` | **8/9** | `hybrid` / `model-first` |
+| `visible-relevance` | **8/9** | `model-first` |
+| `relevance` | 7/9 | `model-first` |
+| `global`（旧窗口） | 4/9 | `hybrid` |
+| `focus` | 4/9 | `hybrid` |
+| `narrowed` | 4/9 | `hybrid` |
+
+读法，对预测逐条：
+
+- ✅ **预测 1 的前半成立**：`visible` 一次打分到 8/9，`blocked` 到 8/9 但每任务
+  8899–9156 ms vs 7561 ms（+18%–21%），所以 `blocked` **被 `visible` 支配**。
+  机制不是"多打分"，是裁剪：Finder 窗口 77 个节点里只有 48 个中心点在窗口内且
+  在屏幕上，51 个 id 的窗口刚好装得下整个窗口，工具栏自然进来了。
+- ❌ **预测 2 错了**：`narrowed` 只有 4/9，和 `focus` 一样差。原因可查：剪枝器
+  给语义指令打的分数**不是"更可能"**，而只是"词对得上"，把它排前面等于用一把
+  不懂语义的尺子重新排一遍，反而把真正的目标挤出了 51 格。**让剪枝器排序是负收益，
+  这是这一节最不直观的一条。**
+- ⚠️ **预测 3 半成立**：`blocked-hybrid` 8/9、`blocked-model` 6/9，方向对；
+  但 8/9 的最好成绩不是混合独有，`model-first` 也能到，且更便宜。
+- **唯一的失败格**：`te_smallest_button`，所有 8/9 的格子都输在同一处——剪枝器把
+  "smallest button" 解成 `document actions`（menubutton，12×18），而钉死的真值是
+  role=button 的 `font size`（19×13）。按**宽松读法**（含 menubutton）复算，同一格
+  是 9/9；两种读法都在上面表里，不合并。
+- **视觉这一轴**：`vision` 单独 **0/9**，且三次是模型自己拒答（"I cannot see…"）。
+  更重要的是一次测量缺陷：TextEdit 的窗口截图只有 156×314 px（`screencapture -l`
+  在窗口未被真正置前时给的是缩略图），拿它算 0–1000 网格再到屏幕点，比例是 0.249，
+  这一格量的是截图不是模型。`both`（树优先、失败才视觉）在**没有任何一格多落地**
+  的前提下每步多付 400 ms–1.4 s，因此"视觉兜底"在这批步骤上是被支配的；但这一条
+  要等截图修好重测才敢当结论，下面真机那一节会带修正后的数。
+
+### 五、真机对照（arms 已在代码里冻结，跑之前写下）
+
+`experiments/policy_live.py` 的 `ARMS` 六个臂，在第一次会话之前就写死在文件里：
+`reactive-pruner` / `reactive-model-focus`（旧窗口）/ `reactive-model-visible`（窗口修好）/
+`reactive-hybrid-blocked` / `plan-once` / `plan-once-replan`。
+
+以上是**跑之前**的全部预测；真机表、通知对照、成本结论见下一节（
+`results/policy-frontier.md` 由 `experiments/policy_report.py` 从三个 json 生成）。

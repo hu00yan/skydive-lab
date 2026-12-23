@@ -57,6 +57,11 @@ def main() -> None:
     ap.add_argument("--window", default="", help="capture only this app's window")
     ap.add_argument("--budget", type=float, default=30.0,
                     help="seconds of foreground control allowed with --foreground")
+    ap.add_argument("--policy", default="off", choices=["off", "pruner", "model", "hybrid"],
+                    help="which half decides the target: geometric pruner, on-device "
+                         "model, or both (default: off, the label match alone)")
+    ap.add_argument("--skyfall-model", default="",
+                    help="path to the .litertlm bundle the model/hybrid policies need")
     ap.add_argument("--observe-only", action="store_true")
     ap.add_argument("--doctor", action="store_true", help="report what this host can really do")
     args = ap.parse_args()
@@ -96,7 +101,20 @@ def main() -> None:
     else:
         planner = ModelPlanner(args.model)
 
-    loop = AgentLoop(planner=planner, dry_run=not args.live, driver=driver)
+    policy = None
+    if args.policy != "off":
+        from .policy import Policy
+        model = None
+        if args.policy in ("model", "hybrid"):
+            from pathlib import Path
+            from .skyfall import SkyfallModel
+            path = args.skyfall_model or str(
+                Path.home() / ".capy/work/skyfall-eval/models/"
+                             "gemma-4-E2B-skyfall_coreai_4k.litertlm")
+            model = SkyfallModel(path, cache_dir=str(Path(path).parent.parent / "litert-cache"))
+        policy = Policy(args.policy, model, min_confidence="certain")
+
+    loop = AgentLoop(planner=planner, dry_run=not args.live, driver=driver, policy=policy)
     session = None
     if args.live and hasattr(driver, "foreground"):
         # Refuses when someone is using the machine, gives the front back after.

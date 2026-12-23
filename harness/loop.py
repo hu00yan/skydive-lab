@@ -33,7 +33,8 @@ class AgentLoop:
     def __init__(self, observe=None, planner=None, *, dry_run: bool = True,
                  max_steps: int = 6, max_failures: int = 2, min_score: float = 30.0,
                  act=None, driver=None, prune: bool = False,
-                 prune_min_confidence: str = "assumed", pointer=None):
+                 prune_min_confidence: str = "assumed", pointer=None,
+                 policy=None):
         self.driver = driver
         self.notes: list[str] = []
         if driver is not None:
@@ -52,6 +53,10 @@ class AgentLoop:
         self.prune = prune
         self.prune_min_confidence = prune_min_confidence
         self.pointer = pointer
+        # A policy backend (`harness.policy.Policy`) decides geometry and
+        # semantics over the same tree; the planner is asked only when it
+        # declines. Off by default so existing callers are unchanged.
+        self.policy = policy
 
     def run(self, task: str) -> LoopResult:
         history = History()
@@ -112,7 +117,16 @@ class AgentLoop:
 
     def _prune(self, target: str, elements: list[Element], log: list[str],
                n: int) -> Element | None:
-        """Ask the relational pruner before the planner, when it is switched on."""
+        """Ask the policy (or the bare pruner), before the planner."""
+        if self.policy is not None:
+            choice = self.policy.choose(target, elements)
+            if choice.element is not None:
+                log.append(f"step {n}: policy {self.policy.mode}/{choice.by} -> "
+                           f"{choice.element} in {choice.ms:.0f} ms ({choice.detail})")
+                return choice.element
+            log.append(f"step {n}: policy {self.policy.mode} declined "
+                       f"({choice.detail}); asking the planner")
+            return None
         if not self.prune:
             return None
         pruned = rank_prune(target, elements, pointer=self.pointer)

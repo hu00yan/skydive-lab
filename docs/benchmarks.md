@@ -295,3 +295,64 @@ python3 -m unittest harness.tests.test_skyfall          # 12 个测试，不需�
 660 格 held-out split 上、用完整的规则层+路由层+安全检查测的，`.litertlm` 本体、
 Neural Engine 上跑。我们**没有那个 split**，上表每一格都是我们自己的题。
 引用时只能写"他们自报"，不能写成"实测"。
+
+---
+
+## 混合策略：剪枝器定几何、端侧模型定语义，在真机上三步对照（2026-12-23）
+
+**这一节先写预测，再跑。** 预测写于 `experiments/hybrid_live.py` 第一次运行之前，
+落在同一个 commit 里；下面的实测表是之后加的，预测一个字都没改。
+
+```bash
+python3 experiments/hybrid_live.py --modes pruner,model,hybrid --min-idle 0 --budget 40
+```
+
+### 赌的是什么
+
+前两节各自把一侧量清楚了：几何 18/18、零模型调用（`harness/prune.py`），
+语义 84–207 ms、关系题结构性全 `none`（`harness/skyfall.py`）。这一节的赌注是
+**两者相加不是折中，而是并集**：剪枝器能证的就证，证不了的交给人格化的端侧模型，
+于是同一份指令上混合应该只输在"树本身没答案"的那一格。
+
+实现：`harness/policy.py`，一个 `choose(query, elements) -> Choice` 契约三种后端
+（`pruner` / `model` / `hybrid`），默认关闭，`AgentLoop(policy=...)` 与
+`python3 -m harness.cli --policy {pruner,model,hybrid}` 接入。策略只提议、不动作，
+坐标永远来自树。
+
+### 七步真机脚本（TextEdit 富文本窗 + Finder 列表窗，同一批窗口、同一批句子）
+
+| 步 | 指令 | 家族 | 真值 |
+| --- | --- | --- | --- |
+| `finder_file` | Click the file named charlie.txt. | 语义 | `charlie.txt` |
+| `finder_back` | Click the button that goes back to the previous folder. | 语义（无词表） | `back` |
+| `finder_listview` | Click the radio button that shows the files as a list. | 语义（无词表） | `list view` |
+| `te_focus` | Focus the text editor. | 语义 | 唯一 editor |
+| `te_type` | Type skydive-lab into the text editor. | 语义 + 读回 | 同上，`read_text` 验证 |
+| `te_smallest_button` | Click the smallest button. | **几何** | `font size`（19×13） |
+| `te_second_checkbox` | Click the second checkbox from the left. | **几何** | `italic`（左起第二） |
+
+### 预登记预测
+
+| | 剪枝器单独 | 端侧模型单独 | 混合 |
+| --- | --- | --- | --- |
+| 决策延迟 p50 | **≤ 1 ms** | **90–250 ms** | **≤ 5 ms** |
+| 决策延迟 p95 | ≤ 3 ms | ≤ 450 ms | 150–450 ms |
+| 接地误差（选错的步） | 5 步解决、**0 px** | 5 步解决、**0 px** | 7 步全部 0 px |
+| N=7 落地的步 | **5/7** | **5/7** | **7/7** |
+| 每步模型调用 | 0 | 1 | **0.29**（7 步里 2 步） |
+
+失败面的预测（写下来才好对照）：
+
+- 剪枝器在 `finder_back`、`finder_listview` 上**必须**失手：它的词表里有
+  button / radio，但没有 "previous folder" / "shows the files as a list" 这种语义，
+  它应当返回 unresolved，而不是瞎挑一个。
+- 端侧模型在 `te_smallest_button`、`te_second_checkbox` 上**必须**失手：
+  提示词里每个元素只有 `id role "label"`，没有坐标（`results/skyfall-policy.md`
+  表 2 的 0/3），预计它答 `none`、P≈0.79，或者答错的候选；
+  若它答错，误差应当等于两个候选之间的**几何距离**（checkbox 之间约 24 px），
+  而不是"稍微偏一点"。这一格是整个线程要看的对比。
+- 混合的代价应该只落在 `finder_back`、`finder_listview` 两步上（剪枝器拒绝 →
+  问模型），其余 5 步约 0.3 ms。
+- 边界（写清楚才敢用）：N=7、每格一次、机器同时在跑别人的活（load ~6）；
+  这不是一套基准，是一次带门禁的真实对照。凡与预测不符的格子，按实测写，
+  并把原因追到分数/标签上，不追到"运气"。

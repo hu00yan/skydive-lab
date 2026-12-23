@@ -180,14 +180,39 @@ def main() -> int:
             add(f"| detection latency ({det['label']}) | — | {fmt(det.get('latency_ms'), ' ms')} |")
         add("")
 
-    add("## 5. Cost\n")
-    add("| combination | $ per step | tokens per step | observation per step | decision p50 |")
-    add("| --- | ---: | ---: | ---: | ---: |")
+    add("## 5. Cost per step and per task\n")
+    # List prices, not a bill: the free tier is $0 and the on-device bundle has no
+    # marginal cost at all, but the same tokens cost real money on a paid channel,
+    # so the number is reported both ways and labelled.
+    IN_PER_M, OUT_PER_M = 0.10, 0.40
+    add("| combination | landed | $/step on the free tier | $/step at list price | "
+        "tokens/step | decision p50 | task ms/step |")
+    add("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
     for row in sorted((r for r in rows if r["landed"] is not None and r["landed"] >= 6),
-                      key=lambda r: -r["landed"]):
-        add(f"| `{row['cell']}` | 0.00 | 0 | {fmt(row['task_ms'] / max(row['n'], 1), ' ms', 0)} | "
-            f"{fmt(row['ms_p50'], ' ms')} |")
+                      key=lambda r: (-r["landed"], r["ms_p50"])):
+        n = max(row["n"], 1)
+        tokens = row["tokens"] or 0
+        if row["model"] == "freeapi":
+            cell = matrix["cells"][row["cell"]]
+            tin = cell.get("tokens_in", 0) / n
+            tout = cell.get("tokens_out", 0) / n
+            price = (tin / 1e6) * IN_PER_M + (tout / 1e6) * OUT_PER_M
+            add(f"| `{row['cell']}` | {row['landed']}/{row['n']} | 0.00 | "
+                f"~${price:.5f} | {tin:.0f} in / {tout:.0f} out | "
+                f"{fmt(row['ms_p50'], ' ms')} | "
+                f"{fmt(row['task_ms'] / n, ' ms', 0)} |")
+        else:
+            add(f"| `{row['cell']}` | {row['landed']}/{row['n']} | 0.00 | 0.00 | 0 | "
+                f"{fmt(row['ms_p50'], ' ms')} | "
+                f"{fmt(row['task_ms'] / n, ' ms', 0)} |")
     add("")
+    add("List price is `$0.10 / M in`, `$0.40 / M out` applied to the measured token "
+        "counts — an estimate of what the same tokens would cost on a paid channel, "
+        "not a bill. The free tier itself was $0.00, and the on-device bundle has no "
+        "marginal cost, only latency.\n")
+    add("Per task = per step × the number of steps the task has. The state-machine "
+        "shape does not change the decision cost; it changes the *observation* count "
+        "from one per step to one per surface (section 6).\n")
 
     OUT.write_text("\n".join(lines) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(lines)} lines)")

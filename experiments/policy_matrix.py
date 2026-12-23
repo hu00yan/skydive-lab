@@ -388,6 +388,7 @@ def main() -> int:
         model = SkyfallModel(args.model, cache_dir=args.cache)
         print(f"engine ready in {(time.perf_counter() - started) * 1000:.0f} ms", flush=True)
 
+    out_path = Path(args.out)
     out = {"evaluated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "basis": "snapshot", "tree_captured": payload["captured"],
            "n_steps": len(STEPS), "cells": {}, "note":

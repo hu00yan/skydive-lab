@@ -6,12 +6,12 @@ Snapshot captured `2026-12-23T16:16:33Z`; matrix evaluated `2026-12-23T16:31:18Z
 
 | scope | steps landed (best split) | what the scope is |
 | --- | --- | --- |
-| `visible` | **8/9** (model-first) | ax-visible-model-first-ondevice |
+| `visible` | **9/9** (model) | ax-visible-model-freeapi |
 | `blocked` | **8/9** (hybrid) | ax-blocked-hybrid-ondevice |
 | `visible-relevance` | **8/9** (model-first) | ax-visible-relevance-model-first-ondevice |
 | `relevance` | **7/9** (model-first) | ax-relevance-model-first-ondevice |
+| `focus` | **5/9** (model) | ax-focus-model-freeapi |
 | `global` | **4/9** (hybrid) | ax-global-hybrid-ondevice |
-| `focus` | **4/9** (hybrid) | ax-focus-hybrid-ondevice |
 | `narrowed` | **4/9** (hybrid) | ax-narrowed-hybrid-ondevice |
 
 ## 2. Every on-device cell
@@ -87,24 +87,30 @@ Snapshot captured `2026-12-23T16:16:33Z`; matrix evaluated `2026-12-23T16:31:18Z
 | read cost p50 | — | 885.3 ms |
 | effective period | event-driven | 953.5 ms |
 
-## 5. Cost
+## 5. Cost per step and per task
 
-| combination | $ per step | tokens per step | observation per step | decision p50 |
-| --- | ---: | ---: | ---: | ---: |
-| `ax-visible-model-first-ondevice` | 0.00 | 0 | 840 ms | 209.0 ms |
-| `ax-blocked-hybrid-ondevice` | 0.00 | 0 | 990 ms | 211.5 ms |
-| `ax-blocked-model-first-ondevice` | 0.00 | 0 | 1017 ms | 213.5 ms |
-| `ax-visible-relevance-model-first-ondevice` | 0.00 | 0 | 910 ms | 219.1 ms |
-| `both-visible-model-first-ondevice` | 0.00 | 0 | 1030 ms | 209.7 ms |
-| `both-blocked-hybrid-ondevice` | 0.00 | 0 | 1204 ms | 628.8 ms |
-| `both-blocked-model-first-ondevice` | 0.00 | 0 | 1217 ms | 634.9 ms |
-| `both-visible-relevance-model-first-ondevice` | 0.00 | 0 | 1111 ms | 362.2 ms |
-| `ax-relevance-model-first-ondevice` | 0.00 | 0 | 912 ms | 216.7 ms |
-| `both-relevance-model-first-ondevice` | 0.00 | 0 | 1291 ms | 370.9 ms |
-| `ax-visible-model-ondevice` | 0.00 | 0 | 840 ms | 209.0 ms |
-| `ax-blocked-model-ondevice` | 0.00 | 0 | 1014 ms | 219.0 ms |
-| `ax-visible-relevance-model-ondevice` | 0.00 | 0 | 911 ms | 219.1 ms |
-| `both-visible-model-ondevice` | 0.00 | 0 | 1318 ms | 225.1 ms |
-| `both-blocked-model-ondevice` | 0.00 | 0 | 1492 ms | 641.4 ms |
-| `both-visible-relevance-model-ondevice` | 0.00 | 0 | 1409 ms | 371.2 ms |
+| combination | landed | $/step on the free tier | $/step at list price | tokens/step | decision p50 | task ms/step |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ax-visible-hybrid-freeapi` | 9/9 | 0.00 | ~$0.00031 | 368 in / 671 out | 786.4 ms | 5099 ms |
+| `ax-visible-model-freeapi` | 9/9 | 0.00 | ~$0.00014 | 368 in / 270 out | 1244.4 ms | 2575 ms |
+| `ax-visible-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 209.0 ms | 840 ms |
+| `both-visible-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 209.7 ms | 1030 ms |
+| `ax-blocked-hybrid-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 211.5 ms | 990 ms |
+| `ax-blocked-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 213.5 ms | 1017 ms |
+| `ax-visible-relevance-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 219.1 ms | 910 ms |
+| `both-visible-relevance-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 362.2 ms | 1111 ms |
+| `both-blocked-hybrid-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 628.8 ms | 1204 ms |
+| `both-blocked-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 634.9 ms | 1217 ms |
+| `ax-relevance-model-first-ondevice` | 7/9 | 0.00 | 0.00 | 0 | 216.7 ms | 912 ms |
+| `both-relevance-model-first-ondevice` | 7/9 | 0.00 | 0.00 | 0 | 370.9 ms | 1291 ms |
+| `ax-visible-model-ondevice` | 6/9 | 0.00 | 0.00 | 0 | 209.0 ms | 840 ms |
+| `ax-blocked-model-ondevice` | 6/9 | 0.00 | 0.00 | 0 | 219.0 ms | 1014 ms |
+| `ax-visible-relevance-model-ondevice` | 6/9 | 0.00 | 0.00 | 0 | 219.1 ms | 911 ms |
+| `both-visible-model-ondevice` | 6/9 | 0.00 | 0.00 | 0 | 225.1 ms | 1318 ms |
+| `both-visible-relevance-model-ondevice` | 6/9 | 0.00 | 0.00 | 0 | 371.2 ms | 1409 ms |
+| `both-blocked-model-ondevice` | 6/9 | 0.00 | 0.00 | 0 | 641.4 ms | 1492 ms |
+
+List price is `$0.10 / M in`, `$0.40 / M out` applied to the measured token counts — an estimate of what the same tokens would cost on a paid channel, not a bill. The free tier itself was $0.00, and the on-device bundle has no marginal cost, only latency.
+
+Per task = per step × the number of steps the task has. The state-machine shape does not change the decision cost; it changes the *observation* count from one per step to one per surface (section 6).
 

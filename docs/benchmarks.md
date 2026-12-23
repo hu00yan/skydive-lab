@@ -539,3 +539,79 @@ Asia/Shanghai，本地矩阵跑于 02:1x，真机对照跑在之后；预测一�
 
 以上是**跑之前**的全部预测；真机表、通知对照、成本结论见下一节（
 `results/policy-frontier.md` 由 `experiments/policy_report.py` 从三个 json 生成）。
+
+---
+
+## 把 Agent S 放到同一张桌子上：同一份脚本、同一棵树、同一帧画面（2026-12-24）
+
+**这一节同样是先写预测，再跑。** 上面每一节都是我们自己的三臂互相比；这一节是把
+一个外面的智能体（simular-ai/Agent-S）放到**完全相同的九步脚本**上，用**我们自己的
+pin** 当判据，省掉"OSWorld 72.6% vs 我们 X"这种不可比的引用。
+
+### 它是什么（先搞清楚再装）
+
+Apache-2.0，13k star；发的是 Swift 写的 macOS 桌面 app（v0.3.21 dmg，183 MB，Apple
+Silicon / macOS 14+，notarized），首次启动要选一个 harness + 模型供应商（Ollama 本地、
+OpenRouter 云、Claude Code / Codex 账号、以及 OpenAI 兼容端点）。**app 本身不带模型**，
+每条路要么本地 Ollama，要么一把付费 key。headless 那一面是 PyPI 上的 `gui-agents`
+库，能直接喂指令 + 截图、拿回一个动作，不需要 GUI 也不需要授权。
+
+两处和任务书不一样，都写在这里：任务书说的 DAG（`Dag`/`Node`/`parse_dag`、
+`dag_translator_agent`）在 `gui_agents/s1/core/Manager.py`，那是 **Agent S1**（ICLR
+2025）；现在包里的主线是 `AgentS3`，它的类注释原话是 *"Agent that uses no hierarchy
+for less inference time"* —— 单层 worker + 每步 reflection，没有 Manager、没有 DAG。
+也就是说：**他们把 DAG 规划删掉了**，这是这次对照里最值得记的一条。
+
+### 配置（零成本那一档）
+
+| 项 | 值 |
+| --- | --- |
+| 库 | `gui-agents` 0.3.2，`pip install -e .`，Python 3.12（它要求 `<3.13`） |
+| 规划模型 | `gemini-3.5-flash`，Google AI Studio 免费档 → **$0** |
+| 接地模型 | 同一个模型，占的是他们给 UI-TARS 留的槽；坐标按 Gemini 文档的 0–1000 网格解释（`grounding_width/height = 1000`） |
+| 开关 | 出厂默认：`enable_reflection=True`、`max_trajectory_length=8` |
+| 执行 | **不执行**。他们的 `predict` 已经把点算进 `pyautogui.click(x, y)`，我们只读这个点 |
+
+### 协议（和上面几节的差别）
+
+- **冻结一次世界**：两棵树 + 两张窗口截图（`screencapture -l <id> -o`，去阴影，所以像素
+  = 点 × 2 是精确的），同一秒取，四臂都吃这一份输入。
+- **不点鼠标**：四臂都只"决定"，落点判据 = 决策点是否落在 pin 的矩形内（`harness/pins.py`）。
+  `te_type` 这一步因此只判"落在编辑器里"，读回不在这里测（读回在
+  `results/hybrid-live.json` 的 23:22 那次里）。
+- 九步全上，一步不删：这次的真值都是机械 selector，没有 `te_smallest_button` 那种
+  "两个窗口各一个同尺寸按钮"的含糊（pin 里 `require_unique=True` 已经把它挑成唯一）。
+- 四个臂、每个臂跑一次、跑完不重跑。
+
+### 预登记预测
+
+| | Agent S | 剪枝器 | 端侧模型 | 混合 |
+| --- | --- | --- | --- | --- |
+| 落地（N=9） | **3/9**（语义 3，几何 0） | 2/9 | 2/9 | 4/9 |
+| 每步决策延迟 p50 | **40–300 s** | 0.2 ms | 210 ms | 210 ms |
+| 每步模型调用 | 3（reflection + generator + grounding） | 0 | 1 | 0.8 |
+| 每步 token | ~6.5k | 0 | 0 | 0 |
+| 每步成本（免费档 / 挂牌价） | $0 / ~$0.0006 | $0 | $0 | $0 |
+
+失败面也先写下来：
+
+- 他们会**答对语义、答错像素**：规划那句（"Click the Share button …"）大概率点名对的
+  控件，但 grounding 槽里是一个通识 VLM，不是点预测模型；1000 网格在 1512 宽的屏上
+  一个格 ≈ 1.5 pt，36–40 pt 的工具栏按钮只占 25 个格，落地会差几十到几百 px。
+  预测 `finder_share` / `finder_listview` / `finder_back` 三格**全 miss 且误差 > 50 px**。
+- `te_second_checkbox` / `te_leftmost_checkbox` / `te_smallest_button` 三格是几何，
+  他们的管线里没有任何几何通道（除非 grounding 模型自己会数），预测 **全 miss**。
+- 他们会答对的三格：`te_focus`（唯一的编辑器，画面里只有一处）、`te_type`（同上）、
+  `finder_file`（charlie.txt 的图标 64×64 pt，是全屏最好认的目标之一）。三格都要求
+  grounding 那一帧没把 0–1000 的轴序搞反——**这是我唯一没把握的管线细节**，
+  `generate_coords` 只取回答里的前两个整数，Gemini 有时回 `(808,111)`、有时回
+  `{"point": [111,807]}`，后者会被当成 (x=111, y=807)。按实测记，不按运气记。
+
+**我们这一侧的对照组**：同一份冻结输入上，本仓的 `ax-focus-*` 三个 cell 已经量过
+（`results/policy-frontier.md`）——rules 2/9、model 2/9、hybrid 4/9，p50 0.2 / 209 /
+218 ms。本节跑出的三个臂应当**复现这三格**；复现不了，说明我的冻结和他们的冻结不是
+同一份输入，那就先别信 Agent S 那一列。
+
+### 实测
+
+（跑完填，一行不改上面的预测。）

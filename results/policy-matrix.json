@@ -13505,8 +13505,8 @@
    "landed": 9,
    "wrong_grounded": 0,
    "err_px_max": 0.0,
-   "ms_p50": 1244.4,
-   "ms_p95": 5736.9,
+   "ms_p50": 751.3,
+   "ms_p95": 7056.7,
    "calls_per_step": 1.0,
    "rows": [
     {
@@ -13514,205 +13514,10 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 919.9,
+     "ms": 751.3,
      "calls": 1,
      "err_px": null,
      "tokens_in": 271,
-     "tokens_out": 41,
-     "detail": {
-      "reply": "B"
-     },
-     "app": "TextEdit"
-    },
-    {
-     "step": "te_type",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 2326.6,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 276,
-     "tokens_out": 300,
-     "detail": {
-      "reply": "B"
-     },
-     "app": "TextEdit"
-    },
-    {
-     "step": "te_second_checkbox",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 2412.9,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 274,
-     "tokens_out": 415,
-     "detail": {
-      "reply": "E"
-     },
-     "app": "TextEdit"
-    },
-    {
-     "step": "te_leftmost_checkbox",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 2093.7,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 272,
-     "tokens_out": 318,
-     "detail": {
-      "reply": "D"
-     },
-     "app": "TextEdit"
-    },
-    {
-     "step": "te_smallest_button",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 5736.9,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 271,
-     "tokens_out": 927,
-     "detail": {
-      "reply": "M"
-     },
-     "app": "TextEdit"
-    },
-    {
-     "step": "finder_file",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 1244.4,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 485,
-     "tokens_out": 148,
-     "detail": {
-      "reply": "c"
-     },
-     "app": "Finder"
-    },
-    {
-     "step": "finder_back",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 1091.1,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 488,
-     "tokens_out": 144,
-     "detail": {
-      "reply": "k"
-     },
-     "app": "Finder"
-    },
-    {
-     "step": "finder_share",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 729.0,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 486,
-     "tokens_out": 58,
-     "detail": {
-      "reply": "s"
-     },
-     "app": "Finder"
-    },
-    {
-     "step": "finder_listview",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 805.1,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 489,
-     "tokens_out": 83,
-     "detail": {
-      "reply": "o"
-     },
-     "app": "Finder"
-    }
-   ],
-   "tokens_in": 3312,
-   "tokens_out": 2434,
-   "task": {
-    "reactive": {
-     "observe_ms": 5800,
-     "decide_ms": 17360,
-     "check_ms": 18,
-     "calls": 9,
-     "note": "one observation per step, then decide+act+verify",
-     "task_ms": 23178
-    },
-    "plan-once": {
-     "observe_ms": 1440,
-     "decide_ms": 17360,
-     "check_ms": 18,
-     "calls": 9,
-     "note": "plan from one observation per surface, execute, verify each transition",
-     "task_ms": 18818
-    },
-    "plan-once-replan": {
-     "observe_ms": 1440,
-     "decide_ms": 17360,
-     "check_ms": 18,
-     "calls": 9.0,
-     "note": "0 failed checks each buy one observation + one re-decide",
-     "task_ms": 18818
-    }
-   }
-  },
-  "ax-visible-hybrid-freeapi": {
-   "cell": "ax-visible-hybrid-freeapi",
-   "perception": "ax",
-   "scope": "visible",
-   "split": "hybrid",
-   "model": "freeapi",
-   "basis": "snapshot",
-   "n": 9,
-   "landed": 9,
-   "wrong_grounded": 0,
-   "err_px_max": 0.0,
-   "ms_p50": 786.4,
-   "ms_p95": 18315.8,
-   "calls_per_step": 1.0,
-   "rows": [
-    {
-     "step": "te_focus",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 693.5,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 271,
-     "tokens_out": 42,
-     "detail": {
-      "reply": "B"
-     },
-     "app": "TextEdit"
-    },
-    {
-     "step": "te_type",
-     "pin_ok": true,
-     "landed": true,
-     "by": "freeapi",
-     "ms": 758.5,
-     "calls": 1,
-     "err_px": null,
-     "tokens_in": 276,
      "tokens_out": 47,
      "detail": {
       "reply": "B"
@@ -13720,15 +13525,30 @@
      "app": "TextEdit"
     },
     {
+     "step": "te_type",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 1682.2,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 276,
+     "tokens_out": 254,
+     "detail": {
+      "reply": "B"
+     },
+     "app": "TextEdit"
+    },
+    {
      "step": "te_second_checkbox",
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 13126.8,
+     "ms": 2960.1,
      "calls": 1,
      "err_px": null,
      "tokens_in": 274,
-     "tokens_out": 2208,
+     "tokens_out": 565,
      "detail": {
       "reply": "E"
      },
@@ -13739,11 +13559,11 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 3542.8,
+     "ms": 3842.6,
      "calls": 1,
      "err_px": null,
      "tokens_in": 272,
-     "tokens_out": 570,
+     "tokens_out": 735,
      "detail": {
       "reply": "D"
      },
@@ -13754,11 +13574,11 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 18315.8,
+     "ms": 7056.7,
      "calls": 1,
      "err_px": null,
      "tokens_in": 271,
-     "tokens_out": 2796,
+     "tokens_out": 1340,
      "detail": {
       "reply": "M"
      },
@@ -13769,11 +13589,11 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 1391.5,
+     "ms": 711.0,
      "calls": 1,
      "err_px": null,
      "tokens_in": 485,
-     "tokens_out": 150,
+     "tokens_out": 88,
      "detail": {
       "reply": "c"
      },
@@ -13784,7 +13604,7 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 786.4,
+     "ms": 702.7,
      "calls": 1,
      "err_px": null,
      "tokens_in": 488,
@@ -13799,7 +13619,191 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 716.8,
+     "ms": 656.8,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 486,
+     "tokens_out": 64,
+     "detail": {
+      "reply": "s"
+     },
+     "app": "Finder"
+    },
+    {
+     "step": "finder_listview",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 618.3,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 489,
+     "tokens_out": 75,
+     "detail": {
+      "reply": "o"
+     },
+     "app": "Finder"
+    }
+   ],
+   "tokens_in": 3312,
+   "tokens_out": 3252,
+   "task": {
+    "reactive": {
+     "observe_ms": 5800,
+     "decide_ms": 18982,
+     "check_ms": 18,
+     "calls": 9,
+     "note": "one observation per step, then decide+act+verify",
+     "task_ms": 24800
+    },
+    "plan-once": {
+     "observe_ms": 1440,
+     "decide_ms": 18982,
+     "check_ms": 18,
+     "calls": 9,
+     "note": "plan from one observation per surface, execute, verify each transition",
+     "task_ms": 20440
+    },
+    "plan-once-replan": {
+     "observe_ms": 1440,
+     "decide_ms": 18982,
+     "check_ms": 18,
+     "calls": 9.0,
+     "note": "0 failed checks each buy one observation + one re-decide",
+     "task_ms": 20440
+    }
+   },
+   "p50_runs": [
+    1244.4,
+    751.3
+   ]
+  },
+  "ax-visible-hybrid-freeapi": {
+   "cell": "ax-visible-hybrid-freeapi",
+   "perception": "ax",
+   "scope": "visible",
+   "split": "hybrid",
+   "model": "freeapi",
+   "basis": "snapshot",
+   "n": 9,
+   "landed": 9,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
+   "ms_p50": 996.5,
+   "ms_p95": 15603.6,
+   "calls_per_step": 1.0,
+   "rows": [
+    {
+     "step": "te_focus",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 751.3,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 271,
+     "tokens_out": 42,
+     "detail": {
+      "reply": "B"
+     },
+     "app": "TextEdit"
+    },
+    {
+     "step": "te_type",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 1504.4,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 276,
+     "tokens_out": 114,
+     "detail": {
+      "reply": "B"
+     },
+     "app": "TextEdit"
+    },
+    {
+     "step": "te_second_checkbox",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 3915.1,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 274,
+     "tokens_out": 833,
+     "detail": {
+      "reply": "E"
+     },
+     "app": "TextEdit"
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 3023.1,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 272,
+     "tokens_out": 633,
+     "detail": {
+      "reply": "D"
+     },
+     "app": "TextEdit"
+    },
+    {
+     "step": "te_smallest_button",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 15603.6,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 271,
+     "tokens_out": 2443,
+     "detail": {
+      "reply": "M"
+     },
+     "app": "TextEdit"
+    },
+    {
+     "step": "finder_file",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 996.5,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 485,
+     "tokens_out": 124,
+     "detail": {
+      "reply": "c"
+     },
+     "app": "Finder"
+    },
+    {
+     "step": "finder_back",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 756.6,
+     "calls": 1,
+     "err_px": null,
+     "tokens_in": 488,
+     "tokens_out": 84,
+     "detail": {
+      "reply": "k"
+     },
+     "app": "Finder"
+    },
+    {
+     "step": "finder_share",
+     "pin_ok": true,
+     "landed": true,
+     "by": "freeapi",
+     "ms": 808.8,
      "calls": 1,
      "err_px": null,
      "tokens_in": 486,
@@ -13814,11 +13818,11 @@
      "pin_ok": true,
      "landed": true,
      "by": "freeapi",
-     "ms": 745.0,
+     "ms": 860.6,
      "calls": 1,
      "err_px": null,
      "tokens_in": 489,
-     "tokens_out": 80,
+     "tokens_out": 83,
      "detail": {
       "reply": "o"
      },
@@ -13826,33 +13830,37 @@
     }
    ],
    "tokens_in": 3312,
-   "tokens_out": 6035,
+   "tokens_out": 4414,
    "task": {
     "reactive": {
      "observe_ms": 5800,
-     "decide_ms": 40077,
+     "decide_ms": 28220,
      "check_ms": 18,
      "calls": 9,
      "note": "one observation per step, then decide+act+verify",
-     "task_ms": 45895
+     "task_ms": 34038
     },
     "plan-once": {
      "observe_ms": 1440,
-     "decide_ms": 40077,
+     "decide_ms": 28220,
      "check_ms": 18,
      "calls": 9,
      "note": "plan from one observation per surface, execute, verify each transition",
-     "task_ms": 41535
+     "task_ms": 29678
     },
     "plan-once-replan": {
      "observe_ms": 1440,
-     "decide_ms": 40077,
+     "decide_ms": 28220,
      "check_ms": 18,
      "calls": 9.0,
      "note": "0 failed checks each buy one observation + one re-decide",
-     "task_ms": 41535
+     "task_ms": 29678
     }
-   }
+   },
+   "p50_runs": [
+    786.4,
+    996.5
+   ]
   },
   "ax-blocked-model-freeapi": {
    "cell": "ax-blocked-model-freeapi",
@@ -14039,5 +14047,34 @@
  "free_api": {
   "evaluated": "2026-12-23T16:43:16Z",
   "note": "added by a filtered run; merged here so one file holds the matrix"
+ },
+ "stability": {
+  "note": "same frozen trees, three separate runs of the two free-API cells; 9/9 in all six runs, decision p50 varied 751-1629 ms",
+  "ax-visible-model-freeapi": {
+   "runs": 3,
+   "landed": [
+    9,
+    9,
+    9
+   ],
+   "p50_ms": [
+    1244.4,
+    1629.2,
+    751.3
+   ]
+  },
+  "ax-visible-hybrid-freeapi": {
+   "runs": 3,
+   "landed": [
+    9,
+    9,
+    9
+   ],
+   "p50_ms": [
+    786.4,
+    924.8,
+    996.5
+   ]
+  }
  }
 }

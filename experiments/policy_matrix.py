@@ -393,6 +393,12 @@ def main() -> int:
            "basis": "snapshot", "tree_captured": payload["captured"],
            "n_steps": len(STEPS), "cells": {}, "note":
            "every cell ran the same frozen trees and the same pins; nothing was sent"}
+    if args.cells and out_path.exists():
+        # A filtered run adds cells to the matrix instead of replacing it, so a
+        # network-only sweep cannot silently delete the 60 cells before it.
+        previous = json.loads(out_path.read_text())
+        if previous.get("tree_captured") == payload["captured"]:
+            out["cells"] = previous.get("cells", {})
     try:
         for cell in cells:
             if cell["basis"] == "infeasible":

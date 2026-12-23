@@ -91,8 +91,8 @@ Snapshot captured `2026-12-23T16:16:33Z`; matrix evaluated `2026-12-23T16:31:18Z
 
 | combination | landed | $/step on the free tier | $/step at list price | tokens/step | decision p50 | task ms/step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `ax-visible-hybrid-freeapi` | 9/9 | 0.00 | ~$0.00031 | 368 in / 671 out | 786.4 ms | 5099 ms |
-| `ax-visible-model-freeapi` | 9/9 | 0.00 | ~$0.00014 | 368 in / 270 out | 1244.4 ms | 2575 ms |
+| `ax-visible-model-freeapi` | 9/9 | 0.00 | ~$0.00018 | 368 in / 361 out | 751.3 ms | 2756 ms |
+| `ax-visible-hybrid-freeapi` | 9/9 | 0.00 | ~$0.00023 | 368 in / 490 out | 996.5 ms | 3782 ms |
 | `ax-visible-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 209.0 ms | 840 ms |
 | `both-visible-model-first-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 209.7 ms | 1030 ms |
 | `ax-blocked-hybrid-ondevice` | 8/9 | 0.00 | 0.00 | 0 | 211.5 ms | 990 ms |
@@ -113,4 +113,20 @@ Snapshot captured `2026-12-23T16:16:33Z`; matrix evaluated `2026-12-23T16:31:18Z
 List price is `$0.10 / M in`, `$0.40 / M out` applied to the measured token counts — an estimate of what the same tokens would cost on a paid channel, not a bill. The free tier itself was $0.00, and the on-device bundle has no marginal cost, only latency.
 
 Per task = per step × the number of steps the task has. The state-machine shape does not change the decision cost; it changes the *observation* count from one per step to one per surface (section 6).
+
+## 6. Verdict
+
+**The candidate window is fixed by clipping, not by more scoring.** `visible` — the target window's nodes whose centres are inside both the window frame and the display — fits inside the 51-id alphabet for both surfaces here (22 nodes in TextEdit, 48 in Finder), so one pass sees the whole window including a toolbar that tree order puts at position 60+.
+
+**Pruner-narrowing is negative value.** It was the predicted fix and it lost 4 steps: the pruner's scores say 'this label shares a word with the instruction', not 'this is the likeliest target', and sorting by that pushes the real target out of the alphabet. The pruner earns its keep deciding *geometry* and nothing else.
+
+**Blocked scoring works but is dominated.** It reaches the same 8/9 as clipping at +18–21% per-task cost, and it destroys a talking model (9/9 → 5/9) because margin comparison assumes the model scores candidates.
+
+**Vision is not a fallback here.** Perceived as `both`, it added zero landed steps in 28 cells and cost 0.4–1.5 s per step. As `vision` alone it landed 0/9, with three outright refusals from the model.
+
+**Cheapest combination that still lands the steps:** `visible` + pruner for relational steps + on-device model for semantic ones = 8/9 at 209 ms and $0 per step. The free text model covers the last step for ~$0.0001 and ~0.6 s of extra latency; nothing in this sweep needed the cloud.
+
+## 7. Next structural bet
+
+Observation, not decision, is the budget: a Finder tree read is 0.9–1.9 s against a 209 ms decision and a 0.2 ms pruner. Three moves follow, in order of leverage: (1) an AX-notification-driven loop, so the agent reads once per real change instead of once per step or per 400 ms; (2) the plan-once state machine that makes that read a *plan* rather than a per-step habit, with attribute checks (1–5 ms) confirming each transition; (3) only then does model choice matter at all.
 

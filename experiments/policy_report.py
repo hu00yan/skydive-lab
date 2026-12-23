@@ -113,31 +113,56 @@ def main() -> int:
         "Every matrix cell ran the same frozen trees; nothing was sent.\n")
 
     add("## 1. The candidate window, and what actually fixes it\n")
-    add("| scope | steps landed (best split) | what the scope is |")
+    add("On-device model only, so the scope is the single thing that changes. "
+        "The free text model's best is quoted underneath.\n")
+    add("| scope | steps landed (best split) | best cell |")
     add("| --- | --- | --- |")
     seen = {}
     for row in rows:
-        if row["perception"] != "ax" or row["landed"] is None:
+        if row["perception"] != "ax" or row["landed"] is None or row["model"] != "ondevice":
             continue
         key = row["scope"]
         if key not in seen or row["landed"] > seen[key]["landed"]:
             seen[key] = row
     for scope, row in sorted(seen.items(), key=lambda kv: -kv[1]["landed"]):
-        add(f"| `{scope}` | **{row['landed']}/{row['n']}** ({row['split']}) | {row['cell']} |")
+        add(f"| `{scope}` | **{row['landed']}/{row['n']}** ({row['split']}) | `{row['cell']}` |")
     add("")
+    free = [r for r in rows if r["model"] == "freeapi" and r["landed"] is not None]
+    if free:
+        best = max(free, key=lambda r: (r["landed"], -r["ms_p50"]))
+        add(f"The free text-only API model on the same pinned steps reaches "
+            f"**{best['landed']}/{best['n']}** at `{best['scope']}` "
+            f"(`{best['cell']}`, {fmt(best['ms_p50'], ' ms')} — it is the only "
+            f"configuration that lands the size-relational step).\n")
 
-    add("## 2. Every on-device cell\n")
-    add("| cell | landed | decision p50 | model calls/step | task (reactive) | dominated by |")
-    add("| --- | ---: | ---: | ---: | ---: | --- |")
+    add("## 2. Every on-device cell (basis `snapshot`: decided, nothing sent)\n")
+    add("`task, derived` is the per-task ledger — measured read cost per step + decision + "
+        "one attribute check — computed, not stop-watched. Only a live arm measures a task "
+        "with a clock.\n")
+    add("| cell | basis | landed | decision p50 | model calls/step | task, derived | "
+        "dominated by |")
+    add("| --- | --- | ---: | ---: | ---: | ---: | --- |")
     for row in sorted((r for r in rows if r["model"] == "ondevice" and r["landed"] is not None),
                       key=lambda r: (-r["landed"], r["task_ms"])):
-        add(f"| `{row['cell']}` | {row['landed']}/{row['n']} | {fmt(row['ms_p50'], ' ms')} | "
-            f"{fmt(row['calls'], '', 2)} | {fmt(row['task_ms'], ' ms', 0)} | "
+        add(f"| `{row['cell']}` | snapshot | {row['landed']}/{row['n']} | "
+            f"{fmt(row['ms_p50'], ' ms')} | {fmt(row['calls'], '', 2)} | "
+            f"{fmt(row['task_ms'], ' ms', 0)} | "
             f"{('`' + dom[row['cell']] + '`') if row['cell'] in dom else '**frontier**'} |")
     add("")
 
+    if not live:
+        add("## 3. Live arms — NOT MEASURED\n")
+        add("The six arms frozen in `experiments/policy_live.py` did not run. The console "
+            "was locked (`CGSSessionScreenIsLocked` true, idle >4000 s) and a locked Mac "
+            "hides every window from the accessibility API, so nothing can be clicked, "
+            "checked or observed.\n")
+        add("**No number in this file comes from an arm that acted on the machine.** "
+            "Sections 1, 2 and 5 are `snapshot` (the deciders ran against frozen trees); "
+            "every `task` figure is `derived`; section 4 is the one partial measurement "
+            "taken inside a gated session before the lock; section 3 is empty on purpose. "
+            "`results/policy-handoff.md` holds the one-command pass that fills it in.\n")
     if live:
-        add("## 3. Live arms (acted on the machine, receipts verified)\n")
+        add("## 3. Live arms — MEASURED\n")
         add("| arm | shape | landed | excluded | decision p50 | observations | checks | "
             "calls | wall |")
         add("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
@@ -236,6 +261,10 @@ def main() -> int:
         "and $0 per step. The free text model covers the last step for ~$0.0001 and "
         "~0.6 s of extra latency; nothing in this sweep needed the cloud.\n")
     add("## 7. Next structural bet\n")
+    add("**The one line:** on-device with a clipped window is 209 ms and $0 a step "
+        "with no tokens; the free text model is ~$0.0001 and ~0.8 s a step; and the "
+        "budget is observation, not decision — a Finder tree read is 0.9–1.9 s "
+        "against a 209 ms decision and a 0.2 ms pruner.\n")
     add("Observation, not decision, is the budget: a Finder tree read is 0.9–1.9 s "
         "against a 209 ms decision and a 0.2 ms pruner. Three moves follow, in order "
         "of leverage: (1) an AX-notification-driven loop, so the agent reads once "

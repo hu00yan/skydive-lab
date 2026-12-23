@@ -214,6 +214,35 @@ def main() -> int:
         "shape does not change the decision cost; it changes the *observation* count "
         "from one per step to one per surface (section 6).\n")
 
+    add("## 6. Verdict\n")
+    add("**The candidate window is fixed by clipping, not by more scoring.** "
+        "`visible` — the target window's nodes whose centres are inside both the "
+        "window frame and the display — fits inside the 51-id alphabet for both "
+        "surfaces here (22 nodes in TextEdit, 48 in Finder), so one pass sees the "
+        "whole window including a toolbar that tree order puts at position 60+.\n")
+    add("**Pruner-narrowing is negative value.** It was the predicted fix and it "
+        "lost 4 steps: the pruner's scores say 'this label shares a word with the "
+        "instruction', not 'this is the likeliest target', and sorting by that "
+        "pushes the real target out of the alphabet. The pruner earns its keep "
+        "deciding *geometry* and nothing else.\n")
+    add("**Blocked scoring works but is dominated.** It reaches the same 8/9 as "
+        "clipping at +18–21% per-task cost, and it destroys a talking model "
+        "(9/9 → 5/9) because margin comparison assumes the model scores candidates.\n")
+    add("**Vision is not a fallback here.** Perceived as `both`, it added zero "
+        "landed steps in 28 cells and cost 0.4–1.5 s per step. As `vision` alone "
+        "it landed 0/9, with three outright refusals from the model.\n")
+    add("**Cheapest combination that still lands the steps:** `visible` + pruner "
+        "for relational steps + on-device model for semantic ones = 8/9 at 209 ms "
+        "and $0 per step. The free text model covers the last step for ~$0.0001 and "
+        "~0.6 s of extra latency; nothing in this sweep needed the cloud.\n")
+    add("## 7. Next structural bet\n")
+    add("Observation, not decision, is the budget: a Finder tree read is 0.9–1.9 s "
+        "against a 209 ms decision and a 0.2 ms pruner. Three moves follow, in order "
+        "of leverage: (1) an AX-notification-driven loop, so the agent reads once "
+        "per real change instead of once per step or per 400 ms; (2) the plan-once "
+        "state machine that makes that read a *plan* rather than a per-step habit, "
+        "with attribute checks (1–5 ms) confirming each transition; (3) only then "
+        "does model choice matter at all.\n")
     OUT.write_text("\n".join(lines) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(lines)} lines)")
     return 0

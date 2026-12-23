@@ -337,11 +337,52 @@ def plan(driver: MacDriver, model, arm: dict, steps: list[dict], pins: dict,
 
 
 def run_arm(driver: MacDriver, model, arm: dict, pins: dict, window_frames: dict,
-            screen, *, budget: float) -> dict:
+            screen, *, budget: float, dry_run: bool = False) -> dict:
     record: dict = {"arm": arm["id"], "shape": arm["shape"], "split": arm["split"],
                     "scope": arm["scope"], "steps": [], "aborted": None}
     tasks = [dict(s) for s in STEPS]
     started = time.perf_counter()
+    try:
+        return _run_arm(driver, model, arm, tasks, pins, window_frames, screen,
+                        budget=budget, dry_run=dry_run, record=record)
+    except LookupError as exc:
+        # A locked console hides every window from AX, so the read fails before
+        # anything can be decided. That is an environment fact, recorded as such.
+        record["aborted"] = f"LookupError: {exc}"
+        record["summary"] = summarise(record["steps"])
+        record["wall_s"] = round(time.perf_counter() - started, 2)
+        return record
+
+
+def _run_arm(driver, model, arm, tasks, pins, window_frames, screen, *, budget,
+             dry_run, record) -> dict:
+    started = time.perf_counter()
+    if dry_run:
+        # Decisions only: the same arms, the same pins, nothing sent. This is how
+        # the plumbing gets checked on a locked console before a live pass.
+        for step in tasks:
+            pin = pins[step["id"]]
+            nodes, read_ms = observe(driver, pin.app, pin.window)
+            check = resolve(pin, nodes)
+            if not check["ok"]:
+                record["steps"].append({"step": step["id"], "excluded": True,
+                                        "note": check["why"], "shape": arm["shape"]})
+                continue
+            scores = pruner_scores_for(step["ask"], nodes)
+            cands = cand_mod.select(nodes, nodes, arm["scope"], step["ask"],
+                                    window=window_frames.get(pin.window), screen=screen,
+                                    pruner_scores=scores)
+            choice = decide(model, arm, step["ask"], cands, scores)
+            chosen = choice["node"]
+            record["steps"].append({
+                "step": step["id"], "shape": arm["shape"], "observe_ms": round(read_ms, 1),
+                "decision": {k: choice[k] for k in ("by", "ms", "calls", "detail")},
+                "correct": bool(chosen) and chosen.path == pin.path,
+                "landed": bool(chosen) and chosen.path == pin.path,
+                "note": "dry run: decided, not sent"})
+        record["summary"] = summarise(record["steps"])
+        record["wall_s"] = round(time.perf_counter() - started, 2)
+        return record
     try:
         with driver.foreground(budget=budget) as info:
             record["session"] = info
@@ -439,6 +480,8 @@ def main() -> int:
     ap.add_argument("--min-idle", type=float, default=120.0)
     ap.add_argument("--budget", type=float, default=150.0)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--dry-run", action="store_true",
+                    help="decide against a fresh read, send nothing (needs no gate)")
     ap.add_argument("--recapture", action="store_true",
                     help="inside a session, retake each window's screenshot")
     args = ap.parse_args()
@@ -463,7 +506,7 @@ def main() -> int:
     else:
         load_ms = 0
 
-    driver = MacDriver(allow_foreground=True, min_idle=args.min_idle)
+    driver = MacDriver(allow_foreground=not args.dry_run, min_idle=args.min_idle)
     record = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "model_load_ms": load_ms, "min_idle": args.min_idle,
               "frontmost_before": driver.frontmost(),
@@ -482,7 +525,7 @@ def main() -> int:
         for arm in arms:
             print(f"\n=== {arm['id']} ===", flush=True)
             rec = run_arm(driver, model, arm, pins, window_frames, screen,
-                          budget=args.budget)
+                          budget=args.budget, dry_run=args.dry_run)
             record["arms"][arm["id"]] = rec
             for row in rec["steps"]:
                 d = row.get("decision") or {}

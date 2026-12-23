@@ -70,12 +70,20 @@ Two things are deliberately conservative:
   window are safe on someone's working machine; moving their pointer and typing
   into their front window is not. `--foreground` (or
   `MacDriver(allow_foreground=True)`) is the opt-in, and even then input only
-  starts when the machine has been idle for 120 s (`ioreg` `HIDIdleTime`), runs
-  inside a time budget, and re-activates whoever was in front on the way out.
+  starts when the machine has been idle for 120 s (`ioreg` `HIDIdleTime`) and
+  the console is unlocked (`CGSSessionScreenIsLocked`), runs inside a time
+  budget, and re-activates whoever was in front on the way out.
+
+On macOS every verb has a live run except `scroll`, and typing and focus are
+verified by reading the tree back rather than by trusting the receipt:
+`python3 -m harness.livecheck typing` is the check, and it refuses to launch
+anything when the gate is closed.
 
 Windows is a parity interface, not a claim: the verbs exist behind the same
-contract, the UI Automation plan is written down, and nothing from that driver
-may be reported until it has run on a Windows host. See `docs/drivers.md`.
+contract, the UI Automation element model / targeting / verification is
+unit-tested headless, the COM client is deliberately unwritten, and nothing
+from that driver may be reported until it has run on a Windows host. See
+`docs/drivers.md`.
 
 ## What is not here
 

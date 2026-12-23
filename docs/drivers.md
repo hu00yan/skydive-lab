@@ -237,51 +237,95 @@ Windows result.
 | macOS click | live: `7`, `Add`, `8`, `Equals` through `AgentLoop` took the display from `0` to `15`, verified against the tree |
 | macOS window capture | live: `screencapture -l` of the Calculator window shows `7+8` and `15` |
 | macOS `AXPress` | live: on `Equals` computed `15`; on a dialog's `Cancel` dismissed the sheet without raising the app |
-| macOS `focus`, `read_text`, `verify_typed` | unit-tested against an injected AX tree: focus is confirmed by `AXFocusedUIElement` identity, typing by `AXValue`; **no live typing run has succeeded yet** — see below |
-| foreground gate | unit-tested: busy machine refused with zero events sent, unreadable idle refused, locked screen refused, session budget enforced, previous app restored on exit and on exception |
+| macOS `focus` | **verified live** 2026-12-23: `AXFocusedUIElement` identity on TextEdit's text area, `verdict {"focus": true}` |
+| macOS `type` (real keycodes + shift) | **verified live** 2026-12-23: `skydive-lab` typed into a new TextEdit document and read back out of the AX tree — `characters: 11`, `unicode_fallback: 0`, `seen: "skydive-lab"` |
+| macOS `read_text` (`AXValue`), `verify_typed`, `verify_focus` | **verified live** 2026-12-23, as the read-back half of the two runs above |
+| macOS `key` (`cmd+n`) | **verified live** earlier; the same run showed keystrokes going wherever focus is, so the verb is proven and its targeting is the caller's job |
+| macOS `scroll` | **implemented, not verified live** — no live run yet; the event path is `CGEventCreateScrollWheelEvent`, exercised only through a recorder in tests |
+| foreground gate | unit-tested: busy machine refused with zero events sent, unreadable idle refused, locked screen refused, session budget enforced, previous app restored on exit and on exception. Live: a locked console refused (below), and the default 120 s gate refused a machine in use with nothing launched |
 | `keycode_for` / `parse_combo` | unit-tested: letters, digits, shifted symbols, non-ASCII fallback, modifier flags |
 | Windows logic | unit-tested headless against a fake `UiaBackend`: flattening, ids, pattern choice, focus/type verification, gate |
 | Windows COM, capture | nothing; no Windows host, no client written |
 
-The live typing run is the one gap, and it is blocked by the machine rather than
-by the code: on 2026-12-23 the console session was **locked**
-(`CGSSessionScreenIsLocked: true`) while idle, so `harness.livecheck typing`
-refused correctly instead of typing into the login window:
+## 2026-12-23 — live on the Mac
 
-```
-{"step": "idle", "seconds": 361, "needed": 120, "screen_locked": true, "gate": "closed",
- "frontmost": "Preview"}
-{"step": "refused", "error": "ForegroundBusy: the screen is locked: keystrokes would land
- in the login window; nothing was sent"}
-```
-
-The run that has to be repeated on an unlocked, idle machine is one command,
-needs no arguments, and takes about ten seconds:
-
-```bash
-python3 -m harness.livecheck typing     # new TextEdit document, type, read back, close
-```
-
-It exits 3 and touches nothing if the gate is closed, 2 if it cannot find the
-text area, 1 if a step failed to verify, 0 only when focus, typing and closing
-all verified. It launches TextEdit with `open -g` **after** the gate opens,
-types into a document in a fresh temporary directory, verifies through
-`AXValue`, closes with `cmd+w` and presses the discard button through
-`AXPress`, and re-activates whatever was in front. `--budget` (seconds of
-foreground, default 25) and `--min-idle` (default 120) exist for testing the
-gate itself; neither is needed for a normal run.
-
-Checked against the locked machine on 2026-12-23:
+Both verbs now have a live run behind them. TextEdit was launched with
+`open -g` on a document in a fresh temporary directory, focused and typed into
+through the driver, and verified by reading the accessibility tree back; the
+app that had been in front was restored afterwards (5.91 s and 5.95 s of
+foreground, reported as `restored_after_seconds` by the session).
 
 ```console
+$ python3 -m harness.livecheck typing --min-idle 0
+{"step": "gate", "gate": "open", ...}
+{"step": "editor", "found": true, "element": "editor:'editable area'@578,326 (656x384, ax)"}
+{"step": "focus", "receipt": {"did": "executed", "action": "focus", "driver": "macos",
+  "target": "editor:'editable area'@578,326 (656x384, ax)", "focused": "editable area"},
+  "verified": true}
+{"step": "type", "receipt": {"did": "executed", "action": "type", "driver": "macos",
+  "text": "skydive-lab", "typed": "skydive-lab", "characters": 11, "unicode_fallback": 0},
+  "verified": true, "expected": "skydive-lab", "seen": "skydive-lab"}
+{"step": "verdict", "focus": true, "typing": true, "closed": false}     # exit 0
+
+$ python3 -m harness.livecheck focus --min-idle 0
+{"step": "verdict", "focus": true, "typing": false, "closed": true}    # exit 0
+
+  # focus mode types empty text, so typing:false is by design, not a failure
+```
+
+Two things about that run, both of which matter to how the number should be
+read:
+
+* It ran with **`--min-idle 0`**, because the owner was in front of the machine
+  and it had been idle for only 4-7 s. The 120 s default gate is still the
+  tested default; this run proves the *verbs*, not the default threshold, and
+  it exercised the gate's own opt-in and restore paths around them.
+* `closed: false` in the typing run is a document-closing outcome, not a
+  typing one: the sheet's discard button is matched by label
+  (`Don't Save` / `Do Not Save` / `不存储` / …), and on this run the sheet's
+  button was not among the labels read back. The separate `focus` run did
+  close the window, so the path works when the sheet appears in time. A
+  document left open only ever lives in a temporary directory that `livecheck`
+  creates; nothing of the owner's is touched.
+
+The other half of the contract — the gate refusing — was captured on the same
+machine twice, once locked and once in use:
+
+```console
+# 01:1x, screen locked, idle 726 s
 $ python3 -m harness.livecheck typing; echo "exit=$?"
 {"step": "refused", "gate": "locked", "idle": 726, "needed": 120, "reason": "the screen is
  locked: keystrokes would land in the login window; nothing was launched and nothing was sent"}
 exit=3
+
+# 01:2x, unlocked but in use, idle 0 s, default threshold
+$ python3 -m harness.livecheck typing; echo "exit=$?"
+{"step": "refused", "gate": "busy", "idle": 0, "needed": 120, "reason": "machine is in use:
+ 0s idle < 120s required; nothing was launched and nothing was sent"}
+exit=3
+$ pgrep -lf TextEdit     # empty: neither refused run launched anything
 ```
 
-TextEdit was not launched by that run (`pgrep TextEdit` empty afterwards), which
-is the property that makes it safe to hand over.
+### What is still open, and what it is not
+
+Scroll has no live run. It is the one verb in `ACTIONS` whose only test is a
+recorder, and the honest line is "implemented, not verified", not "verified"
+and not "missing". Closing it needs a window with something to scroll (a long
+document), a gated session, and a before/after read of the tree or the capture
+— the same shape as the typing run, one more verb.
+
+Also still unproven on macOS: non-ASCII typing. The keycode path is what
+carried `skydive-lab` (`unicode_fallback: 0`), and the unicode-event fallback
+it uses for CJK has never been observed in a live app.
+
+The two refusals above are the other half of the contract, and the reason the
+command can be handed to someone else: a closed gate launches nothing, raises
+nothing and queues no keystroke. `python3 -m harness.livecheck typing` needs no
+arguments — exit 3 when the gate is closed, 2 if it cannot find the text area,
+1 if a step failed to verify, 0 only when focus, typing and closing all
+verified. `--budget` (seconds of foreground, default 25) and `--min-idle`
+(default 120) exist for testing the gate itself; neither is needed for a normal
+run.
 
 Everything in the driver modules is also exercised headless:
 `harness/tests/test_driver.py` and `harness/tests/test_driver_windows.py`

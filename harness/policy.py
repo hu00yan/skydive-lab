@@ -105,10 +105,11 @@ def hybrid_choice(model, query: str, elements: list[Element], *,
     if pruned.resolved and (min_confidence == "assumed" or pruned.confidence == "certain"):
         ms = (time.perf_counter() - started) * 1000
         return Choice(pruned.target, "pruner", ms, detail=explain_prune(pruned))
-    # The pruner still narrows even when it will not commit: its ranked list is
-    # the pool the model gets, so the model is never asked to pick between two
-    # things the instruction already ruled out.
-    shortlist = [c.element for c in pruned.candidates] or list(elements)
+    # The pruner still narrows even when it will not commit: the candidates it
+    # scored above zero are the pool the model gets, so the model is never asked
+    # to pick between two things the instruction already ruled out.
+    shortlist = ([c.element for c in pruned.candidates if c.score > 0]
+                 or [c.element for c in pruned.candidates] or list(elements))
     narrowed = model_choice(model, query, shortlist[:51], min_p=min_p)
     ms = (time.perf_counter() - started) * 1000
     narrowed.ms = ms

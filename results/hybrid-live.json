@@ -1,0 +1,1017 @@
+{
+ "started": "2026-12-23T15:24:26Z",
+ "min_idle": 0.0,
+ "budget": 60.0,
+ "dry_run": false,
+ "load_before": [
+  5.91015625,
+  6.2333984375,
+  6.55029296875
+ ],
+ "therm_before": "Note: No thermal warning level has been recorded / Note: No performance warning level has been recorded",
+ "steps": [
+  "te_focus",
+  "te_type",
+  "te_second_checkbox",
+  "te_leftmost_checkbox",
+  "te_smallest_button",
+  "finder_file",
+  "finder_share",
+  "finder_listview"
+ ],
+ "modes": {
+  "pruner": {
+   "mode": "pruner",
+   "session": {
+    "previous": "Capy",
+    "budget": 60.0
+   },
+   "steps": [
+    {
+     "step": "te_focus",
+     "ask": "Focus the text editor.",
+     "family": "semantic",
+     "verb": "focus",
+     "tree": 22,
+     "tree_ms": 443.6,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 2.4,
+      "calls": 0,
+      "p": null,
+      "detail": "pruner declined: unresolved (no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color'])",
+      "target": null,
+      "query": "Focus the text editor.",
+      "truth": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "te_type",
+     "ask": "Type skydive-lab into the text editor.",
+     "family": "semantic",
+     "verb": "type",
+     "tree": 22,
+     "tree_ms": 23.3,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 0.2,
+      "calls": 0,
+      "p": null,
+      "detail": "pruner declined: unresolved (no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color'])",
+      "target": null,
+      "query": "Type skydive-lab into the text editor.",
+      "truth": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "te_second_checkbox",
+     "ask": "Click the second checkbox from the left.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 22,
+     "tree_ms": 22.8,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "pruner",
+      "ms": 0.2,
+      "calls": 0,
+      "p": null,
+      "detail": "certain -> checkbox:'italic'@192,103 (number 2 of 8 in x order)",
+      "target": {
+       "label": "italic",
+       "role": "checkbox",
+       "x": 181,
+       "y": 93,
+       "w": 22,
+       "h": 20
+      },
+      "query": "Click the second checkbox from the left.",
+      "truth": {
+       "label": "italic",
+       "role": "checkbox",
+       "x": 181,
+       "y": 93,
+       "w": 22,
+       "h": 20
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "checkbox:'italic'@192,103 (22x20, ax)",
+      "text": "",
+      "x": 192,
+      "y": 103,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 399.1
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "ask": "Click the leftmost checkbox.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 22,
+     "tree_ms": 42.4,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "pruner",
+      "ms": 0.2,
+      "calls": 0,
+      "p": null,
+      "detail": "certain -> checkbox:'bold'@170,103 (x min of 8 -> bold@170,103)",
+      "target": {
+       "label": "bold",
+       "role": "checkbox",
+       "x": 160,
+       "y": 93,
+       "w": 21,
+       "h": 20
+      },
+      "query": "Click the leftmost checkbox.",
+      "truth": {
+       "label": "bold",
+       "role": "checkbox",
+       "x": 160,
+       "y": 93,
+       "w": 21,
+       "h": 20
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "checkbox:'bold'@170,103 (21x20, ax)",
+      "text": "",
+      "x": 170,
+      "y": 103,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 368.1
+    },
+    {
+     "step": "te_smallest_button",
+     "ask": "Click the smallest button.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 22,
+     "tree_ms": 43.9,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 0.2,
+      "calls": 0,
+      "p": null,
+      "detail": "pruner declined: assumed -> menubutton:'document actions'@307,68 (area min of 5 -> document actions@307,68 ; notes: area picks 12x18, but 19x13 is wider and shorter: \"smaller\" has two readings here)",
+      "target": null,
+      "query": "Click the smallest button.",
+      "truth": {
+       "label": "document actions",
+       "role": "menubutton",
+       "x": 301,
+       "y": 59,
+       "w": 12,
+       "h": 18
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "finder_file",
+     "ask": "Click the file named charlie.txt.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 971.5,
+     "truth_found": true,
+     "truth_matches": 3,
+     "decision": {
+      "by": "none",
+      "ms": 0.3,
+      "calls": 0,
+      "p": null,
+      "detail": "pruner declined: unresolved (no element matches 'file named charlie txt'; the pool has ['More…', 'back', 'forward', 'icon view', 'list view', 'column view'])",
+      "target": null,
+      "query": "Click the file named charlie.txt.",
+      "truth": {
+       "label": "charlie.txt",
+       "role": "image",
+       "x": 685,
+       "y": 128,
+       "w": 64,
+       "h": 64
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "finder_share",
+     "ask": "Click the button that shares the selected item.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 959.2,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 0.3,
+      "calls": 0,
+      "p": null,
+      "detail": "pruner declined: unresolved (no button matches 'shares selected item'; the pool has ['More…', 'back', 'forward', 'Group', 'Share', 'Add Tags'])",
+      "target": null,
+      "query": "Click the button that shares the selected item.",
+      "truth": {
+       "label": "Share",
+       "role": "button",
+       "x": 1012,
+       "y": 62,
+       "w": 36,
+       "h": 52
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "finder_listview",
+     "ask": "Click the radio button that shows the files as a list.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 936.8,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 0.3,
+      "calls": 0,
+      "p": null,
+      "detail": "pruner declined: unresolved (no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view', 'This Mac', '“Desktop”'])",
+      "target": null,
+      "query": "Click the radio button that shows the files as a list.",
+      "truth": {
+       "label": "list view",
+       "role": "radio",
+       "x": 829,
+       "y": 71,
+       "w": 40,
+       "h": 36
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    }
+   ],
+   "aborted": null,
+   "idle_before": 97,
+   "frontmost_before": "Capy",
+   "summary": {
+    "mode": "pruner",
+    "steps": 8,
+    "resolved": 2,
+    "by_pruner": 2,
+    "by_model": 0,
+    "model_calls": 0
+   },
+   "frontmost_after": "Capy",
+   "foreground_seconds": 5.41,
+   "stats": {
+    "n": 8,
+    "landed": 2,
+    "grounded": 2,
+    "decision_ms_p50": 0.3,
+    "decision_ms_p95": 2.4,
+    "decision_ms_max": 2.4,
+    "err_px_max": 0.0,
+    "model_calls": 0,
+    "skipped": 0
+   }
+  },
+  "model": {
+   "mode": "model",
+   "session": {
+    "previous": "Capy",
+    "budget": 60.0
+   },
+   "steps": [
+    {
+     "step": "te_focus",
+     "ask": "Focus the text editor.",
+     "family": "semantic",
+     "verb": "focus",
+     "tree": 22,
+     "tree_ms": 418.4,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "model",
+      "ms": 836.2,
+      "calls": 1,
+      "p": 1.0,
+      "detail": "model picked id 1 at p=1.000",
+      "target": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "query": "Focus the text editor.",
+      "truth": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "focus",
+      "driver": "macos",
+      "target": "editor:'hello'@457,529 (610x754, ax)",
+      "text": "",
+      "focused": "hello"
+     },
+     "why": "'hello' has keyboard focus",
+     "act_ms": 164.5
+    },
+    {
+     "step": "te_type",
+     "ask": "Type skydive-lab into the text editor.",
+     "family": "semantic",
+     "verb": "type",
+     "tree": 22,
+     "tree_ms": 30.7,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "model",
+      "ms": 152.0,
+      "calls": 1,
+      "p": 1.0,
+      "detail": "model picked id 1 at p=1.000",
+      "target": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "query": "Type skydive-lab into the text editor.",
+      "truth": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "seen": "helloskydive-lab",
+     "receipt": {
+      "did": "executed",
+      "action": "type",
+      "driver": "macos",
+      "target": null,
+      "text": "skydive-lab",
+      "typed": "skydive-lab",
+      "characters": 11,
+      "unicode_fallback": 0
+     },
+     "act_ms": 468.8
+    },
+    {
+     "step": "te_second_checkbox",
+     "ask": "Click the second checkbox from the left.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 23,
+     "tree_ms": 34.8,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 254.4,
+      "calls": 1,
+      "p": 0.997,
+      "detail": "model answered none (p=0.997)",
+      "target": null,
+      "query": "Click the second checkbox from the left.",
+      "truth": {
+       "label": "italic",
+       "role": "checkbox",
+       "x": 181,
+       "y": 93,
+       "w": 22,
+       "h": 20
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "ask": "Click the leftmost checkbox.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 23,
+     "tree_ms": 27.5,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 152.0,
+      "calls": 1,
+      "p": 0.9993,
+      "detail": "model answered none (p=0.999)",
+      "target": null,
+      "query": "Click the leftmost checkbox.",
+      "truth": {
+       "label": "bold",
+       "role": "checkbox",
+       "x": 160,
+       "y": 93,
+       "w": 21,
+       "h": 20
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "te_smallest_button",
+     "ask": "Click the smallest button.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 23,
+     "tree_ms": 27.7,
+     "truth_found": false,
+     "truth_matches": 0,
+     "decision": null,
+     "landed": false,
+     "note": "the truth label is not in the tree"
+    },
+    {
+     "step": "finder_file",
+     "ask": "Click the file named charlie.txt.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 1146.2,
+     "truth_found": true,
+     "truth_matches": 3,
+     "decision": {
+      "by": "model",
+      "ms": 460.4,
+      "calls": 1,
+      "p": 0.986,
+      "detail": "model picked id 35 at p=0.986",
+      "target": {
+       "label": "charlie.txt",
+       "role": "text",
+       "x": 844,
+       "y": 498,
+       "w": 81,
+       "h": 28
+      },
+      "query": "Click the file named charlie.txt.",
+      "truth": {
+       "label": "charlie.txt",
+       "role": "image",
+       "x": 685,
+       "y": 128,
+       "w": 64,
+       "h": 64
+      },
+      "correct": false,
+      "err_px": 389.6,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "text:'charlie.txt'@884,512 (81x28, ax)",
+      "text": "",
+      "x": 884,
+      "y": 512,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.6
+    },
+    {
+     "step": "finder_share",
+     "ask": "Click the button that shares the selected item.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 1251.9,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 294.5,
+      "calls": 1,
+      "p": 0.9997,
+      "detail": "model answered none (p=1.000)",
+      "target": null,
+      "query": "Click the button that shares the selected item.",
+      "truth": {
+       "label": "Share",
+       "role": "button",
+       "x": 1012,
+       "y": 62,
+       "w": 36,
+       "h": 52
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    }
+   ],
+   "aborted": "after finder_share the front app became 'TextEdit'; stopping this mode",
+   "idle_before": 5,
+   "frontmost_before": "Capy",
+   "summary": {
+    "mode": "model",
+    "steps": 6,
+    "resolved": 3,
+    "by_pruner": 0,
+    "by_model": 3,
+    "model_calls": 6
+   },
+   "frontmost_after": "Capy",
+   "foreground_seconds": 7.07,
+   "stats": {
+    "n": 7,
+    "landed": 3,
+    "grounded": 2,
+    "decision_ms_p50": 254.4,
+    "decision_ms_p95": 836.2,
+    "decision_ms_max": 836.2,
+    "err_px_max": 389.6,
+    "model_calls": 6,
+    "skipped": 0
+   }
+  },
+  "hybrid": {
+   "mode": "hybrid",
+   "session": {
+    "previous": "Capy",
+    "budget": 60.0
+   },
+   "steps": [
+    {
+     "step": "te_focus",
+     "ask": "Focus the text editor.",
+     "family": "semantic",
+     "verb": "focus",
+     "tree": 30,
+     "tree_ms": 485.7,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "model",
+      "ms": 453.7,
+      "calls": 1,
+      "p": 1.0,
+      "detail": "pruner declined (no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']); model over 30 candidates: model picked id 1 at p=1.000",
+      "target": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "query": "Focus the text editor.",
+      "truth": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": false,
+     "verified": false,
+     "receipt": {
+      "did": "executed",
+      "action": "focus",
+      "driver": "macos",
+      "target": "editor:'hello'@457,529 (610x754, ax)",
+      "text": "",
+      "focused": "hello"
+     },
+     "why": "'hello' does not have keyboard focus",
+     "act_ms": 151.0
+    },
+    {
+     "step": "te_type",
+     "ask": "Type skydive-lab into the text editor.",
+     "family": "semantic",
+     "verb": "type",
+     "tree": 30,
+     "tree_ms": 31.8,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "model",
+      "ms": 175.3,
+      "calls": 1,
+      "p": 1.0,
+      "detail": "pruner declined (no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']); model over 30 candidates: model picked id 1 at p=1.000",
+      "target": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "query": "Type skydive-lab into the text editor.",
+      "truth": {
+       "label": "hello",
+       "role": "editor",
+       "x": 152,
+       "y": 152,
+       "w": 610,
+       "h": 754
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": false,
+     "verified": false,
+     "seen": "hello",
+     "receipt": {
+      "did": "executed",
+      "action": "type",
+      "driver": "macos",
+      "target": null,
+      "text": "skydive-lab",
+      "typed": "skydive-lab",
+      "characters": 11,
+      "unicode_fallback": 0
+     },
+     "act_ms": 445.3
+    },
+    {
+     "step": "te_second_checkbox",
+     "ask": "Click the second checkbox from the left.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 30,
+     "tree_ms": 39.4,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "pruner",
+      "ms": 0.2,
+      "calls": 0,
+      "p": null,
+      "detail": "certain -> checkbox:'italic'@192,103 (number 2 of 8 in x order)",
+      "target": {
+       "label": "italic",
+       "role": "checkbox",
+       "x": 181,
+       "y": 93,
+       "w": 22,
+       "h": 20
+      },
+      "query": "Click the second checkbox from the left.",
+      "truth": {
+       "label": "italic",
+       "role": "checkbox",
+       "x": 181,
+       "y": 93,
+       "w": 22,
+       "h": 20
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "checkbox:'italic'@192,103 (22x20, ax)",
+      "text": "",
+      "x": 192,
+      "y": 103,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.7
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "ask": "Click the leftmost checkbox.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 30,
+     "tree_ms": 37.5,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "pruner",
+      "ms": 0.2,
+      "calls": 0,
+      "p": null,
+      "detail": "certain -> checkbox:'bold'@170,103 (x min of 8 -> bold@170,103)",
+      "target": {
+       "label": "bold",
+       "role": "checkbox",
+       "x": 160,
+       "y": 93,
+       "w": 21,
+       "h": 20
+      },
+      "query": "Click the leftmost checkbox.",
+      "truth": {
+       "label": "bold",
+       "role": "checkbox",
+       "x": 160,
+       "y": 93,
+       "w": 21,
+       "h": 20
+      },
+      "correct": true,
+      "err_px": 0.0,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "checkbox:'bold'@170,103 (21x20, ax)",
+      "text": "",
+      "x": 170,
+      "y": 103,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 357.9
+    },
+    {
+     "step": "te_smallest_button",
+     "ask": "Click the smallest button.",
+     "family": "relational",
+     "verb": "click",
+     "tree": 30,
+     "tree_ms": 31.6,
+     "truth_found": false,
+     "truth_matches": 0,
+     "decision": null,
+     "landed": false,
+     "note": "the truth label is not in the tree"
+    },
+    {
+     "step": "finder_file",
+     "ask": "Click the file named charlie.txt.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 1017.6,
+     "truth_found": true,
+     "truth_matches": 3,
+     "decision": {
+      "by": "model",
+      "ms": 450.0,
+      "calls": 1,
+      "p": 0.986,
+      "detail": "pruner declined (no element matches 'file named charlie txt'; the pool has ['More…', 'back', 'forward', 'icon view', 'list view', 'column view']); model over 51 candidates: model picked id 35 at p=0.986",
+      "target": {
+       "label": "charlie.txt",
+       "role": "text",
+       "x": 844,
+       "y": 498,
+       "w": 81,
+       "h": 28
+      },
+      "query": "Click the file named charlie.txt.",
+      "truth": {
+       "label": "charlie.txt",
+       "role": "image",
+       "x": 685,
+       "y": 128,
+       "w": 64,
+       "h": 64
+      },
+      "correct": false,
+      "err_px": 389.6,
+      "err_px_nearest_twin": 0.0,
+      "correct_any": true
+     },
+     "landed": true,
+     "verified": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "text:'charlie.txt'@884,512 (81x28, ax)",
+      "text": "",
+      "x": 884,
+      "y": 512,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 359.3
+    },
+    {
+     "step": "finder_share",
+     "ask": "Click the button that shares the selected item.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 1007.5,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 294.6,
+      "calls": 1,
+      "p": 0.9997,
+      "detail": "pruner declined (no button matches 'shares selected item'; the pool has ['More…', 'back', 'forward', 'Group', 'Share', 'Add Tags']); model over 51 candidates: model answered none (p=1.000)",
+      "target": null,
+      "query": "Click the button that shares the selected item.",
+      "truth": {
+       "label": "Share",
+       "role": "button",
+       "x": 1012,
+       "y": 62,
+       "w": 36,
+       "h": 52
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    },
+    {
+     "step": "finder_listview",
+     "ask": "Click the radio button that shows the files as a list.",
+     "family": "semantic",
+     "verb": "click",
+     "tree": 196,
+     "tree_ms": 1000.4,
+     "truth_found": true,
+     "truth_matches": 1,
+     "decision": {
+      "by": "none",
+      "ms": 294.2,
+      "calls": 1,
+      "p": 0.9997,
+      "detail": "pruner declined (no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view', 'This Mac', '“Desktop”']); model over 51 candidates: model answered none (p=1.000)",
+      "target": null,
+      "query": "Click the radio button that shows the files as a list.",
+      "truth": {
+       "label": "list view",
+       "role": "radio",
+       "x": 829,
+       "y": 71,
+       "w": 40,
+       "h": 36
+      },
+      "err_px": null,
+      "correct": false
+     },
+     "landed": false,
+     "note": "policy declined: nothing was sent"
+    }
+   ],
+   "aborted": null,
+   "idle_before": 6,
+   "frontmost_before": "Capy",
+   "summary": {
+    "mode": "hybrid",
+    "steps": 7,
+    "resolved": 5,
+    "by_pruner": 2,
+    "by_model": 3,
+    "model_calls": 5
+   },
+   "frontmost_after": "Capy",
+   "foreground_seconds": 7.96,
+   "stats": {
+    "n": 8,
+    "landed": 3,
+    "grounded": 4,
+    "decision_ms_p50": 294.2,
+    "decision_ms_p95": 453.7,
+    "decision_ms_max": 453.7,
+    "err_px_max": 389.6,
+    "model_calls": 5,
+    "skipped": 0
+   }
+  }
+ },
+ "prepared": {
+  "Hybrid Folder": true,
+  "rich.rtf": true
+ },
+ "model_load_ms": 4423,
+ "load_after": [
+  8.20166015625,
+  6.78564453125,
+  6.73876953125
+ ],
+ "therm_after": "Note: No thermal warning level has been recorded / Note: No performance warning level has been recorded"
+}

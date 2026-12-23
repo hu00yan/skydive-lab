@@ -158,6 +158,10 @@ class Decision:
     p: float
     ms: float
     scores: list[float] = field(default_factory=list)
+    # The candidate labels actually prefilled, in id order. Their alphabet is
+    # 51 letters, so a tree bigger than that is truncated, and "the model said
+    # none" then means "none of these 51" -- worth being able to see.
+    labels: list[str] = field(default_factory=list)
 
 
 class SkyfallModel:
@@ -247,7 +251,8 @@ class SkyfallModel:
         ms = (time.perf_counter() - started) * 1000
         best, p = softmax_best(scores)
         index = None if best + 1 == len(scores) else order[best]
-        return Decision(index=index, p=p, ms=ms, scores=scores)
+        return Decision(index=index, p=p, ms=ms, scores=scores,
+                        labels=[c[2] for c in candidates])
 
     def route(self, task: str, elements: list[Element], app_name: str | None = None) -> tuple[str, float, float]:
         """One of the eight routes, by the same scoring mechanism."""

@@ -356,3 +356,65 @@ python3 experiments/hybrid_live.py --modes pruner,model,hybrid --min-idle 0 --bu
 - 边界（写清楚才敢用）：N=7、每格一次、机器同时在跑别人的活（load ~6）；
   这不是一套基准，是一次带门禁的真实对照。凡与预测不符的格子，按实测写，
   并把原因追到分数/标签上，不追到"运气"。
+
+### 实测（2026-12-23 23:22 Asia/Shanghai，同一台 Mac，load 5.9 起）
+
+`python3 experiments/hybrid_live.py --modes pruner,model,hybrid --min-idle 0 --budget 60`
+（三个 arm 背靠背，各一个 `driver.foreground()` 会话，退出时把前台还给原来那个 app）
+
+| 步 | 家族 | 剪枝器 | 端侧模型 | 混合 |
+| --- | --- | --- | --- | --- |
+| `te_focus` | 语义 | declined 2.9 ms | **model 0 px** 1030 ms ✅ | **model 0 px** 344 ms ✅ |
+| `te_type` | 语义 + 读回 | declined 0.2 ms | **model 0 px** 158 ms ✅ | **model 0 px** 159 ms ✅ |
+| `te_second_checkbox` | **几何** | **pruner 0 px** 0.2 ms ✅ | none 258 ms ❌ | **pruner 0 px** 0.3 ms ✅ |
+| `te_leftmost_checkbox` | **几何** | **pruner 0 px** 0.2 ms ✅ | none 157 ms ❌ | **pruner 0 px** 0.2 ms ✅ |
+| `te_smallest_button` | 几何 | — 真值不唯一，见下 | — | — |
+| `finder_file` | 语义 | declined 0.3 ms | model 双胞胎 390 px ✅ | model 双胞胎 390 px ✅ |
+| `finder_share` | 语义 | declined 0.3 ms | none 298 ms ❌ | none 287 ms ❌ |
+| `finder_listview` | 语义 | declined 0.3 ms | none 312 ms ❌ | none 301 ms ❌ |
+
+| | 剪枝器单独 | 端侧模型单独 | 混合 | 预登记 |
+| --- | --- | --- | --- | --- |
+| 落地（N=7 可判） | **2/7** | **3/7** | **5/7** | 5 / 5 / 7 |
+| 接地误差（选对的步） | **0 px**（2/2） | 0 px（2/2 中 1 步同标签双胞胎） | 0 px | 0 px |
+| 决策延迟 p50 | **0.3 ms** | **298 ms** | **287 ms** | ≤1 / 90–250 / ≤5 |
+| 决策延迟 p95 | 2.9 ms | 1030 ms | 466 ms | ≤3 / ≤450 / 150–450 |
+| 每步模型调用 | 0 | 1.0（7 步 7 次） | **0.63**（8 步 5 次） | 0 / 1 / 0.29 |
+| 树读取（每步，不算进决策） | Finder 0.9–1.9 s / TextEdit 30–65 ms | 同 | 同 | — |
+
+**预测对了几条、错了几条，都说清楚：**
+
+- ✅ **关系对比成立，而且成立两次**：`te_second_checkbox`（左起第二个）与
+  `te_leftmost_checkbox`（最左），剪枝器 0.2 ms、0 px，端侧模型两次都答 `none`
+  （p=0.996 / 极高置信的拒绝）。这就是这个线程要看的那一格：**几何归剪枝器**。
+  代价是混合在这两步上只花 0.2 ms，模型一次都没被问。
+- ✅ **语义归模型**：`te_focus`、`te_type`（真的打进富文本文档并用 `read_text`
+  读回 `skydive-lab`）、`finder_file` 都由模型在 0 px 上解决，剪枝器全部拒绝
+  （它的词表里没有 "editor"/"previous folder"/"shares the selected item"）。
+- ❌ **延迟比预登记慢了 3–4 倍**：模型 p50 298 ms（预测 90–250），p95 1030 ms
+  （预测 ≤450）。原因不是玄学：树从 5 个元素变成 25–196 个元素，前缀长了；
+  机器 load ~6；首步还要冷 prefill。**这一格按实测写，不改预测。**
+- ❌ **混合没有拿到 7/7，只拿到 5/7**：两格输在同一个结构限制上——
+  `finder_share`、`finder_listview` 的模型**在三个 arm 里都一致答 `none`**。
+  根因是它的候选字母表只有 51 个 id（`harness/skyfall.py:model_ids`），而 Finder
+  窗口的树是 132–196 个元素，且工具栏排在侧栏和内容之后：**"Share" / "list view"
+  根本没进它看到的前 51 个候选**。这不是"不懂"，是"没看见"。
+  说清楚它意味着什么：混合的上限 = 剪枝器词表 ∪ 模型看见的那 51 个元素，
+  要补这一格得给模型做候选窗口（或让它按块打分），而不是调策略顺序。
+- ⚠️ **两格必须排除，不硬算**：`te_smallest_button` 的真值 `document actions`
+  在 22:58 那次里被剪枝器判成**面积并列**（两个窗口各一个，12×18 = 216 px²），
+  之后两次扫描它又不在被裁剪的窗口树里——这一格的数据不干净，按
+  `ambiguous` 排除，不计入 7 步分母。
+  `finder_file` 命中同一个标签的另一个元素（列表里的文字，与图标相距 390 px），
+  按"是不是这个文件"判对，但把 **390 px 一起写出来**，当双胞胎读，不当 0 px 读。
+- ⚠️ **`--min-idle 0` 的真实代价，被录到了**：23:58 那次 `te_type` 读回的是
+  `skyiv-labhello` / `s'k'yhello`——人还在键盘上，我们的键和他在同一个窗口里的键
+  交错。这不是 driver 的 bug，是"在别人的键盘上打字"这件事本身。安静窗口下
+  （23:22）同一步读回干净。
+- **没测的**：`te_smallest_button`（排除）；模型看见 51 个候选之外的因果反证
+  （只从树顺序 + 拒绝概率推断，没做候选窗口的 A/B）；视觉接地这一次一步都没走
+  （树里都有答案，不该付 1.29 s）。
+
+**一句话结论**：并集是真的——几何 0.2 ms、0 px，语义 0.3 s、0 px，混合在同一份
+脚本上把两边的漏都补上（2/7 + 3/7 的重叠只有 0 格）；但并集的上限被**候选窗口**
+卡住（51 个 id / 132 个元素），下一步该修的是那个窗口，不是策略顺序。

@@ -47,6 +47,16 @@ ORIGINAL_NINE = {"te_focus", "te_type", "te_second_checkbox", "te_leftmost_check
                  "te_smallest_button", "finder_file", "finder_back", "finder_share",
                  "finder_listview"}
 
+# Pre-registered in docs/benchmarks.md at commit 067f480, before `--run`.
+PREDICTED = {
+    "pruner": {"visible": 15, "focus_scroll": 0,
+               "family": {"semantic": 3, "relational": 12, "typing": 0, "scroll": 0}},
+    "ondevice": {"visible": 18, "focus_scroll": 2,
+                 "family": {"semantic": 17, "relational": 0, "typing": 1, "scroll": 0}},
+    "hybrid": {"visible": 30, "focus_scroll": 2,
+               "family": {"semantic": 17, "relational": 12, "typing": 1, "scroll": 0}},
+}
+
 
 def nodes_of(payload: dict, title: str) -> list[Node]:
     return [Node(tuple(n["path"]), n["role"], n["label"], n["x"], n["y"], n["w"], n["h"],
@@ -287,6 +297,21 @@ def build_report(result: dict, pins_payload: dict) -> str:
         lines.append(f"| `{arm}` | **{s['landed']}/{s['n']}** | {s['wrong_grounded']} | "
                      f"{s['declined']} | {s['ms_p50']} | {s['ms_p95']} | "
                      f"{s['calls_total']} |")
+    lines += ["", "## Prediction check (pre-registered before the run)", "",
+              "| arm | predicted visible | measured visible | predicted scroll (focus) | measured scroll (focus) |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for arm in ARMS:
+        s = result["arms"][arm]
+        f = result["scroll_full_tree"][arm]
+        lines.append(f"| `{arm}` | {PREDICTED[arm]['visible']}/{s['n']} | "
+                     f"**{s['landed']}/{s['n']}** | "
+                     f"{PREDICTED[arm]['focus_scroll']}/{f['n']} | {f['landed']}/{f['n']} |")
+    lines += ["", "| family | arm | predicted | measured |", "| --- | --- | ---: | ---: |"]
+    for fam in ("semantic", "relational", "typing", "scroll"):
+        for arm in ARMS:
+            got = sum(1 for r in result["arms"][arm]["rows"]
+                      if r["family"] == fam and r["landed"])
+            lines.append(f"| {fam} | `{arm}` | {PREDICTED[arm]['family'][fam]} | {got} |")
     lines += ["", "## By family (`visible`)", "",
               "| family | n | pruner | on-device | hybrid |", "| --- | ---: | ---: | ---: | ---: |"]
     families = []

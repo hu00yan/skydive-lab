@@ -1,0 +1,4517 @@
+{
+ "evaluated": "2026-12-24T04:45:31Z",
+ "basis": "snapshot",
+ "tree_captured": "2026-12-23T16:16:33Z",
+ "n_steps": 36,
+ "model_load_ms": 2658,
+ "hybrid": "pruner-certain first; on-device model over the same visible window when it declines (no pruner re-ranking)",
+ "arms": {
+  "pruner": {
+   "arm": "pruner",
+   "scope": "visible",
+   "n": 36,
+   "landed": 15,
+   "wrong_grounded": 1,
+   "err_px_max": 394.0,
+   "declined": 20,
+   "calls_total": 0,
+   "ms_p50": 0.2,
+   "ms_p95": 0.2,
+   "rows": [
+    {
+     "step": "te_focus",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "editor",
+      "label": "hello",
+      "path": [
+       0,
+       0
+      ],
+      "rect": [
+       152,
+       140,
+       610,
+       754
+      ]
+     },
+     "ms": 2.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_type",
+     "family": "typing",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "editor",
+      "label": "hello",
+      "path": [
+       0,
+       0
+      ],
+      "rect": [
+       152,
+       140,
+       610,
+       754
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_second_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "italic",
+      "path": [
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       181,
+       81,
+       22,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "checkbox:italic",
+     "chosen_path": [
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "bold",
+      "path": [
+       1,
+       0,
+       0
+      ],
+      "rect": [
+       160,
+       81,
+       21,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "checkbox:bold",
+     "chosen_path": [
+      1,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_smallest_button",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "font size",
+      "path": [
+       1,
+       5,
+       0
+      ],
+      "rect": [
+       498,
+       83,
+       19,
+       13
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:font size",
+     "chosen_path": [
+      1,
+      5,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_file",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "charlie.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       3,
+       0
+      ],
+      "rect": [
+       685,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file named charlie txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "back",
+      "path": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "rect": [
+       436,
+       71,
+       36,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Share",
+      "path": [
+       1,
+       3
+      ],
+      "rect": [
+       1012,
+       62,
+       36,
+       52
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "list view",
+      "path": [
+       1,
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       829,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_strikethrough",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "strikethrough",
+      "path": [
+       1,
+       0,
+       3
+      ],
+      "rect": [
+       225,
+       81,
+       22,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "checkbox:strikethrough",
+     "chosen_path": [
+      1,
+      0,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_text_color",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "text color",
+      "path": [
+       1,
+       1
+      ],
+      "rect": [
+       249,
+       79,
+       22,
+       22
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "2 candidates and the instruction does not say which (text color, text background color); this one is the model's call"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_text_bg_color",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "text background color",
+      "path": [
+       1,
+       2
+      ],
+      "rect": [
+       274,
+       79,
+       22,
+       22
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:text background color",
+     "chosen_path": [
+      1,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_typeface",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "popup",
+      "label": "typeface",
+      "path": [
+       1,
+       3
+      ],
+      "rect": [
+       299,
+       79,
+       82,
+       22
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'typeface popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_rightmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "fully justify",
+      "path": [
+       1,
+       6,
+       3
+      ],
+      "rect": [
+       599,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "checkbox:fully justify",
+     "chosen_path": [
+      1,
+      6,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_third_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "underline",
+      "path": [
+       1,
+       0,
+       2
+      ],
+      "rect": [
+       203,
+       81,
+       21,
+       20
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "checkbox:underline",
+     "chosen_path": [
+      1,
+      0,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_second_checkbox_right",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "align right",
+      "path": [
+       1,
+       6,
+       2
+      ],
+      "rect": [
+       574,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": false,
+     "chosen": "checkbox:italic",
+     "chosen_path": [
+      1,
+      0,
+      1
+     ],
+     "err_px": 394.0
+    },
+    {
+     "step": "te_second_align_left",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "align center",
+      "path": [
+       1,
+       6,
+       1
+      ],
+      "rect": [
+       550,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "no checkbox matches 'alignment'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'align left', 'align center']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_smallest_popup",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "popup",
+      "label": "line spacing",
+      "path": [
+       1,
+       8
+      ],
+      "rect": [
+       676,
+       79,
+       53,
+       22
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_alpha",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "alpha.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "rect": [
+       461,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file named alpha txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_bravo",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "bravo.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "rect": [
+       573,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file named bravo txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_forward",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "forward",
+      "path": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "rect": [
+       472,
+       71,
+       37,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no button matches 'goes forward next folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_columnview",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "column view",
+      "path": [
+       1,
+       1,
+       0,
+       2
+      ],
+      "rect": [
+       870,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no radio matches 'shows files'; the pool has ['icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_group",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "menubutton",
+      "label": "Group",
+      "path": [
+       1,
+       2
+      ],
+      "rect": [
+       957,
+       62,
+       47,
+       52
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element has role 'menu item'; the tree has ['button', 'group', 'image', 'list', 'menubutton', 'radio', 'text', 'window']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_search",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Search",
+      "path": [
+       1,
+       6,
+       0
+      ],
+      "rect": [
+       1130,
+       69,
+       38,
+       38
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:Search",
+     "chosen_path": [
+      1,
+      6,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_googledrive",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Google Drive",
+      "path": [
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       473,
+       113,
+       18
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'google drive'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_path_tmp",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "tmp",
+      "path": [
+       0,
+       2,
+       2,
+       2
+      ],
+      "rect": [
+       610,
+       498,
+       54,
+       28
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'tmp'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_leftmost_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "back",
+      "path": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "rect": [
+       436,
+       71,
+       36,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:back",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_rightmost_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Search",
+      "path": [
+       1,
+       6,
+       0
+      ],
+      "rect": [
+       1130,
+       69,
+       38,
+       38
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:Search",
+     "chosen_path": [
+      1,
+      6,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_second_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "forward",
+      "path": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "rect": [
+       472,
+       71,
+       37,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:forward",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_largest_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Edit Tags",
+      "path": [
+       1,
+       4
+      ],
+      "rect": [
+       1048,
+       62,
+       38,
+       52
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "button:Edit Tags",
+     "chosen_path": [
+      1,
+      4
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_leftmost_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "icon view",
+      "path": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "rect": [
+       789,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "radio:icon view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_rightmost_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "gallery view",
+      "path": [
+       1,
+       1,
+       0,
+       3
+      ],
+      "rect": [
+       910,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "radio:gallery view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_second_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "list view",
+      "path": [
+       1,
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       829,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain"
+     },
+     "landed": true,
+     "chosen": "radio:list view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_second_file",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "bravo.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "rect": [
+       573,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_bluetag",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Blue",
+      "path": [
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       889,
+       113,
+       18
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    },
+    {
+     "step": "finder_orbstack",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "OrbStack",
+      "path": [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       569,
+       113,
+       18
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    }
+   ]
+  },
+  "ondevice": {
+   "arm": "ondevice",
+   "scope": "visible",
+   "n": 36,
+   "landed": 19,
+   "wrong_grounded": 1,
+   "err_px_max": 25.0,
+   "declined": 16,
+   "calls_total": 36,
+   "ms_p50": 210.2,
+   "ms_p95": 363.0,
+   "rows": [
+    {
+     "step": "te_focus",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "editor",
+      "label": "hello",
+      "path": [
+       0,
+       0
+      ],
+      "rect": [
+       152,
+       140,
+       610,
+       754
+      ]
+     },
+     "ms": 674.4,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 21.793
+     },
+     "landed": true,
+     "chosen": "editor:hello",
+     "chosen_path": [
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_type",
+     "family": "typing",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "editor",
+      "label": "hello",
+      "path": [
+       0,
+       0
+      ],
+      "rect": [
+       152,
+       140,
+       610,
+       754
+      ]
+     },
+     "ms": 133.0,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 18.064
+     },
+     "landed": true,
+     "chosen": "editor:hello",
+     "chosen_path": [
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_second_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "italic",
+      "path": [
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       181,
+       81,
+       22,
+       20
+      ]
+     },
+     "ms": 132.5,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.9974,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "bold",
+      "path": [
+       1,
+       0,
+       0
+      ],
+      "rect": [
+       160,
+       81,
+       21,
+       20
+      ]
+     },
+     "ms": 133.5,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.9988,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_smallest_button",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "font size",
+      "path": [
+       1,
+       5,
+       0
+      ],
+      "rect": [
+       498,
+       83,
+       19,
+       13
+      ]
+     },
+     "ms": 135.1,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_file",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "charlie.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       3,
+       0
+      ],
+      "rect": [
+       685,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 364.0,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9998,
+      "shown": 48,
+      "margin": 19.729
+     },
+     "landed": true,
+     "chosen": "image:charlie.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "back",
+      "path": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "rect": [
+       436,
+       71,
+       36,
+       36
+      ]
+     },
+     "ms": 212.7,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9918,
+      "shown": 48,
+      "margin": 4.813
+     },
+     "landed": true,
+     "chosen": "button:back",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Share",
+      "path": [
+       1,
+       3
+      ],
+      "rect": [
+       1012,
+       62,
+       36,
+       52
+      ]
+     },
+     "ms": 211.8,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9983,
+      "shown": 48,
+      "margin": 11.805
+     },
+     "landed": true,
+     "chosen": "button:Share",
+     "chosen_path": [
+      1,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "list view",
+      "path": [
+       1,
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       829,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 209.8,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 10.82
+     },
+     "landed": true,
+     "chosen": "radio:list view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_strikethrough",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "strikethrough",
+      "path": [
+       1,
+       0,
+       3
+      ],
+      "rect": [
+       225,
+       81,
+       22,
+       20
+      ]
+     },
+     "ms": 223.4,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 20.73
+     },
+     "landed": true,
+     "chosen": "checkbox:strikethrough",
+     "chosen_path": [
+      1,
+      0,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_text_color",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "text color",
+      "path": [
+       1,
+       1
+      ],
+      "rect": [
+       249,
+       79,
+       22,
+       22
+      ]
+     },
+     "ms": 145.4,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 24.68
+     },
+     "landed": true,
+     "chosen": "button:text color",
+     "chosen_path": [
+      1,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_text_bg_color",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "text background color",
+      "path": [
+       1,
+       2
+      ],
+      "rect": [
+       274,
+       79,
+       22,
+       22
+      ]
+     },
+     "ms": 133.5,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 21.68
+     },
+     "landed": true,
+     "chosen": "button:text background color",
+     "chosen_path": [
+      1,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_typeface",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "popup",
+      "label": "typeface",
+      "path": [
+       1,
+       3
+      ],
+      "rect": [
+       299,
+       79,
+       82,
+       22
+      ]
+     },
+     "ms": 139.6,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 24.469
+     },
+     "landed": true,
+     "chosen": "popup:typeface",
+     "chosen_path": [
+      1,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_rightmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "fully justify",
+      "path": [
+       1,
+       6,
+       3
+      ],
+      "rect": [
+       599,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 133.8,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.5193,
+      "shown": 22,
+      "margin": 0.078
+     },
+     "landed": false,
+     "chosen": "checkbox:align right",
+     "chosen_path": [
+      1,
+      6,
+      2
+     ],
+     "err_px": 25.0
+    },
+    {
+     "step": "te_third_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "underline",
+      "path": [
+       1,
+       0,
+       2
+      ],
+      "rect": [
+       203,
+       81,
+       21,
+       20
+      ]
+     },
+     "ms": 133.3,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.9971,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_second_checkbox_right",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "align right",
+      "path": [
+       1,
+       6,
+       2
+      ],
+      "rect": [
+       574,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 135.6,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.9983,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "te_second_align_left",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "align center",
+      "path": [
+       1,
+       6,
+       1
+      ],
+      "rect": [
+       550,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 138.7,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.8989,
+      "shown": 22,
+      "margin": 2.219
+     },
+     "landed": true,
+     "chosen": "checkbox:align center",
+     "chosen_path": [
+      1,
+      6,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_smallest_popup",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "popup",
+      "label": "line spacing",
+      "path": [
+       1,
+       8
+      ],
+      "rect": [
+       676,
+       79,
+       53,
+       22
+      ]
+     },
+     "ms": 132.9,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "p": 0.9987,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_alpha",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "alpha.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "rect": [
+       461,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 363.0,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 21.91
+     },
+     "landed": true,
+     "chosen": "image:alpha.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_bravo",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "bravo.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "rect": [
+       573,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 217.2,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9999,
+      "shown": 48,
+      "margin": 18.846
+     },
+     "landed": true,
+     "chosen": "image:bravo.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_forward",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "forward",
+      "path": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "rect": [
+       472,
+       71,
+       37,
+       36
+      ]
+     },
+     "ms": 210.2,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9997,
+      "shown": 48,
+      "margin": 12.977
+     },
+     "landed": true,
+     "chosen": "button:forward",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_columnview",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "column view",
+      "path": [
+       1,
+       1,
+       0,
+       2
+      ],
+      "rect": [
+       870,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 225.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 16.521
+     },
+     "landed": true,
+     "chosen": "radio:column view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_group",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "menubutton",
+      "label": "Group",
+      "path": [
+       1,
+       2
+      ],
+      "rect": [
+       957,
+       62,
+       47,
+       52
+      ]
+     },
+     "ms": 225.9,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.7745,
+      "shown": 48,
+      "margin": 16.589
+     },
+     "landed": true,
+     "chosen": "menubutton:Group",
+     "chosen_path": [
+      1,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_search",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Search",
+      "path": [
+       1,
+       6,
+       0
+      ],
+      "rect": [
+       1130,
+       69,
+       38,
+       38
+      ]
+     },
+     "ms": 216.6,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 22.096
+     },
+     "landed": true,
+     "chosen": "button:Search",
+     "chosen_path": [
+      1,
+      6,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_googledrive",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Google Drive",
+      "path": [
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       473,
+       113,
+       18
+      ]
+     },
+     "ms": 210.6,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9998,
+      "shown": 48,
+      "margin": 22.6
+     },
+     "landed": true,
+     "chosen": "text:Google Drive",
+     "chosen_path": [
+      0,
+      0,
+      0,
+      11,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_path_tmp",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "tmp",
+      "path": [
+       0,
+       2,
+       2,
+       2
+      ],
+      "rect": [
+       610,
+       498,
+       54,
+       28
+      ]
+     },
+     "ms": 211.5,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9997,
+      "shown": 48,
+      "margin": 17.207
+     },
+     "landed": true,
+     "chosen": "text:tmp",
+     "chosen_path": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_leftmost_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "back",
+      "path": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "rect": [
+       436,
+       71,
+       36,
+       36
+      ]
+     },
+     "ms": 217.8,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9999,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_rightmost_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Search",
+      "path": [
+       1,
+       6,
+       0
+      ],
+      "rect": [
+       1130,
+       69,
+       38,
+       38
+      ]
+     },
+     "ms": 211.0,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_second_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "forward",
+      "path": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "rect": [
+       472,
+       71,
+       37,
+       36
+      ]
+     },
+     "ms": 209.8,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9979,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_largest_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Edit Tags",
+      "path": [
+       1,
+       4
+      ],
+      "rect": [
+       1048,
+       62,
+       38,
+       52
+      ]
+     },
+     "ms": 207.8,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_leftmost_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "icon view",
+      "path": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "rect": [
+       789,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 208.3,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9965,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_rightmost_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "gallery view",
+      "path": [
+       1,
+       1,
+       0,
+       3
+      ],
+      "rect": [
+       910,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 208.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9999,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_second_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "list view",
+      "path": [
+       1,
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       829,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 209.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9964,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_second_file",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "bravo.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "rect": [
+       573,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 211.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9958,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_bluetag",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Blue",
+      "path": [
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       889,
+       113,
+       18
+      ]
+     },
+     "ms": 225.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 0.9999,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    },
+    {
+     "step": "finder_orbstack",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "OrbStack",
+      "path": [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       569,
+       113,
+       18
+      ]
+     },
+     "ms": 225.5,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    }
+   ]
+  },
+  "hybrid": {
+   "arm": "hybrid",
+   "scope": "visible",
+   "n": 36,
+   "landed": 31,
+   "wrong_grounded": 1,
+   "err_px_max": 394.0,
+   "declined": 4,
+   "calls_total": 20,
+   "ms_p50": 133.8,
+   "ms_p95": 222.0,
+   "rows": [
+    {
+     "step": "te_focus",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "editor",
+      "label": "hello",
+      "path": [
+       0,
+       0
+      ],
+      "rect": [
+       152,
+       140,
+       610,
+       754
+      ]
+     },
+     "ms": 222.0,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
+      "model": {
+       "p": 1.0,
+       "shown": 22,
+       "margin": 21.793
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "editor:hello",
+     "chosen_path": [
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_type",
+     "family": "typing",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "editor",
+      "label": "hello",
+      "path": [
+       0,
+       0
+      ],
+      "rect": [
+       152,
+       140,
+       610,
+       754
+      ]
+     },
+     "ms": 134.0,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
+      "model": {
+       "p": 1.0,
+       "shown": 22,
+       "margin": 18.064
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "editor:hello",
+     "chosen_path": [
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_second_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "italic",
+      "path": [
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       181,
+       81,
+       22,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "checkbox:italic",
+     "chosen_path": [
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "bold",
+      "path": [
+       1,
+       0,
+       0
+      ],
+      "rect": [
+       160,
+       81,
+       21,
+       20
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "checkbox:bold",
+     "chosen_path": [
+      1,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_smallest_button",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "font size",
+      "path": [
+       1,
+       5,
+       0
+      ],
+      "rect": [
+       498,
+       83,
+       19,
+       13
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:font size",
+     "chosen_path": [
+      1,
+      5,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_file",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "charlie.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       3,
+       0
+      ],
+      "rect": [
+       685,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 357.8,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file named charlie txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9998,
+       "shown": 48,
+       "margin": 19.729
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "image:charlie.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "back",
+      "path": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "rect": [
+       436,
+       71,
+       36,
+       36
+      ]
+     },
+     "ms": 209.9,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+      "model": {
+       "p": 0.9918,
+       "shown": 48,
+       "margin": 4.813
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "button:back",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Share",
+      "path": [
+       1,
+       3
+      ],
+      "rect": [
+       1012,
+       62,
+       36,
+       52
+      ]
+     },
+     "ms": 209.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+      "model": {
+       "p": 0.9983,
+       "shown": 48,
+       "margin": 11.805
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "button:Share",
+     "chosen_path": [
+      1,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "list view",
+      "path": [
+       1,
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       829,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 210.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 1.0,
+       "shown": 48,
+       "margin": 10.82
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "radio:list view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_strikethrough",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "strikethrough",
+      "path": [
+       1,
+       0,
+       3
+      ],
+      "rect": [
+       225,
+       81,
+       22,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "checkbox:strikethrough",
+     "chosen_path": [
+      1,
+      0,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_text_color",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "text color",
+      "path": [
+       1,
+       1
+      ],
+      "rect": [
+       249,
+       79,
+       22,
+       22
+      ]
+     },
+     "ms": 218.4,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "why": "2 candidates and the instruction does not say which (text color, text background color); this one is the model's call",
+      "model": {
+       "p": 1.0,
+       "shown": 22,
+       "margin": 24.68
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "button:text color",
+     "chosen_path": [
+      1,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_text_bg_color",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "text background color",
+      "path": [
+       1,
+       2
+      ],
+      "rect": [
+       274,
+       79,
+       22,
+       22
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:text background color",
+     "chosen_path": [
+      1,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_typeface",
+     "family": "semantic",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "popup",
+      "label": "typeface",
+      "path": [
+       1,
+       3
+      ],
+      "rect": [
+       299,
+       79,
+       82,
+       22
+      ]
+     },
+     "ms": 133.8,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'typeface popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
+      "model": {
+       "p": 1.0,
+       "shown": 22,
+       "margin": 24.469
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "popup:typeface",
+     "chosen_path": [
+      1,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_rightmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "fully justify",
+      "path": [
+       1,
+       6,
+       3
+      ],
+      "rect": [
+       599,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "checkbox:fully justify",
+     "chosen_path": [
+      1,
+      6,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_third_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "underline",
+      "path": [
+       1,
+       0,
+       2
+      ],
+      "rect": [
+       203,
+       81,
+       21,
+       20
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "checkbox:underline",
+     "chosen_path": [
+      1,
+      0,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_second_checkbox_right",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "align right",
+      "path": [
+       1,
+       6,
+       2
+      ],
+      "rect": [
+       574,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 0.1,
+     "calls": 0,
+     "candidates": 22,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": false,
+     "chosen": "checkbox:italic",
+     "chosen_path": [
+      1,
+      0,
+      1
+     ],
+     "err_px": 394.0
+    },
+    {
+     "step": "te_second_align_left",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "checkbox",
+      "label": "align center",
+      "path": [
+       1,
+       6,
+       1
+      ],
+      "rect": [
+       550,
+       81,
+       24,
+       20
+      ]
+     },
+     "ms": 132.6,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "why": "no checkbox matches 'alignment'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'align left', 'align center']",
+      "model": {
+       "p": 0.8989,
+       "shown": 22,
+       "margin": 2.219
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "checkbox:align center",
+     "chosen_path": [
+      1,
+      6,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "te_smallest_popup",
+     "family": "relational",
+     "app": "TextEdit",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "popup",
+      "label": "line spacing",
+      "path": [
+       1,
+       8
+      ],
+      "rect": [
+       676,
+       79,
+       53,
+       22
+      ]
+     },
+     "ms": 132.7,
+     "calls": 1,
+     "candidates": 22,
+     "detail": {
+      "why": "no element matches 'popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
+      "model": {
+       "p": 0.9987,
+       "shown": 22,
+       "margin": 0.0,
+       "why": "none"
+      },
+      "by": "model"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_alpha",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "alpha.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "rect": [
+       461,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 360.7,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file named alpha txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 1.0,
+       "shown": 48,
+       "margin": 21.91
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "image:alpha.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_bravo",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "bravo.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "rect": [
+       573,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 217.4,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file named bravo txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9999,
+       "shown": 48,
+       "margin": 18.846
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "image:bravo.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_forward",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "forward",
+      "path": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "rect": [
+       472,
+       71,
+       37,
+       36
+      ]
+     },
+     "ms": 212.6,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no button matches 'goes forward next folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+      "model": {
+       "p": 0.9997,
+       "shown": 48,
+       "margin": 12.977
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "button:forward",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_columnview",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "column view",
+      "path": [
+       1,
+       1,
+       0,
+       2
+      ],
+      "rect": [
+       870,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 210.3,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no radio matches 'shows files'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 1.0,
+       "shown": 48,
+       "margin": 16.521
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "radio:column view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_group",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "menubutton",
+      "label": "Group",
+      "path": [
+       1,
+       2
+      ],
+      "rect": [
+       957,
+       62,
+       47,
+       52
+      ]
+     },
+     "ms": 217.0,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element has role 'menu item'; the tree has ['button', 'group', 'image', 'list', 'menubutton', 'radio', 'text', 'window']",
+      "model": {
+       "p": 0.7745,
+       "shown": 48,
+       "margin": 16.589
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "menubutton:Group",
+     "chosen_path": [
+      1,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_search",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Search",
+      "path": [
+       1,
+       6,
+       0
+      ],
+      "rect": [
+       1130,
+       69,
+       38,
+       38
+      ]
+     },
+     "ms": 0.3,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:Search",
+     "chosen_path": [
+      1,
+      6,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_googledrive",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Google Drive",
+      "path": [
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       473,
+       113,
+       18
+      ]
+     },
+     "ms": 211.7,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'google drive'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9998,
+       "shown": 48,
+       "margin": 22.6
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "text:Google Drive",
+     "chosen_path": [
+      0,
+      0,
+      0,
+      11,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_path_tmp",
+     "family": "semantic",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "tmp",
+      "path": [
+       0,
+       2,
+       2,
+       2
+      ],
+      "rect": [
+       610,
+       498,
+       54,
+       28
+      ]
+     },
+     "ms": 209.1,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'tmp'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9997,
+       "shown": 48,
+       "margin": 17.207
+      },
+      "by": "model"
+     },
+     "landed": true,
+     "chosen": "text:tmp",
+     "chosen_path": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_leftmost_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "back",
+      "path": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "rect": [
+       436,
+       71,
+       36,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:back",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_rightmost_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Search",
+      "path": [
+       1,
+       6,
+       0
+      ],
+      "rect": [
+       1130,
+       69,
+       38,
+       38
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:Search",
+     "chosen_path": [
+      1,
+      6,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_second_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "forward",
+      "path": [
+       1,
+       0,
+       0,
+       1
+      ],
+      "rect": [
+       472,
+       71,
+       37,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:forward",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_largest_button",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "button",
+      "label": "Edit Tags",
+      "path": [
+       1,
+       4
+      ],
+      "rect": [
+       1048,
+       62,
+       38,
+       52
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "button:Edit Tags",
+     "chosen_path": [
+      1,
+      4
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_leftmost_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "icon view",
+      "path": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "rect": [
+       789,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "radio:icon view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_rightmost_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "gallery view",
+      "path": [
+       1,
+       1,
+       0,
+       3
+      ],
+      "rect": [
+       910,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "radio:gallery view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      3
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_second_radio",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "radio",
+      "label": "list view",
+      "path": [
+       1,
+       1,
+       0,
+       1
+      ],
+      "rect": [
+       829,
+       71,
+       40,
+       36
+      ]
+     },
+     "ms": 0.2,
+     "calls": 0,
+     "candidates": 48,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
+     },
+     "landed": true,
+     "chosen": "radio:list view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
+    },
+    {
+     "step": "finder_second_file",
+     "family": "relational",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "image",
+      "label": "bravo.txt",
+      "path": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "rect": [
+       573,
+       128,
+       64,
+       64
+      ]
+     },
+     "ms": 208.9,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'file'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9958,
+       "shown": 48,
+       "margin": 0.0,
+       "why": "none"
+      },
+      "by": "model"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null
+    },
+    {
+     "step": "finder_bluetag",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Blue",
+      "path": [
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       889,
+       113,
+       18
+      ]
+     },
+     "ms": 209.5,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9999,
+       "shown": 48,
+       "margin": 0.0,
+       "why": "none"
+      },
+      "by": "model"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    },
+    {
+     "step": "finder_orbstack",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "visible",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "OrbStack",
+      "path": [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       569,
+       113,
+       18
+      ]
+     },
+     "ms": 209.3,
+     "calls": 1,
+     "candidates": 48,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 1.0,
+       "shown": 48,
+       "margin": 0.0,
+       "why": "none"
+      },
+      "by": "model"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    }
+   ]
+  }
+ },
+ "scroll_full_tree": {
+  "pruner": {
+   "arm": "pruner",
+   "scope": "focus",
+   "n": 2,
+   "landed": 0,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
+   "declined": 2,
+   "calls_total": 0,
+   "ms_p50": 0.3,
+   "ms_p95": 0.4,
+   "rows": [
+    {
+     "step": "finder_bluetag",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "focus",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Blue",
+      "path": [
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       889,
+       113,
+       18
+      ]
+     },
+     "ms": 0.4,
+     "calls": 0,
+     "candidates": 77,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    },
+    {
+     "step": "finder_orbstack",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "focus",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "OrbStack",
+      "path": [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       569,
+       113,
+       18
+      ]
+     },
+     "ms": 0.3,
+     "calls": 0,
+     "candidates": 77,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    }
+   ]
+  },
+  "ondevice": {
+   "arm": "ondevice",
+   "scope": "focus",
+   "n": 2,
+   "landed": 0,
+   "wrong_grounded": 1,
+   "err_px_max": 448.0,
+   "declined": 1,
+   "calls_total": 2,
+   "ms_p50": 223.0,
+   "ms_p95": 375.4,
+   "rows": [
+    {
+     "step": "finder_bluetag",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "focus",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Blue",
+      "path": [
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       889,
+       113,
+       18
+      ]
+     },
+     "ms": 375.4,
+     "calls": 1,
+     "candidates": 77,
+     "detail": {
+      "p": 0.6695,
+      "shown": 51,
+      "margin": 0.0,
+      "why": "none"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    },
+    {
+     "step": "finder_orbstack",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "focus",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "OrbStack",
+      "path": [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       569,
+       113,
+       18
+      ]
+     },
+     "ms": 223.0,
+     "calls": 1,
+     "candidates": 77,
+     "detail": {
+      "p": 0.9754,
+      "shown": 51,
+      "margin": 10.75
+     },
+     "landed": false,
+     "chosen": "text:Recents",
+     "chosen_path": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "err_px": 448.0
+    }
+   ]
+  },
+  "hybrid": {
+   "arm": "hybrid",
+   "scope": "focus",
+   "n": 2,
+   "landed": 0,
+   "wrong_grounded": 1,
+   "err_px_max": 448.0,
+   "declined": 1,
+   "calls_total": 2,
+   "ms_p50": 225.9,
+   "ms_p95": 226.6,
+   "rows": [
+    {
+     "step": "finder_bluetag",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "focus",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "Blue",
+      "path": [
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       889,
+       113,
+       18
+      ]
+     },
+     "ms": 225.9,
+     "calls": 1,
+     "candidates": 77,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+      "model": {
+       "p": 0.6695,
+       "shown": 51,
+       "margin": 0.0,
+       "why": "none"
+      },
+      "by": "model"
+     },
+     "landed": false,
+     "by": "none",
+     "err_px": null,
+     "note": "target is below the visible fold; the visible candidate window cannot contain it and no arm has a scroll verb"
+    },
+    {
+     "step": "finder_orbstack",
+     "family": "scroll",
+     "app": "Finder",
+     "scope": "focus",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "truth": {
+      "role": "text",
+      "label": "OrbStack",
+      "path": [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "rect": [
+       280,
+       569,
+       113,
+       18
+      ]
+     },
+     "ms": 226.6,
+     "calls": 1,
+     "candidates": 77,
+     "detail": {
+      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+      "model": {
+       "p": 0.9754,
+       "shown": 51,
+       "margin": 10.75
+      },
+      "by": "model"
+     },
+     "landed": false,
+     "chosen": "text:Recents",
+     "chosen_path": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "err_px": 448.0
+    }
+   ]
+  }
+ }
+}

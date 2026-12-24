@@ -799,3 +799,65 @@ Windows, Linux AT-SPI, Android), and a cloud microVM option (cocoonbox).
   `te_second_align_left`、`te_smallest_popup`、`finder_second_file` 和两个 scroll 步。
 - **scroll 在完整窗口树（focus）上的补充预测**：剪枝器 0/2（`text` 不在词表），
   端侧模型 2/2（`Blue` 与 `OrbStack` 都落在完整树的 51 个候选内），混合 2/2。
+
+### 四、实测（2026-12-24T04:45:31Z，快照，未动作）
+
+运行命令：
+
+```bash
+~/.capy/work/skyfall-eval/venv-litert/bin/python experiments/policy_wide.py --run
+python3 experiments/policy_wide.py --report
+```
+
+结果文件：`results/policy-wide.json`（逐步行）和 `results/policy-wide.md`（表）。
+同一份冻结树、同一份候选窗口（`visible`）、同一组 pin（36/36 自检通过）；
+端侧模型 36 次打分，0 次网络调用，0 次动作。
+
+| 臂 | 预测 landed | 实测 landed | 判定 |
+| --- | ---: | ---: | --- |
+| 剪枝器 | 15/36 | **15/36** | 完全命中（分家族也是 3/12/0/0） |
+| 端侧模型 | 18/36 | **19/36** | 差一格，比预测好 |
+| 混合 | 30/36 | **31/36** | 差一格，比预测好：同一格被救回 |
+
+分家族（semantic / relational / typing / scroll，n = 17 / 16 / 1 / 2）：
+
+| 臂 | 实测 | 延迟 p50 / p95 | 模型调用 |
+| --- | --- | ---: | ---: |
+| 剪枝器 | 3 / 12 / 0 / 0 = **15** | 0.2 / 0.2 ms | 0 |
+| 端侧模型 | 17 / 1 / 1 / 0 = **19** | 210.2 / 363.0 ms | 36 |
+| 混合 | 17 / 13 / 1 / 0 = **31** | 133.8 / 222.0 ms | 20 |
+
+**预测没对在哪**：唯一差的一格是 `te_second_align_left`——“alignment”这个词不在
+任何标签里，预测剪枝器会拒绝、端侧模型也答不了；实测模型把它选对了
+（checkbox `align center`）。所以模型和混合各多 1 分；其余 35 步的预测方向都对。
+唯一答错的一格是 `te_second_checkbox_right`：剪枝器按“从左数第二个”去数，
+答了 `italic`，距真值 `align right` **394 px**——这是 `prune.py` 的方向 bug
+（`from the right` 只把 `axis` 设成 `"x"`，没翻方向），混合先信了剪枝器，一起错。
+另外端侧模型在 `te_rightmost_checkbox` 上答 `align right`（离 `fully justify` 25 px），
+模型自己的 0.519 置信度也是全场最低；剪枝器在这一步是对的。
+另有 2 步三臂全灭且符合预测：`te_smallest_popup`（`popup` 不在剪枝器词表）和
+`finder_second_file`（`image` 不在可点池，模型又没有几何）。
+
+**scroll 的补充探测（完整窗口树 `focus`）——预测没中**：
+
+| 臂 | 预测 | 实测 |
+| --- | ---: | ---: |
+| 剪枝器 | 0/2 | 0/2 |
+| 端侧模型 | 2/2 | **0/2** |
+| 混合 | 2/2 | **0/2** |
+
+`Blue` 与 `OrbStack` 确实落在完整树的 51 个候选内，但端侧模型给 `Blue` 答 `none`
+（p≈0.67），给 `OrbStack` 答了侧栏里最像的 `Recents`（p≈0.98）——提示词里没有坐标，
+“往下滚”这个动作它答不出来。`visible` 协议下这 2 步本来就不可能有候选，所以不算
+决策错误，单列。
+
+**原来的九步切片**（同一次运行，`visible`）：剪枝器 3/9、端侧模型 6/9、混合 9/9。
+端侧模型的 6/9 与上一节 `ax-visible-model-ondevice` 一致；剪枝器从 2/9 到 3/9 是因为
+`8f2d10c` 精确匹配 role 后 `te_smallest_button` 不再把 menubutton 算进 button 池；
+混合 9/9 与旧表的 4/9 不同，原因有二：这次的混合不在拒绝后重排（上一节已判定重排为负），
+以及同一个 role 修复。
+
+**这个尺子现在能说话的范围**：36 步仍然只来自两个窗口、一个快照时刻，且全部是决策层
+（`snapshot`），没有任何一步真的动作；`te_type` 的 `helloskydive-lab` 读回是 2026-12-23
+真机记录里的 artefact，本次没有重放。它足以把“剪枝器只覆盖几何、模型只覆盖语义”的
+结论量到 36 步，而不是 9 步。

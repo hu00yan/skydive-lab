@@ -85,6 +85,19 @@ class SuperlativeTests(unittest.TestCase):
         self.assertIs(resolve_instruction("Click the button with the longest label.", TOOLBAR),
                       TOOLBAR[1])
 
+    def test_smallest_button_does_not_include_a_menubutton(self):
+        # TextEdit's rich.rtf toolbar: `document actions` is a menubutton
+        # (12x18, 216 px^2) and really is smaller than the `font size` button
+        # (19x13, 247 px^2). Matching "button" as a substring of "menubutton"
+        # put it in the pool; the role word names the role, not a syllable.
+        mixed = [Element("button", "font size", 498, 83, 19, 13, "ax"),
+                 Element("button", "text color", 249, 79, 22, 22, "ax"),
+                 Element("menubutton", "document actions", 301, 47, 12, 18, "ax")]
+        pruned = rank("Click the smallest button.", mixed)
+        self.assertTrue(pruned.resolved)
+        self.assertEqual(pruned.target.label, "font size")
+        self.assertEqual(pruned.confidence, "certain")
+
     def test_shared_attribute_tie_is_refused(self):
         twin = [red("button", 100, 100, 50, 50), red("button", 300, 300, 50, 50)]
         pruned = rank("Click the smaller red button.", twin)

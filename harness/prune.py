@@ -396,9 +396,13 @@ class Pruned:
 
 
 # --------------------------------------------------------------------------- filters
+def _role_token(role: str) -> str:
+    token = role.strip().lower().replace(" ", "").replace("_", "").replace("-", "")
+    return token[2:] if token.startswith("ax") else token
+
+
 def _role_ok(el: Element, role: str) -> bool:
-    got = el.role.strip().lower()
-    return role in got or got in role or got.startswith("ax") and got[2:] == role
+    return _role_token(el.role) == _role_token(role)
 
 
 def _label_ok(el: Element, tokens: tuple[str, ...]) -> bool:

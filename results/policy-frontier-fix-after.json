@@ -1,0 +1,642 @@
+{
+ "evaluated": "2026-12-24T04:43:14Z",
+ "basis": "snapshot",
+ "tree_captured": "2026-12-23T16:16:33Z",
+ "n_steps": 9,
+ "cells": {
+  "ax-visible-rules-ondevice": {
+   "cell": "ax-visible-rules-ondevice",
+   "perception": "ax",
+   "scope": "visible",
+   "split": "rules",
+   "model": "ondevice",
+   "basis": "snapshot",
+   "n": 9,
+   "landed": 3,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
+   "ms_p50": 0.2,
+   "ms_p95": 2.7,
+   "calls_per_step": 0.0,
+   "rows": [
+    {
+     "step": "te_focus",
+     "family": "semantic",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 2.7,
+     "calls": 0,
+     "detail": {
+      "why": "no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+     },
+     "err_px": null
+    },
+    {
+     "step": "te_type",
+     "family": "semantic",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 0.2,
+     "calls": 0,
+     "detail": {
+      "why": "no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+     },
+     "err_px": null
+    },
+    {
+     "step": "te_second_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 0.2,
+     "calls": 0,
+     "err_px": 0.0,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "narrowed": 8
+     },
+     "chosen": "checkbox:italic"
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 0.2,
+     "calls": 0,
+     "err_px": 0.0,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "narrowed": 8
+     },
+     "chosen": "checkbox:bold"
+    },
+    {
+     "step": "te_smallest_button",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 0.1,
+     "calls": 0,
+     "err_px": 0.0,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "narrowed": 3
+     },
+     "chosen": "button:font size"
+    },
+    {
+     "step": "finder_file",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 0.2,
+     "calls": 0,
+     "detail": {
+      "why": "no element matches 'file named charlie txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "err_px": null
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 0.2,
+     "calls": 0,
+     "detail": {
+      "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+     },
+     "err_px": null
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 0.2,
+     "calls": 0,
+     "detail": {
+      "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+     },
+     "err_px": null
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 0.2,
+     "calls": 0,
+     "detail": {
+      "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']"
+     },
+     "err_px": null
+    }
+   ],
+   "task": {
+    "reactive": {
+     "observe_ms": 5800,
+     "decide_ms": 4,
+     "check_ms": 18,
+     "calls": 0,
+     "note": "one observation per step, then decide+act+verify",
+     "task_ms": 5822
+    },
+    "plan-once": {
+     "observe_ms": 1440,
+     "decide_ms": 4,
+     "check_ms": 18,
+     "calls": 0,
+     "note": "plan from one observation per surface, execute, verify each transition",
+     "task_ms": 1462
+    },
+    "plan-once-replan": {
+     "observe_ms": 5307,
+     "decide_ms": 7,
+     "check_ms": 18,
+     "calls": 3.0,
+     "note": "6 failed checks each buy one observation + one re-decide",
+     "task_ms": 5332
+    }
+   }
+  },
+  "ax-visible-hybrid-ondevice": {
+   "cell": "ax-visible-hybrid-ondevice",
+   "perception": "ax",
+   "scope": "visible",
+   "split": "hybrid",
+   "model": "ondevice",
+   "basis": "snapshot",
+   "n": 9,
+   "landed": 5,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
+   "ms_p50": 225.6,
+   "ms_p95": 1080.8,
+   "calls_per_step": 0.67,
+   "rows": [
+    {
+     "step": "te_focus",
+     "family": "semantic",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 1080.8,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "why": "no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
+      "model": {
+       "p": 1.0,
+       "shown": 22,
+       "margin": 21.79296934604554
+      }
+     },
+     "chosen": "editor:hello"
+    },
+    {
+     "step": "te_type",
+     "family": "semantic",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 134.4,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "why": "no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
+      "model": {
+       "p": 1.0,
+       "shown": 22,
+       "margin": 18.064454069375643
+      }
+     },
+     "chosen": "editor:hello"
+    },
+    {
+     "step": "te_second_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 0.2,
+     "calls": 0,
+     "err_px": 0.0,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "narrowed": 8
+     },
+     "chosen": "checkbox:italic"
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 0.1,
+     "calls": 0,
+     "err_px": 0.0,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "narrowed": 8
+     },
+     "chosen": "checkbox:bold"
+    },
+    {
+     "step": "te_smallest_button",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 0.1,
+     "calls": 0,
+     "err_px": 0.0,
+     "detail": {
+      "why": "resolved",
+      "confidence": "certain",
+      "narrowed": 3
+     },
+     "chosen": "button:font size"
+    },
+    {
+     "step": "finder_file",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 371.6,
+     "calls": 1,
+     "detail": {
+      "why": "no element matches 'file named charlie txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 1.0,
+       "shown": 51,
+       "margin": 0.0,
+       "why": "none"
+      }
+     },
+     "err_px": null
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 229.0,
+     "calls": 1,
+     "detail": {
+      "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+      "model": {
+       "p": 0.9998,
+       "shown": 51,
+       "margin": 0.0,
+       "why": "none"
+      }
+     },
+     "err_px": null
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 229.0,
+     "calls": 1,
+     "detail": {
+      "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+      "model": {
+       "p": 0.9996,
+       "shown": 51,
+       "margin": 0.0,
+       "why": "none"
+      }
+     },
+     "err_px": null
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": false,
+     "by": "none",
+     "ms": 225.6,
+     "calls": 1,
+     "detail": {
+      "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
+      "model": {
+       "p": 0.9998,
+       "shown": 51,
+       "margin": 0.0,
+       "why": "none"
+      }
+     },
+     "err_px": null
+    }
+   ],
+   "task": {
+    "reactive": {
+     "observe_ms": 5800,
+     "decide_ms": 2271,
+     "check_ms": 18,
+     "calls": 6,
+     "note": "one observation per step, then decide+act+verify",
+     "task_ms": 8089
+    },
+    "plan-once": {
+     "observe_ms": 1440,
+     "decide_ms": 2271,
+     "check_ms": 18,
+     "calls": 6,
+     "note": "plan from one observation per surface, execute, verify each transition",
+     "task_ms": 3729
+    },
+    "plan-once-replan": {
+     "observe_ms": 4018,
+     "decide_ms": 3280,
+     "check_ms": 18,
+     "calls": 8.0,
+     "note": "4 failed checks each buy one observation + one re-decide",
+     "task_ms": 7316
+    }
+   }
+  },
+  "ax-visible-model-first-ondevice": {
+   "cell": "ax-visible-model-first-ondevice",
+   "perception": "ax",
+   "scope": "visible",
+   "split": "model-first",
+   "model": "ondevice",
+   "basis": "snapshot",
+   "n": 9,
+   "landed": 9,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
+   "ms_p50": 214.9,
+   "ms_p95": 361.3,
+   "calls_per_step": 1.0,
+   "rows": [
+    {
+     "step": "te_focus",
+     "family": "semantic",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 221.6,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 21.79296934604554
+     },
+     "chosen": "editor:hello"
+    },
+    {
+     "step": "te_type",
+     "family": "semantic",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 135.2,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 18.064454069375643
+     },
+     "chosen": "editor:hello"
+    },
+    {
+     "step": "te_second_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 133.6,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 0.9974,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none",
+      "pruner": {
+       "why": "resolved",
+       "confidence": "certain",
+       "narrowed": 8
+      }
+     },
+     "chosen": "checkbox:italic"
+    },
+    {
+     "step": "te_leftmost_checkbox",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 137.7,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 0.9988,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none",
+      "pruner": {
+       "why": "resolved",
+       "confidence": "certain",
+       "narrowed": 8
+      }
+     },
+     "chosen": "checkbox:bold"
+    },
+    {
+     "step": "te_smallest_button",
+     "family": "relational",
+     "app": "TextEdit",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "pruner",
+     "ms": 133.3,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 1.0,
+      "shown": 22,
+      "margin": 0.0,
+      "why": "none",
+      "pruner": {
+       "why": "resolved",
+       "confidence": "certain",
+       "narrowed": 3
+      }
+     },
+     "chosen": "button:font size"
+    },
+    {
+     "step": "finder_file",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 361.3,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 0.9998,
+      "shown": 48,
+      "margin": 19.72949139676348
+     },
+     "chosen": "image:charlie.txt"
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 214.9,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 0.9918,
+      "shown": 48,
+      "margin": 4.812500178813934
+     },
+     "chosen": "button:back"
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 218.8,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 0.9983,
+      "shown": 48,
+      "margin": 11.804687718860805
+     },
+     "chosen": "button:Share"
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "pin_ok": true,
+     "pin_mode": "path",
+     "landed": true,
+     "by": "model",
+     "ms": 221.6,
+     "calls": 1,
+     "err_px": 0.0,
+     "detail": {
+      "p": 1.0,
+      "shown": 48,
+      "margin": 10.82031261816519
+     },
+     "chosen": "radio:list view"
+    }
+   ],
+   "task": {
+    "reactive": {
+     "observe_ms": 5800,
+     "decide_ms": 1778,
+     "check_ms": 18,
+     "calls": 9,
+     "note": "one observation per step, then decide+act+verify",
+     "task_ms": 7596
+    },
+    "plan-once": {
+     "observe_ms": 1440,
+     "decide_ms": 1778,
+     "check_ms": 18,
+     "calls": 9,
+     "note": "plan from one observation per surface, execute, verify each transition",
+     "task_ms": 3236
+    },
+    "plan-once-replan": {
+     "observe_ms": 1440,
+     "decide_ms": 1778,
+     "check_ms": 18,
+     "calls": 9.0,
+     "note": "0 failed checks each buy one observation + one re-decide",
+     "task_ms": 3236
+    }
+   }
+  }
+ },
+ "note": "every cell ran the same frozen trees and the same pins; nothing was sent"
+}

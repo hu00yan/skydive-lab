@@ -881,3 +881,42 @@ python3 experiments/policy_wide.py --report
 （`snapshot`），没有任何一步真的动作；`te_type` 的 `helloskydive-lab` 读回是 2026-12-23
 真机记录里的 artefact，本次没有重放。它足以把“剪枝器只覆盖几何、模型只覆盖语义”的
 结论量到 36 步，而不是 9 步。
+
+## 三个剩余缺口（36 步）：预登记（2026-12-24，先登记再改）
+
+`results/policy-wide.md`（`521cba5` 之后）里只剩三处三臂全灭：两个 scroll 步、
+`te_smallest_popup`、`finder_second_file`。三处都先在冻结树上诊断，再写下预测，再改代码。
+
+### 诊断（写于改代码之前，全部来自 `results/policy-trees.json`）
+
+1. **scroll（`finder_bluetag` / `finder_orbstack`）**：窗口 frame `(235,62,940,464)`，下沿
+   y=526；`Blue` 中心 `(336,898)`、`OrbStack` 中心 `(336,578)`，都在窗口下沿之外（"off-screen
+   below"）。`visible` 候选里本来就没有它们（按构造）；`focus` 全树里两者都在 51 个候选内，
+   但剪枝器把 "scroll down" 当标签 token（拒绝），端侧模型没有几何、答 `none` / `Recents`。
+   可判定的是"点哪个节点 + 它在可见区下方"，真正缺的是动作：roll 滚完要重新读树才知道
+   点击坐标。冻结快照里没有滚后的树，所以这一格是**动作缺口，不是决策缺口**，本轮不改
+   任何一臂，按 0/2 记录并写明原因。
+2. **`te_smallest_popup`**：`popup` 不在 `prune.ROLES` 词表里，被当作标签 token；无角色时
+   pool 只取 `ACTIONABLE`（button/checkbox/...），三个 popup 都不在池里 → 拒绝。树上：
+   `typeface` 82×22（1804）、`style` 82×22（1804）、`line spacing` 53×22（1166）。
+   加 `popup` 角色词后唯一最小是 `line spacing`；两个 rival 只是更宽、不高（高度相同），
+   不触发"两种读法"守卫。
+3. **`finder_second_file`**：不是候选过滤问题——`visible` 的 48 个候选里三个文件都在
+   （`alpha.txt` x=461、`bravo.txt` x=573、`charlie.txt` x=685，同在 y=128）。缺口在词表：
+   `file` 不是角色词（落成标签 token 后无匹配），且 `image` 不在 `ACTIONABLE`，所以即便
+   无角色关系查询也不会把文件图标放进池。关系本身（"从左数第二个"）已由 `ordinal` +
+   `axis_from` 支持。修法：`file` 映射到可打开的 `image` 项（`AXOpen` 动作，侧栏装饰图标
+   没有），从左数第二个应为 `bravo.txt`。
+
+### 预登记预测（写于改代码与重跑之前）
+
+| 臂 | landed 改前 | 预测 landed 改后 | 预测 declined | 预测 calls |
+| --- | ---: | ---: | ---: | ---: |
+| 剪枝器 | 16/36 | **18/36**（+`te_smallest_popup`、+`finder_second_file`） | 18 | 0 |
+| 端侧模型 | 19/36 | **19/36**（两步都不改模型提示） | 16 | 36 |
+| 混合 | 32/36 | **34/36**（两步都改由剪枝器落地） | 2 | **18**（少 2 次模型调用） |
+
+- 其余 34 步决策不变；wrong 仍为 0（端侧模型那 1 个错格不变）。
+- scroll：`visible` 仍 0/2 三臂，`focus` 补充仍 0/2 三臂；本轮不尝试把它算成 landed。
+- ms：剪枝器仍 ~0.2 ms；端侧/混合的 p50 只随重跑抖动。
+- 回退条件：任一步的拒绝路径变宽（例如无角色、或 tie 时开始猜），即撤销该改动。

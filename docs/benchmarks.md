@@ -1047,3 +1047,22 @@ Decision latency is measured from request to decoded letter.
 
 If the download is slow on this network or the model will not follow the
 51-letter contract, record the exact failure and stop rather than grinding.
+
+**Measured (2026-12-25T01:09Z, frozen snapshot, nothing sent):**
+
+| model | landed | wrong | declined | p50 ms | p95 ms | gate |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `ondevice` (Gemma 4 E2B Skyfall) | 19/36 | 1 | 16 | 210.3 | 359.2 | baseline |
+| **Deixis-0.8B** (BF16, 51-letter contract) | **10/36** | **26** | 0 | 458.8 | 562.8 | **FAIL** (needs >=19 landed, 0 wrong, p95 <224 ms) |
+
+Model: `eschatialabs/Deixis-0.8B` BF16 (1.7 GB safetensors, Apache-2.0, base
+Holo3.1-0.8B). Download: HF was reachable but flaky (SSL_ERROR_SYSCALL on
+roughly half of attempts); the 535 MB Q4_K_M GGUF landed in 60 s, the BF16
+safetensors needed retries and took a few minutes. The installed llama.cpp 0.7.0
+cannot load the GGUF (`tensor 'blk.0.ssm_beta.weight' not found` — Qwen3.5 linear
+attention); the Transformers 5.26.0 path loaded it, with the Qwen3.5 kernels
+falling back to reference PyTorch (no flash-linear-attention). The model answers
+a letter (often followed by a stray `<think>` block) but chooses the wrong one
+26 times: its published contract is screenshot -> JSON click/box/drag/not_found,
+so AX-tree candidate letters are out of distribution. Latency alone already
+fails the 224 ms gate (p95 563 ms). No code in the harness was changed.

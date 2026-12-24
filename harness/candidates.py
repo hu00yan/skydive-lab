@@ -41,7 +41,7 @@ SCOPES = ("global", "focus", "visible", "blocked", "narrowed", "relevance",
 
 def as_element(node: Node) -> Element:
     return Element(node.role, node.label, node.x, node.y, node.w, node.h, "ax", 1.0,
-                   {"path": node.path})
+                   {"path": node.path, "actions": list(node.actions)})
 
 
 def as_elements(nodes: list[Node]) -> list[Element]:

@@ -920,3 +920,35 @@ python3 experiments/policy_wide.py --report
 - scroll：`visible` 仍 0/2 三臂，`focus` 补充仍 0/2 三臂；本轮不尝试把它算成 landed。
 - ms：剪枝器仍 ~0.2 ms；端侧/混合的 p50 只随重跑抖动。
 - 回退条件：任一步的拒绝路径变宽（例如无角色、或 tie 时开始猜），即撤销该改动。
+
+### 实测（2026-12-24T06:00:35Z，快照，未动作）
+
+命令：`~/.capy/work/skyfall-eval/venv-litert/bin/python experiments/policy_wide.py --run`，
+`python3 experiments/policy_wide.py --report`。同一份冻结树、同一组 pin。
+
+| 臂 | 改前 landed / wrong / declined | 改后 landed / wrong / declined | p50 ms（前 → 后） | calls（前 → 后） |
+| --- | --- | --- | ---: | ---: |
+| 剪枝器 | 16 / 0 / 20 | **19 / 0 / 17** | 0.2 → 0.2 | 0 → 0 |
+| 端侧模型 | 19 / 1 / 16 | **19 / 1 / 16** | 224.0 → 223.3 | 36 → 36 |
+| 混合 | 32 / 0 / 4 | **34 / 0 / 2** | 147.2 → **0.4** | 20 → **17** |
+
+逐格变化（每步 its own before/after）：
+
+- 剪枝器：`te_smallest_popup` declined → ✅ `popup:line spacing`（0.2 ms）、
+  `finder_second_file` declined → ✅ `image:bravo.txt`（0.2 ms）、
+  `te_typeface` declined → ✅ `popup:typeface`（0.2 ms，副产物：`popup` 成为角色词后
+  "Open the typeface popup." 不再把 popup 当归标签 token）。其余 33 步决策不变。
+- 端侧模型：36 步决策全不变（提示词没动）。
+- 混合：`te_smallest_popup` / `finder_second_file` 改由剪枝器落地（各 0.2 ms、0 调用），
+  `te_typeface` 也从调用模型变成剪枝器落地（少 1 次调用）。其余 33 步不变。
+- scroll：`visible` 三臂仍 0/2，`focus` 补充仍 0/2；本轮没有把 scroll 记成 landed。
+
+**预测核对**：scroll 0/2 命中；两步各自的行为命中；剪枝器 landed 预测 18、实测 19
+（多的一格是 `te_typeface`——预登记时没把 "typeface popup" 这句也受益于 `popup` 角色词
+算进去）；混合 landed 预测 34 命中，calls 预测 18、实测 17（同一原因）。拒绝路径没有放宽：
+`harness/tests` 190 个测试全绿（新增 4 个：最小 popup、tie popup 拒绝、只有 AXOpen 的
+文件计入 second file、没有可打开文件时拒绝）。
+
+**为什么 scroll 不改**：冻结树上能算的是关系（节点中心 `(336,898)` / `(336,578)` 都在窗口
+下沿 y=526 之下 = "off-screen below"）和"滚完点哪个节点"的意图；但滚完的树不在快照里，
+点击坐标要等动作之后重新读，因此这一步是动作缺口，不是决策缺口——按 0/2 记，不造 landed。

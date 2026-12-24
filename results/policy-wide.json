@@ -1,19 +1,19 @@
 {
- "evaluated": "2026-12-24T04:47:44Z",
+ "evaluated": "2026-12-24T06:00:35Z",
  "basis": "snapshot",
  "tree_captured": "2026-12-23T16:16:33Z",
  "n_steps": 36,
- "model_load_ms": 7831,
+ "model_load_ms": 7957,
  "hybrid": "pruner-certain first; on-device model over the same visible window when it declines (no pruner re-ranking)",
  "arms": {
   "pruner": {
    "arm": "pruner",
    "scope": "visible",
    "n": 36,
-   "landed": 16,
+   "landed": 19,
    "wrong_grounded": 0,
    "err_px_max": 0.0,
-   "declined": 20,
+   "declined": 17,
    "calls_total": 0,
    "ms_p50": 0.2,
    "ms_p95": 0.2,
@@ -39,7 +39,7 @@
        754
       ]
      },
-     "ms": 2.3,
+     "ms": 2.6,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -224,7 +224,7 @@
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file named charlie txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "no file matches 'named charlie txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']"
      },
      "landed": false,
      "by": "none",
@@ -453,15 +453,20 @@
        22
       ]
      },
-     "ms": 0.2,
+     "ms": 0.1,
      "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'typeface popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "popup:typeface",
+     "chosen_path": [
+      1,
+      3
+     ],
+     "err_px": 0.0
     },
     {
      "step": "te_rightmost_checkbox",
@@ -630,15 +635,20 @@
        22
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "popup:line spacing",
+     "chosen_path": [
+      1,
+      8
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_alpha",
@@ -670,7 +680,7 @@
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file named alpha txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "no file matches 'named alpha txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']"
      },
      "landed": false,
      "by": "none",
@@ -706,7 +716,7 @@
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file named bravo txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "no file matches 'named bravo txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']"
      },
      "landed": false,
      "by": "none",
@@ -1219,11 +1229,21 @@
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "image:bravo.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_bluetag",
@@ -1308,8 +1328,8 @@
    "err_px_max": 25.0,
    "declined": 16,
    "calls_total": 36,
-   "ms_p50": 224.0,
-   "ms_p95": 381.9,
+   "ms_p50": 223.3,
+   "ms_p95": 381.4,
    "rows": [
     {
      "step": "te_focus",
@@ -1332,7 +1352,7 @@
        754
       ]
      },
-     "ms": 1157.9,
+     "ms": 1155.6,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1369,7 +1389,7 @@
        754
       ]
      },
-     "ms": 153.0,
+     "ms": 156.4,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1407,7 +1427,7 @@
        20
       ]
      },
-     "ms": 156.3,
+     "ms": 150.9,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1442,7 +1462,7 @@
        20
       ]
      },
-     "ms": 154.0,
+     "ms": 154.6,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1477,7 +1497,7 @@
        13
       ]
      },
-     "ms": 154.3,
+     "ms": 152.1,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1516,7 +1536,7 @@
        64
       ]
      },
-     "ms": 557.4,
+     "ms": 579.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1560,7 +1580,7 @@
        36
       ]
      },
-     "ms": 224.0,
+     "ms": 222.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1599,7 +1619,7 @@
        52
       ]
      },
-     "ms": 226.2,
+     "ms": 231.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1638,7 +1658,7 @@
        36
       ]
      },
-     "ms": 224.9,
+     "ms": 224.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1678,7 +1698,7 @@
        20
       ]
      },
-     "ms": 233.4,
+     "ms": 228.6,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1716,7 +1736,7 @@
        22
       ]
      },
-     "ms": 147.0,
+     "ms": 146.5,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1753,7 +1773,7 @@
        22
       ]
      },
-     "ms": 148.8,
+     "ms": 147.3,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1790,7 +1810,7 @@
        22
       ]
      },
-     "ms": 153.8,
+     "ms": 152.5,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1828,7 +1848,7 @@
        20
       ]
      },
-     "ms": 145.8,
+     "ms": 146.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1867,7 +1887,7 @@
        20
       ]
      },
-     "ms": 146.0,
+     "ms": 145.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1902,7 +1922,7 @@
        20
       ]
      },
-     "ms": 146.9,
+     "ms": 144.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1937,7 +1957,7 @@
        20
       ]
      },
-     "ms": 153.6,
+     "ms": 152.6,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2014,7 +2034,7 @@
        64
       ]
      },
-     "ms": 381.9,
+     "ms": 381.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2061,7 +2081,7 @@
        64
       ]
      },
-     "ms": 230.0,
+     "ms": 229.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2105,7 +2125,7 @@
        36
       ]
      },
-     "ms": 226.0,
+     "ms": 223.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2146,7 +2166,7 @@
        36
       ]
      },
-     "ms": 229.9,
+     "ms": 229.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2185,7 +2205,7 @@
        52
       ]
      },
-     "ms": 227.6,
+     "ms": 229.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2223,7 +2243,7 @@
        38
       ]
      },
-     "ms": 230.2,
+     "ms": 230.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2265,7 +2285,7 @@
        18
       ]
      },
-     "ms": 234.7,
+     "ms": 228.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2308,7 +2328,7 @@
        28
       ]
      },
-     "ms": 223.8,
+     "ms": 224.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2349,7 +2369,7 @@
        36
       ]
      },
-     "ms": 223.3,
+     "ms": 220.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2384,7 +2404,7 @@
        38
       ]
      },
-     "ms": 224.8,
+     "ms": 222.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2420,7 +2440,7 @@
        36
       ]
      },
-     "ms": 224.8,
+     "ms": 223.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2454,7 +2474,7 @@
        52
       ]
      },
-     "ms": 225.7,
+     "ms": 221.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2490,7 +2510,7 @@
        36
       ]
      },
-     "ms": 220.8,
+     "ms": 222.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2526,7 +2546,7 @@
        36
       ]
      },
-     "ms": 222.7,
+     "ms": 223.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2562,7 +2582,7 @@
        36
       ]
      },
-     "ms": 222.7,
+     "ms": 221.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2601,7 +2621,7 @@
        64
       ]
      },
-     "ms": 222.6,
+     "ms": 223.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2639,7 +2659,7 @@
        18
       ]
      },
-     "ms": 226.7,
+     "ms": 228.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2678,7 +2698,7 @@
        18
       ]
      },
-     "ms": 232.8,
+     "ms": 233.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2698,13 +2718,13 @@
    "arm": "hybrid",
    "scope": "visible",
    "n": 36,
-   "landed": 32,
+   "landed": 34,
    "wrong_grounded": 0,
    "err_px_max": 0.0,
-   "declined": 4,
-   "calls_total": 20,
-   "ms_p50": 147.2,
-   "ms_p95": 234.3,
+   "declined": 2,
+   "calls_total": 17,
+   "ms_p50": 0.4,
+   "ms_p95": 227.4,
    "rows": [
     {
      "step": "te_focus",
@@ -2727,7 +2747,7 @@
        754
       ]
      },
-     "ms": 229.9,
+     "ms": 226.4,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2768,7 +2788,7 @@
        754
       ]
      },
-     "ms": 148.0,
+     "ms": 146.7,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2810,7 +2830,7 @@
        20
       ]
      },
-     "ms": 0.3,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -2849,7 +2869,7 @@
        20
       ]
      },
-     "ms": 0.2,
+     "ms": 0.1,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -2931,11 +2951,11 @@
        64
       ]
      },
-     "ms": 378.2,
+     "ms": 375.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file named charlie txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "why": "no file matches 'named charlie txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']",
       "model": {
        "p": 0.9998,
        "shown": 48,
@@ -2979,7 +2999,7 @@
        36
       ]
      },
-     "ms": 223.0,
+     "ms": 222.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3022,7 +3042,7 @@
        52
       ]
      },
-     "ms": 222.1,
+     "ms": 223.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3065,7 +3085,7 @@
        36
       ]
      },
-     "ms": 223.7,
+     "ms": 223.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3147,7 +3167,7 @@
        22
       ]
      },
-     "ms": 234.3,
+     "ms": 227.4,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -3225,17 +3245,13 @@
        22
       ]
      },
-     "ms": 146.0,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'typeface popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
-      "model": {
-       "p": 1.0,
-       "shown": 22,
-       "margin": 24.469
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "popup:typeface",
@@ -3267,7 +3283,7 @@
        20
       ]
      },
-     "ms": 0.2,
+     "ms": 0.1,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -3384,7 +3400,7 @@
        20
       ]
      },
-     "ms": 147.2,
+     "ms": 149.9,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -3426,22 +3442,21 @@
        22
       ]
      },
-     "ms": 146.0,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'popup'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
-      "model": {
-       "p": 0.9987,
-       "shown": 22,
-       "margin": 0.0,
-       "why": "none"
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "popup:line spacing",
+     "chosen_path": [
+      1,
+      8
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_alpha",
@@ -3469,11 +3484,11 @@
        64
       ]
      },
-     "ms": 376.5,
+     "ms": 376.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file named alpha txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "why": "no file matches 'named alpha txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']",
       "model": {
        "p": 1.0,
        "shown": 48,
@@ -3520,11 +3535,11 @@
        64
       ]
      },
-     "ms": 222.7,
+     "ms": 222.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file named bravo txt'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "why": "no file matches 'named bravo txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']",
       "model": {
        "p": 0.9999,
        "shown": 48,
@@ -3568,7 +3583,7 @@
        36
       ]
      },
-     "ms": 223.8,
+     "ms": 222.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3613,7 +3628,7 @@
        36
       ]
      },
-     "ms": 224.3,
+     "ms": 224.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3656,7 +3671,7 @@
        52
       ]
      },
-     "ms": 222.2,
+     "ms": 223.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3740,7 +3755,7 @@
        18
       ]
      },
-     "ms": 222.0,
+     "ms": 223.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3787,7 +3802,7 @@
        28
       ]
      },
-     "ms": 223.5,
+     "ms": 224.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3832,7 +3847,7 @@
        36
       ]
      },
-     "ms": 0.2,
+     "ms": 0.4,
      "calls": 0,
      "candidates": 48,
      "detail": {
@@ -4116,22 +4131,26 @@
        64
       ]
      },
-     "ms": 221.6,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'file'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
-      "model": {
-       "p": 0.9958,
-       "shown": 48,
-       "margin": 0.0,
-       "why": "none"
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "image:bravo.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_bluetag",
@@ -4158,7 +4177,7 @@
        18
       ]
      },
-     "ms": 223.4,
+     "ms": 223.2,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -4201,7 +4220,7 @@
        18
       ]
      },
-     "ms": 223.1,
+     "ms": 224.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -4233,7 +4252,7 @@
    "declined": 2,
    "calls_total": 0,
    "ms_p50": 0.3,
-   "ms_p95": 0.5,
+   "ms_p95": 0.3,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4260,7 +4279,7 @@
        18
       ]
      },
-     "ms": 0.5,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 77,
      "detail": {
@@ -4318,8 +4337,8 @@
    "err_px_max": 448.0,
    "declined": 1,
    "calls_total": 2,
-   "ms_p50": 231.8,
-   "ms_p95": 497.1,
+   "ms_p50": 230.4,
+   "ms_p95": 777.3,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4346,7 +4365,7 @@
        18
       ]
      },
-     "ms": 497.1,
+     "ms": 777.3,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4385,7 +4404,7 @@
        18
       ]
      },
-     "ms": 231.8,
+     "ms": 230.4,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4416,8 +4435,8 @@
    "err_px_max": 448.0,
    "declined": 1,
    "calls_total": 2,
-   "ms_p50": 231.3,
-   "ms_p95": 232.1,
+   "ms_p50": 230.5,
+   "ms_p95": 231.9,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4444,7 +4463,7 @@
        18
       ]
      },
-     "ms": 232.1,
+     "ms": 230.5,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4487,7 +4506,7 @@
        18
       ]
      },
-     "ms": 231.3,
+     "ms": 231.9,
      "calls": 1,
      "candidates": 77,
      "detail": {

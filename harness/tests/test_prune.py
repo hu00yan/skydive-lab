@@ -272,6 +272,43 @@ class ShapeTests(unittest.TestCase):
         self.assertIn("unresolved", explain(rank("Click the red button.", DECIDABLE)))
 
 
+POPUPS = [Element("popup", "typeface", 299, 79, 82, 22, "ax"),
+          Element("popup", "style", 384, 79, 82, 22, "ax"),
+          Element("popup", "line spacing", 676, 79, 53, 22, "ax")]
+
+FILES = [Element("image", "clock", 253, 125, 22, 11, "ax"),
+         Element("image", "alpha.txt", 461, 128, 64, 64, "ax",
+                 meta={"actions": ["AXOpen", "AXShowMenu"]}),
+         Element("image", "bravo.txt", 573, 128, 64, 64, "ax",
+                 meta={"actions": ["AXOpen", "AXShowMenu"]}),
+         Element("image", "charlie.txt", 685, 128, 64, 64, "ax",
+                 meta={"actions": ["AXOpen", "AXShowMenu"]})]
+
+
+class VocabularyTests(unittest.TestCase):
+    def test_smallest_popup_is_a_popup(self):
+        pruned = rank("Click the smallest popup.", POPUPS)
+        self.assertTrue(pruned.resolved)
+        self.assertEqual(pruned.confidence, "certain")
+        self.assertEqual(pruned.target.label, "line spacing")
+
+    def test_tied_popups_are_refused(self):
+        pruned = rank("Click the largest popup.", POPUPS)
+        self.assertFalse(pruned.resolved)
+        self.assertIn("tie", pruned.reason)
+
+    def test_second_file_counts_openable_images_only(self):
+        pruned = rank("Click the second file from the left.", FILES)
+        self.assertTrue(pruned.resolved)
+        self.assertEqual(pruned.target.label, "bravo.txt")
+
+    def test_file_query_refuses_when_nothing_is_openable(self):
+        sidebar = [e for e in FILES if e.label == "clock"]
+        pruned = rank("Click the second file from the left.", sidebar)
+        self.assertFalse(pruned.resolved)
+        self.assertIn("no element has role 'file'", pruned.reason)
+
+
 class LoopIntegrationTests(unittest.TestCase):
     """The flag is the only difference between the two arms."""
 

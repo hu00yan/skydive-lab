@@ -43,6 +43,8 @@ ACTIONS = ("click", "press", "tap", "select", "choose", "pick", "focus", "open",
 # Longest phrase first: "menu item" must win over "item".
 ROLES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("menu item", ("menu item", "menu entry", "menu")),
+    ("popup", ("popup button", "popup")),
+    ("file", ("file",)),
     ("button", ("button", "btn")),
     ("checkbox", ("checkbox", "check box", "tick box")),
     ("radio", ("radio button", "radio")),
@@ -406,7 +408,11 @@ def _role_token(role: str) -> str:
 
 
 def _role_ok(el: Element, role: str) -> bool:
-    return _role_token(el.role) == _role_token(role)
+    token = _role_token(role)
+    if token == "file":
+        return (_role_token(el.role) == "image"
+                and "AXOpen" in (el.meta.get("actions") or ()))
+    return _role_token(el.role) == token
 
 
 def _label_ok(el: Element, tokens: tuple[str, ...]) -> bool:

@@ -1,18 +1,18 @@
 {
- "evaluated": "2026-12-24T04:45:31Z",
+ "evaluated": "2026-12-24T04:47:44Z",
  "basis": "snapshot",
  "tree_captured": "2026-12-23T16:16:33Z",
  "n_steps": 36,
- "model_load_ms": 2658,
+ "model_load_ms": 7831,
  "hybrid": "pruner-certain first; on-device model over the same visible window when it declines (no pruner re-ranking)",
  "arms": {
   "pruner": {
    "arm": "pruner",
    "scope": "visible",
    "n": 36,
-   "landed": 15,
-   "wrong_grounded": 1,
-   "err_px_max": 394.0,
+   "landed": 16,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
    "declined": 20,
    "calls_total": 0,
    "ms_p50": 0.2,
@@ -39,7 +39,7 @@
        754
       ]
      },
-     "ms": 2.1,
+     "ms": 2.3,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -386,7 +386,7 @@
        22
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -453,7 +453,7 @@
        22
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -523,7 +523,7 @@
        20
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -561,21 +561,21 @@
        20
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
       "why": "resolved",
       "confidence": "certain"
      },
-     "landed": false,
-     "chosen": "checkbox:italic",
+     "landed": true,
+     "chosen": "checkbox:align right",
      "chosen_path": [
       1,
-      0,
-      1
+      6,
+      2
      ],
-     "err_px": 394.0
+     "err_px": 0.0
     },
     {
      "step": "te_second_align_left",
@@ -1308,8 +1308,8 @@
    "err_px_max": 25.0,
    "declined": 16,
    "calls_total": 36,
-   "ms_p50": 210.2,
-   "ms_p95": 363.0,
+   "ms_p50": 224.0,
+   "ms_p95": 381.9,
    "rows": [
     {
      "step": "te_focus",
@@ -1332,7 +1332,7 @@
        754
       ]
      },
-     "ms": 674.4,
+     "ms": 1157.9,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1369,7 +1369,7 @@
        754
       ]
      },
-     "ms": 133.0,
+     "ms": 153.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1407,7 +1407,7 @@
        20
       ]
      },
-     "ms": 132.5,
+     "ms": 156.3,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1442,7 +1442,7 @@
        20
       ]
      },
-     "ms": 133.5,
+     "ms": 154.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1477,7 +1477,7 @@
        13
       ]
      },
-     "ms": 135.1,
+     "ms": 154.3,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1516,7 +1516,7 @@
        64
       ]
      },
-     "ms": 364.0,
+     "ms": 557.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1560,7 +1560,7 @@
        36
       ]
      },
-     "ms": 212.7,
+     "ms": 224.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1599,7 +1599,7 @@
        52
       ]
      },
-     "ms": 211.8,
+     "ms": 226.2,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1638,7 +1638,7 @@
        36
       ]
      },
-     "ms": 209.8,
+     "ms": 224.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1678,7 +1678,7 @@
        20
       ]
      },
-     "ms": 223.4,
+     "ms": 233.4,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1716,7 +1716,7 @@
        22
       ]
      },
-     "ms": 145.4,
+     "ms": 147.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1753,7 +1753,7 @@
        22
       ]
      },
-     "ms": 133.5,
+     "ms": 148.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1790,7 +1790,7 @@
        22
       ]
      },
-     "ms": 139.6,
+     "ms": 153.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1828,7 +1828,7 @@
        20
       ]
      },
-     "ms": 133.8,
+     "ms": 145.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1867,7 +1867,7 @@
        20
       ]
      },
-     "ms": 133.3,
+     "ms": 146.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1902,7 +1902,7 @@
        20
       ]
      },
-     "ms": 135.6,
+     "ms": 146.9,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1937,7 +1937,7 @@
        20
       ]
      },
-     "ms": 138.7,
+     "ms": 153.6,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1975,7 +1975,7 @@
        22
       ]
      },
-     "ms": 132.9,
+     "ms": 147.2,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2014,7 +2014,7 @@
        64
       ]
      },
-     "ms": 363.0,
+     "ms": 381.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2061,7 +2061,7 @@
        64
       ]
      },
-     "ms": 217.2,
+     "ms": 230.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2105,7 +2105,7 @@
        36
       ]
      },
-     "ms": 210.2,
+     "ms": 226.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2146,7 +2146,7 @@
        36
       ]
      },
-     "ms": 225.1,
+     "ms": 229.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2185,7 +2185,7 @@
        52
       ]
      },
-     "ms": 225.9,
+     "ms": 227.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2223,7 +2223,7 @@
        38
       ]
      },
-     "ms": 216.6,
+     "ms": 230.2,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2265,7 +2265,7 @@
        18
       ]
      },
-     "ms": 210.6,
+     "ms": 234.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2308,7 +2308,7 @@
        28
       ]
      },
-     "ms": 211.5,
+     "ms": 223.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2349,7 +2349,7 @@
        36
       ]
      },
-     "ms": 217.8,
+     "ms": 223.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2384,7 +2384,7 @@
        38
       ]
      },
-     "ms": 211.0,
+     "ms": 224.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2420,7 +2420,7 @@
        36
       ]
      },
-     "ms": 209.8,
+     "ms": 224.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2454,7 +2454,7 @@
        52
       ]
      },
-     "ms": 207.8,
+     "ms": 225.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2490,7 +2490,7 @@
        36
       ]
      },
-     "ms": 208.3,
+     "ms": 220.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2526,7 +2526,7 @@
        36
       ]
      },
-     "ms": 208.1,
+     "ms": 222.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2562,7 +2562,7 @@
        36
       ]
      },
-     "ms": 209.1,
+     "ms": 222.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2601,7 +2601,7 @@
        64
       ]
      },
-     "ms": 211.1,
+     "ms": 222.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2639,7 +2639,7 @@
        18
       ]
      },
-     "ms": 225.1,
+     "ms": 226.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2678,7 +2678,7 @@
        18
       ]
      },
-     "ms": 225.5,
+     "ms": 232.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2698,13 +2698,13 @@
    "arm": "hybrid",
    "scope": "visible",
    "n": 36,
-   "landed": 31,
-   "wrong_grounded": 1,
-   "err_px_max": 394.0,
+   "landed": 32,
+   "wrong_grounded": 0,
+   "err_px_max": 0.0,
    "declined": 4,
    "calls_total": 20,
-   "ms_p50": 133.8,
-   "ms_p95": 222.0,
+   "ms_p50": 147.2,
+   "ms_p95": 234.3,
    "rows": [
     {
      "step": "te_focus",
@@ -2727,7 +2727,7 @@
        754
       ]
      },
-     "ms": 222.0,
+     "ms": 229.9,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2768,7 +2768,7 @@
        754
       ]
      },
-     "ms": 134.0,
+     "ms": 148.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2810,7 +2810,7 @@
        20
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -2849,7 +2849,7 @@
        20
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -2931,7 +2931,7 @@
        64
       ]
      },
-     "ms": 357.8,
+     "ms": 378.2,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2979,7 +2979,7 @@
        36
       ]
      },
-     "ms": 209.9,
+     "ms": 223.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3022,7 +3022,7 @@
        52
       ]
      },
-     "ms": 209.1,
+     "ms": 222.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3065,7 +3065,7 @@
        36
       ]
      },
-     "ms": 210.1,
+     "ms": 223.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3147,7 +3147,7 @@
        22
       ]
      },
-     "ms": 218.4,
+     "ms": 234.3,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -3225,7 +3225,7 @@
        22
       ]
      },
-     "ms": 133.8,
+     "ms": 146.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -3345,7 +3345,7 @@
        20
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -3353,14 +3353,14 @@
       "confidence": "certain",
       "by": "pruner"
      },
-     "landed": false,
-     "chosen": "checkbox:italic",
+     "landed": true,
+     "chosen": "checkbox:align right",
      "chosen_path": [
       1,
-      0,
-      1
+      6,
+      2
      ],
-     "err_px": 394.0
+     "err_px": 0.0
     },
     {
      "step": "te_second_align_left",
@@ -3384,7 +3384,7 @@
        20
       ]
      },
-     "ms": 132.6,
+     "ms": 147.2,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -3426,7 +3426,7 @@
        22
       ]
      },
-     "ms": 132.7,
+     "ms": 146.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -3469,7 +3469,7 @@
        64
       ]
      },
-     "ms": 360.7,
+     "ms": 376.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3520,7 +3520,7 @@
        64
       ]
      },
-     "ms": 217.4,
+     "ms": 222.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3568,7 +3568,7 @@
        36
       ]
      },
-     "ms": 212.6,
+     "ms": 223.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3613,7 +3613,7 @@
        36
       ]
      },
-     "ms": 210.3,
+     "ms": 224.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3656,7 +3656,7 @@
        52
       ]
      },
-     "ms": 217.0,
+     "ms": 222.2,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3740,7 +3740,7 @@
        18
       ]
      },
-     "ms": 211.7,
+     "ms": 222.0,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -3787,7 +3787,7 @@
        28
       ]
      },
-     "ms": 209.1,
+     "ms": 223.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -4116,7 +4116,7 @@
        64
       ]
      },
-     "ms": 208.9,
+     "ms": 221.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -4158,7 +4158,7 @@
        18
       ]
      },
-     "ms": 209.5,
+     "ms": 223.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -4201,7 +4201,7 @@
        18
       ]
      },
-     "ms": 209.3,
+     "ms": 223.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -4233,7 +4233,7 @@
    "declined": 2,
    "calls_total": 0,
    "ms_p50": 0.3,
-   "ms_p95": 0.4,
+   "ms_p95": 0.5,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4260,7 +4260,7 @@
        18
       ]
      },
-     "ms": 0.4,
+     "ms": 0.5,
      "calls": 0,
      "candidates": 77,
      "detail": {
@@ -4318,8 +4318,8 @@
    "err_px_max": 448.0,
    "declined": 1,
    "calls_total": 2,
-   "ms_p50": 223.0,
-   "ms_p95": 375.4,
+   "ms_p50": 231.8,
+   "ms_p95": 497.1,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4346,7 +4346,7 @@
        18
       ]
      },
-     "ms": 375.4,
+     "ms": 497.1,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4385,7 +4385,7 @@
        18
       ]
      },
-     "ms": 223.0,
+     "ms": 231.8,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4416,8 +4416,8 @@
    "err_px_max": 448.0,
    "declined": 1,
    "calls_total": 2,
-   "ms_p50": 225.9,
-   "ms_p95": 226.6,
+   "ms_p50": 231.3,
+   "ms_p95": 232.1,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4444,7 +4444,7 @@
        18
       ]
      },
-     "ms": 225.9,
+     "ms": 232.1,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4487,7 +4487,7 @@
        18
       ]
      },
-     "ms": 226.6,
+     "ms": 231.3,
      "calls": 1,
      "candidates": 77,
      "detail": {

@@ -857,6 +857,26 @@ python3 experiments/policy_wide.py --report
 混合 9/9 与旧表的 4/9 不同，原因有二：这次的混合不在拒绝后重排（上一节已判定重排为负），
 以及同一个 role 修复。
 
+### 五、修正（2026-12-24T04:47:44Z）："from the right" 翻方向
+
+上面 04:45:31Z 那张表里的唯一答错格 `te_second_checkbox_right` 是 `harness/prune.py`
+的方向 bug：`_parse_clause` 对"from the right"只设了 `axis="x"`，排序仍按 x 升序，
+于是"从右数第二个"被当成"从左数第二个"。修法是给 `Query` 加 `axis_from`，`right` / `bottom`
+时排序取负方向（并按此顺手补上 `lowest` / `highest` 两个 y 轴最高级词）。同一份冻结树、
+同一组 pin 重跑后：
+
+| 臂 | 修前 landed / wrong / declined | 修后 landed / wrong / declined | p50 ms（前 → 后） | 调用 |
+| --- | --- | --- | ---: | ---: |
+| 剪枝器 | 15 / 1 / 20 | **16 / 0 / 20** | 0.2 → 0.2 | 0 |
+| 端侧模型 | 19 / 1 / 16 | **19 / 1 / 16** | 210.2 → 224.0 | 36 |
+| 混合 | 31 / 1 / 4 | **32 / 0 / 4** | 133.8 → 147.2 | 20 |
+
+逐格对比：三臂都只有 `te_second_checkbox_right` 一格变化（剪枝器改答 `align right`，
+0.0 px；混合由剪枝器答对），其余 35 步决策不变；端侧模型的 ms 差异是重跑抖动。
+原来的九步切片仍是剪枝器 3/9、端侧模型 6/9、混合 9/9。`from the bottom` / `lowest` /
+`highest` 的 y 轴镜像与 `rightmost` / `last` 一起加了单测；解析器认不出的方向短语
+（如"from the middle"）仍然落到"无标签匹配"并拒绝，不猜。
+
 **这个尺子现在能说话的范围**：36 步仍然只来自两个窗口、一个快照时刻，且全部是决策层
 （`snapshot`），没有任何一步真的动作；`te_type` 的 `helloskydive-lab` 读回是 2026-12-23
 真机记录里的 artefact，本次没有重放。它足以把“剪枝器只覆盖几何、模型只覆盖语义”的

@@ -84,8 +84,10 @@ EXTREMES: dict[str, tuple[str, int]] = {
     "narrow": ("w", -1), "narrower": ("w", -1), "narrowest": ("w", -1),
     "left": ("x", -1), "leftmost": ("x", -1), "leftward": ("x", -1),
     "right": ("x", 1), "rightmost": ("x", 1),
-    "top": ("y", -1), "topmost": ("y", -1), "upper": ("y", -1), "above": ("y", -1),
-    "bottom": ("y", 1), "bottommost": ("y", 1), "lower": ("y", 1), "below": ("y", 1),
+    "top": ("y", -1), "topmost": ("y", -1), "highest": ("y", -1), "upper": ("y", -1),
+    "above": ("y", -1),
+    "bottom": ("y", 1), "bottommost": ("y", 1), "lowest": ("y", 1), "lower": ("y", 1),
+    "below": ("y", 1),
     "nearest": ("dist", -1), "closest": ("dist", -1), "near": ("dist", -1),
     "furthest": ("dist", 1), "farthest": ("dist", 1),
     "longest": ("label_len", 1), "longer": ("label_len", 1),
@@ -158,6 +160,7 @@ class Query:
     extreme: tuple[str, int] | None = None
     ordinal: int | None = None
     axis: str | None = None            # "x" | "y" | "reading"
+    axis_from: str | None = None       # "left" | "right" | "top" | "bottom"
     nearest_ref: str | None = None
     neg_role: str | None = None
     neg_colors: tuple[str, ...] = ()
@@ -244,9 +247,10 @@ def _parse_clause(t: str) -> Query:
         t = t[:m.start()] + " "
 
     # Ordinal, and the axis it counts along when the sentence says so.
-    axis_m = re.search(r"\bfrom the (left|right|top|bottom)\b", t)
+    axis_m = re.search(r"\bfrom (?:the )?(left|right|top|bottom)\b", t)
     if axis_m:
         q.axis = "x" if axis_m.group(1) in ("left", "right") else "y"
+        q.axis_from = axis_m.group(1)
         t = t[:axis_m.start()] + " " + t[axis_m.end():]
     om = _first_ordinal(t)
     if om:
@@ -597,7 +601,8 @@ def rank(instruction: str, elements: list[Element], *,
         if ordered:
             base = ordered
         elif q.axis in ("x", "y"):
-            base = sorted(matched, key=lambda e: getattr(e, q.axis))
+            sign = -1 if q.axis_from in ("right", "bottom") else 1
+            base = sorted(matched, key=lambda e: sign * getattr(e, q.axis))
         else:
             base = reading_order(matched)
         idx = q.ordinal - 1 if q.ordinal > 0 else len(base) + q.ordinal
@@ -607,8 +612,11 @@ def rank(instruction: str, elements: list[Element], *,
         chosen = base[idx]
         ordered = [chosen] + [e for e in base if e is not chosen]
         which = "last" if q.ordinal == -1 else f"number {q.ordinal}"
+        axis_label = f"{q.axis} order"
+        if q.axis_from:
+            axis_label += f" from the {q.axis_from}"
         reason = (reason + "; " if reason else "") + \
-                 f"{which} of {len(base)} in {q.axis} order"
+                 f"{which} of {len(base)} in {axis_label}"
 
     if chosen is None:
         if len(matched) > 1:

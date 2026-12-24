@@ -32,6 +32,16 @@ DIALOG = [Element("button", "Save", 800, 40, 90, 32, "ax"),
           Element("button", "Cancel", 900, 40, 110, 32, "ax"),
           Element("button", "Delete", 1020, 40, 60, 32, "ax"),
           Element("field", "Search", 120, 40, 300, 28, "ax")]
+# Asymmetric both ways: uneven spacing so "second from the right" and
+# "second from the left" cannot both land on the same middle element.
+ROW4 = [Element("button", "A", 100, 300, 80, 40, "ax"),
+        Element("button", "B", 230, 300, 80, 40, "ax"),
+        Element("button", "C", 420, 300, 80, 40, "ax"),
+        Element("button", "D", 700, 300, 80, 40, "ax")]
+COLUMN = [Element("button", "A", 300, 100, 80, 40, "ax"),
+          Element("button", "B", 300, 200, 80, 40, "ax"),
+          Element("button", "C", 300, 340, 80, 40, "ax"),
+          Element("button", "D", 300, 520, 80, 40, "ax")]
 TOOLBAR = [Element("button", "OK", 100, 100, 50, 24, "ax"),
            Element("button", "Save and close", 160, 100, 140, 24, "ax"),
            Element("button", "Cancel", 310, 100, 90, 24, "ax"),
@@ -138,7 +148,41 @@ class CountingTests(unittest.TestCase):
 
     def test_ordinal_on_a_named_axis(self):
         self.assertIs(resolve_instruction("Click the second button from the left.", ROW), ROW[1])
-        self.assertIs(resolve_instruction("Click the second from the right.", ROW), ROW[1])
+        self.assertIs(resolve_instruction("Click the second button from the left.", ROW4),
+                      ROW4[1])
+        self.assertIs(resolve_instruction("Click the second button from the right.", ROW4),
+                      ROW4[2])
+
+    def test_second_from_the_right_te_textedit_geometry(self):
+        # rich.rtf: eight checkboxes in two groups; second from the right is
+        # align right (x=574), not italic (x=181).
+        boxes = [Element("checkbox", label, x, 81, 24, 20, "ax") for label, x in (
+            ("bold", 160), ("italic", 181), ("underline", 203), ("strikethrough", 225),
+            ("align left", 525), ("align center", 550), ("align right", 574),
+            ("fully justify", 599))]
+        self.assertIs(resolve_instruction("Click the second checkbox from the right.",
+                                          boxes), boxes[6])
+
+    def test_second_from_the_bottom_and_lowest(self):
+        self.assertIs(resolve_instruction("Click the second button from the bottom.", COLUMN),
+                      COLUMN[2])
+        self.assertIs(resolve_instruction("Click the lowest button.", COLUMN), COLUMN[3])
+        self.assertIs(resolve_instruction("Click the bottommost button.", COLUMN), COLUMN[3])
+        self.assertIs(resolve_instruction("Click the highest button.", COLUMN), COLUMN[0])
+
+    def test_last_from_the_right_is_the_leftmost(self):
+        self.assertIs(resolve_instruction("Click the last button from the right.", ROW4),
+                      ROW4[0])
+        self.assertIs(resolve_instruction("Click the last button.", ROW4), ROW4[3])
+
+    def test_rightmost_is_the_rightmost(self):
+        self.assertIs(resolve_instruction("Click the rightmost button.", ROW4), ROW4[3])
+        self.assertIs(resolve_instruction("Click the rightmost button.", ROW), ROW[2])
+
+    def test_unknown_direction_is_refused(self):
+        pruned = rank("Click the second button from the middle.", ROW4)
+        self.assertFalse(pruned.resolved)
+        self.assertEqual(pruned.confidence, "none")
 
     def test_ordinal_out_of_range_is_refused(self):
         pruned = rank("Click the fifth button.", ROW)

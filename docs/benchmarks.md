@@ -723,3 +723,79 @@ doesn't: zero-model geometry pruner, mechanical pins as ground truth, on-device 
 decision, and a verifier on the product driver. What theirs does that ours doesn't:
 local desktop host over MCP for any coding agent, safety controls, cross-OS (macOS,
 Windows, Linux AT-SPI, Android), and a cloud microVM option (cocoonbox).
+
+---
+
+## 扩池：从九步到三十六步，先登记再跑（2026-12-24）
+
+九步太少，任何一格都只是一个样本。这一节把冻结快照上的脚本扩到 **36 步**，
+全部从盘上已有的材料读出来，**没有新抓任何窗口、没有屏幕访问**：
+
+- `results/policy-trees.json`（2026-12-23T16:16:33Z 捕获的两棵 AX 树：TextEdit `rich.rtf`
+  22 个节点、Finder `Hybrid Folder` 77 个节点）；
+- `results/snapshots/*.png`（同一时刻的两张窗口截图）；
+- `results/hybrid-live.json`（2026-12-23 真机那次运行留下的读回记录）。
+
+### 一、这 36 步是什么
+
+`experiments/wide_steps.py` 定义步骤，`experiments/policy_wide.py --pins` 用
+同一条机械规则（role + label + 轴 + 第几个）对冻结树建 pin，pin 有
+**role + label + 树路径 + 矩形**，再在运行时用 `harness.pins.resolve()` 对同一棵树
+复验；期望答案就是 pin 本身（`results/policy-wide-pins.json` 的 `expect_answer` 字段），
+不是人脑里的记忆。原来的九步保留原 id，是这 36 步的子集（可单独切出来对照）。
+
+| 家族 | 步数 | 怎么来的 |
+| --- | ---: | --- |
+| semantic | 17 | 标签/角色能被树匹配（含原来的 5 步） |
+| relational | 16 | 位置或面积关系：第 2 个/最左/最右/第 3 个/最小/最大（含原来的 3 步） |
+| typing | 1 | `te_type`：冻结树里 editor 的 label 是 `hello`，指令输入 `skydive-lab`，读回期望 `helloskydive-lab` 来自 artefact；`results/hybrid-live.json` 里 model arm 的 `seen` 就是 `helloskydive-lab`（同一份指令、同一棵树的真机记录） |
+| scroll | 2 | `finder_bluetag` / `finder_orbstack`：目标 rect 的 y 在窗口下沿（y=62+464=526）之下，必须向下滚才看得到 |
+
+**排斥的候选（有歧义就不猜）**：`te_largest_checkbox`（四个 checkbox 面积并列 24×20=480）、
+`te_widest_popup`（两个 popup 都是宽 82）、`te_font_size_unqualified`（combo 与 button
+都叫 `font size`）、`finder_recents` / `finder_airdrop`（侧栏各有两个同标签行）、
+`finder_iconview_unqualified`（list 与 radio 都叫 `icon view`）。
+
+### 二、三臂的协议（跑之前冻结）
+
+- 候选窗口固定为 `visible`（目标窗口 ∩ 窗口矩形 ∩ 屏幕），和 2026-12-24 策略前沿
+  选出的窗口相同；两棵树上分别是 22 / 48 个候选，都装得进端侧模型的 51 个 id。
+- 三臂看**同一份**候选、**同一组** pin，basis 都是 `snapshot`（只做决策，不发任何动作）。
+- **剪枝器**：`harness.prune.rank()`，只接受 `certain`；
+- **端侧模型**：Skyfall 的 Gemma 4 E2B `.litertlm`（`harness/skyfall.py`，提示词只有
+  `id role "label"`，没有几何）；
+- **混合**：剪枝器先判，判不了才把**同一个窗口**交给端侧模型。**不做剪枝器重排**——
+  上一节已经测出重排是负收益。
+- 两个 scroll 步在 `visible` 下目标不在候选里（任何一臂都看不到它，因为窗口里没有
+  滚动动作）；另在完整窗口树 `focus` 上再跑一次作为补充。
+
+### 三、预登记预测（写于运行之前）
+
+按步逐条推出来的，不是事后凑的：
+
+| 臂 | 预测 landed（visible，36 步） | 预测分家族（semantic / relational / typing / scroll） |
+| --- | ---: | --- |
+| 剪枝器 | **15/36** | 3 / 12 / 0 / 0 |
+| 端侧模型 | **18/36** | 17 / 0 / 1 / 0 |
+| 混合 | **30/36** | 17 / 12 / 1 / 0 |
+
+逐条理由：
+
+- **剪枝器拿 15**：`te_second_checkbox` `te_leftmost_checkbox` `te_smallest_button`
+  `te_rightmost_checkbox` `te_third_checkbox` `te_strikethrough` `te_text_bg_color`
+  `finder_search` `finder_leftmost_button` `finder_rightmost_button`
+  `finder_second_button` `finder_largest_button` `finder_leftmost_radio`
+  `finder_rightmost_radio` `finder_second_radio`。注意 `te_smallest_button` 这次会成立，
+  因为 `8f2d10c` 把 role 匹配改成了精确相等，menubutton 不再混进 `button` 池。
+- **剪枝器会栽在四个地方，且都可追到代码**：`te_text_color` 的 `text color` 同时是
+  `text background color` 的子串（未决）；`te_second_checkbox_right` 会把“从右数第二个”
+  当“从左数第二个”（`prune._parse_clause` 对 right 也置 `axis="x"`，不翻方向），
+  所以它会答 `italic` 而不是 `align right`——这一步三臂都会错，包括混合；
+  `te_smallest_popup` 的 `popup` 不在词表里；`te_second_align_left` 与
+  `finder_second_file` 的标签 token 也不会全匹配。
+- **端侧模型拿 18**：17 个 semantic 全对 + `te_type`。几何类 16 步全错或答 none
+  （它的提示词没有坐标），`te_smallest_popup` 也一样；两个 scroll 步目标不在可见候选里。
+- **混合拿 30**：并集，只丢 `te_second_checkbox_right`（剪枝器先答错）、
+  `te_second_align_left`、`te_smallest_popup`、`finder_second_file` 和两个 scroll 步。
+- **scroll 在完整窗口树（focus）上的补充预测**：剪枝器 0/2（`text` 不在词表），
+  端侧模型 2/2（`Blue` 与 `OrbStack` 都落在完整树的 51 个候选内），混合 2/2。

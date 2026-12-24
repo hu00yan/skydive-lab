@@ -1,0 +1,1607 @@
+{
+ "built": "2026-12-24T04:45:26Z",
+ "tree_captured": "2026-12-23T16:16:33Z",
+ "trees": "results/policy-trees.json",
+ "n_steps": 36,
+ "steps": {
+  "te_focus": {
+   "step": "te_focus",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "editor",
+    "label": null,
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "editor",
+   "label": "hello",
+   "path": [
+    0,
+    0
+   ],
+   "x": 152,
+   "y": 140,
+   "w": 610,
+   "h": 754,
+   "twins": 1,
+   "note": "",
+   "ignore_label": true,
+   "ask": "Focus the text editor.",
+   "verb": "focus",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "editor:hello @[0, 0] rect=610x754+152+140",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_type": {
+   "step": "te_type",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "editor",
+    "label": null,
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "editor",
+   "label": "hello",
+   "path": [
+    0,
+    0
+   ],
+   "x": 152,
+   "y": 140,
+   "w": 610,
+   "h": 754,
+   "twins": 1,
+   "note": "",
+   "ignore_label": true,
+   "ask": "Type skydive-lab into the text editor.",
+   "verb": "type",
+   "family": "typing",
+   "text": "skydive-lab",
+   "expect_answer": "editor:hello @[0, 0] rect=610x754+152+140",
+   "readback": "helloskydive-lab",
+   "readback_from": "the frozen tree's editor label 'hello' plus the typed string; the read-back was recorded on live in results/hybrid-live.json (model arm: seen='helloskydive-lab')",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_second_checkbox": {
+   "step": "te_second_checkbox",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 1,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "italic",
+   "path": [
+    1,
+    0,
+    1
+   ],
+   "x": 181,
+   "y": 81,
+   "w": 22,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second checkbox from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "checkbox:italic @[1, 0, 1] rect=22x20+181+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_leftmost_checkbox": {
+   "step": "te_leftmost_checkbox",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "bold",
+   "path": [
+    1,
+    0,
+    0
+   ],
+   "x": 160,
+   "y": 81,
+   "w": 21,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the leftmost checkbox.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "checkbox:bold @[1, 0, 0] rect=21x20+160+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_smallest_button": {
+   "step": "te_smallest_button",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "button",
+    "label": null,
+    "label_contains": null,
+    "order": "area",
+    "index": 0,
+    "require_unique": true
+   },
+   "role": "button",
+   "label": "font size",
+   "path": [
+    1,
+    5,
+    0
+   ],
+   "x": 498,
+   "y": 83,
+   "w": 19,
+   "h": 13,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the smallest button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "button:font size @[1, 5, 0] rect=19x13+498+83",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_file": {
+   "step": "finder_file",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "image",
+    "label": "charlie.txt",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "image",
+   "label": "charlie.txt",
+   "path": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "x": 685,
+   "y": 128,
+   "w": 64,
+   "h": 64,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the file named charlie.txt.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "image:charlie.txt @[0, 2, 0, 0, 0, 3, 0] rect=64x64+685+128",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_back": {
+   "step": "finder_back",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": "back",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "back",
+   "path": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "x": 436,
+   "y": 71,
+   "w": 36,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the button that goes back to the previous folder.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "button:back @[1, 0, 0, 0] rect=36x36+436+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_share": {
+   "step": "finder_share",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": "Share",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "Share",
+   "path": [
+    1,
+    3
+   ],
+   "x": 1012,
+   "y": 62,
+   "w": 36,
+   "h": 52,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the button that shares the selected item.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "button:Share @[1, 3] rect=36x52+1012+62",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_listview": {
+   "step": "finder_listview",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "radio",
+    "label": "list view",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "radio",
+   "label": "list view",
+   "path": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "x": 829,
+   "y": 71,
+   "w": 40,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the radio button that shows the files as a list.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "radio:list view @[1, 1, 0, 1] rect=40x36+829+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_strikethrough": {
+   "step": "te_strikethrough",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": "strikethrough",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "strikethrough",
+   "path": [
+    1,
+    0,
+    3
+   ],
+   "x": 225,
+   "y": 81,
+   "w": 22,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the strikethrough checkbox.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "checkbox:strikethrough @[1, 0, 3] rect=22x20+225+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_text_color": {
+   "step": "te_text_color",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "button",
+    "label": "text color",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "text color",
+   "path": [
+    1,
+    1
+   ],
+   "x": 249,
+   "y": 79,
+   "w": 22,
+   "h": 22,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the text color button.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "button:text color @[1, 1] rect=22x22+249+79",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_text_bg_color": {
+   "step": "te_text_bg_color",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "button",
+    "label": "text background color",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "text background color",
+   "path": [
+    1,
+    2
+   ],
+   "x": 274,
+   "y": 79,
+   "w": 22,
+   "h": 22,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the text background color button.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "button:text background color @[1, 2] rect=22x22+274+79",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_typeface": {
+   "step": "te_typeface",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "popup",
+    "label": "typeface",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "popup",
+   "label": "typeface",
+   "path": [
+    1,
+    3
+   ],
+   "x": 299,
+   "y": 79,
+   "w": 82,
+   "h": 22,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Open the typeface popup.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "popup:typeface @[1, 3] rect=82x22+299+79",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_rightmost_checkbox": {
+   "step": "te_rightmost_checkbox",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": -1,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "fully justify",
+   "path": [
+    1,
+    6,
+    3
+   ],
+   "x": 599,
+   "y": 81,
+   "w": 24,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the rightmost checkbox.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "checkbox:fully justify @[1, 6, 3] rect=24x20+599+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_third_checkbox": {
+   "step": "te_third_checkbox",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 2,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "underline",
+   "path": [
+    1,
+    0,
+    2
+   ],
+   "x": 203,
+   "y": 81,
+   "w": 21,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the third checkbox from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "checkbox:underline @[1, 0, 2] rect=21x20+203+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_second_checkbox_right": {
+   "step": "te_second_checkbox_right",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": -2,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "align right",
+   "path": [
+    1,
+    6,
+    2
+   ],
+   "x": 574,
+   "y": 81,
+   "w": 24,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second checkbox from the right.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "checkbox:align right @[1, 6, 2] rect=24x20+574+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_second_align_left": {
+   "step": "te_second_align_left",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": "align",
+    "order": "left",
+    "index": 1,
+    "require_unique": false
+   },
+   "role": "checkbox",
+   "label": "align center",
+   "path": [
+    1,
+    6,
+    1
+   ],
+   "x": 550,
+   "y": 81,
+   "w": 24,
+   "h": 20,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second alignment checkbox from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "checkbox:align center @[1, 6, 1] rect=24x20+550+81",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "te_smallest_popup": {
+   "step": "te_smallest_popup",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "selector": {
+    "role": "popup",
+    "label": null,
+    "label_contains": null,
+    "order": "area",
+    "index": 0,
+    "require_unique": true
+   },
+   "role": "popup",
+   "label": "line spacing",
+   "path": [
+    1,
+    8
+   ],
+   "x": 676,
+   "y": 79,
+   "w": 53,
+   "h": 22,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the smallest popup.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "popup:line spacing @[1, 8] rect=53x22+676+79",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_alpha": {
+   "step": "finder_alpha",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "image",
+    "label": "alpha.txt",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "image",
+   "label": "alpha.txt",
+   "path": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "x": 461,
+   "y": 128,
+   "w": 64,
+   "h": 64,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the file named alpha.txt.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "image:alpha.txt @[0, 2, 0, 0, 0, 1, 0] rect=64x64+461+128",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_bravo": {
+   "step": "finder_bravo",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "image",
+    "label": "bravo.txt",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "image",
+   "label": "bravo.txt",
+   "path": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "x": 573,
+   "y": 128,
+   "w": 64,
+   "h": 64,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the file named bravo.txt.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "image:bravo.txt @[0, 2, 0, 0, 0, 2, 0] rect=64x64+573+128",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_forward": {
+   "step": "finder_forward",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": "forward",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "forward",
+   "path": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "x": 472,
+   "y": 71,
+   "w": 37,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the button that goes forward to the next folder.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "button:forward @[1, 0, 0, 1] rect=37x36+472+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_columnview": {
+   "step": "finder_columnview",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "radio",
+    "label": "column view",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "radio",
+   "label": "column view",
+   "path": [
+    1,
+    1,
+    0,
+    2
+   ],
+   "x": 870,
+   "y": 71,
+   "w": 40,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the radio button that shows the files in columns.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "radio:column view @[1, 1, 0, 2] rect=40x36+870+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_group": {
+   "step": "finder_group",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "menubutton",
+    "label": "Group",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "menubutton",
+   "label": "Group",
+   "path": [
+    1,
+    2
+   ],
+   "x": 957,
+   "y": 62,
+   "w": 47,
+   "h": 52,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the Group menu button.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "menubutton:Group @[1, 2] rect=47x52+957+62",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_search": {
+   "step": "finder_search",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": "Search",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "Search",
+   "path": [
+    1,
+    6,
+    0
+   ],
+   "x": 1130,
+   "y": 69,
+   "w": 38,
+   "h": 38,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the Search button.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "button:Search @[1, 6, 0] rect=38x38+1130+69",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_googledrive": {
+   "step": "finder_googledrive",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "text",
+    "label": "Google Drive",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "text",
+   "label": "Google Drive",
+   "path": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0
+   ],
+   "x": 280,
+   "y": 473,
+   "w": 113,
+   "h": 18,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click Google Drive in the sidebar.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "text:Google Drive @[0, 0, 0, 11, 0, 0] rect=113x18+280+473",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_path_tmp": {
+   "step": "finder_path_tmp",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "text",
+    "label": "tmp",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "text",
+   "label": "tmp",
+   "path": [
+    0,
+    2,
+    2,
+    2
+   ],
+   "x": 610,
+   "y": 498,
+   "w": 54,
+   "h": 28,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click tmp in the path bar.",
+   "verb": "click",
+   "family": "semantic",
+   "text": null,
+   "expect_answer": "text:tmp @[0, 2, 2, 2] rect=54x28+610+498",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_leftmost_button": {
+   "step": "finder_leftmost_button",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "back",
+   "path": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "x": 436,
+   "y": 71,
+   "w": 36,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the leftmost button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "button:back @[1, 0, 0, 0] rect=36x36+436+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_rightmost_button": {
+   "step": "finder_rightmost_button",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": -1,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "Search",
+   "path": [
+    1,
+    6,
+    0
+   ],
+   "x": 1130,
+   "y": 69,
+   "w": 38,
+   "h": 38,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the rightmost button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "button:Search @[1, 6, 0] rect=38x38+1130+69",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_second_button": {
+   "step": "finder_second_button",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 1,
+    "require_unique": false
+   },
+   "role": "button",
+   "label": "forward",
+   "path": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "x": 472,
+   "y": 71,
+   "w": 37,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second button from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "button:forward @[1, 0, 0, 1] rect=37x36+472+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_largest_button": {
+   "step": "finder_largest_button",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "button",
+    "label": null,
+    "label_contains": null,
+    "order": "area",
+    "index": -1,
+    "require_unique": true
+   },
+   "role": "button",
+   "label": "Edit Tags",
+   "path": [
+    1,
+    4
+   ],
+   "x": 1048,
+   "y": 62,
+   "w": 38,
+   "h": 52,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the largest button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "button:Edit Tags @[1, 4] rect=38x52+1048+62",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_leftmost_radio": {
+   "step": "finder_leftmost_radio",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "radio",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "radio",
+   "label": "icon view",
+   "path": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "x": 789,
+   "y": 71,
+   "w": 40,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the leftmost radio button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "radio:icon view @[1, 1, 0, 0] rect=40x36+789+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_rightmost_radio": {
+   "step": "finder_rightmost_radio",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "radio",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": -1,
+    "require_unique": false
+   },
+   "role": "radio",
+   "label": "gallery view",
+   "path": [
+    1,
+    1,
+    0,
+    3
+   ],
+   "x": 910,
+   "y": 71,
+   "w": 40,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the rightmost radio button.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "radio:gallery view @[1, 1, 0, 3] rect=40x36+910+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_second_radio": {
+   "step": "finder_second_radio",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "radio",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 1,
+    "require_unique": false
+   },
+   "role": "radio",
+   "label": "list view",
+   "path": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "x": 829,
+   "y": 71,
+   "w": 40,
+   "h": 36,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second radio button from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "radio:list view @[1, 1, 0, 1] rect=40x36+829+71",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_second_file": {
+   "step": "finder_second_file",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "image",
+    "label": null,
+    "label_contains": ".txt",
+    "order": "left",
+    "index": 1,
+    "require_unique": false
+   },
+   "role": "image",
+   "label": "bravo.txt",
+   "path": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "x": 573,
+   "y": 128,
+   "w": 64,
+   "h": 64,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Click the second file from the left.",
+   "verb": "click",
+   "family": "relational",
+   "text": null,
+   "expect_answer": "image:bravo.txt @[0, 2, 0, 0, 0, 2, 0] rect=64x64+573+128",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_bluetag": {
+   "step": "finder_bluetag",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "text",
+    "label": "Blue",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "text",
+   "label": "Blue",
+   "path": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0
+   ],
+   "x": 280,
+   "y": 889,
+   "w": 113,
+   "h": 18,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Scroll down in the sidebar and click the Blue tag.",
+   "verb": "click",
+   "family": "scroll",
+   "text": null,
+   "expect_answer": "text:Blue @[0, 0, 0, 24, 0, 0] rect=113x18+280+889",
+   "requires_scroll": "down",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "finder_orbstack": {
+   "step": "finder_orbstack",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "selector": {
+    "role": "text",
+    "label": "OrbStack",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   },
+   "role": "text",
+   "label": "OrbStack",
+   "path": [
+    0,
+    0,
+    0,
+    14,
+    0,
+    0
+   ],
+   "x": 280,
+   "y": 569,
+   "w": 113,
+   "h": 18,
+   "twins": 1,
+   "note": "",
+   "ignore_label": false,
+   "ask": "Scroll down in the sidebar and click OrbStack.",
+   "verb": "click",
+   "family": "scroll",
+   "text": null,
+   "expect_answer": "text:OrbStack @[0, 0, 0, 14, 0, 0] rect=113x18+280+569",
+   "requires_scroll": "down",
+   "self_check": {
+    "ok": true,
+    "why": "at the pinned path",
+    "mode": "path",
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ },
+ "survivors": [
+  "te_focus",
+  "te_type",
+  "te_second_checkbox",
+  "te_leftmost_checkbox",
+  "te_smallest_button",
+  "finder_file",
+  "finder_back",
+  "finder_share",
+  "finder_listview",
+  "te_strikethrough",
+  "te_text_color",
+  "te_text_bg_color",
+  "te_typeface",
+  "te_rightmost_checkbox",
+  "te_third_checkbox",
+  "te_second_checkbox_right",
+  "te_second_align_left",
+  "te_smallest_popup",
+  "finder_alpha",
+  "finder_bravo",
+  "finder_forward",
+  "finder_columnview",
+  "finder_group",
+  "finder_search",
+  "finder_googledrive",
+  "finder_path_tmp",
+  "finder_leftmost_button",
+  "finder_rightmost_button",
+  "finder_second_button",
+  "finder_largest_button",
+  "finder_leftmost_radio",
+  "finder_rightmost_radio",
+  "finder_second_radio",
+  "finder_second_file",
+  "finder_bluetag",
+  "finder_orbstack"
+ ],
+ "dropped": {},
+ "excluded": {
+  "te_largest_checkbox": {
+   "ask": "Click the largest checkbox.",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "why": "tie",
+   "matching": [
+    "checkbox:bold",
+    "checkbox:italic",
+    "checkbox:underline",
+    "checkbox:strikethrough",
+    "checkbox:align left",
+    "checkbox:align center",
+    "checkbox:align right",
+    "checkbox:fully justify"
+   ],
+   "n_matching": 8,
+   "selector": {
+    "role": "checkbox",
+    "label": null,
+    "label_contains": null,
+    "order": "area",
+    "index": 0,
+    "require_unique": true
+   },
+   "selector_check": "8 nodes tie on the smallest area (420 px^2)"
+  },
+  "te_widest_popup": {
+   "ask": "Click the widest popup.",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "why": "tie",
+   "matching": [
+    "popup:typeface",
+    "popup:style",
+    "popup:line spacing"
+   ],
+   "n_matching": 3,
+   "selector": {
+    "role": "popup",
+    "label": null,
+    "label_contains": null,
+    "order": "left",
+    "index": 0,
+    "require_unique": false
+   },
+   "selector_check": "built (unexpected)"
+  },
+  "te_font_size_unqualified": {
+   "ask": "Click the font size control.",
+   "app": "TextEdit",
+   "window": "rich.rtf",
+   "why": "two labels share 'font size' (combo and button)",
+   "matching": [
+    "combo:font size",
+    "button:font size"
+   ],
+   "n_matching": 2,
+   "selector": {
+    "role": null,
+    "label": "font size",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   }
+  },
+  "finder_recents": {
+   "ask": "Open Recents.",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "why": "two sidebar rows share the label 'Recents'",
+   "matching": [
+    "text:Recents",
+    "text:Recents"
+   ],
+   "n_matching": 2,
+   "selector": {
+    "role": "text",
+    "label": "Recents",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   }
+  },
+  "finder_airdrop": {
+   "ask": "Open AirDrop.",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "why": "two sidebar rows share the label 'AirDrop'",
+   "matching": [
+    "text:AirDrop",
+    "text:AirDrop"
+   ],
+   "n_matching": 2,
+   "selector": {
+    "role": "text",
+    "label": "AirDrop",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   }
+  },
+  "finder_iconview_unqualified": {
+   "ask": "Switch to icon view.",
+   "app": "Finder",
+   "window": "Hybrid Folder",
+   "why": "a list and a radio both carry 'icon view'",
+   "matching": [
+    "list:icon view",
+    "radio:icon view"
+   ],
+   "n_matching": 2,
+   "selector": {
+    "role": null,
+    "label": "icon view",
+    "label_contains": null,
+    "order": null,
+    "index": 0,
+    "require_unique": false
+   }
+  }
+ },
+ "n_survivors": 36
+}

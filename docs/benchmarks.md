@@ -1023,3 +1023,27 @@ are model calls, so the 95th percentile lands on a pruner row; the two model cal
 are 214.8 and 210.5 ms (row max). `harness/tests` 198 tests green (8 new cases for the
 extension rules). The on-device prompt was untouched, so its decisions are identical.
 
+
+### Test 3 — sub-1B VLA swap (pre-registered before download)
+
+Test 0 left decode at 61.6% of the 17 model calls (81.7% of a warm call), so a
+model that emits one decision in a single forward pass is not ruled out. Test 1
+removed 15 of the 17 hybrid model calls; the on-device arm still spends ~210 ms
+per call.
+
+**Protocol (frozen):** swap a 2026 sub-1B GUI VLA onto the `ondevice` arm's
+36 steps under the existing 51-letter candidate contract: the same visible-window
+candidate list (id + role + label, 51-letter alphabet, `none` allowed), the same
+task sentence, the same pins. The model answers one letter (or `none`), greedy.
+Prefer **Deixis-0.8B** (Apache-2.0, 0.8B, base Holo3.1-0.8B; Q4_K_M GGUF + mmproj
+under llama.cpp is the cheap on-device path; BF16 Holo3.1-0.8B is the fallback).
+Decision latency is measured from request to decoded letter.
+
+**Gate (pre-registered):**
+
+- landed >= **19/36** (the current on-device arm's count), **0 wrong**;
+- p95 decision latency < **224 ms**;
+- 0 tokens / free download only.
+
+If the download is slow on this network or the model will not follow the
+51-letter contract, record the exact failure and stop rather than grinding.

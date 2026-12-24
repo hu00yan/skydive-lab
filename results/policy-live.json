@@ -1,9 +1,10 @@
 {
- "started": "2026-12-24T15:00:17Z",
- "model_load_ms": 8856,
+ "started": "2026-12-24T15:17:26Z",
+ "clean": true,
+ "model_load_ms": 8656,
  "min_idle": 0.0,
- "frontmost_before": "Capy",
- "idle_before": 18,
+ "frontmost_before": "Shadowrocket",
+ "idle_before": 0,
  "pins": {
   "n": 9,
   "survivors": [
@@ -18,6 +19,10 @@
    "finder_listview"
   ]
  },
+ "skipped_steps": {
+  "te_smallest_button": "pinned to the TextEdit `font size` button; clicking it opens the font UI, so the step is skipped in the live run"
+ },
+ "reset": "per arm: TextEdit close saving no -> restore scratch file -> open -g; Finder selection {} -> icon view",
  "arms": {
   "reactive-pruner": {
    "arm": "reactive-pruner",
@@ -31,7 +36,7 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 54.4,
+     "observe_ms": 59.9,
      "decision": {
       "by": "none",
       "ms": 0.2,
@@ -54,7 +59,7 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 49.8,
+     "observe_ms": 35.8,
      "decision": {
       "by": "none",
       "ms": 0.2,
@@ -77,7 +82,7 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 27.1,
+     "observe_ms": 24.4,
      "decision": {
       "by": "pruner",
       "ms": 0.2,
@@ -96,19 +101,19 @@
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'italic'@192,91 (22x20, ax)",
+      "target": "checkbox:'italic'@261,111 (22x20, ax)",
       "text": "",
-      "x": 192,
-      "y": 91,
+      "x": 261,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 881.2,
+     "act_ms": 810.2,
      "check": {
       "ok": true,
       "why": "attrs changed: {'AXValue': 0.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None} -> {'AXValue': 1.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None}"
      },
-     "check_ms": 24.3,
+     "check_ms": 24.8,
      "landed": true
     },
     {
@@ -117,14 +122,14 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 46.4,
+     "observe_ms": 41.0,
      "decision": {
       "by": "pruner",
-      "ms": 0.2,
+      "ms": 0.4,
       "calls": 0,
       "detail": {
        "pruner": {
-        "why": "x min of 8 -> bold@170,91",
+        "why": "x min of 8 -> bold@239,111",
         "confidence": "certain",
         "narrowed": 8
        }
@@ -136,61 +141,20 @@
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'bold'@170,91 (21x20, ax)",
+      "target": "checkbox:'bold'@239,111 (21x20, ax)",
       "text": "",
-      "x": 170,
-      "y": 91,
+      "x": 239,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 377.9,
+     "act_ms": 370.1,
      "check": {
       "ok": true,
       "why": "attrs changed: {'AXValue': 0.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None} -> {'AXValue': 1.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None}"
      },
-     "check_ms": 17.3,
+     "check_ms": 23.5,
      "landed": true
-    },
-    {
-     "step": "te_smallest_button",
-     "family": "relational",
-     "app": "TextEdit",
-     "shape": "reactive",
-     "arm": "reactive-pruner",
-     "observe_ms": 40.7,
-     "decision": {
-      "by": "pruner",
-      "ms": 0.2,
-      "calls": 0,
-      "detail": {
-       "pruner": {
-        "why": "area min of 3 -> font size@507,89",
-        "confidence": "certain",
-        "narrowed": 3
-       }
-      },
-      "available": 22
-     },
-     "correct": true,
-     "receipt": {
-      "did": "executed",
-      "action": "click",
-      "driver": "macos",
-      "target": "button:'font size'@507,89 (19x13, ax)",
-      "text": "",
-      "x": 507,
-      "y": 89,
-      "button": "left",
-      "double": false
-     },
-     "act_ms": 370.9,
-     "check": {
-      "ok": false,
-      "why": "no attribute changed"
-     },
-     "check_ms": 9.6,
-     "landed": false,
-     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_file",
@@ -198,7 +162,7 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 605.8,
+     "observe_ms": 495.8,
      "decision": {
       "by": "none",
       "ms": 0.3,
@@ -210,7 +174,7 @@
         "narrowed": 0
        }
       },
-      "available": 77
+      "available": 91
      },
      "landed": false,
      "note": "declined: nothing was sent"
@@ -221,19 +185,19 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 449.8,
+     "observe_ms": 497.5,
      "decision": {
       "by": "none",
-      "ms": 0.3,
+      "ms": 0.4,
       "calls": 0,
       "detail": {
        "pruner": {
-        "why": "no button matches 'goes back previous folder'; the pool has ['Eject', 'back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "why": "no button matches 'goes back previous folder'; the pool has ['Eject', 'More…', 'back', 'forward', 'Share', 'Add Tags']",
         "confidence": "none",
         "narrowed": 0
        }
       },
-      "available": 77
+      "available": 91
      },
      "landed": false,
      "note": "declined: nothing was sent"
@@ -244,19 +208,19 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 444.3,
+     "observe_ms": 522.1,
      "decision": {
       "by": "none",
       "ms": 0.3,
       "calls": 0,
       "detail": {
        "pruner": {
-        "why": "no button matches 'shares selected item'; the pool has ['Eject', 'back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "why": "no button matches 'shares selected item'; the pool has ['Eject', 'More…', 'back', 'forward', 'Share', 'Add Tags']",
         "confidence": "none",
         "narrowed": 0
        }
       },
-      "available": 77
+      "available": 91
      },
      "landed": false,
      "note": "declined: nothing was sent"
@@ -267,10 +231,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-pruner",
-     "observe_ms": 482.2,
+     "observe_ms": 521.0,
      "decision": {
       "by": "none",
-      "ms": 0.3,
+      "ms": 0.4,
       "calls": 0,
       "detail": {
        "pruner": {
@@ -279,31 +243,111 @@
         "narrowed": 0
        }
       },
-      "available": 77
+      "available": 91
      },
      "landed": false,
      "note": "declined: nothing was sent"
     }
    ],
    "aborted": null,
+   "reset_state": {
+    "TextEdit": {
+     "nodes": 22,
+     "pins_ok": {
+      "te_focus": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_type": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_second_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_leftmost_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      }
+     }
+    },
+    "Finder": {
+     "nodes": 91,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
+   },
    "session": {
-    "previous": "Capy",
+    "previous": "Shadowrocket",
     "budget": 150.0
    },
-   "frontmost_after": "Capy",
-   "wall_s": 5.22,
-   "foreground_s": 5.09,
+   "frontmost_after": "Shadowrocket",
+   "wall_s": 6.95,
+   "foreground_s": 6.81,
    "summary": {
-    "n": 9,
+    "n": 8,
     "excluded": 0,
     "landed": 2,
-    "grounded": 3,
-    "decision_ms_p50": 0.2,
-    "decision_ms_p95": 0.3,
-    "observe_ms": 2200.5,
-    "check_ms": 51.2,
+    "grounded": 2,
+    "decision_ms_p50": 0.3,
+    "decision_ms_p95": 0.4,
+    "observe_ms": 2197.5,
+    "check_ms": 48.3,
     "calls": 0,
     "checks_ok": 2
+   },
+   "start_state_ok": false,
+   "start_state_off": {
+    "Finder": {
+     "nodes": 91,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
    }
   },
   "reactive-model-focus": {
@@ -318,10 +362,10 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 39.6,
+     "observe_ms": 46.4,
      "decision": {
       "by": "model",
-      "ms": 1105.5,
+      "ms": 1190.7,
       "calls": 1,
       "detail": {
        "model": {
@@ -337,7 +381,7 @@
       "did": "executed",
       "action": "focus",
       "driver": "macos",
-      "target": "editor:'hello'@457,517 (610x754, ax)",
+      "target": "editor:'hello'@526,537 (610x754, ax)",
       "text": "",
       "focused": "hello"
      },
@@ -346,7 +390,7 @@
       "ok": true,
       "why": "'hello' has keyboard focus"
      },
-     "check_ms": 27.6,
+     "check_ms": 28.5,
      "landed": true
     },
     {
@@ -355,10 +399,10 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 30.6,
+     "observe_ms": 34.7,
      "decision": {
       "by": "model",
-      "ms": 156.0,
+      "ms": 156.1,
       "calls": 1,
       "detail": {
        "model": {
@@ -382,12 +426,12 @@
      },
      "seen": "skydive-labhello",
      "typed_ok": true,
-     "act_ms": 507.9,
+     "act_ms": 452.5,
      "check": {
       "ok": true,
       "why": "read back 'skydive-labhello'"
      },
-     "check_ms": 10.6,
+     "check_ms": 3.3,
      "landed": true
     },
     {
@@ -396,10 +440,10 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 28.0,
+     "observe_ms": 32.9,
      "decision": {
       "by": "none",
-      "ms": 263.6,
+      "ms": 249.6,
       "calls": 1,
       "detail": {
        "model": {
@@ -419,37 +463,14 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 29.6,
+     "observe_ms": 30.3,
      "decision": {
       "by": "none",
-      "ms": 150.5,
+      "ms": 153.1,
       "calls": 1,
       "detail": {
        "model": {
         "p": 0.9991,
-        "shown": 23,
-        "margin": 0.0
-       }
-      },
-      "available": 23
-     },
-     "landed": false,
-     "note": "declined: nothing was sent"
-    },
-    {
-     "step": "te_smallest_button",
-     "family": "relational",
-     "app": "TextEdit",
-     "shape": "reactive",
-     "arm": "reactive-model-focus",
-     "observe_ms": 28.9,
-     "decision": {
-      "by": "none",
-      "ms": 149.5,
-      "calls": 1,
-      "detail": {
-       "model": {
-        "p": 1.0,
         "shown": 23,
         "margin": 0.0
        }
@@ -465,10 +486,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 379.0,
+     "observe_ms": 479.6,
      "decision": {
       "by": "none",
-      "ms": 697.4,
+      "ms": 675.3,
       "calls": 1,
       "detail": {
        "model": {
@@ -488,10 +509,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 442.7,
+     "observe_ms": 482.6,
      "decision": {
       "by": "none",
-      "ms": 230.5,
+      "ms": 240.2,
       "calls": 1,
       "detail": {
        "model": {
@@ -511,10 +532,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 429.0,
+     "observe_ms": 602.9,
      "decision": {
       "by": "none",
-      "ms": 278.6,
+      "ms": 274.5,
       "calls": 1,
       "detail": {
        "model": {
@@ -534,10 +555,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-focus",
-     "observe_ms": 385.5,
+     "observe_ms": 497.6,
      "decision": {
       "by": "none",
-      "ms": 221.4,
+      "ms": 231.7,
       "calls": 1,
       "detail": {
        "model": {
@@ -553,25 +574,79 @@
     }
    ],
    "aborted": null,
+   "reset_state": {
+    "TextEdit": {
+     "nodes": 22,
+     "pins_ok": {
+      "te_focus": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_type": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_second_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_leftmost_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      }
+     }
+    },
+    "Finder": {
+     "nodes": 77,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
+   },
    "session": {
-    "previous": "Capy",
+    "previous": "Shadowrocket",
     "budget": 150.0
    },
-   "frontmost_after": "Capy",
-   "wall_s": 6.97,
-   "foreground_s": 6.82,
+   "frontmost_after": "Shadowrocket",
+   "wall_s": 9.28,
+   "foreground_s": 9.15,
    "summary": {
-    "n": 9,
+    "n": 8,
     "excluded": 0,
     "landed": 2,
     "grounded": 2,
-    "decision_ms_p50": 230.5,
-    "decision_ms_p95": 1105.5,
-    "observe_ms": 1792.9,
-    "check_ms": 38.2,
-    "calls": 9,
+    "decision_ms_p50": 249.6,
+    "decision_ms_p95": 1190.7,
+    "observe_ms": 2207.0,
+    "check_ms": 31.8,
+    "calls": 8,
     "checks_ok": 2
-   }
+   },
+   "start_state_ok": true,
+   "start_state_off": {}
   },
   "reactive-model-visible": {
    "arm": "reactive-model-visible",
@@ -585,35 +660,35 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 43.4,
+     "observe_ms": 35.9,
      "decision": {
       "by": "model",
-      "ms": 327.2,
+      "ms": 292.9,
       "calls": 1,
       "detail": {
        "model": {
         "p": 1.0,
-        "shown": 23,
-        "margin": 21.787109613417215
+        "shown": 22,
+        "margin": 21.79296934604554
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "focus",
       "driver": "macos",
-      "target": "editor:'hello'@457,517 (610x754, ax)",
+      "target": "editor:'hello'@526,537 (610x754, ax)",
       "text": "",
       "focused": "hello"
      },
-     "act_ms": 151.2,
+     "act_ms": 150.6,
      "check": {
       "ok": true,
       "why": "'hello' has keyboard focus"
      },
-     "check_ms": 7.7,
+     "check_ms": 11.4,
      "landed": true
     },
     {
@@ -622,19 +697,19 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 30.6,
+     "observe_ms": 30.4,
      "decision": {
       "by": "model",
-      "ms": 146.7,
+      "ms": 152.5,
       "calls": 1,
       "detail": {
        "model": {
         "p": 1.0,
-        "shown": 23,
-        "margin": 17.826172737113666
+        "shown": 22,
+        "margin": 18.064454069375643
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
@@ -649,12 +724,12 @@
      },
      "seen": "skydive-labhello",
      "typed_ok": true,
-     "act_ms": 447.5,
+     "act_ms": 469.2,
      "check": {
       "ok": true,
       "why": "read back 'skydive-labhello'"
      },
-     "check_ms": 8.0,
+     "check_ms": 6.8,
      "landed": true
     },
     {
@@ -663,14 +738,14 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 25.7,
+     "observe_ms": 25.2,
      "decision": {
       "by": "none",
-      "ms": 250.8,
+      "ms": 328.9,
       "calls": 1,
       "detail": {
        "model": {
-        "p": 0.9966,
+        "p": 0.9965,
         "shown": 23,
         "margin": 0.0
        }
@@ -686,37 +761,14 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 32.4,
+     "observe_ms": 28.5,
      "decision": {
       "by": "none",
-      "ms": 147.8,
+      "ms": 147.1,
       "calls": 1,
       "detail": {
        "model": {
         "p": 0.9991,
-        "shown": 23,
-        "margin": 0.0
-       }
-      },
-      "available": 23
-     },
-     "landed": false,
-     "note": "declined: nothing was sent"
-    },
-    {
-     "step": "te_smallest_button",
-     "family": "relational",
-     "app": "TextEdit",
-     "shape": "reactive",
-     "arm": "reactive-model-visible",
-     "observe_ms": 28.5,
-     "decision": {
-      "by": "none",
-      "ms": 139.4,
-      "calls": 1,
-      "detail": {
-       "model": {
-        "p": 1.0,
         "shown": 23,
         "margin": 0.0
        }
@@ -732,10 +784,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 436.5,
+     "observe_ms": 415.5,
      "decision": {
       "by": "model",
-      "ms": 515.9,
+      "ms": 496.0,
       "calls": 1,
       "detail": {
        "model": {
@@ -758,13 +810,14 @@
       "button": "left",
       "double": false
      },
-     "act_ms": 356.6,
+     "act_ms": 355.9,
      "check": {
-      "ok": true,
-      "why": "attrs changed: {'AXValue': None, 'AXFocused': False, 'AXSelected': False, 'AXEnabled': True, 'AXTitle': 'charlie.txt'} -> {'AXValue': None, 'AXFocused': False, 'AXSelected': True, 'AXEnabled': True, 'AXTitle': 'charlie.txt'}"
+      "ok": false,
+      "why": "no attribute changed"
      },
-     "check_ms": 24.5,
-     "landed": true
+     "check_ms": 20.8,
+     "landed": false,
+     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_back",
@@ -772,22 +825,40 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 557.9,
+     "observe_ms": 487.3,
      "decision": {
-      "by": "none",
-      "ms": 490.6,
+      "by": "model",
+      "ms": 318.4,
       "calls": 1,
       "detail": {
        "model": {
-        "p": 0.9994,
-        "shown": 51,
-        "margin": 0.0
+        "p": 0.9918,
+        "shown": 48,
+        "margin": 4.812500178813934
        }
       },
-      "available": 61
+      "available": 48
      },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'back'@454,89 (36x36, ax)",
+      "text": "",
+      "x": 454,
+      "y": 89,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.1,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 31.7,
      "landed": false,
-     "note": "declined: nothing was sent"
+     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_share",
@@ -795,22 +866,40 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 532.6,
+     "observe_ms": 669.1,
      "decision": {
-      "by": "none",
-      "ms": 291.4,
+      "by": "model",
+      "ms": 278.3,
       "calls": 1,
       "detail": {
        "model": {
-        "p": 0.9997,
-        "shown": 51,
-        "margin": 0.0
+        "p": 0.9983,
+        "shown": 48,
+        "margin": 11.804687718860805
        }
       },
-      "available": 61
+      "available": 48
      },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'Share'@1030,88 (36x52, ax)",
+      "text": "",
+      "x": 1030,
+      "y": 88,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.7,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 12.9,
      "landed": false,
-     "note": "declined: nothing was sent"
+     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_listview",
@@ -818,44 +907,116 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-model-visible",
-     "observe_ms": 529.4,
+     "observe_ms": 620.1,
      "decision": {
-      "by": "none",
-      "ms": 231.8,
+      "by": "model",
+      "ms": 291.2,
       "calls": 1,
       "detail": {
        "model": {
-        "p": 0.9997,
-        "shown": 51,
-        "margin": 0.0
+        "p": 1.0,
+        "shown": 48,
+        "margin": 10.82031261816519
        }
       },
-      "available": 61
+      "available": 48
      },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "radio:'list view'@849,89 (40x36, ax)",
+      "text": "",
+      "x": 849,
+      "y": 89,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.2,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 30.5,
      "landed": false,
-     "note": "declined: nothing was sent"
+     "note": "no transition: no attribute changed"
     }
    ],
    "aborted": null,
+   "reset_state": {
+    "TextEdit": {
+     "nodes": 22,
+     "pins_ok": {
+      "te_focus": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_type": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_second_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_leftmost_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      }
+     }
+    },
+    "Finder": {
+     "nodes": 77,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
+   },
    "session": {
-    "previous": "Capy",
+    "previous": "Shadowrocket",
     "budget": 150.0
    },
-   "frontmost_after": "Capy",
-   "wall_s": 6.98,
-   "foreground_s": 6.82,
+   "frontmost_after": "Shadowrocket",
+   "wall_s": 10.09,
+   "foreground_s": 9.94,
    "summary": {
-    "n": 9,
+    "n": 8,
     "excluded": 0,
-    "landed": 3,
-    "grounded": 3,
-    "decision_ms_p50": 250.8,
-    "decision_ms_p95": 515.9,
-    "observe_ms": 2217.0,
-    "check_ms": 40.2,
-    "calls": 9,
-    "checks_ok": 3
-   }
+    "landed": 2,
+    "grounded": 6,
+    "decision_ms_p50": 292.9,
+    "decision_ms_p95": 496.0,
+    "observe_ms": 2312.0,
+    "check_ms": 114.1,
+    "calls": 8,
+    "checks_ok": 2
+   },
+   "start_state_ok": true,
+   "start_state_off": {}
   },
   "reactive-hybrid-blocked": {
    "arm": "reactive-hybrid-blocked",
@@ -869,10 +1030,10 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 36.8,
+     "observe_ms": 48.7,
      "decision": {
       "by": "model",
-      "ms": 314.1,
+      "ms": 306.4,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -883,27 +1044,27 @@
        "model": {
         "p": 1.0,
         "calls": 1,
-        "shown": 23,
-        "margin": 21.787109613417215
+        "shown": 22,
+        "margin": 21.79296934604554
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "focus",
       "driver": "macos",
-      "target": "editor:'hello'@457,517 (610x754, ax)",
+      "target": "editor:'hello'@526,537 (610x754, ax)",
       "text": "",
       "focused": "hello"
      },
-     "act_ms": 151.1,
+     "act_ms": 151.2,
      "check": {
       "ok": true,
       "why": "'hello' has keyboard focus"
      },
-     "check_ms": 4.9,
+     "check_ms": 4.4,
      "landed": true
     },
     {
@@ -912,10 +1073,10 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 37.3,
+     "observe_ms": 28.5,
      "decision": {
       "by": "model",
-      "ms": 153.7,
+      "ms": 148.5,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -926,11 +1087,11 @@
        "model": {
         "p": 1.0,
         "calls": 1,
-        "shown": 23,
-        "margin": 17.826172737113666
+        "shown": 22,
+        "margin": 18.064454069375643
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
@@ -945,12 +1106,12 @@
      },
      "seen": "skydive-labhello",
      "typed_ok": true,
-     "act_ms": 445.3,
+     "act_ms": 452.0,
      "check": {
       "ok": true,
       "why": "read back 'skydive-labhello'"
      },
-     "check_ms": 6.3,
+     "check_ms": 6.8,
      "landed": true
     },
     {
@@ -959,7 +1120,7 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 31.2,
+     "observe_ms": 27.3,
      "decision": {
       "by": "pruner",
       "ms": 0.2,
@@ -978,19 +1139,19 @@
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'italic'@192,91 (22x20, ax)",
+      "target": "checkbox:'italic'@261,111 (22x20, ax)",
       "text": "",
-      "x": 192,
-      "y": 91,
+      "x": 261,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 357.6,
+     "act_ms": 357.9,
      "check": {
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 15.8,
+     "check_ms": 6.2,
      "landed": false,
      "note": "no transition: no attribute changed"
     },
@@ -1000,14 +1161,14 @@
      "app": "TextEdit",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 48.2,
+     "observe_ms": 32.4,
      "decision": {
       "by": "pruner",
       "ms": 0.2,
       "calls": 0,
       "detail": {
        "pruner": {
-        "why": "x min of 8 -> bold@170,91",
+        "why": "x min of 8 -> bold@239,111",
         "confidence": "certain",
         "narrowed": 8
        }
@@ -1019,61 +1180,20 @@
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'bold'@170,91 (21x20, ax)",
+      "target": "checkbox:'bold'@239,111 (21x20, ax)",
       "text": "",
-      "x": 170,
-      "y": 91,
+      "x": 239,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 359.2,
+     "act_ms": 356.9,
      "check": {
       "ok": true,
       "why": "attrs changed: {'AXValue': 0.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None} -> {'AXValue': 1.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None}"
      },
-     "check_ms": 13.9,
+     "check_ms": 14.7,
      "landed": true
-    },
-    {
-     "step": "te_smallest_button",
-     "family": "relational",
-     "app": "TextEdit",
-     "shape": "reactive",
-     "arm": "reactive-hybrid-blocked",
-     "observe_ms": 41.7,
-     "decision": {
-      "by": "pruner",
-      "ms": 0.2,
-      "calls": 0,
-      "detail": {
-       "pruner": {
-        "why": "area min of 3 -> font size@507,89",
-        "confidence": "certain",
-        "narrowed": 3
-       }
-      },
-      "available": 23
-     },
-     "correct": true,
-     "receipt": {
-      "did": "executed",
-      "action": "click",
-      "driver": "macos",
-      "target": "button:'font size'@507,89 (19x13, ax)",
-      "text": "",
-      "x": 507,
-      "y": 89,
-      "button": "left",
-      "double": false
-     },
-     "act_ms": 357.6,
-     "check": {
-      "ok": false,
-      "why": "no attribute changed"
-     },
-     "check_ms": 25.2,
-     "landed": false,
-     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_file",
@@ -1081,10 +1201,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 632.1,
+     "observe_ms": 469.6,
      "decision": {
       "by": "model",
-      "ms": 836.2,
+      "ms": 783.1,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1093,24 +1213,70 @@
         "narrowed": 0
        },
        "model": {
-        "p": 0.8399,
+        "p": 1.0,
         "calls": 2,
-        "shown": 91,
-        "margin": 22.541015043854713
+        "shown": 77,
+        "margin": 18.33398365958419
        }
       },
-      "available": 91
+      "available": 77
      },
-     "correct": false,
-     "err_px": 399.0,
+     "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "text:'charlie.txt'@1055,372 (220x20, ax)",
+      "target": "image:'charlie.txt'@717,160 (64x64, ax)",
       "text": "",
-      "x": 1055,
-      "y": 372,
+      "x": 717,
+      "y": 160,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.5,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 24.0,
+     "landed": false,
+     "note": "no transition: no attribute changed"
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "reactive",
+     "arm": "reactive-hybrid-blocked",
+     "observe_ms": 470.4,
+     "decision": {
+      "by": "model",
+      "ms": 746.1,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no button matches 'goes back previous folder'; the pool has ['Eject', 'back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 0.5571,
+        "calls": 2,
+        "shown": 77,
+        "margin": 0.234375
+       }
+      },
+      "available": 77
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'back'@454,89 (36x36, ax)",
+      "text": "",
+      "x": 454,
+      "y": 89,
       "button": "left",
       "double": false
      },
@@ -1119,38 +1285,9 @@
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 14.0,
+     "check_ms": 19.1,
      "landed": false,
-     "note": "wrong element"
-    },
-    {
-     "step": "finder_back",
-     "family": "semantic",
-     "app": "Finder",
-     "shape": "reactive",
-     "arm": "reactive-hybrid-blocked",
-     "observe_ms": 502.1,
-     "decision": {
-      "by": "none",
-      "ms": 797.5,
-      "calls": 1,
-      "detail": {
-       "pruner": {
-        "why": "no button matches 'goes back previous folder'; the pool has ['Eject', 'More…', 'back', 'forward', 'Share', 'Add Tags']",
-        "confidence": "none",
-        "narrowed": 0
-       },
-       "model": {
-        "p": 0.9995,
-        "calls": 2,
-        "shown": 91,
-        "margin": -8.312499582767487
-       }
-      },
-      "available": 91
-     },
-     "landed": false,
-     "note": "declined: nothing was sent"
+     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_share",
@@ -1158,25 +1295,25 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 557.5,
+     "observe_ms": 516.9,
      "decision": {
       "by": "model",
-      "ms": 780.8,
+      "ms": 725.4,
       "calls": 1,
       "detail": {
        "pruner": {
-        "why": "no button matches 'shares selected item'; the pool has ['Eject', 'More…', 'back', 'forward', 'Share', 'Add Tags']",
+        "why": "no button matches 'shares selected item'; the pool has ['Eject', 'back', 'forward', 'Share', 'Edit Tags', 'Search']",
         "confidence": "none",
         "narrowed": 0
        },
        "model": {
-        "p": 1.0,
+        "p": 0.9998,
         "calls": 2,
-        "shown": 91,
-        "margin": 17.44921839236963
+        "shown": 77,
+        "margin": 18.93847600989102
        }
       },
-      "available": 91
+      "available": 77
      },
      "correct": true,
      "receipt": {
@@ -1190,12 +1327,12 @@
       "button": "left",
       "double": false
      },
-     "act_ms": 357.2,
+     "act_ms": 355.5,
      "check": {
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 5.3,
+     "check_ms": 9.8,
      "landed": false,
      "note": "no transition: no attribute changed"
     },
@@ -1205,10 +1342,10 @@
      "app": "Finder",
      "shape": "reactive",
      "arm": "reactive-hybrid-blocked",
-     "observe_ms": 771.7,
+     "observe_ms": 548.6,
      "decision": {
       "by": "model",
-      "ms": 1026.1,
+      "ms": 727.0,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1217,13 +1354,13 @@
         "narrowed": 0
        },
        "model": {
-        "p": 0.9991,
-        "calls": 3,
-        "shown": 107,
-        "margin": 7.0781251192092896
+        "p": 1.0,
+        "calls": 2,
+        "shown": 77,
+        "margin": 11.117187132491381
        }
       },
-      "available": 107
+      "available": 77
      },
      "correct": true,
      "receipt": {
@@ -1237,36 +1374,90 @@
       "button": "left",
       "double": false
      },
-     "act_ms": 357.3,
+     "act_ms": 355.8,
      "check": {
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 60.3,
+     "check_ms": 56.2,
      "landed": false,
      "note": "no transition: no attribute changed"
     }
    ],
    "aborted": null,
+   "reset_state": {
+    "TextEdit": {
+     "nodes": 22,
+     "pins_ok": {
+      "te_focus": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_type": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_second_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_leftmost_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      }
+     }
+    },
+    "Finder": {
+     "nodes": 77,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
+   },
    "session": {
-    "previous": "Capy",
+    "previous": "Shadowrocket",
     "budget": 150.0
    },
-   "frontmost_after": "Capy",
-   "wall_s": 10.77,
-   "foreground_s": 10.61,
+   "frontmost_after": "Shadowrocket",
+   "wall_s": 11.65,
+   "foreground_s": 11.51,
    "summary": {
-    "n": 9,
+    "n": 8,
     "excluded": 0,
     "landed": 3,
-    "grounded": 7,
-    "decision_ms_p50": 314.1,
-    "decision_ms_p95": 1026.1,
-    "observe_ms": 2658.6,
-    "check_ms": 145.7,
+    "grounded": 8,
+    "decision_ms_p50": 725.4,
+    "decision_ms_p95": 783.1,
+    "observe_ms": 2142.4,
+    "check_ms": 141.2,
     "calls": 6,
     "checks_ok": 3
-   }
+   },
+   "start_state_ok": true,
+   "start_state_off": {}
   },
   "plan-once": {
    "arm": "plan-once",
@@ -1282,7 +1473,7 @@
      "arm": "plan-once",
      "decision": {
       "by": "model",
-      "ms": 307.9,
+      "ms": 310.7,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1292,27 +1483,27 @@
        },
        "model": {
         "p": 1.0,
-        "shown": 23,
-        "margin": 21.787109613417215
+        "shown": 22,
+        "margin": 21.79296934604554
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "focus",
       "driver": "macos",
-      "target": "editor:'hello'@457,517 (610x754, ax)",
+      "target": "editor:'hello'@526,537 (610x754, ax)",
       "text": "",
       "focused": "hello"
      },
-     "act_ms": 151.4,
+     "act_ms": 151.2,
      "check": {
       "ok": true,
       "why": "'hello' has keyboard focus"
      },
-     "check_ms": 11.6,
+     "check_ms": 8.9,
      "landed": true
     },
     {
@@ -1323,7 +1514,7 @@
      "arm": "plan-once",
      "decision": {
       "by": "model",
-      "ms": 146.6,
+      "ms": 140.9,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1333,11 +1524,11 @@
        },
        "model": {
         "p": 1.0,
-        "shown": 23,
-        "margin": 17.826172737113666
+        "shown": 22,
+        "margin": 18.064454069375643
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
@@ -1352,12 +1543,12 @@
      },
      "seen": "skydive-labhello",
      "typed_ok": true,
-     "act_ms": 452.4,
+     "act_ms": 454.6,
      "check": {
       "ok": true,
       "why": "read back 'skydive-labhello'"
      },
-     "check_ms": 7.0,
+     "check_ms": 6.4,
      "landed": true
     },
     {
@@ -1377,26 +1568,26 @@
         "narrowed": 8
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'italic'@192,91 (22x20, ax)",
+      "target": "checkbox:'italic'@261,111 (22x20, ax)",
       "text": "",
-      "x": 192,
-      "y": 91,
+      "x": 261,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 357.7,
+     "act_ms": 357.0,
      "check": {
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 16.7,
+     "check_ms": 10.0,
      "landed": false,
      "note": "no transition: no attribute changed"
     },
@@ -1412,72 +1603,32 @@
       "calls": 0,
       "detail": {
        "pruner": {
-        "why": "x min of 8 -> bold@170,91",
+        "why": "x min of 8 -> bold@239,111",
         "confidence": "certain",
         "narrowed": 8
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'bold'@170,91 (21x20, ax)",
+      "target": "checkbox:'bold'@239,111 (21x20, ax)",
       "text": "",
-      "x": 170,
-      "y": 91,
+      "x": 239,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 357.0,
+     "act_ms": 356.2,
      "check": {
       "ok": true,
       "why": "attrs changed: {'AXValue': 0.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None} -> {'AXValue': 1.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None}"
      },
-     "check_ms": 25.8,
+     "check_ms": 24.0,
      "landed": true
-    },
-    {
-     "step": "te_smallest_button",
-     "family": "relational",
-     "app": "TextEdit",
-     "shape": "plan-once",
-     "arm": "plan-once",
-     "decision": {
-      "by": "pruner",
-      "ms": 0.1,
-      "calls": 0,
-      "detail": {
-       "pruner": {
-        "why": "area min of 3 -> font size@507,89",
-        "confidence": "certain",
-        "narrowed": 3
-       }
-      },
-      "available": 23
-     },
-     "correct": true,
-     "receipt": {
-      "did": "executed",
-      "action": "click",
-      "driver": "macos",
-      "target": "button:'font size'@507,89 (19x13, ax)",
-      "text": "",
-      "x": 507,
-      "y": 89,
-      "button": "left",
-      "double": false
-     },
-     "act_ms": 357.0,
-     "check": {
-      "ok": false,
-      "why": "no attribute changed"
-     },
-     "check_ms": 14.3,
-     "landed": false,
-     "note": "no transition: no attribute changed"
     },
     {
      "step": "finder_file",
@@ -1487,7 +1638,7 @@
      "arm": "plan-once",
      "decision": {
       "by": "model",
-      "ms": 409.5,
+      "ms": 387.2,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1496,23 +1647,157 @@
         "narrowed": 0
        },
        "model": {
-        "p": 0.9867,
-        "shown": 51,
-        "margin": 19.179687479510903
+        "p": 0.9998,
+        "shown": 48,
+        "margin": 19.72949139676348
        }
       },
-      "available": 61
+      "available": 48
      },
-     "correct": false,
-     "err_px": 389.6,
+     "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "text:'charlie.txt'@884,512 (81x28, ax)",
+      "target": "image:'charlie.txt'@717,160 (64x64, ax)",
       "text": "",
-      "x": 884,
-      "y": 512,
+      "x": 717,
+      "y": 160,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.5,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 39.7,
+     "landed": false,
+     "note": "no transition: no attribute changed"
+    },
+    {
+     "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "plan-once",
+     "arm": "plan-once",
+     "decision": {
+      "by": "model",
+      "ms": 221.4,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 0.9918,
+        "shown": 48,
+        "margin": 4.812500178813934
+       }
+      },
+      "available": 48
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'back'@454,89 (36x36, ax)",
+      "text": "",
+      "x": 454,
+      "y": 89,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 364.4,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 4.8,
+     "landed": false,
+     "note": "no transition: no attribute changed"
+    },
+    {
+     "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "plan-once",
+     "arm": "plan-once",
+     "decision": {
+      "by": "model",
+      "ms": 217.0,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 0.9983,
+        "shown": 48,
+        "margin": 11.804687718860805
+       }
+      },
+      "available": 48
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'Share'@1030,88 (36x52, ax)",
+      "text": "",
+      "x": 1030,
+      "y": 88,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 355.4,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 27.8,
+     "landed": false,
+     "note": "no transition: no attribute changed"
+    },
+    {
+     "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "plan-once",
+     "arm": "plan-once",
+     "decision": {
+      "by": "model",
+      "ms": 217.9,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 1.0,
+        "shown": 48,
+        "margin": 10.82031261816519
+       }
+      },
+      "available": 48
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "radio:'list view'@849,89 (40x36, ax)",
+      "text": "",
+      "x": 849,
+      "y": 89,
       "button": "left",
       "double": false
      },
@@ -1521,61 +1806,97 @@
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 17.4,
+     "check_ms": 25.3,
      "landed": false,
-     "note": "wrong element"
-    },
-    {
-     "step": "finder_back",
-     "landed": false,
-     "note": "declined at plan time",
-     "shape": "plan-once"
-    },
-    {
-     "step": "finder_share",
-     "landed": false,
-     "note": "declined at plan time",
-     "shape": "plan-once"
-    },
-    {
-     "step": "finder_listview",
-     "landed": false,
-     "note": "declined at plan time",
-     "shape": "plan-once"
+     "note": "no transition: no attribute changed"
     }
    ],
    "aborted": null,
+   "reset_state": {
+    "TextEdit": {
+     "nodes": 22,
+     "pins_ok": {
+      "te_focus": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_type": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_second_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_leftmost_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      }
+     }
+    },
+    "Finder": {
+     "nodes": 77,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
+   },
    "session": {
-    "previous": "Capy",
+    "previous": "Shadowrocket",
     "budget": 150.0
    },
    "plan": {
     "observe_ms": {
-     "rich.rtf": 41.0,
-     "Hybrid Folder": 449.6
+     "rich.rtf": 48.7,
+     "Hybrid Folder": 410.4
     },
-    "decide_ms": 1535.6,
+    "decide_ms": 1495.4,
     "calls": 6,
     "trees": {
-     "rich.rtf": 23,
-     "Hybrid Folder": 91
+     "rich.rtf": 22,
+     "Hybrid Folder": 77
     }
    },
-   "frontmost_after": "Capy",
-   "wall_s": 5.57,
-   "foreground_s": 5.38,
+   "frontmost_after": "Shadowrocket",
+   "wall_s": 8.16,
+   "foreground_s": 8.02,
    "summary": {
-    "n": 9,
+    "n": 8,
     "excluded": 0,
     "landed": 3,
-    "grounded": 5,
-    "decision_ms_p50": 0.2,
-    "decision_ms_p95": 409.5,
+    "grounded": 8,
+    "decision_ms_p50": 217.9,
+    "decision_ms_p95": 387.2,
     "observe_ms": 0,
-    "check_ms": 92.8,
-    "calls": 3,
+    "check_ms": 146.9,
+    "calls": 6,
     "checks_ok": 3
-   }
+   },
+   "start_state_ok": true,
+   "start_state_off": {}
   },
   "plan-once-replan": {
    "arm": "plan-once-replan",
@@ -1591,7 +1912,7 @@
      "arm": "plan-once-replan",
      "decision": {
       "by": "model",
-      "ms": 305.9,
+      "ms": 340.6,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1601,27 +1922,27 @@
        },
        "model": {
         "p": 1.0,
-        "shown": 23,
-        "margin": 21.787109613417215
+        "shown": 22,
+        "margin": 21.79296934604554
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "focus",
       "driver": "macos",
-      "target": "editor:'hello'@457,517 (610x754, ax)",
+      "target": "editor:'hello'@526,537 (610x754, ax)",
       "text": "",
       "focused": "hello"
      },
-     "act_ms": 151.3,
+     "act_ms": 151.2,
      "check": {
       "ok": true,
       "why": "'hello' has keyboard focus"
      },
-     "check_ms": 11.9,
+     "check_ms": 7.9,
      "landed": true
     },
     {
@@ -1632,7 +1953,7 @@
      "arm": "plan-once-replan",
      "decision": {
       "by": "model",
-      "ms": 142.4,
+      "ms": 142.0,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1642,11 +1963,11 @@
        },
        "model": {
         "p": 1.0,
-        "shown": 23,
-        "margin": 17.826172737113666
+        "shown": 22,
+        "margin": 18.064454069375643
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
@@ -1661,12 +1982,12 @@
      },
      "seen": "skydive-labhello",
      "typed_ok": true,
-     "act_ms": 456.7,
+     "act_ms": 450.4,
      "check": {
       "ok": true,
       "why": "read back 'skydive-labhello'"
      },
-     "check_ms": 7.8,
+     "check_ms": 7.1,
      "landed": true
     },
     {
@@ -1686,26 +2007,26 @@
         "narrowed": 8
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'italic'@192,91 (22x20, ax)",
+      "target": "checkbox:'italic'@261,111 (22x20, ax)",
       "text": "",
-      "x": 192,
-      "y": 91,
+      "x": 261,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 356.9,
+     "act_ms": 355.5,
      "check": {
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 12.8,
+     "check_ms": 9.8,
      "landed": false,
      "note": "no transition: no attribute changed",
      "replan": true,
@@ -1740,91 +2061,32 @@
       "calls": 0,
       "detail": {
        "pruner": {
-        "why": "x min of 8 -> bold@170,91",
+        "why": "x min of 8 -> bold@239,111",
         "confidence": "certain",
         "narrowed": 8
        }
       },
-      "available": 23
+      "available": 22
      },
      "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "checkbox:'bold'@170,91 (21x20, ax)",
+      "target": "checkbox:'bold'@239,111 (21x20, ax)",
       "text": "",
-      "x": 170,
-      "y": 91,
+      "x": 239,
+      "y": 111,
       "button": "left",
       "double": false
      },
-     "act_ms": 356.2,
+     "act_ms": 357.9,
      "check": {
       "ok": true,
-      "why": "attrs changed: {'AXValue': 1.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None} -> {'AXValue': 0.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None}"
+      "why": "attrs changed: {'AXValue': 0.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None} -> {'AXValue': 1.0, 'AXFocused': False, 'AXSelected': None, 'AXEnabled': True, 'AXTitle': None}"
      },
-     "check_ms": 21.8,
+     "check_ms": 25.1,
      "landed": true
-    },
-    {
-     "step": "te_smallest_button",
-     "family": "relational",
-     "app": "TextEdit",
-     "shape": "plan-once-replan",
-     "arm": "plan-once-replan",
-     "decision": {
-      "by": "pruner",
-      "ms": 0.1,
-      "calls": 0,
-      "detail": {
-       "pruner": {
-        "why": "area min of 3 -> font size@507,89",
-        "confidence": "certain",
-        "narrowed": 3
-       }
-      },
-      "available": 23
-     },
-     "correct": true,
-     "receipt": {
-      "did": "executed",
-      "action": "click",
-      "driver": "macos",
-      "target": "button:'font size'@507,89 (19x13, ax)",
-      "text": "",
-      "x": 507,
-      "y": 89,
-      "button": "left",
-      "double": false
-     },
-     "act_ms": 355.9,
-     "check": {
-      "ok": false,
-      "why": "no attribute changed"
-     },
-     "check_ms": 12.5,
-     "landed": false,
-     "note": "no transition: no attribute changed",
-     "replan": true,
-     "replan_result": {
-      "by": null,
-      "landed": false,
-      "note": "no transition: no attribute changed",
-      "decision": {
-       "by": "pruner",
-       "ms": 0.1,
-       "calls": 0,
-       "detail": {
-        "pruner": {
-         "why": "area min of 3 -> font size@507,89",
-         "confidence": "certain",
-         "narrowed": 3
-        }
-       },
-       "available": 23
-      }
-     }
     },
     {
      "step": "finder_file",
@@ -1834,7 +2096,7 @@
      "arm": "plan-once-replan",
      "decision": {
       "by": "model",
-      "ms": 403.3,
+      "ms": 376.3,
       "calls": 1,
       "detail": {
        "pruner": {
@@ -1843,42 +2105,41 @@
         "narrowed": 0
        },
        "model": {
-        "p": 0.9867,
-        "shown": 51,
-        "margin": 19.179687479510903
+        "p": 0.9998,
+        "shown": 48,
+        "margin": 19.72949139676348
        }
       },
-      "available": 61
+      "available": 48
      },
-     "correct": false,
-     "err_px": 389.6,
+     "correct": true,
      "receipt": {
       "did": "executed",
       "action": "click",
       "driver": "macos",
-      "target": "text:'charlie.txt'@884,512 (81x28, ax)",
+      "target": "image:'charlie.txt'@717,160 (64x64, ax)",
       "text": "",
-      "x": 884,
-      "y": 512,
+      "x": 717,
+      "y": 160,
       "button": "left",
       "double": false
      },
-     "act_ms": 360.5,
+     "act_ms": 357.6,
      "check": {
       "ok": false,
       "why": "no attribute changed"
      },
-     "check_ms": 24.6,
+     "check_ms": 19.6,
      "landed": false,
-     "note": "wrong element",
+     "note": "no transition: no attribute changed",
      "replan": true,
      "replan_result": {
       "by": null,
       "landed": false,
-      "note": "wrong element",
+      "note": "no transition: no attribute changed",
       "decision": {
        "by": "model",
-       "ms": 309.8,
+       "ms": 296.7,
        "calls": 1,
        "detail": {
         "pruner": {
@@ -1887,66 +2148,313 @@
          "narrowed": 0
         },
         "model": {
-         "p": 0.9867,
-         "shown": 51,
-         "margin": 19.179687479510903
+         "p": 0.9998,
+         "shown": 48,
+         "margin": 19.72949139676348
         }
        },
-       "available": 61
+       "available": 48
       }
      }
     },
     {
      "step": "finder_back",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "plan-once-replan",
+     "arm": "plan-once-replan",
+     "decision": {
+      "by": "model",
+      "ms": 224.0,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 0.9918,
+        "shown": 48,
+        "margin": 4.812500178813934
+       }
+      },
+      "available": 48
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'back'@454,89 (36x36, ax)",
+      "text": "",
+      "x": 454,
+      "y": 89,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 356.2,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 14.2,
      "landed": false,
-     "note": "declined at plan time",
-     "shape": "plan-once-replan"
+     "note": "no transition: no attribute changed",
+     "replan": true,
+     "replan_result": {
+      "by": null,
+      "landed": false,
+      "note": "no transition: no attribute changed",
+      "decision": {
+       "by": "model",
+       "ms": 296.9,
+       "calls": 1,
+       "detail": {
+        "pruner": {
+         "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+         "confidence": "none",
+         "narrowed": 0
+        },
+        "model": {
+         "p": 0.9918,
+         "shown": 48,
+         "margin": 4.812500178813934
+        }
+       },
+       "available": 48
+      }
+     }
     },
     {
      "step": "finder_share",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "plan-once-replan",
+     "arm": "plan-once-replan",
+     "decision": {
+      "by": "model",
+      "ms": 220.5,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 0.9983,
+        "shown": 48,
+        "margin": 11.804687718860805
+       }
+      },
+      "available": 48
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "button:'Share'@1030,88 (36x52, ax)",
+      "text": "",
+      "x": 1030,
+      "y": 88,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 363.5,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 6.8,
      "landed": false,
-     "note": "declined at plan time",
-     "shape": "plan-once-replan"
+     "note": "no transition: no attribute changed",
+     "replan": true,
+     "replan_result": {
+      "by": null,
+      "landed": false,
+      "note": "no transition: no attribute changed",
+      "decision": {
+       "by": "model",
+       "ms": 290.1,
+       "calls": 1,
+       "detail": {
+        "pruner": {
+         "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
+         "confidence": "none",
+         "narrowed": 0
+        },
+        "model": {
+         "p": 0.9983,
+         "shown": 48,
+         "margin": 11.804687718860805
+        }
+       },
+       "available": 48
+      }
+     }
     },
     {
      "step": "finder_listview",
+     "family": "semantic",
+     "app": "Finder",
+     "shape": "plan-once-replan",
+     "arm": "plan-once-replan",
+     "decision": {
+      "by": "model",
+      "ms": 220.5,
+      "calls": 1,
+      "detail": {
+       "pruner": {
+        "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
+        "confidence": "none",
+        "narrowed": 0
+       },
+       "model": {
+        "p": 1.0,
+        "shown": 48,
+        "margin": 10.82031261816519
+       }
+      },
+      "available": 48
+     },
+     "correct": true,
+     "receipt": {
+      "did": "executed",
+      "action": "click",
+      "driver": "macos",
+      "target": "radio:'list view'@849,89 (40x36, ax)",
+      "text": "",
+      "x": 849,
+      "y": 89,
+      "button": "left",
+      "double": false
+     },
+     "act_ms": 369.6,
+     "check": {
+      "ok": false,
+      "why": "no attribute changed"
+     },
+     "check_ms": 14.8,
      "landed": false,
-     "note": "declined at plan time",
-     "shape": "plan-once-replan"
+     "note": "no transition: no attribute changed",
+     "replan": true,
+     "replan_result": {
+      "by": null,
+      "landed": false,
+      "note": "no transition: no attribute changed",
+      "decision": {
+       "by": "model",
+       "ms": 294.5,
+       "calls": 1,
+       "detail": {
+        "pruner": {
+         "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
+         "confidence": "none",
+         "narrowed": 0
+        },
+        "model": {
+         "p": 1.0,
+         "shown": 48,
+         "margin": 10.82031261816519
+        }
+       },
+       "available": 48
+      }
+     }
     }
    ],
    "aborted": null,
+   "reset_state": {
+    "TextEdit": {
+     "nodes": 22,
+     "pins_ok": {
+      "te_focus": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_type": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_second_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      },
+      "te_leftmost_checkbox": {
+       "ok": true,
+       "mode": "moved",
+       "why": "at the pinned path"
+      }
+     }
+    },
+    "Finder": {
+     "nodes": 77,
+     "pins_ok": {
+      "finder_file": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_back": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_share": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      },
+      "finder_listview": {
+       "ok": true,
+       "mode": "path",
+       "why": "at the pinned path"
+      }
+     }
+    }
+   },
    "session": {
-    "previous": "Capy",
+    "previous": "Shadowrocket",
     "budget": 150.0
    },
    "plan": {
     "observe_ms": {
-     "rich.rtf": 49.2,
-     "Hybrid Folder": 459.7
+     "rich.rtf": 51.2,
+     "Hybrid Folder": 421.7
     },
-    "decide_ms": 1529.3,
+    "decide_ms": 1524.2,
     "calls": 6,
     "trees": {
-     "rich.rtf": 23,
-     "Hybrid Folder": 91
+     "rich.rtf": 22,
+     "Hybrid Folder": 77
     }
    },
-   "frontmost_after": "Capy",
-   "wall_s": 7.61,
-   "foreground_s": 7.45,
+   "frontmost_after": "Shadowrocket",
+   "wall_s": 13.21,
+   "foreground_s": 13.07,
    "summary": {
-    "n": 9,
+    "n": 8,
     "excluded": 0,
     "landed": 3,
-    "grounded": 5,
-    "decision_ms_p50": 0.2,
-    "decision_ms_p95": 403.3,
+    "grounded": 8,
+    "decision_ms_p50": 220.5,
+    "decision_ms_p95": 376.3,
     "observe_ms": 0,
-    "check_ms": 91.4,
-    "calls": 3,
+    "check_ms": 105.3,
+    "calls": 6,
     "checks_ok": 3
-   }
+   },
+   "start_state_ok": true,
+   "start_state_off": {}
   }
+ },
+ "baseline": {
+  "TextEdit": 22,
+  "Finder": 77
  }
 }

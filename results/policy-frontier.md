@@ -89,12 +89,12 @@ The free text-only API model on the same pinned steps reaches **9/9** at `visibl
 
 | arm | shape | landed | excluded | decision p50 | observations | checks | calls | wall |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `reactive-pruner` | reactive | 2/9 | 0 | 0.2 ms | 2200 ms | 51.2 ms | 0 | 5.2 s |
-| `reactive-model-focus` | reactive | 2/9 | 0 | 230.5 ms | 1793 ms | 38.2 ms | 9 | 7.0 s |
-| `reactive-model-visible` | reactive | 3/9 | 0 | 250.8 ms | 2217 ms | 40.2 ms | 9 | 7.0 s |
-| `reactive-hybrid-blocked` | reactive | 3/9 | 0 | 314.1 ms | 2659 ms | 145.7 ms | 6 | 10.8 s |
-| `plan-once` | plan-once | 3/9 | 0 | 0.2 ms | 0 ms | 92.8 ms | 3 | 5.6 s |
-| `plan-once-replan` | plan-once-replan | 3/9 | 0 | 0.2 ms | 0 ms | 91.4 ms | 3 | 7.6 s |
+| `reactive-pruner` | reactive | 2/8 | 0 | 0.3 ms | 2198 ms | 48.3 ms | 0 | 7.0 s |
+| `reactive-model-focus` | reactive | 2/8 | 0 | 249.6 ms | 2207 ms | 31.8 ms | 8 | 9.3 s |
+| `reactive-model-visible` | reactive | 2/8 | 0 | 292.9 ms | 2312 ms | 114.1 ms | 8 | 10.1 s |
+| `reactive-hybrid-blocked` | reactive | 3/8 | 0 | 725.4 ms | 2142 ms | 141.2 ms | 6 | 11.7 s |
+| `plan-once` | plan-once | 3/8 | 0 | 217.9 ms | 0 ms | 146.9 ms | 6 | 8.2 s |
+| `plan-once-replan` | plan-once-replan | 3/8 | 0 | 220.5 ms | 0 ms | 105.3 ms | 6 | 13.2 s |
 
 Per step, live:
 
@@ -104,11 +104,10 @@ Per step, live:
 | `te_type` | ✗ none | ✓ model | ✓ model | ✓ model | ✓ model | ✓ model |
 | `te_second_checkbox` | ✓ pruner | ✗ none | ✗ none | ✗ pruner | ✗ pruner | ✗ pruner |
 | `te_leftmost_checkbox` | ✓ pruner | ✗ none | ✗ none | ✓ pruner | ✓ pruner | ✓ pruner |
-| `te_smallest_button` | ✗ pruner | ✗ none | ✗ none | ✗ pruner | ✗ pruner | ✗ pruner |
-| `finder_file` | ✗ none | ✗ none | ✓ model | ✗ model | ✗ model | ✗ model |
-| `finder_back` | ✗ none | ✗ none | ✗ none | ✗ none | ✗ — | ✗ — |
-| `finder_share` | ✗ none | ✗ none | ✗ none | ✗ model | ✗ — | ✗ — |
-| `finder_listview` | ✗ none | ✗ none | ✗ none | ✗ model | ✗ — | ✗ — |
+| `finder_file` | ✗ none | ✗ none | ✗ model | ✗ model | ✗ model | ✗ model |
+| `finder_back` | ✗ none | ✗ none | ✗ model | ✗ model | ✗ model | ✗ model |
+| `finder_share` | ✗ none | ✗ none | ✗ model | ✗ model | ✗ model | ✗ model |
+| `finder_listview` | ✗ none | ✗ none | ✗ model | ✗ model | ✗ model | ✗ model |
 
 ## 4. Notification-driven vs polling
 

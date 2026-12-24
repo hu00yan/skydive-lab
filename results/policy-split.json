@@ -1,0 +1,235 @@
+{
+ "evaluated": "2026-12-24T16:51:11Z",
+ "basis": "snapshot",
+ "n_calls": 17,
+ "totals": {
+  "total_ms": 4271.6,
+  "prefix_ms": 942.74,
+  "clone_ms": 5.36,
+  "suffix_ms": 691.75,
+  "score_ms": 2631.74
+ },
+ "shares_pct": {
+  "prefix_ms": 22.1,
+  "suffix_ms": 16.2,
+  "score_ms": 61.6
+ },
+ "median_ms": {
+  "total_ms": 211.1,
+  "prefix_ms": 0.0,
+  "suffix_ms": 38.2,
+  "score_ms": 171.6
+ },
+ "warm_median_ms": {
+  "total_ms": 210.2,
+  "prefix_ms": 0.0,
+  "suffix_ms": 38.3,
+  "score_ms": 171.7
+ },
+ "rows": [
+  {
+   "prefix_ms": 537.11,
+   "clone_ms": 0.81,
+   "suffix_ms": 36.55,
+   "score_ms": 96.3,
+   "total_ms": 670.77,
+   "targets": 23,
+   "prefix_cached": false,
+   "step": "te_focus",
+   "family": "semantic",
+   "candidates": 22
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 36.79,
+   "score_ms": 95.53,
+   "total_ms": 132.38,
+   "targets": 23,
+   "prefix_cached": true,
+   "step": "te_type",
+   "family": "typing",
+   "candidates": 22
+  },
+  {
+   "prefix_ms": 153.52,
+   "clone_ms": 0.35,
+   "suffix_ms": 36.15,
+   "score_ms": 171.11,
+   "total_ms": 361.13,
+   "targets": 49,
+   "prefix_cached": false,
+   "step": "finder_file",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.04,
+   "suffix_ms": 42.35,
+   "score_ms": 172.24,
+   "total_ms": 214.64,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_back",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.04,
+   "suffix_ms": 38.77,
+   "score_ms": 171.76,
+   "total_ms": 210.57,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_share",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 38.23,
+   "score_ms": 171.97,
+   "total_ms": 210.25,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_listview",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 97.64,
+   "clone_ms": 3.22,
+   "suffix_ms": 53.61,
+   "score_ms": 99.93,
+   "total_ms": 254.4,
+   "targets": 23,
+   "prefix_cached": false,
+   "step": "te_text_color",
+   "family": "semantic",
+   "candidates": 22
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.06,
+   "suffix_ms": 47.2,
+   "score_ms": 99.67,
+   "total_ms": 146.93,
+   "targets": 23,
+   "prefix_cached": true,
+   "step": "te_second_align_left",
+   "family": "relational",
+   "candidates": 22
+  },
+  {
+   "prefix_ms": 154.47,
+   "clone_ms": 0.29,
+   "suffix_ms": 36.96,
+   "score_ms": 174.59,
+   "total_ms": 366.31,
+   "targets": 49,
+   "prefix_cached": false,
+   "step": "finder_alpha",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 47.35,
+   "score_ms": 172.59,
+   "total_ms": 220.0,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_bravo",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.07,
+   "suffix_ms": 37.52,
+   "score_ms": 171.71,
+   "total_ms": 209.29,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_forward",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 37.93,
+   "score_ms": 173.1,
+   "total_ms": 211.07,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_columnview",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.07,
+   "suffix_ms": 38.01,
+   "score_ms": 171.56,
+   "total_ms": 209.64,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_group",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 38.33,
+   "score_ms": 171.0,
+   "total_ms": 209.37,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_googledrive",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 38.2,
+   "score_ms": 171.39,
+   "total_ms": 209.64,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_path_tmp",
+   "family": "semantic",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.06,
+   "suffix_ms": 46.35,
+   "score_ms": 171.38,
+   "total_ms": 217.79,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_bluetag",
+   "family": "scroll",
+   "candidates": 48
+  },
+  {
+   "prefix_ms": 0.0,
+   "clone_ms": 0.05,
+   "suffix_ms": 41.45,
+   "score_ms": 175.91,
+   "total_ms": 217.42,
+   "targets": 49,
+   "prefix_cached": true,
+   "step": "finder_orbstack",
+   "family": "scroll",
+   "candidates": 48
+  }
+ ]
+}

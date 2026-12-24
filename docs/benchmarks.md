@@ -952,3 +952,57 @@ python3 experiments/policy_wide.py --report
 **为什么 scroll 不改**：冻结树上能算的是关系（节点中心 `(336,898)` / `(336,578)` 都在窗口
 下沿 y=526 之下 = "off-screen below"）和"滚完点哪个节点"的意图；但滚完的树不在快照里，
 点击坐标要等动作之后重新读，因此这一步是动作缺口，不是决策缺口——按 0/2 记，不造 landed。
+
+## Cheap architecture tests on the 36-step snapshot (2026-12-25)
+
+Two zero-install tests from the survey `jam_01MAMEGX3A813RTW603YBYPC7E`: split the
+17 on-device calls into prefill vs candidate scoring (Test 0), then pre-register
+deterministic-extension rules for the same 17 steps and rerun the frozen three-arm
+sweep (Test 1).
+
+### Test 0 — prefill/decode split (measured, no code semantics changed)
+
+`experiments/policy_split.py --run` times the three phases of `SkyfallModel.decide`
+on exactly the 17 steps the hybrid sends to the model: candidate-list prefix prefill
+(cached per distinct prefix, cloned), task suffix prefill, and `run_text_scoring`
+over the 51+1 candidate ids. Output: `results/policy-split.json`.
+
+| phase | total ms across 17 calls | share |
+| --- | ---: | ---: |
+| prefix prefill (cold, 4 of 17 prefixes differ) | 942.7 | 22.1% |
+| task suffix prefill | 691.8 | 16.2% |
+| candidate scoring (`run_text_scoring`, 52 targets) | 2631.7 | **61.6%** |
+| clone | 5.4 | 0.1% |
+
+Warm-call median: total 210.2 ms = suffix 38.3 ms (18.2%) + scoring 171.7 ms
+(**81.7%**); prefix 0 on a cache hit. **Decode is not under 20%**: the 223 ms is
+dominated by per-candidate scoring, so a model that emits an action/element in one
+forward pass (a small VLA / action head) has room to move this number. Family 2 is
+not closed by the timer split; Test 3 remains admissible.
+
+### Test 1 — pre-registered deterministic-extension rules (written before code)
+
+Diagnosis of the 17 hybrid model calls: 15 landed and 2 scroll steps that the
+model correctly declines (target below the visible fold). The 15 odd sentences are
+vocabulary/pattern gaps in `harness/prune.py`, not semantics:
+
+| gap | steps | rule |
+| --- | --- | --- |
+| `editor` and `menubutton` are not roles; static `text` rows are not in the unnamed actionable pool | `te_focus`, `finder_group`, `finder_googledrive`, `finder_path_tmp` | R1 role vocabulary: add `editor`, `menubutton` (before the `menu`→`menu item` alias); add `text` to `ACTIONABLE` |
+| filler/light words are treated as label filters; only the first role word is stripped | `finder_file`, `finder_alpha`, `finder_bravo`, `finder_back`, `finder_forward`, `finder_share`, `te_type` | R2 token hygiene: drop `named/called/labeled/labelled`, `goes/go/previous/next/folder`, `selected`, `shows/show/display/displays`, `as`, `files/file`; strip every role word; a `type X into the <role>` sentence drops the payload and resolves on the role |
+| inflection differs between instruction and label | `finder_share` (shares/share), `te_second_align_left` (alignment/align), `finder_columnview` (columns/column) | R3 prefix match: label word equals token, or one is a prefix of the other with the shorter >= 4 chars |
+| the head clause loses the label word behind a scope phrase | `finder_columnview` (`in columns`) | R4 fallback: when the head tokens are empty or match nothing, retry with all content words |
+| a stopword-stripped token leaves two candidates | `te_text_color` (text color vs text background color) | R5 unique exact-phrase tiebreak: if exactly one matching candidate's full label appears as a contiguous phrase in the instruction, pick it; otherwise keep declining |
+
+**Pre-registered prediction (before editing code):**
+
+| arm | landed before | predicted landed | predicted wrong | predicted declined | predicted calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `pruner` | 19/36 | **34/36** | 0 | 2 (the two scroll steps) | 0 |
+| `ondevice` | 19/36 | **19/36** (prompt untouched) | 1 | 16 | 36 |
+| `hybrid` | 34/36 | **34/36** | 0 | 2 (scroll) | **2** (down from 17) |
+
+- Gate: 0 wrong answers and model calls fall by k=15; expected Δ landed = +15 pruner, +0 hybrid (already landed those 15 through the model).
+- The two scroll steps stay declined at `visible` and 0/2 at `focus`; no rule may resolve them.
+- Every existing pruner landing must stay identical (no widened refusal path).
+- ms: pruner ~0.2; hybrid p50 ~0.3, p95 ~225 (the two scroll calls still invoke the model).

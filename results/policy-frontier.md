@@ -85,19 +85,38 @@ The free text-only API model on the same pinned steps reaches **9/9** at `visibl
 | `vision-focus-model-first-ondevice` | snapshot | 0/9 | 1389.5 ms | 1.00 | 18990 ms | `ax-global-rules-ondevice` |
 | `vision-focus-rules-ondevice` | snapshot | 0/9 | 1372.0 ms | 1.00 | 19106 ms | `ax-global-rules-ondevice` |
 
-## 3. Live arms — NOT MEASURED
+## 3. Live arms — MEASURED
 
-The six arms frozen in `experiments/policy_live.py` did not run. The console was locked (`CGSSessionScreenIsLocked` true, idle >4000 s) and a locked Mac hides every window from the accessibility API, so nothing can be clicked, checked or observed.
+| arm | shape | landed | excluded | decision p50 | observations | checks | calls | wall |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `reactive-pruner` | reactive | 2/9 | 0 | 0.2 ms | 2200 ms | 51.2 ms | 0 | 5.2 s |
+| `reactive-model-focus` | reactive | 2/9 | 0 | 230.5 ms | 1793 ms | 38.2 ms | 9 | 7.0 s |
+| `reactive-model-visible` | reactive | 3/9 | 0 | 250.8 ms | 2217 ms | 40.2 ms | 9 | 7.0 s |
+| `reactive-hybrid-blocked` | reactive | 3/9 | 0 | 314.1 ms | 2659 ms | 145.7 ms | 6 | 10.8 s |
+| `plan-once` | plan-once | 3/9 | 0 | 0.2 ms | 0 ms | 92.8 ms | 3 | 5.6 s |
+| `plan-once-replan` | plan-once-replan | 3/9 | 0 | 0.2 ms | 0 ms | 91.4 ms | 3 | 7.6 s |
 
-**No number in this file comes from an arm that acted on the machine.** Sections 1, 2 and 5 are `snapshot` (the deciders ran against frozen trees); every `task` figure is `derived`; section 4 is the one partial measurement taken inside a gated session before the lock; section 3 is empty on purpose. `results/policy-handoff.md` holds the one-command pass that fills it in.
+Per step, live:
+
+| step | reactive-pruner | reactive-model-focus | reactive-model-visible | reactive-hybrid-blocked | plan-once | plan-once-replan |
+| --- | --- | --- | --- | --- | --- | --- |
+| `te_focus` | ✗ none | ✓ model | ✓ model | ✓ model | ✓ model | ✓ model |
+| `te_type` | ✗ none | ✓ model | ✓ model | ✓ model | ✓ model | ✓ model |
+| `te_second_checkbox` | ✓ pruner | ✗ none | ✗ none | ✗ pruner | ✗ pruner | ✗ pruner |
+| `te_leftmost_checkbox` | ✓ pruner | ✗ none | ✗ none | ✓ pruner | ✓ pruner | ✓ pruner |
+| `te_smallest_button` | ✗ pruner | ✗ none | ✗ none | ✗ pruner | ✗ pruner | ✗ pruner |
+| `finder_file` | ✗ none | ✗ none | ✓ model | ✗ model | ✗ model | ✗ model |
+| `finder_back` | ✗ none | ✗ none | ✗ none | ✗ none | ✗ — | ✗ — |
+| `finder_share` | ✗ none | ✗ none | ✗ none | ✗ model | ✗ — | ✗ — |
+| `finder_listview` | ✗ none | ✗ none | ✗ none | ✗ model | ✗ — | ✗ — |
 
 ## 4. Notification-driven vs polling
 
 | | notification | poll |
 | --- | ---: | ---: |
-| reads over 8.58 s | 0 callbacks | 9 full reads |
-| read cost p50 | — | 885.3 ms |
-| effective period | event-driven | 953.5 ms |
+| reads over 8.9 s | 210 callbacks | 9 full reads |
+| read cost p50 | — | 928.3 ms |
+| effective period | event-driven | 988.6 ms |
 
 ## 5. Cost per step and per task
 

@@ -175,7 +175,7 @@ def main() -> int:
         add("Per step, live:\n")
         add("| step | " + " | ".join(r["arm"] for r in live_rows(live)) + " |")
         add("| --- | " + " | ".join("---" for _ in live_rows(live)) + " |")
-        step_ids = [s["id"] for s in live.get("arms", {}).get(
+        step_ids = [s["step"] for s in live.get("arms", {}).get(
             next(iter(live.get("arms", {})), ""), {}).get("steps", [])]
         for step_id in step_ids:
             cells = []

@@ -2,45 +2,891 @@
  "app": "Finder",
  "window": "Hybrid Folder",
  "interval": 0.4,
- "started": "2026-12-23T16:25:52Z",
+ "started": "2026-12-24T15:01:27Z",
  "notifications": {
   "added": 72,
   "refused": 12
  },
  "notify": {
-  "events": [],
+  "events": [
+   {
+    "name": "AXValueChanged",
+    "since": 2.284
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.284
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.284
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.284
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.284
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.284
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.285
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.286
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXFocusedUIElementChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXFocusedUIElementChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 2.287
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 3.526
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 3.527
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 3.527
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 3.527
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.8
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.801
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.802
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.803
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.803
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.803
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.803
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.803
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXFocusedUIElementChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXSelectedChildrenChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXSelectedChildrenChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXUIElementDestroyed",
+    "since": 4.804
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 5.537
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 5.537
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 5.538
+   },
+   {
+    "name": "AXValueChanged",
+    "since": 5.539
+   }
+  ],
   "summary": {
    "pid": 788,
    "added": 72,
    "refused": 12,
-   "events": 0,
-   "first_ms": null,
-   "names": [],
-   "min_gap_ms": null
+   "events": 210,
+   "first_ms": 2284.2,
+   "names": [
+    "AXFocusedUIElementChanged",
+    "AXSelectedChildrenChanged",
+    "AXUIElementDestroyed",
+    "AXValueChanged"
+   ],
+   "min_gap_ms": 0.0
   }
  },
  "actions": [
   {
    "label": "list view",
-   "press_ms": 253.7,
-   "press_at": 3096391.133204041,
+   "press_ms": 242.8,
+   "press_at": 3177726.876965,
    "ok": true,
-   "notify_latency_ms": null
+   "notify_latency_ms": 13.2
   },
   {
    "label": "icon view",
-   "press_ms": 260.3,
-   "press_at": 3096393.736369291,
+   "press_ms": 257.1,
+   "press_at": 3177729.392460375,
    "ok": true,
-   "notify_latency_ms": null
+   "notify_latency_ms": 13.0
   }
  ],
  "poll": {
   "ticks": 9,
-  "seconds": 8.58,
-  "period_ms": 953.5,
-  "read_ms_p50": 885.3,
-  "read_ms_max": 1358.3,
+  "seconds": 8.9,
+  "period_ms": 988.6,
+  "read_ms_p50": 928.3,
+  "read_ms_max": 1426.1,
   "duty": 1.0,
   "detections": []
  }

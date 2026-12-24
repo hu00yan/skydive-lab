@@ -1,22 +1,22 @@
 {
- "evaluated": "2026-12-24T06:00:35Z",
+ "evaluated": "2026-12-24T16:53:04Z",
  "basis": "snapshot",
  "tree_captured": "2026-12-23T16:16:33Z",
  "n_steps": 36,
- "model_load_ms": 7957,
+ "model_load_ms": 2423,
  "hybrid": "pruner-certain first; on-device model over the same visible window when it declines (no pruner re-ranking)",
  "arms": {
   "pruner": {
    "arm": "pruner",
    "scope": "visible",
    "n": 36,
-   "landed": 19,
+   "landed": 34,
    "wrong_grounded": 0,
    "err_px_max": 0.0,
-   "declined": 17,
+   "declined": 2,
    "calls_total": 0,
    "ms_p50": 0.2,
-   "ms_p95": 0.2,
+   "ms_p95": 0.4,
    "rows": [
     {
      "step": "te_focus",
@@ -39,15 +39,20 @@
        754
       ]
      },
-     "ms": 2.6,
+     "ms": 2.9,
      "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "editor:hello",
+     "chosen_path": [
+      0,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "te_type",
@@ -74,11 +79,16 @@
      "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "editor:hello",
+     "chosen_path": [
+      0,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "te_second_checkbox",
@@ -178,7 +188,7 @@
        13
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -220,15 +230,25 @@
        64
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no file matches 'named charlie txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "image:charlie.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_back",
@@ -253,15 +273,22 @@
        36
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "button:back",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_share",
@@ -284,15 +311,20 @@
        52
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "button:Share",
+     "chosen_path": [
+      1,
+      3
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_listview",
@@ -317,15 +349,22 @@
        36
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "radio:list view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "err_px": 0.0
     },
     {
      "step": "te_strikethrough",
@@ -390,11 +429,16 @@
      "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "2 candidates and the instruction does not say which (text color, text background color); this one is the model's call"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "button:text color",
+     "chosen_path": [
+      1,
+      1
+     ],
+     "err_px": 0.0
     },
     {
      "step": "te_text_bg_color",
@@ -453,7 +497,7 @@
        22
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -490,7 +534,7 @@
        20
       ]
      },
-     "ms": 0.1,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -608,11 +652,17 @@
      "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no checkbox matches 'alignment'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'align left', 'align center']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "checkbox:align center",
+     "chosen_path": [
+      1,
+      6,
+      1
+     ],
+     "err_px": 0.0
     },
     {
      "step": "te_smallest_popup",
@@ -676,15 +726,25 @@
        64
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no file matches 'named alpha txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "image:alpha.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_bravo",
@@ -712,15 +772,25 @@
        64
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no file matches 'named bravo txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "image:bravo.txt",
+     "chosen_path": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_forward",
@@ -745,15 +815,22 @@
        36
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no button matches 'goes forward next folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "button:forward",
+     "chosen_path": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_columnview",
@@ -778,15 +855,22 @@
        36
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no radio matches 'shows files'; the pool has ['icon view', 'list view', 'column view', 'gallery view']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "radio:column view",
+     "chosen_path": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_group",
@@ -809,15 +893,20 @@
        52
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element has role 'menu item'; the tree has ['button', 'group', 'image', 'list', 'menubutton', 'radio', 'text', 'window']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "menubutton:Group",
+     "chosen_path": [
+      1,
+      2
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_search",
@@ -841,7 +930,7 @@
        38
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
@@ -882,15 +971,24 @@
        18
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'google drive'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "text:Google Drive",
+     "chosen_path": [
+      0,
+      0,
+      0,
+      11,
+      0,
+      0
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_path_tmp",
@@ -915,15 +1013,22 @@
        28
       ]
      },
-     "ms": 0.2,
+     "ms": 0.3,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'tmp'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "resolved",
+      "confidence": "certain"
      },
-     "landed": false,
-     "by": "none",
-     "err_px": null
+     "landed": true,
+     "chosen": "text:tmp",
+     "chosen_path": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "err_px": 0.0
     },
     {
      "step": "finder_leftmost_button",
@@ -1270,11 +1375,11 @@
        18
       ]
      },
-     "ms": 0.2,
+     "ms": 0.4,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "no element matches 'scroll down sidebar tag'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
      },
      "landed": false,
      "by": "none",
@@ -1306,11 +1411,11 @@
        18
       ]
      },
-     "ms": 0.2,
+     "ms": 0.4,
      "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']"
+      "why": "no element matches 'scroll down sidebar orbstack'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
      },
      "landed": false,
      "by": "none",
@@ -1328,8 +1433,8 @@
    "err_px_max": 25.0,
    "declined": 16,
    "calls_total": 36,
-   "ms_p50": 223.3,
-   "ms_p95": 381.4,
+   "ms_p50": 210.3,
+   "ms_p95": 359.2,
    "rows": [
     {
      "step": "te_focus",
@@ -1352,7 +1457,7 @@
        754
       ]
      },
-     "ms": 1155.6,
+     "ms": 705.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1389,7 +1494,7 @@
        754
       ]
      },
-     "ms": 156.4,
+     "ms": 134.5,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1427,7 +1532,7 @@
        20
       ]
      },
-     "ms": 150.9,
+     "ms": 134.5,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1462,7 +1567,7 @@
        20
       ]
      },
-     "ms": 154.6,
+     "ms": 138.2,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1497,7 +1602,7 @@
        13
       ]
      },
-     "ms": 152.1,
+     "ms": 140.3,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1536,7 +1641,7 @@
        64
       ]
      },
-     "ms": 579.5,
+     "ms": 365.7,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1580,7 +1685,7 @@
        36
       ]
      },
-     "ms": 222.5,
+     "ms": 219.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1619,7 +1724,7 @@
        52
       ]
      },
-     "ms": 231.0,
+     "ms": 210.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1658,7 +1763,7 @@
        36
       ]
      },
-     "ms": 224.7,
+     "ms": 210.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -1698,7 +1803,7 @@
        20
       ]
      },
-     "ms": 228.6,
+     "ms": 222.9,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1736,7 +1841,7 @@
        22
       ]
      },
-     "ms": 146.5,
+     "ms": 135.2,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1773,7 +1878,7 @@
        22
       ]
      },
-     "ms": 147.3,
+     "ms": 135.7,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1810,7 +1915,7 @@
        22
       ]
      },
-     "ms": 152.5,
+     "ms": 140.1,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1848,7 +1953,7 @@
        20
       ]
      },
-     "ms": 146.8,
+     "ms": 133.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1887,7 +1992,7 @@
        20
       ]
      },
-     "ms": 145.8,
+     "ms": 133.7,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1922,7 +2027,7 @@
        20
       ]
      },
-     "ms": 144.8,
+     "ms": 134.0,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1957,7 +2062,7 @@
        20
       ]
      },
-     "ms": 152.6,
+     "ms": 134.1,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -1995,7 +2100,7 @@
        22
       ]
      },
-     "ms": 147.2,
+     "ms": 133.8,
      "calls": 1,
      "candidates": 22,
      "detail": {
@@ -2034,7 +2139,7 @@
        64
       ]
      },
-     "ms": 381.4,
+     "ms": 359.2,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2081,7 +2186,7 @@
        64
       ]
      },
-     "ms": 229.3,
+     "ms": 218.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2125,7 +2230,7 @@
        36
       ]
      },
-     "ms": 223.3,
+     "ms": 211.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2166,7 +2271,7 @@
        36
       ]
      },
-     "ms": 229.7,
+     "ms": 210.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2205,7 +2310,7 @@
        52
       ]
      },
-     "ms": 229.7,
+     "ms": 209.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2243,7 +2348,7 @@
        38
       ]
      },
-     "ms": 230.7,
+     "ms": 226.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2285,7 +2390,7 @@
        18
       ]
      },
-     "ms": 228.3,
+     "ms": 209.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2328,7 +2433,7 @@
        28
       ]
      },
-     "ms": 224.6,
+     "ms": 209.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2369,7 +2474,7 @@
        36
       ]
      },
-     "ms": 220.4,
+     "ms": 209.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2404,7 +2509,7 @@
        38
       ]
      },
-     "ms": 222.1,
+     "ms": 210.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2440,7 +2545,7 @@
        36
       ]
      },
-     "ms": 223.7,
+     "ms": 210.3,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2474,7 +2579,7 @@
        52
       ]
      },
-     "ms": 221.0,
+     "ms": 209.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2510,7 +2615,7 @@
        36
       ]
      },
-     "ms": 222.1,
+     "ms": 210.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2546,7 +2651,7 @@
        36
       ]
      },
-     "ms": 223.4,
+     "ms": 211.1,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2582,7 +2687,7 @@
        36
       ]
      },
-     "ms": 221.0,
+     "ms": 218.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2621,7 +2726,7 @@
        64
       ]
      },
-     "ms": 223.4,
+     "ms": 213.6,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2659,7 +2764,7 @@
        18
       ]
      },
-     "ms": 228.8,
+     "ms": 210.4,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2698,7 +2803,7 @@
        18
       ]
      },
-     "ms": 233.9,
+     "ms": 211.9,
      "calls": 1,
      "candidates": 48,
      "detail": {
@@ -2722,9 +2827,9 @@
    "wrong_grounded": 0,
    "err_px_max": 0.0,
    "declined": 2,
-   "calls_total": 17,
-   "ms_p50": 0.4,
-   "ms_p95": 227.4,
+   "calls_total": 2,
+   "ms_p50": 0.2,
+   "ms_p95": 0.4,
    "rows": [
     {
      "step": "te_focus",
@@ -2747,17 +2852,13 @@
        754
       ]
      },
-     "ms": 226.4,
-     "calls": 1,
+     "ms": 0.3,
+     "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
-      "model": {
-       "p": 1.0,
-       "shown": 22,
-       "margin": 21.793
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "editor:hello",
@@ -2788,17 +2889,13 @@
        754
       ]
      },
-     "ms": 146.7,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no element matches 'type skydivelab into editor'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'text color', 'text background color']",
-      "model": {
-       "p": 1.0,
-       "shown": 22,
-       "margin": 18.064
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "editor:hello",
@@ -2951,17 +3048,13 @@
        64
       ]
      },
-     "ms": 375.4,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no file matches 'named charlie txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']",
-      "model": {
-       "p": 0.9998,
-       "shown": 48,
-       "margin": 19.729
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "image:charlie.txt",
@@ -2999,17 +3092,13 @@
        36
       ]
      },
-     "ms": 222.4,
-     "calls": 1,
+     "ms": 0.3,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no button matches 'goes back previous folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
-      "model": {
-       "p": 0.9918,
-       "shown": 48,
-       "margin": 4.813
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "button:back",
@@ -3042,17 +3131,13 @@
        52
       ]
      },
-     "ms": 223.6,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no button matches 'shares selected item'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
-      "model": {
-       "p": 0.9983,
-       "shown": 48,
-       "margin": 11.805
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "button:Share",
@@ -3085,17 +3170,13 @@
        36
       ]
      },
-     "ms": 223.4,
-     "calls": 1,
+     "ms": 0.3,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no radio matches 'shows files as list'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
-      "model": {
-       "p": 1.0,
-       "shown": 48,
-       "margin": 10.82
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "radio:list view",
@@ -3167,17 +3248,13 @@
        22
       ]
      },
-     "ms": 227.4,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "2 candidates and the instruction does not say which (text color, text background color); this one is the model's call",
-      "model": {
-       "p": 1.0,
-       "shown": 22,
-       "margin": 24.68
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "button:text color",
@@ -3400,17 +3477,13 @@
        20
       ]
      },
-     "ms": 149.9,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 22,
      "detail": {
-      "why": "no checkbox matches 'alignment'; the pool has ['bold', 'italic', 'underline', 'strikethrough', 'align left', 'align center']",
-      "model": {
-       "p": 0.8989,
-       "shown": 22,
-       "margin": 2.219
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "checkbox:align center",
@@ -3442,7 +3515,7 @@
        22
       ]
      },
-     "ms": 0.2,
+     "ms": 0.1,
      "calls": 0,
      "candidates": 22,
      "detail": {
@@ -3484,17 +3557,13 @@
        64
       ]
      },
-     "ms": 376.3,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no file matches 'named alpha txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']",
-      "model": {
-       "p": 1.0,
-       "shown": 48,
-       "margin": 21.91
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "image:alpha.txt",
@@ -3535,17 +3604,13 @@
        64
       ]
      },
-     "ms": 222.1,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no file matches 'named bravo txt'; the pool has ['alpha.txt', 'bravo.txt', 'charlie.txt']",
-      "model": {
-       "p": 0.9999,
-       "shown": 48,
-       "margin": 18.846
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "image:bravo.txt",
@@ -3583,17 +3648,13 @@
        36
       ]
      },
-     "ms": 222.7,
-     "calls": 1,
+     "ms": 0.3,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no button matches 'goes forward next folder'; the pool has ['back', 'forward', 'Share', 'Edit Tags', 'Search']",
-      "model": {
-       "p": 0.9997,
-       "shown": 48,
-       "margin": 12.977
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "button:forward",
@@ -3628,17 +3689,13 @@
        36
       ]
      },
-     "ms": 224.0,
-     "calls": 1,
+     "ms": 0.4,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no radio matches 'shows files'; the pool has ['icon view', 'list view', 'column view', 'gallery view']",
-      "model": {
-       "p": 1.0,
-       "shown": 48,
-       "margin": 16.521
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "radio:column view",
@@ -3671,17 +3728,13 @@
        52
       ]
      },
-     "ms": 223.7,
-     "calls": 1,
+     "ms": 0.2,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element has role 'menu item'; the tree has ['button', 'group', 'image', 'list', 'menubutton', 'radio', 'text', 'window']",
-      "model": {
-       "p": 0.7745,
-       "shown": 48,
-       "margin": 16.589
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "menubutton:Group",
@@ -3713,7 +3766,7 @@
        38
       ]
      },
-     "ms": 0.3,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 48,
      "detail": {
@@ -3755,17 +3808,13 @@
        18
       ]
      },
-     "ms": 223.0,
-     "calls": 1,
+     "ms": 0.3,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'google drive'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
-      "model": {
-       "p": 0.9998,
-       "shown": 48,
-       "margin": 22.6
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "text:Google Drive",
@@ -3802,17 +3851,13 @@
        28
       ]
      },
-     "ms": 224.1,
-     "calls": 1,
+     "ms": 0.3,
+     "calls": 0,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'tmp'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
-      "model": {
-       "p": 0.9997,
-       "shown": 48,
-       "margin": 17.207
-      },
-      "by": "model"
+      "why": "resolved",
+      "confidence": "certain",
+      "by": "pruner"
      },
      "landed": true,
      "chosen": "text:tmp",
@@ -3847,7 +3892,7 @@
        36
       ]
      },
-     "ms": 0.4,
+     "ms": 0.2,
      "calls": 0,
      "candidates": 48,
      "detail": {
@@ -4177,11 +4222,11 @@
        18
       ]
      },
-     "ms": 223.2,
+     "ms": 214.8,
      "calls": 1,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "why": "no element matches 'scroll down sidebar tag'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
       "model": {
        "p": 0.9999,
        "shown": 48,
@@ -4220,11 +4265,11 @@
        18
       ]
      },
-     "ms": 224.7,
+     "ms": 210.5,
      "calls": 1,
      "candidates": 48,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['back', 'forward', 'icon view', 'list view', 'column view', 'gallery view']",
+      "why": "no element matches 'scroll down sidebar orbstack'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
       "model": {
        "p": 1.0,
        "shown": 48,
@@ -4251,8 +4296,8 @@
    "err_px_max": 0.0,
    "declined": 2,
    "calls_total": 0,
-   "ms_p50": 0.3,
-   "ms_p95": 0.3,
+   "ms_p50": 0.5,
+   "ms_p95": 0.6,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4279,11 +4324,11 @@
        18
       ]
      },
-     "ms": 0.3,
+     "ms": 0.6,
      "calls": 0,
      "candidates": 77,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']"
+      "why": "no element matches 'scroll down sidebar tag'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
      },
      "landed": false,
      "by": "none",
@@ -4315,11 +4360,11 @@
        18
       ]
      },
-     "ms": 0.3,
+     "ms": 0.5,
      "calls": 0,
      "candidates": 77,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']"
+      "why": "no element matches 'scroll down sidebar orbstack'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
      },
      "landed": false,
      "by": "none",
@@ -4337,8 +4382,8 @@
    "err_px_max": 448.0,
    "declined": 1,
    "calls_total": 2,
-   "ms_p50": 230.4,
-   "ms_p95": 777.3,
+   "ms_p50": 223.2,
+   "ms_p95": 465.3,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4365,7 +4410,7 @@
        18
       ]
      },
-     "ms": 777.3,
+     "ms": 465.3,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4404,7 +4449,7 @@
        18
       ]
      },
-     "ms": 230.4,
+     "ms": 223.2,
      "calls": 1,
      "candidates": 77,
      "detail": {
@@ -4435,8 +4480,8 @@
    "err_px_max": 448.0,
    "declined": 1,
    "calls_total": 2,
-   "ms_p50": 230.5,
-   "ms_p95": 231.9,
+   "ms_p50": 225.8,
+   "ms_p95": 226.4,
    "rows": [
     {
      "step": "finder_bluetag",
@@ -4463,11 +4508,11 @@
        18
       ]
      },
-     "ms": 230.5,
+     "ms": 225.8,
      "calls": 1,
      "candidates": 77,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+      "why": "no element matches 'scroll down sidebar tag'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
       "model": {
        "p": 0.6695,
        "shown": 51,
@@ -4506,11 +4551,11 @@
        18
       ]
      },
-     "ms": 231.9,
+     "ms": 226.4,
      "calls": 1,
      "candidates": 77,
      "detail": {
-      "why": "no element matches 'scroll down'; the pool has ['Eject', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+      "why": "no element matches 'scroll down sidebar orbstack'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
       "model": {
        "p": 0.9754,
        "shown": 51,

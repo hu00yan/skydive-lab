@@ -1,32 +1,32 @@
 # The 36-step frozen-snapshot benchmark
 
-Snapshot `2026-12-23T16:16:33Z`; evaluated `2026-12-24T06:00:35Z`. All arms: basis `snapshot` (decision ran, nothing sent). Model load 7957 ms.
+Snapshot `2026-12-23T16:16:33Z`; evaluated `2026-12-24T16:53:04Z`. All arms: basis `snapshot` (decision ran, nothing sent). Model load 2423 ms.
 
 ## Arm totals at the `visible` window
 
 | arm | landed | wrong (grounded elsewhere) | declined | p50 ms | p95 ms | calls |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `pruner` | **19/36** | 0 | 17 | 0.2 | 0.2 | 0 |
-| `ondevice` | **19/36** | 1 | 16 | 223.3 | 381.4 | 36 |
-| `hybrid` | **34/36** | 0 | 2 | 0.4 | 227.4 | 17 |
+| `pruner` | **34/36** | 0 | 2 | 0.2 | 0.4 | 0 |
+| `ondevice` | **19/36** | 1 | 16 | 210.3 | 359.2 | 36 |
+| `hybrid` | **34/36** | 0 | 2 | 0.2 | 0.4 | 2 |
 
 ## Prediction check (pre-registered before the run)
 
 | arm | predicted visible | measured visible | predicted scroll (focus) | measured scroll (focus) |
 | --- | ---: | ---: | ---: | ---: |
-| `pruner` | 15/36 | **19/36** | 0/2 | 0/2 |
+| `pruner` | 15/36 | **34/36** | 0/2 | 0/2 |
 | `ondevice` | 18/36 | **19/36** | 2/2 | 0/2 |
 | `hybrid` | 30/36 | **34/36** | 2/2 | 0/2 |
 
 | family | arm | predicted | measured |
 | --- | --- | ---: | ---: |
-| semantic | `pruner` | 3 | 4 |
+| semantic | `pruner` | 3 | 17 |
 | semantic | `ondevice` | 17 | 17 |
 | semantic | `hybrid` | 17 | 17 |
-| relational | `pruner` | 12 | 15 |
+| relational | `pruner` | 12 | 16 |
 | relational | `ondevice` | 0 | 1 |
 | relational | `hybrid` | 12 | 16 |
-| typing | `pruner` | 0 | 0 |
+| typing | `pruner` | 0 | 1 |
 | typing | `ondevice` | 1 | 1 |
 | typing | `hybrid` | 1 | 1 |
 | scroll | `pruner` | 0 | 0 |
@@ -37,51 +37,51 @@ Snapshot `2026-12-23T16:16:33Z`; evaluated `2026-12-24T06:00:35Z`. All arms: bas
 
 | family | n | pruner | on-device | hybrid |
 | --- | ---: | ---: | ---: | ---: |
-| semantic | 17 | 4 | 17 | 17 |
-| typing | 1 | 0 | 1 | 1 |
-| relational | 16 | 15 | 1 | 16 |
+| semantic | 17 | 17 | 17 | 17 |
+| typing | 1 | 1 | 1 | 1 |
+| relational | 16 | 16 | 1 | 16 |
 | scroll | 2 | 0 | 0 | 0 |
-| original 9 | 9 | 3/9 | 6/9 | 9/9 |
-| new 27 | 27 | 16/27 | 13/27 | 25/27 |
+| original 9 | 9 | 9/9 | 6/9 | 9/9 |
+| new 27 | 27 | 25/27 | 13/27 | 25/27 |
 
 ## Scroll steps on the full window tree (`focus`)
 
 | arm | landed | p50 ms | calls |
 | --- | ---: | ---: | ---: |
-| `pruner` | 0/2 | 0.3 | 0 |
-| `ondevice` | 0/2 | 230.4 | 2 |
-| `hybrid` | 0/2 | 230.5 | 2 |
+| `pruner` | 0/2 | 0.5 | 0 |
+| `ondevice` | 0/2 | 223.2 | 2 |
+| `hybrid` | 0/2 | 225.8 | 2 |
 
 ## Per-step results (`visible`)
 
 | step | family | truth | pruner | on-device | hybrid |
 | --- | --- | --- | --- | --- | --- |
-| `te_focus` | semantic | editor:hello | — | ✅ | ✅ |
-| `te_type` | typing | editor:hello | — | ✅ | ✅ |
+| `te_focus` | semantic | editor:hello | ✅ | ✅ | ✅ |
+| `te_type` | typing | editor:hello | ✅ | ✅ | ✅ |
 | `te_second_checkbox` | relational | checkbox:italic | ✅ | — | ✅ |
 | `te_leftmost_checkbox` | relational | checkbox:bold | ✅ | — | ✅ |
 | `te_smallest_button` | relational | button:font size | ✅ | — | ✅ |
-| `finder_file` | semantic | image:charlie.txt | — | ✅ | ✅ |
-| `finder_back` | semantic | button:back | — | ✅ | ✅ |
-| `finder_share` | semantic | button:Share | — | ✅ | ✅ |
-| `finder_listview` | semantic | radio:list view | — | ✅ | ✅ |
+| `finder_file` | semantic | image:charlie.txt | ✅ | ✅ | ✅ |
+| `finder_back` | semantic | button:back | ✅ | ✅ | ✅ |
+| `finder_share` | semantic | button:Share | ✅ | ✅ | ✅ |
+| `finder_listview` | semantic | radio:list view | ✅ | ✅ | ✅ |
 | `te_strikethrough` | semantic | checkbox:strikethrough | ✅ | ✅ | ✅ |
-| `te_text_color` | semantic | button:text color | — | ✅ | ✅ |
+| `te_text_color` | semantic | button:text color | ✅ | ✅ | ✅ |
 | `te_text_bg_color` | semantic | button:text background color | ✅ | ✅ | ✅ |
 | `te_typeface` | semantic | popup:typeface | ✅ | ✅ | ✅ |
 | `te_rightmost_checkbox` | relational | checkbox:fully justify | ✅ | ❌ checkbox:align right (25.0 px) | ✅ |
 | `te_third_checkbox` | relational | checkbox:underline | ✅ | — | ✅ |
 | `te_second_checkbox_right` | relational | checkbox:align right | ✅ | — | ✅ |
-| `te_second_align_left` | relational | checkbox:align center | — | ✅ | ✅ |
+| `te_second_align_left` | relational | checkbox:align center | ✅ | ✅ | ✅ |
 | `te_smallest_popup` | relational | popup:line spacing | ✅ | — | ✅ |
-| `finder_alpha` | semantic | image:alpha.txt | — | ✅ | ✅ |
-| `finder_bravo` | semantic | image:bravo.txt | — | ✅ | ✅ |
-| `finder_forward` | semantic | button:forward | — | ✅ | ✅ |
-| `finder_columnview` | semantic | radio:column view | — | ✅ | ✅ |
-| `finder_group` | semantic | menubutton:Group | — | ✅ | ✅ |
+| `finder_alpha` | semantic | image:alpha.txt | ✅ | ✅ | ✅ |
+| `finder_bravo` | semantic | image:bravo.txt | ✅ | ✅ | ✅ |
+| `finder_forward` | semantic | button:forward | ✅ | ✅ | ✅ |
+| `finder_columnview` | semantic | radio:column view | ✅ | ✅ | ✅ |
+| `finder_group` | semantic | menubutton:Group | ✅ | ✅ | ✅ |
 | `finder_search` | semantic | button:Search | ✅ | ✅ | ✅ |
-| `finder_googledrive` | semantic | text:Google Drive | — | ✅ | ✅ |
-| `finder_path_tmp` | semantic | text:tmp | — | ✅ | ✅ |
+| `finder_googledrive` | semantic | text:Google Drive | ✅ | ✅ | ✅ |
+| `finder_path_tmp` | semantic | text:tmp | ✅ | ✅ | ✅ |
 | `finder_leftmost_button` | relational | button:back | ✅ | — | ✅ |
 | `finder_rightmost_button` | relational | button:Search | ✅ | — | ✅ |
 | `finder_second_button` | relational | button:forward | ✅ | — | ✅ |

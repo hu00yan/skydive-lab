@@ -42,6 +42,8 @@ ACTIONS = ("click", "press", "tap", "select", "choose", "pick", "focus", "open",
 
 # Longest phrase first: "menu item" must win over "item".
 ROLES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("menubutton", ("menu button", "menubutton", "pull down button", "pull-down button")),
+    ("editor", ("editor", "text area", "text view")),
     ("menu item", ("menu item", "menu entry", "menu")),
     ("popup", ("popup button", "popup")),
     ("file", ("file",)),
@@ -61,8 +63,9 @@ ROLES: tuple[tuple[str, tuple[str, ...]], ...] = (
 # Roles a person can actually click. Used only when the instruction names no
 # role at all, so that "the smaller one" does not compare a button against the
 # one-pixel divider bar behind it.
-ACTIONABLE = frozenset({"button", "menu item", "checkbox", "radio", "field", "link",
-                        "tab", "slider", "switch", "row", "cell", "item"})
+ACTIONABLE = frozenset({"button", "menubutton", "menu item", "checkbox", "radio", "field",
+                        "link", "tab", "slider", "switch", "row", "cell", "item", "text",
+                        "editor"})
 
 PALETTE: dict[str, tuple[int, int, int]] = {
     "red": (220, 38, 38), "green": (22, 163, 74), "blue": (37, 99, 235),
@@ -102,6 +105,13 @@ COUNT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 CURSOR_WORDS = frozenset({"cursor", "pointer", "mouse", "here", "me", "the pointer"})
 NEGATORS = ("not", "except", "other than", "anything but", "but not", "apart from",
             "excluding", "besides", "instead of")
+
+# Words that describe the act of using the element rather than which element it
+# is: "the button that goes back to the previous folder" is the "back" button.
+LIGHT_WORDS = frozenset("""
+    named called labeled labelled goes go going previous next folder selected shows
+    show display displays as files into
+""".split())
 
 STOPWORDS = frozenset("""
     the a an of in on at to that which who is are was be it this these those there
@@ -170,6 +180,8 @@ class Query:
     neg_extreme: tuple[str, int] | None = None
     neg_ordinal: int | None = None
     pool_hint: int | None = None
+    labels_full: tuple[str, ...] = ()
+    typing: bool = False
     notes: list[str] = field(default_factory=list)
 
     @property
@@ -273,17 +285,28 @@ def _parse_clause(t: str) -> Query:
         q.colors = (col[0],)
         t = t[:col[1]] + " " + t[col[2]:]
 
+    q.typing = bool(re.search(r"\btype\b", t)) and " into " in t
     roles = _roles_in(t)
     if roles:
-        q.role, start, end = roles[0]
-        t = t[:start] + " " + t[end:]
+        q.role = roles[0][0]
+        for _role, start, end in sorted(roles, key=lambda h: -h[1]):
+            t = t[:start] + " " + t[end:]
+
+    def content(text: str) -> tuple[str, ...]:
+        return tuple(w for w in text.split()
+                     if w not in STOPWORDS and w not in ACTIONS and w not in LIGHT_WORDS
+                     and not w.isdigit())
 
     # A scope phrase such as "in the dialog" says where, not which, and would
-    # otherwise be read as part of the label.
-    t = re.split(r"\s(?:in|on|inside|within|under)\s", t)[0]
-    tokens = [w for w in t.split() if w not in STOPWORDS and w not in ACTIONS
-              and not w.isdigit()]
-    q.labels = tuple(tokens)
+    # otherwise be read as part of the label. The words after it are kept in
+    # `labels_full` as a fallback for "in columns" (which names the element).
+    head = re.split(r"\s(?:in|on|inside|within|under)\s", t)[0]
+    q.labels_full = content(t)
+    if q.typing:
+        q.labels = ()
+        q.labels_full = ()
+        return q
+    q.labels = content(head)
     return q
 
 
@@ -415,13 +438,24 @@ def _role_ok(el: Element, role: str) -> bool:
     return _role_token(el.role) == token
 
 
+def _stem_ok(tok: str, words: list[str], low: str) -> bool:
+    if tok in low:
+        return True
+    for word in words:
+        shorter = min(len(tok), len(word))
+        if shorter >= 4 and (word.startswith(tok) or tok.startswith(word)):
+            return True
+    return False
+
+
 def _label_ok(el: Element, tokens: tuple[str, ...]) -> bool:
     if not tokens:
         return True
     text = " ".join([el.label, str(el.meta.get("title", "")),
                      str(el.meta.get("text", ""))])
     low = _norm(text)
-    return all(tok in low for tok in tokens)
+    words = low.split()
+    return all(_stem_ok(tok, words, low) for tok in tokens)
 
 
 def _color_ok(el: Element, colors: tuple[str, ...]) -> bool:
@@ -534,9 +568,13 @@ def rank(instruction: str, elements: list[Element], *,
         pool = [e for e in elements if e.role.strip().lower() in ACTIONABLE] or \
             list(elements)
 
-    matched = [e for e in pool if _label_ok(e, q.labels) and _color_ok(e, colours)]
-    if not matched and (q.labels or colours):
-        what = " ".join(x for x in (colours[0] if colours else "", *q.labels) if x)
+    labels = q.labels or q.labels_full
+    matched = [e for e in pool if _label_ok(e, labels) and _color_ok(e, colours)]
+    if not matched and labels and q.labels_full and q.labels_full != labels:
+        labels = q.labels_full
+        matched = [e for e in pool if _label_ok(e, labels) and _color_ok(e, colours)]
+    if not matched and (labels or colours):
+        what = " ".join(x for x in (colours[0] if colours else "", *labels) if x)
         return stop(f"no {q.role or 'element'} matches {what!r}; the pool has "
                     f"{[_name(e) for e in pool][:6]}")
 
@@ -623,6 +661,18 @@ def rank(instruction: str, elements: list[Element], *,
             axis_label += f" from the {q.axis_from}"
         reason = (reason + "; " if reason else "") + \
                  f"{which} of {len(base)} in {axis_label}"
+
+    if chosen is None and len(matched) > 1:
+        # A short label can be spelled out in the sentence while a longer one
+        # that shares its words is not: "text color" in "click the text color
+        # button" vs "text background color". Unique exact phrase only.
+        padded = f" {_norm(q.text)} "
+        exact = [e for e in matched
+                 if _norm(e.label) and f" {_norm(e.label)} " in padded]
+        if len(exact) == 1:
+            chosen = exact[0]
+            ordered = [chosen]
+            reason = f"the only candidate whose label is named in the instruction ({_name(chosen)})"
 
     if chosen is None:
         if len(matched) > 1:

@@ -373,5 +373,81 @@ class LoopIntegrationTests(unittest.TestCase):
         self.assertTrue(any("asking the planner" in line for line in result.log))
 
 
+class VocabularyExtensionTests(unittest.TestCase):
+    """The 2026-12-25 pre-registered extensions: vocabulary, not semantics."""
+
+    TEXTEDIT = [Element("window", "rich.rtf", 0, 0, 800, 600, "ax"),
+                Element("editor", "hello", 50, 50, 700, 400, "ax"),
+                Element("button", "text color", 300, 20, 100, 28, "ax"),
+                Element("button", "text background color", 410, 20, 160, 28, "ax"),
+                Element("checkbox", "align left", 100, 20, 20, 20, "ax"),
+                Element("checkbox", "align center", 160, 20, 20, 20, "ax"),
+                Element("checkbox", "align right", 220, 20, 20, 20, "ax"),
+                Element("checkbox", "fully justify", 280, 20, 20, 20, "ax")]
+    FINDER = [Element("menubutton", "Group", 500, 10, 60, 24, "ax"),
+              Element("button", "back", 10, 10, 30, 24, "ax"),
+              Element("button", "forward", 45, 10, 30, 24, "ax"),
+              Element("button", "Share", 80, 10, 50, 24, "ax"),
+              Element("radio", "list view", 60, 700, 24, 24, "ax"),
+              Element("radio", "column view", 120, 700, 24, 24, "ax"),
+              Element("radio", "gallery view", 180, 700, 24, 24, "ax"),
+              Element("text", "Google Drive", 40, 200, 100, 20, "ax"),
+              Element("text", "tmp", 40, 30, 40, 20, "ax"),
+              Element("image", "alpha.txt", 200, 100, 60, 60, "ax",
+                      meta={"actions": ["AXOpen"]}),
+              Element("image", "bravo.txt", 300, 100, 60, 60, "ax",
+                      meta={"actions": ["AXOpen"]})]
+
+    def test_editor_role_and_typing_payload(self):
+        for ask in ("Focus the text editor.", "Type skydive-lab into the text editor."):
+            pruned = rank(ask, self.TEXTEDIT)
+            self.assertTrue(pruned.resolved, ask)
+            self.assertEqual(pruned.target.role, "editor")
+
+    def test_file_named_drops_the_filler(self):
+        pruned = rank("Click the file named alpha.txt.", self.FINDER)
+        self.assertTrue(pruned.resolved)
+        self.assertEqual(pruned.target.label, "alpha.txt")
+
+    def test_navigation_buttons_by_described_verb(self):
+        for ask, label in (("Click the button that goes back to the previous folder.", "back"),
+                           ("Click the button that goes forward to the next folder.", "forward"),
+                           ("Click the button that shares the selected item.", "Share")):
+            pruned = rank(ask, self.FINDER)
+            self.assertTrue(pruned.resolved, ask)
+            self.assertEqual(pruned.target.label, label)
+
+    def test_view_mode_stem_and_scope_fallback(self):
+        for ask, label in (("Click the radio button that shows the files as a list.", "list view"),
+                           ("Click the radio button that shows the files in columns.", "column view")):
+            pruned = rank(ask, self.FINDER)
+            self.assertTrue(pruned.resolved, ask)
+            self.assertEqual(pruned.target.label, label)
+
+    def test_alignment_stem_then_ordinal(self):
+        pruned = rank("Click the second alignment checkbox from the left.", self.TEXTEDIT)
+        self.assertTrue(pruned.resolved)
+        self.assertEqual(pruned.target.label, "align center")
+
+    def test_exact_label_phrase_breaks_the_tie_only_when_unique(self):
+        got = rank("Click the text color button.", self.TEXTEDIT)
+        self.assertTrue(got.resolved)
+        self.assertEqual(got.target.label, "text color")
+        vague = rank("Click the color button.", self.TEXTEDIT)
+        self.assertFalse(vague.resolved)
+
+    def test_menubutton_role_beats_the_menu_item_alias(self):
+        pruned = rank("Click the Group menu button.", self.FINDER)
+        self.assertTrue(pruned.resolved)
+        self.assertEqual((pruned.target.role, pruned.target.label), ("menubutton", "Group"))
+
+    def test_static_sidebar_text_is_a_candidate_when_no_role_is_named(self):
+        for ask, label in (("Click Google Drive in the sidebar.", "Google Drive"),
+                           ("Click tmp in the path bar.", "tmp")):
+            pruned = rank(ask, self.FINDER)
+            self.assertTrue(pruned.resolved, ask)
+            self.assertEqual(pruned.target.label, label)
+
+
 if __name__ == "__main__":
     unittest.main()

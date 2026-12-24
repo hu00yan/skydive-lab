@@ -1006,3 +1006,20 @@ vocabulary/pattern gaps in `harness/prune.py`, not semantics:
 - The two scroll steps stay declined at `visible` and 0/2 at `focus`; no rule may resolve them.
 - Every existing pruner landing must stay identical (no widened refusal path).
 - ms: pruner ~0.2; hybrid p50 ~0.3, p95 ~225 (the two scroll calls still invoke the model).
+
+**Measured (2026-12-24T16:53:04Z, frozen snapshot, nothing sent):**
+
+| arm | landed before → after | wrong | declined before → after | p50 ms before → after | calls before → after |
+| --- | --- | ---: | --- | ---: | ---: |
+| `pruner` | 19/36 → **34/36** | 0 | 17 → 2 | 0.2 → 0.2 | 0 → 0 |
+| `ondevice` | 19/36 → 19/36 | 1 | 16 → 16 | 223.3 → 210.3 | 36 → 36 |
+| `hybrid` | 34/36 → 34/36 | 0 | 2 → 2 | 0.4 → 0.2 | 17 → **2** |
+
+Prediction check: landed and wrong matched exactly (`pruner` predicted 34, measured 34;
+`hybrid` calls predicted 2, measured 2; the two scroll steps stayed declined at
+`visible` and 0/2 at `focus`). The 15 model-answered non-scroll steps are now decided
+by the pruner at 0.2 ms. The `hybrid` p95 cell reads 0.4 ms because only 2 of 36 rows
+are model calls, so the 95th percentile lands on a pruner row; the two model calls
+are 214.8 and 210.5 ms (row max). `harness/tests` 198 tests green (8 new cases for the
+extension rules). The on-device prompt was untouched, so its decisions are identical.
+

@@ -1,0 +1,308 @@
+{
+ "captured": "2026-12-23T16:16:33Z",
+ "replayed": "2026-12-24T03:29:10Z",
+ "basis": "snapshot replay",
+ "arm": "loomhand/shuttle runtime/lib/gui_plan.mts (v0.1.73 source main)",
+ "substitution": "decide/verify/ground/ask model slots -> gemini-3.1-flash-lite free tier, OpenAI-compatible chat; fake desk from their runtime/test/daemon.mts; tree/screenshot frozen",
+ "live_blocked": "macOS Accessibility + Screen Recording (docs/install.md:30)",
+ "summary": {
+  "landed": 6,
+  "n": 9,
+  "calls": 12,
+  "tokens_in": 13298,
+  "tokens_out": 1179
+ },
+ "rows": [
+  {
+   "step": "te_focus",
+   "family": "semantic",
+   "target": "the text editor",
+   "landed": false,
+   "ok": false,
+   "ms": 7440,
+   "chosen": null,
+   "pin": {
+    "idx": 1,
+    "role": "editor",
+    "label": "hello",
+    "bounds": [
+     152,
+     140,
+     610,
+     754
+    ]
+   },
+   "escalate": {
+    "step": 0,
+    "reason": "no element matches \"the text editor\"; grounding pointed at window \"rich.rtf\" under window \"rich.rtf\", which lies outside the plan window"
+   },
+   "model_calls": 2,
+   "tokens_in": 1484,
+   "tokens_out": 150
+  },
+  {
+   "step": "te_type",
+   "family": "semantic",
+   "target": "the text editor",
+   "landed": true,
+   "ok": true,
+   "ms": 4437,
+   "chosen": {
+    "idx": 1,
+    "role": "textbox",
+    "name": "hello",
+    "bounds": [
+     152,
+     140,
+     610,
+     754
+    ]
+   },
+   "pin": {
+    "idx": 1,
+    "role": "editor",
+    "label": "hello",
+    "bounds": [
+     152,
+     140,
+     610,
+     754
+    ]
+   },
+   "escalate": null,
+   "model_calls": 1,
+   "tokens_in": 1761,
+   "tokens_out": 134
+  },
+  {
+   "step": "te_second_checkbox",
+   "family": "relational",
+   "target": "the second checkbox from the left",
+   "landed": true,
+   "ok": false,
+   "ms": 2308,
+   "chosen": {
+    "idx": 4,
+    "role": "checkbox",
+    "name": "italic",
+    "bounds": [
+     181,
+     81,
+     22,
+     20
+    ]
+   },
+   "pin": {
+    "idx": 4,
+    "role": "checkbox",
+    "label": "italic",
+    "bounds": [
+     181,
+     81,
+     22,
+     20
+    ]
+   },
+   "escalate": {
+    "step": 0,
+    "reason": "\"italic\" is still off"
+   },
+   "model_calls": 1,
+   "tokens_in": 1573,
+   "tokens_out": 97
+  },
+  {
+   "step": "te_leftmost_checkbox",
+   "family": "relational",
+   "target": "the leftmost checkbox",
+   "landed": true,
+   "ok": false,
+   "ms": 4777,
+   "chosen": {
+    "idx": 3,
+    "role": "checkbox",
+    "name": "bold",
+    "bounds": [
+     160,
+     81,
+     21,
+     20
+    ]
+   },
+   "pin": {
+    "idx": 3,
+    "role": "checkbox",
+    "label": "bold",
+    "bounds": [
+     160,
+     81,
+     21,
+     20
+    ]
+   },
+   "escalate": {
+    "step": 0,
+    "reason": "\"bold\" is still off"
+   },
+   "model_calls": 1,
+   "tokens_in": 1570,
+   "tokens_out": 97
+  },
+  {
+   "step": "te_smallest_button",
+   "family": "relational",
+   "target": "the smallest button",
+   "landed": false,
+   "ok": false,
+   "ms": 7892,
+   "chosen": null,
+   "pin": {
+    "idx": 12,
+    "role": "button",
+    "label": "font size",
+    "bounds": [
+     498,
+     83,
+     19,
+     13
+    ]
+   },
+   "escalate": {
+    "step": 0,
+    "reason": "no element matches \"the smallest button\"; grounding pointed at window \"rich.rtf\" under window \"rich.rtf\", which lies outside the plan window"
+   },
+   "model_calls": 2,
+   "tokens_in": 2904,
+   "tokens_out": 159
+  },
+  {
+   "step": "finder_file",
+   "family": "semantic",
+   "target": "the file named charlie.txt",
+   "landed": false,
+   "ok": false,
+   "ms": 9047,
+   "chosen": null,
+   "pin": {
+    "idx": 55,
+    "role": "image",
+    "label": "charlie.txt",
+    "bounds": [
+     685,
+     128,
+     64,
+     64
+    ]
+   },
+   "escalate": {
+    "step": 0,
+    "reason": "no element matches \"the file named charlie.txt\"; grounding pointed at window \"Hybrid Folder\" under window \"Hybrid Folder\", which lies outside the plan window"
+   },
+   "model_calls": 2,
+   "tokens_in": 1510,
+   "tokens_out": 146
+  },
+  {
+   "step": "finder_back",
+   "family": "semantic",
+   "target": "the button that goes back to the previous folder",
+   "landed": true,
+   "ok": true,
+   "ms": 10315,
+   "chosen": {
+    "idx": 65,
+    "role": "button",
+    "name": "back",
+    "bounds": [
+     436,
+     71,
+     36,
+     36
+    ]
+   },
+   "pin": {
+    "idx": 65,
+    "role": "button",
+    "label": "back",
+    "bounds": [
+     436,
+     71,
+     36,
+     36
+    ]
+   },
+   "escalate": null,
+   "model_calls": 1,
+   "tokens_in": 368,
+   "tokens_out": 132
+  },
+  {
+   "step": "finder_share",
+   "family": "semantic",
+   "target": "the button that shares the selected item",
+   "landed": true,
+   "ok": true,
+   "ms": 14748,
+   "chosen": {
+    "idx": 72,
+    "role": "button",
+    "name": "Share",
+    "bounds": [
+     1012,
+     62,
+     36,
+     52
+    ]
+   },
+   "pin": {
+    "idx": 72,
+    "role": "button",
+    "label": "Share",
+    "bounds": [
+     1012,
+     62,
+     36,
+     52
+    ]
+   },
+   "escalate": null,
+   "model_calls": 1,
+   "tokens_in": 366,
+   "tokens_out": 132
+  },
+  {
+   "step": "finder_listview",
+   "family": "semantic",
+   "target": "the radio button that shows the files as a list",
+   "landed": true,
+   "ok": true,
+   "ms": 5030,
+   "chosen": {
+    "idx": 68,
+    "role": "radio",
+    "name": "list view",
+    "bounds": [
+     829,
+     71,
+     40,
+     36
+    ]
+   },
+   "pin": {
+    "idx": 68,
+    "role": "radio",
+    "label": "list view",
+    "bounds": [
+     829,
+     71,
+     40,
+     36
+    ]
+   },
+   "escalate": null,
+   "model_calls": 1,
+   "tokens_in": 1762,
+   "tokens_out": 132
+  }
+ ]
+}

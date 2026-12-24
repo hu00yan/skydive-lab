@@ -672,3 +672,54 @@ the owner 新加的一轴：Simular Box 的优势不是更准的单步，而是*
 
 这张表是**从实测的每步成本推出来的**，真机臂（`plan-once` / `plan-once-replan`）
 跑出来的墙钟才是实测；两者都写进 `results/policy-frontier.md`，标 basis。
+
+## 八、loomhand shuttle on the same nine pins (2026-12-24, snapshot replay)
+
+Source read from `loomhand/shuttle` main (v0.1.73) and `loomhand/cocoonbox` main.
+**Live shuttle could not run without permissions**: on macOS the daemon is gated on
+Accessibility + Screen Recording granted to `Shuttle.app` (`docs/install.md:30`,
+`docs/platforms.md:22`), and nothing was granted (locked console).
+
+What did run is their own runtime, unmodified: `runtime/lib/gui_plan.mts` driven
+through the fake desk socket their tests use (`runtime/test/daemon.mts`), replaying the
+same frozen trees (`results/policy-trees.json`) and PNGs (`results/snapshots/`) that
+our arms and Agent S use. Their four model roles (`decide`, `verify`, `ground`, `ask`,
+`docs/config.md`) were served from the Gemini 3.1 Flash-Lite free tier over the
+OpenAI-compatible chat wire, because their defaults (typesafe/jev decisions endpoint,
+qwen3-vl grounder, claude ask) are paid; this is a substitution and labelled as one.
+Target phrase per step is the instruction minus its verb, passed as a `gui_plan` target
+(`click` / `check`).
+
+| step | family | loomhand (replay) | basis |
+| --- | --- | --- | --- |
+| `te_focus` | semantic | miss — `look` timed out at its 5 s cap, text fallback then grounder hit window root | snapshot |
+| `te_type` | semantic | landed (textbox `hello`, jev-image 1.00, 4.4 s) | snapshot |
+| `te_second_checkbox` | relational | **landed** (checkbox `italic`, jev-image 1.00, 2.3 s) | snapshot |
+| `te_leftmost_checkbox` | relational | **landed** (checkbox `bold`, jev-image 1.00, 4.8 s) | snapshot |
+| `te_smallest_button` | relational | miss — grounding pointed at window root | snapshot |
+| `finder_file` | semantic | miss — click candidate pool excludes `image`; grounding pointed at window root | snapshot |
+| `finder_back` | semantic | landed (button `back`, text jev 1.00, 10.3 s) | snapshot |
+| `finder_share` | semantic | landed (button `Share`, text jev 1.00, 14.7 s) | snapshot |
+| `finder_listview` | semantic | landed (radio `list view`, jev-image 1.00, 5.0 s) | snapshot |
+| **total** | | **6/9** | 1 pass, 12 calls, 13,298 in / 1,179 out tokens |
+
+Per step: 1–2 model calls (mean 1.3), 498–3063 tokens, wall clock 2.3–14.7 s (mean 7.3 s,
+p50 7.4 s), $0 on the free tier. Two checkbox cells landed structurally right and only
+"escalated" because the fake desk does not mutate state (`italic is still off`), so the
+target selection is scored, not the post-check.
+
+The three misses are measurement-shaped in part: `te_focus` failed because the
+substituted free image call exceeded their runtime's fixed 5 s `look` cap; the two
+grounding misses are their grounder (a free general VLM in their Qwen-VL slot)
+answering "window root", which their `placed()` refuses as `foreign-hit`. Their tree
+resolver itself resolved 6/6 of the candidates that reached it.
+
+What their architecture does: AX tree with roles, names, bounds and states
+(`desk.mts`, `wire.md`); candidate resolution on the tree before any model; a
+calibrated `decide` model over a list of labelled elements; screenshot `verify` and
+crop checks after a grounded click (`gui_plan.mts` `placed`/`grounded`, thresholds
+0.9/0.65/0.95); saved flows; 15,000+ lines of desk verbs. What ours does that theirs
+doesn't: zero-model geometry pruner, mechanical pins as ground truth, on-device 0-token
+decision, and a verifier on the product driver. What theirs does that ours doesn't:
+local desktop host over MCP for any coding agent, safety controls, cross-OS (macOS,
+Windows, Linux AT-SPI, Android), and a cloud microVM option (cocoonbox).

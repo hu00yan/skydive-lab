@@ -1,0 +1,3406 @@
+{
+ "mode": "synthetic",
+ "seed": 20261225,
+ "trials_per_arm": 36,
+ "params": {
+  "notify_ms": 13.0,
+  "pruner_ms": 0.2,
+  "model_p50_ms": 210.0,
+  "model_p95_ms": 359.2,
+  "read_ms": 8.0,
+  "click_ms": 6.0,
+  "poll_period_ms": 250.0
+ },
+ "arms": {
+  "poll-250": {
+   "arm": "poll-250",
+   "backend": "synthetic",
+   "basis": "virtual time; notify 13 ms / pruner 0.2 ms / model 210-359 ms measured; read 8 ms / click 6 ms derived",
+   "trials": 36,
+   "show_trials": 24,
+   "clicks": 36,
+   "reactions_n": 24,
+   "missed": 0,
+   "reaction_p50_ms": 107.7,
+   "reaction_p95_ms": 248.9,
+   "reaction_max_ms": 257.1,
+   "stale_clicks": 0,
+   "stale_on_cancel": 0,
+   "stale_on_move": 0,
+   "clicks_on_cancel_trials": 6,
+   "clicks_on_move_trials": 6,
+   "verified": 36,
+   "verified_rate": 1.0,
+   "model_calls": 0,
+   "reads": 223,
+   "read_ms_p50": 7.7,
+   "read_ms_total": 1707.0,
+   "skipped_notifications": 0,
+   "attempts": [
+    {
+     "gen": 1,
+     "arrival": 0.5135560455297881,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.580854566455045,
+     "calls": 0,
+     "observation_at": 0.5073560455297881
+    },
+    {
+     "gen": 2,
+     "arrival": 1.7636618452603539,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 16.31066111740141,
+     "calls": 0,
+     "observation_at": 1.7574618452603539
+    },
+    {
+     "gen": 3,
+     "arrival": 3.0107191502835553,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 8.008072931355757,
+     "calls": 0,
+     "observation_at": 3.0045191502835555
+    },
+    {
+     "gen": 4,
+     "arrival": 4.264383393237472,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 15.284714790563397,
+     "calls": 0,
+     "observation_at": 4.258183393237472
+    },
+    {
+     "gen": 5,
+     "arrival": 5.517226143283025,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 15.492897937396151,
+     "calls": 0,
+     "observation_at": 5.511026143283025
+    },
+    {
+     "gen": 6,
+     "arrival": 7.263056745123658,
+     "snapshot_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "acted_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.891481792966182,
+     "calls": 0,
+     "observation_at": 7.256856745123657
+    },
+    {
+     "gen": 7,
+     "arrival": 8.514277056026788,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 14.749086938147478,
+     "calls": 0,
+     "observation_at": 8.508077056026789
+    },
+    {
+     "gen": 8,
+     "arrival": 10.012179283938282,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 10.261721551925975,
+     "calls": 0,
+     "observation_at": 10.005979283938283
+    },
+    {
+     "gen": 9,
+     "arrival": 10.7676753437636,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.73519564317876,
+     "calls": 0,
+     "observation_at": 10.7614753437636
+    },
+    {
+     "gen": 10,
+     "arrival": 12.51415676004926,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.40207021008404,
+     "calls": 0,
+     "observation_at": 12.507956760049261
+    },
+    {
+     "gen": 11,
+     "arrival": 13.266658174277904,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 17.645662407930168,
+     "calls": 0,
+     "observation_at": 13.260458174277904
+    },
+    {
+     "gen": 12,
+     "arrival": 14.761451984976507,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 15.308840852598685,
+     "calls": 0,
+     "observation_at": 14.755251984976507
+    },
+    {
+     "gen": 13,
+     "arrival": 15.759987549571603,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 11.801618948885183,
+     "calls": 0,
+     "observation_at": 15.753787549571603
+    },
+    {
+     "gen": 14,
+     "arrival": 16.76515622366214,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 20.37331549033152,
+     "calls": 0,
+     "observation_at": 16.75895622366214
+    },
+    {
+     "gen": 15,
+     "arrival": 17.764812550854582,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 16.501354103291735,
+     "calls": 0,
+     "observation_at": 17.758612550854583
+    },
+    {
+     "gen": 16,
+     "arrival": 19.01626325015319,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 20.398179621696443,
+     "calls": 0,
+     "observation_at": 19.01006325015319
+    },
+    {
+     "gen": 17,
+     "arrival": 20.512867125401225,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 9.13095477827952,
+     "calls": 0,
+     "observation_at": 20.506667125401226
+    },
+    {
+     "gen": 18,
+     "arrival": 21.512609002528546,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 16.90619517617172,
+     "calls": 0,
+     "observation_at": 21.506409002528546
+    },
+    {
+     "gen": 19,
+     "arrival": 22.75972073669635,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 9.588562119437764,
+     "calls": 0,
+     "observation_at": 22.753520736696352
+    },
+    {
+     "gen": 20,
+     "arrival": 24.264218818655387,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 10.494798326642465,
+     "calls": 0,
+     "observation_at": 24.258018818655387
+    },
+    {
+     "gen": 21,
+     "arrival": 25.509926494221425,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 5.347956935181179,
+     "calls": 0,
+     "observation_at": 25.503726494221425
+    },
+    {
+     "gen": 22,
+     "arrival": 27.009037278588927,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 14.518331647645855,
+     "calls": 0,
+     "observation_at": 27.002837278588927
+    },
+    {
+     "gen": 23,
+     "arrival": 28.515919958339584,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 13.304258488668246,
+     "calls": 0,
+     "observation_at": 28.509719958339584
+    },
+    {
+     "gen": 24,
+     "arrival": 29.762500055074526,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 13.361121202479211,
+     "calls": 0,
+     "observation_at": 29.756300055074526
+    },
+    {
+     "gen": 25,
+     "arrival": 31.01815195381198,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.018336009581695,
+     "calls": 0,
+     "observation_at": 31.01195195381198
+    },
+    {
+     "gen": 26,
+     "arrival": 32.26572462276909,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.454975057933183,
+     "calls": 0,
+     "observation_at": 32.25952462276909
+    },
+    {
+     "gen": 27,
+     "arrival": 33.509217639793036,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 11.926419786638428,
+     "calls": 0,
+     "observation_at": 33.503017639793036
+    },
+    {
+     "gen": 28,
+     "arrival": 35.015399586311325,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 19.41779267907423,
+     "calls": 0,
+     "observation_at": 35.009199586311325
+    },
+    {
+     "gen": 29,
+     "arrival": 36.51959950195927,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 20.358146643067,
+     "calls": 0,
+     "observation_at": 36.51339950195927
+    },
+    {
+     "gen": 30,
+     "arrival": 37.51784567911687,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 15.903944351841346,
+     "calls": 0,
+     "observation_at": 37.51164567911687
+    },
+    {
+     "gen": 31,
+     "arrival": 39.01414074319779,
+     "snapshot_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "acted_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 13.01889120528794,
+     "calls": 0,
+     "observation_at": 39.00794074319779
+    },
+    {
+     "gen": 32,
+     "arrival": 40.266837622049714,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 16.239261767084933,
+     "calls": 0,
+     "observation_at": 40.260637622049714
+    },
+    {
+     "gen": 33,
+     "arrival": 41.516379484210084,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 21.145108095198598,
+     "calls": 0,
+     "observation_at": 41.510179484210084
+    },
+    {
+     "gen": 34,
+     "arrival": 42.51344425666105,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 14.525322871659501,
+     "calls": 0,
+     "observation_at": 42.50724425666105
+    },
+    {
+     "gen": 35,
+     "arrival": 43.514150872842784,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.083312692403567,
+     "calls": 0,
+     "observation_at": 43.507950872842784
+    },
+    {
+     "gen": 36,
+     "arrival": 44.76557345023933,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 18.160851442817666,
+     "calls": 0,
+     "observation_at": 44.75937345023933
+    }
+   ]
+  },
+  "notify-pruner": {
+   "arm": "notify-pruner",
+   "backend": "synthetic",
+   "basis": "virtual time; notify 13 ms / pruner 0.2 ms / model 210-359 ms measured; read 8 ms / click 6 ms derived",
+   "trials": 36,
+   "show_trials": 24,
+   "clicks": 36,
+   "reactions_n": 24,
+   "missed": 0,
+   "reaction_p50_ms": 34.5,
+   "reaction_p95_ms": 38.9,
+   "reaction_max_ms": 40.6,
+   "stale_clicks": 0,
+   "stale_on_cancel": 0,
+   "stale_on_move": 0,
+   "clicks_on_cancel_trials": 6,
+   "clicks_on_move_trials": 6,
+   "verified": 36,
+   "verified_rate": 1.0,
+   "model_calls": 0,
+   "reads": 120,
+   "read_ms_p50": 7.4,
+   "read_ms_total": 895.6,
+   "skipped_notifications": 0,
+   "attempts": [
+    {
+     "gen": 1,
+     "arrival": 0.5388585237843765,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 30.88333282104346,
+     "calls": 0,
+     "observation_at": 0.5328585237843765
+    },
+    {
+     "gen": 2,
+     "arrival": 1.7611318645185452,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 17.032358967115776,
+     "calls": 0,
+     "observation_at": 1.7551318645185452
+    },
+    {
+     "gen": 3,
+     "arrival": 2.8093580930390627,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 27.323646945513772,
+     "calls": 0,
+     "observation_at": 2.803358093039063
+    },
+    {
+     "gen": 4,
+     "arrival": 4.288225047721717,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 26.24865618926173,
+     "calls": 0,
+     "observation_at": 4.282225047721717
+    },
+    {
+     "gen": 5,
+     "arrival": 5.469367030550144,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 22.819688311343185,
+     "calls": 0,
+     "observation_at": 5.463367030550144
+    },
+    {
+     "gen": 6,
+     "arrival": 7.043482217993412,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 21.8859138101937,
+     "calls": 0,
+     "observation_at": 7.037482217993412
+    },
+    {
+     "gen": 7,
+     "arrival": 8.299835718975817,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 22.200320265971214,
+     "calls": 0,
+     "observation_at": 8.293835718975817
+    },
+    {
+     "gen": 8,
+     "arrival": 9.889807668584995,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 32.12670640721417,
+     "calls": 0,
+     "observation_at": 9.883807668584994
+    },
+    {
+     "gen": 9,
+     "arrival": 10.775129736010689,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 12.369841768756832,
+     "calls": 0,
+     "observation_at": 10.769129736010688
+    },
+    {
+     "gen": 10,
+     "arrival": 12.382908240060223,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 26.56305606229358,
+     "calls": 0,
+     "observation_at": 12.376908240060223
+    },
+    {
+     "gen": 11,
+     "arrival": 13.285998040304786,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 28.935241950608376,
+     "calls": 0,
+     "observation_at": 13.279998040304786
+    },
+    {
+     "gen": 12,
+     "arrival": 14.728031848674378,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 28.26925170017072,
+     "calls": 0,
+     "observation_at": 14.722031848674378
+    },
+    {
+     "gen": 13,
+     "arrival": 15.757291038025942,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 17.047994219914255,
+     "calls": 0,
+     "observation_at": 15.751291038025942
+    },
+    {
+     "gen": 14,
+     "arrival": 16.768510651001968,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 14.673603258543334,
+     "calls": 0,
+     "observation_at": 16.762510651001968
+    },
+    {
+     "gen": 15,
+     "arrival": 17.62053990467712,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 21.753504197920186,
+     "calls": 0,
+     "observation_at": 17.61453990467712
+    },
+    {
+     "gen": 16,
+     "arrival": 18.89923344635454,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 24.408990844192566,
+     "calls": 0,
+     "observation_at": 18.89323344635454
+    },
+    {
+     "gen": 17,
+     "arrival": 20.421517851798157,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 23.756599130917675,
+     "calls": 0,
+     "observation_at": 20.415517851798157
+    },
+    {
+     "gen": 18,
+     "arrival": 21.443747797140748,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 26.36064234169799,
+     "calls": 0,
+     "observation_at": 21.437747797140748
+    },
+    {
+     "gen": 19,
+     "arrival": 22.688799245576558,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 27.371892143183615,
+     "calls": 0,
+     "observation_at": 22.682799245576557
+    },
+    {
+     "gen": 20,
+     "arrival": 24.085502258167335,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 19.72019755842832,
+     "calls": 0,
+     "observation_at": 24.079502258167334
+    },
+    {
+     "gen": 21,
+     "arrival": 25.425475378178113,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 23.45159874123737,
+     "calls": 0,
+     "observation_at": 25.419475378178113
+    },
+    {
+     "gen": 22,
+     "arrival": 26.84146339396788,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 12.122787539454006,
+     "calls": 0,
+     "observation_at": 26.83546339396788
+    },
+    {
+     "gen": 23,
+     "arrival": 28.406115173007112,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 23.716795409453724,
+     "calls": 0,
+     "observation_at": 28.400115173007112
+    },
+    {
+     "gen": 24,
+     "arrival": 29.537522599192016,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 24.37806676398597,
+     "calls": 0,
+     "observation_at": 29.531522599192016
+    },
+    {
+     "gen": 25,
+     "arrival": 30.912230131096106,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 19.08011710920911,
+     "calls": 0,
+     "observation_at": 30.906230131096105
+    },
+    {
+     "gen": 26,
+     "arrival": 32.13256777491582,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 25.96481940496504,
+     "calls": 0,
+     "observation_at": 32.12656777491582
+    },
+    {
+     "gen": 27,
+     "arrival": 33.489343606005136,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 22.30042380163425,
+     "calls": 0,
+     "observation_at": 33.483343606005135
+    },
+    {
+     "gen": 28,
+     "arrival": 34.98477661277897,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 22.724636061019904,
+     "calls": 0,
+     "observation_at": 34.97877661277897
+    },
+    {
+     "gen": 29,
+     "arrival": 36.35099201462976,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 24.742230369135832,
+     "calls": 0,
+     "observation_at": 36.34499201462976
+    },
+    {
+     "gen": 30,
+     "arrival": 37.49056417091119,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 23.38715454795836,
+     "calls": 0,
+     "observation_at": 37.48456417091119
+    },
+    {
+     "gen": 31,
+     "arrival": 38.79588731078452,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 19.663768402021766,
+     "calls": 0,
+     "observation_at": 38.78988731078452
+    },
+    {
+     "gen": 32,
+     "arrival": 40.11609215426833,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 20.321714036063348,
+     "calls": 0,
+     "observation_at": 40.11009215426833
+    },
+    {
+     "gen": 33,
+     "arrival": 41.326839406376855,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 11.79187839338222,
+     "calls": 0,
+     "observation_at": 41.320839406376855
+    },
+    {
+     "gen": 34,
+     "arrival": 42.43868666168063,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 21.243603916560325,
+     "calls": 0,
+     "observation_at": 42.43268666168063
+    },
+    {
+     "gen": 35,
+     "arrival": 43.48782962657262,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 21.42870483030422,
+     "calls": 0,
+     "observation_at": 43.48182962657262
+    },
+    {
+     "gen": 36,
+     "arrival": 44.77961686190829,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 0.2,
+     "reads_ms": 17.307440603061337,
+     "calls": 0,
+     "observation_at": 44.77361686190829
+    }
+   ]
+  },
+  "notify-model": {
+   "arm": "notify-model",
+   "backend": "synthetic",
+   "basis": "virtual time; notify 13 ms / pruner 0.2 ms / model 210-359 ms measured; read 8 ms / click 6 ms derived",
+   "trials": 36,
+   "show_trials": 24,
+   "clicks": 33,
+   "reactions_n": 24,
+   "missed": 0,
+   "reaction_p50_ms": 233.1,
+   "reaction_p95_ms": 333.1,
+   "reaction_max_ms": 367.9,
+   "stale_clicks": 0,
+   "stale_on_cancel": 0,
+   "stale_on_move": 0,
+   "clicks_on_cancel_trials": 3,
+   "clicks_on_move_trials": 6,
+   "verified": 33,
+   "verified_rate": 1.0,
+   "model_calls": 36,
+   "reads": 110,
+   "read_ms_p50": 7.5,
+   "read_ms_total": 803.1,
+   "skipped_notifications": 7,
+   "attempts": [
+    {
+     "gen": 1,
+     "arrival": 0.733057409293481,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 190.5301220022255,
+     "reads_ms": 27.155266359584207,
+     "calls": 1,
+     "observation_at": 0.727057409293481
+    },
+    {
+     "gen": 2,
+     "arrival": 2.047310916882116,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 278.9940456037873,
+     "reads_ms": 21.597274547300014,
+     "calls": 1,
+     "observation_at": 2.041310916882116
+    },
+    {
+     "gen": 3,
+     "arrival": 3.104762650893146,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 294.639396976493,
+     "reads_ms": 24.2980750472483,
+     "calls": 1,
+     "observation_at": 3.0987626508931463
+    },
+    {
+     "gen": 4,
+     "arrival": 4.4049350126414355,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 23.01596657159126,
+     "calls": 1,
+     "observation_at": 4.398935012641435
+    },
+    {
+     "gen": 5,
+     "arrival": 5.601918363197627,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 129.11487067232528,
+     "reads_ms": 31.15062087617389,
+     "calls": 1,
+     "observation_at": 5.595918363197627
+    },
+    {
+     "gen": 6,
+     "arrival": 7.222812612961833,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 177.21347537456106,
+     "reads_ms": 26.24339320167414,
+     "calls": 1,
+     "observation_at": 7.216812612961832
+    },
+    {
+     "gen": 7,
+     "arrival": 8.422280234582662,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 18.929230397409636,
+     "calls": 1,
+     "observation_at": 8.416280234582661
+    },
+    {
+     "gen": 8,
+     "arrival": 10.258014953143675,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 374.42454271144504,
+     "reads_ms": 19.332132698227483,
+     "calls": 1,
+     "observation_at": 10.252014953143675
+    },
+    {
+     "gen": 9,
+     "arrival": 11.112450127583891,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 331.98972806065706,
+     "reads_ms": 24.986658987414444,
+     "calls": 1,
+     "observation_at": 11.10645012758389
+    },
+    {
+     "gen": 11,
+     "arrival": 13.402954552731734,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 25.794501261773842,
+     "calls": 1,
+     "observation_at": 13.396954552731733
+    },
+    {
+     "gen": 12,
+     "arrival": 14.842557286624842,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 15.548537638181493,
+     "calls": 1,
+     "observation_at": 14.836557286624842
+    },
+    {
+     "gen": 13,
+     "arrival": 16.074347009784443,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 315.07655775002695,
+     "reads_ms": 16.1829707327612,
+     "calls": 1,
+     "observation_at": 16.068347009784443
+    },
+    {
+     "gen": 15,
+     "arrival": 17.753798459744168,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 125.17456631962753,
+     "reads_ms": 29.007459342561372,
+     "calls": 1,
+     "observation_at": 17.747798459744168
+    },
+    {
+     "gen": 16,
+     "arrival": 19.182913314160082,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 284.32257325942044,
+     "reads_ms": 23.77571616078187,
+     "calls": 1,
+     "observation_at": 19.176913314160082
+    },
+    {
+     "gen": 17,
+     "arrival": 20.639491975800993,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 222.67291452961533,
+     "reads_ms": 15.97427880336291,
+     "calls": 1,
+     "observation_at": 20.633491975800993
+    },
+    {
+     "gen": 18,
+     "arrival": 21.70963266056808,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 272.1887646083804,
+     "reads_ms": 20.729980832995196,
+     "calls": 1,
+     "observation_at": 21.70363266056808
+    },
+    {
+     "gen": 19,
+     "arrival": 22.799967652545913,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 18.657216072570037,
+     "calls": 1,
+     "observation_at": 22.793967652545913
+    },
+    {
+     "gen": 20,
+     "arrival": 24.205823591637827,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 26.432894827215208,
+     "calls": 1,
+     "observation_at": 24.199823591637827
+    },
+    {
+     "gen": 21,
+     "arrival": 25.654832738088167,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 233.938461945097,
+     "reads_ms": 18.816542066267218,
+     "calls": 1,
+     "observation_at": 25.648832738088167
+    },
+    {
+     "gen": 22,
+     "arrival": 27.116488005776482,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 268.40528319595705,
+     "reads_ms": 20.381470294061025,
+     "calls": 1,
+     "observation_at": 27.11048800577648
+    },
+    {
+     "gen": 23,
+     "arrival": 28.685036608329334,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 280.5962827934621,
+     "reads_ms": 22.452956745707,
+     "calls": 1,
+     "observation_at": 28.679036608329334
+    },
+    {
+     "gen": 24,
+     "arrival": 29.773523824013715,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 233.18686082337607,
+     "reads_ms": 22.64246433533952,
+     "calls": 1,
+     "observation_at": 29.767523824013715
+    },
+    {
+     "gen": 26,
+     "arrival": 32.29633398404506,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 161.89640246802958,
+     "reads_ms": 25.70882572050364,
+     "calls": 1,
+     "observation_at": 32.29033398404506
+    },
+    {
+     "gen": 27,
+     "arrival": 33.60692860416129,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 13.54290850094554,
+     "calls": 1,
+     "observation_at": 33.60092860416129
+    },
+    {
+     "gen": 28,
+     "arrival": 35.11682491621801,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 134.3520128927202,
+     "reads_ms": 21.813440881057403,
+     "calls": 1,
+     "observation_at": 35.11082491621801
+    },
+    {
+     "gen": 29,
+     "arrival": 36.53638025535003,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 184.60894406409693,
+     "reads_ms": 16.744478360320883,
+     "calls": 1,
+     "observation_at": 36.53038025535003
+    },
+    {
+     "gen": 30,
+     "arrival": 37.6790831941418,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 186.66944336366356,
+     "reads_ms": 14.731534074150062,
+     "calls": 1,
+     "observation_at": 37.6730831941418
+    },
+    {
+     "gen": 31,
+     "arrival": 38.91770409178402,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      340,
+      200,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 24.80214575939509,
+     "calls": 1,
+     "observation_at": 38.91170409178402
+    },
+    {
+     "gen": 32,
+     "arrival": 40.34954888852037,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 233.1384660834432,
+     "reads_ms": 18.7803214531323,
+     "calls": 1,
+     "observation_at": 40.34354888852037
+    },
+    {
+     "gen": 33,
+     "arrival": 41.53068295220588,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 188.77971022451055,
+     "reads_ms": 31.38029056514981,
+     "calls": 1,
+     "observation_at": 41.52468295220588
+    },
+    {
+     "gen": 34,
+     "arrival": 42.650823249792296,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 206.556633125376,
+     "reads_ms": 23.144756633848015,
+     "calls": 1,
+     "observation_at": 42.644823249792296
+    },
+    {
+     "gen": 35,
+     "arrival": 43.726885560396184,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 241.07927066506113,
+     "reads_ms": 14.136246173772848,
+     "calls": 1,
+     "observation_at": 43.720885560396184
+    },
+    {
+     "gen": 36,
+     "arrival": 44.96544022289796,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 181.61145891155107,
+     "reads_ms": 20.69844467191709,
+     "calls": 1,
+     "observation_at": 44.95944022289796
+    }
+   ]
+  },
+  "notify-model-no-verify": {
+   "arm": "notify-model-no-verify",
+   "backend": "synthetic",
+   "basis": "virtual time; notify 13 ms / pruner 0.2 ms / model 210-359 ms measured; read 8 ms / click 6 ms derived",
+   "trials": 36,
+   "show_trials": 24,
+   "clicks": 36,
+   "reactions_n": 24,
+   "missed": 0,
+   "reaction_p50_ms": 218.1,
+   "reaction_p95_ms": 318.1,
+   "reaction_max_ms": 333.5,
+   "stale_clicks": 9,
+   "stale_on_cancel": 4,
+   "stale_on_move": 5,
+   "clicks_on_cancel_trials": 6,
+   "clicks_on_move_trials": 6,
+   "verified": 27,
+   "verified_rate": 0.75,
+   "model_calls": 36,
+   "reads": 76,
+   "read_ms_p50": 7.6,
+   "read_ms_total": 585.1,
+   "skipped_notifications": 8,
+   "attempts": [
+    {
+     "gen": 1,
+     "arrival": 0.721832600256814,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 190.5301220022255,
+     "reads_ms": 23.527287291255377,
+     "calls": 1,
+     "observation_at": 0.5253024782545884
+    },
+    {
+     "gen": 2,
+     "arrival": 1.8778094210597114,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 13.909915508281975,
+     "calls": 1,
+     "observation_at": 1.7518094210597115
+    },
+    {
+     "gen": 3,
+     "arrival": 2.995425210602142,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 193.72896282343294,
+     "reads_ms": 19.861801685159918,
+     "calls": 1,
+     "observation_at": 2.795696247778709
+    },
+    {
+     "gen": 4,
+     "arrival": 4.56577773759527,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 288.34386598256225,
+     "reads_ms": 15.657480080252682,
+     "calls": 1,
+     "observation_at": 4.271433871612707
+    },
+    {
+     "gen": 5,
+     "arrival": 5.584647880266588,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 18.30053802778778,
+     "calls": 1,
+     "observation_at": 5.458647880266588
+    },
+    {
+     "gen": 6,
+     "arrival": 7.357711101978781,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "moved",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 326.2745961129749,
+     "reads_ms": 10.04020168258849,
+     "calls": 1,
+     "observation_at": 7.025436505865806
+    },
+    {
+     "gen": 7,
+     "arrival": 8.511017389907469,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 215.5448702111189,
+     "reads_ms": 18.22283706418827,
+     "calls": 1,
+     "observation_at": 8.28947251969635
+    },
+    {
+     "gen": 8,
+     "arrival": 10.201570396457406,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "moved",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 324.1891940455856,
+     "reads_ms": 14.280938411813848,
+     "calls": 1,
+     "observation_at": 9.87138120241182
+    },
+    {
+     "gen": 9,
+     "arrival": 11.07803956979884,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 301.4950407982759,
+     "reads_ms": 17.4513894130032,
+     "calls": 1,
+     "observation_at": 10.770544529000563
+    },
+    {
+     "gen": 10,
+     "arrival": 12.489796373430494,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 13.279798292023168,
+     "calls": 1,
+     "observation_at": 12.363796373430494
+    },
+    {
+     "gen": 11,
+     "arrival": 13.42945319468201,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 155.79853385200852,
+     "reads_ms": 13.604847441836949,
+     "calls": 1,
+     "observation_at": 13.26765466083
+    },
+    {
+     "gen": 12,
+     "arrival": 14.995118740567568,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "gone",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 271.79281729795434,
+     "reads_ms": 20.120890375424363,
+     "calls": 1,
+     "observation_at": 14.717325923269613
+    },
+    {
+     "gen": 13,
+     "arrival": 16.080606928296582,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "moved",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 322.73341281403714,
+     "reads_ms": 16.531564394749175,
+     "calls": 1,
+     "observation_at": 15.751873515482544
+    },
+    {
+     "gen": 14,
+     "arrival": 16.886288362593067,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "gone",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 120.0,
+     "reads_ms": 16.047994219914255,
+     "calls": 1,
+     "observation_at": 16.760288362593066
+    },
+    {
+     "gen": 15,
+     "arrival": 17.747775495508083,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 127.9672442234226,
+     "reads_ms": 13.154010275865318,
+     "calls": 1,
+     "observation_at": 17.61380825128466
+    },
+    {
+     "gen": 16,
+     "arrival": 19.089347098819676,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "moved",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 200.52340673089836,
+     "reads_ms": 6.8740306538963685,
+     "calls": 1,
+     "observation_at": 18.882823692088778
+    },
+    {
+     "gen": 17,
+     "arrival": 20.60461507622663,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 187.62171974653228,
+     "reads_ms": 17.80686957652913,
+     "calls": 1,
+     "observation_at": 20.4109933564801
+    },
+    {
+     "gen": 18,
+     "arrival": 21.70016398163212,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 267.9541624710874,
+     "reads_ms": 13.29590297071632,
+     "calls": 1,
+     "observation_at": 21.42620981916103
+    },
+    {
+     "gen": 19,
+     "arrival": 22.806733538620737,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 125.17456631962753,
+     "reads_ms": 18.56214918173895,
+     "calls": 1,
+     "observation_at": 22.675558972301108
+    },
+    {
+     "gen": 20,
+     "arrival": 24.323100509117925,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "gone",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 241.8474103182997,
+     "reads_ms": 17.307308456324577,
+     "calls": 1,
+     "observation_at": 24.075253098799624
+    },
+    {
+     "gen": 21,
+     "arrival": 25.67934635254732,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 262.1923270917815,
+     "reads_ms": 13.2628086550124,
+     "calls": 1,
+     "observation_at": 25.411154025455538
+    },
+    {
+     "gen": 22,
+     "arrival": 26.96746755994517,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 126.12025494159357,
+     "reads_ms": 13.092379252029666,
+     "calls": 1,
+     "observation_at": 26.835347305003577
+    },
+    {
+     "gen": 23,
+     "arrival": 28.66569870651943,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 272.1887646083804,
+     "reads_ms": 13.394742865145044,
+     "calls": 1,
+     "observation_at": 28.38750994191105
+    },
+    {
+     "gen": 24,
+     "arrival": 29.651696862224075,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 11.122787539454006,
+     "calls": 1,
+     "observation_at": 29.525696862224073
+    },
+    {
+     "gen": 25,
+     "arrival": 31.169436155950855,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "gone",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 259.680322397932,
+     "reads_ms": 14.073648714165017,
+     "calls": 1,
+     "observation_at": 30.90375583355292
+    },
+    {
+     "gen": 26,
+     "arrival": 32.359250721893936,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 238.91129559879076,
+     "reads_ms": 15.421843101845536,
+     "calls": 1,
+     "observation_at": 32.114339426295146
+    },
+    {
+     "gen": 27,
+     "arrival": 33.60487961131419,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 16.764929146233627,
+     "calls": 1,
+     "observation_at": 33.47887961131419
+    },
+    {
+     "gen": 28,
+     "arrival": 35.1833730966899,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 206.6379809729889,
+     "reads_ms": 16.756847500201104,
+     "calls": 1,
+     "observation_at": 34.970735115716906
+    },
+    {
+     "gen": 29,
+     "arrival": 36.52751017485857,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 180.07564275105815,
+     "reads_ms": 15.158623224202824,
+     "calls": 1,
+     "observation_at": 36.34143453210751
+    },
+    {
+     "gen": 30,
+     "arrival": 37.77189274907957,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 280.5962827934621,
+     "reads_ms": 16.182368601333568,
+     "calls": 1,
+     "observation_at": 37.48529646628611
+    },
+    {
+     "gen": 31,
+     "arrival": 38.90870313305542,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "moved",
+     "stale": true,
+     "verified": false,
+     "decision_ms": 120.0,
+     "reads_ms": 15.0374795793943,
+     "calls": 1,
+     "observation_at": 38.78270313305542
+    },
+    {
+     "gen": 32,
+     "arrival": 40.28162112119704,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 169.70071328808325,
+     "reads_ms": 13.916857713305731,
+     "calls": 1,
+     "observation_at": 40.10592040790896
+    },
+    {
+     "gen": 33,
+     "arrival": 41.474090951166396,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 138.91939799015805,
+     "reads_ms": 21.861913677591904,
+     "calls": 1,
+     "observation_at": 41.32917155317624
+    },
+    {
+     "gen": 34,
+     "arrival": 42.71661745120359,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 285.50228849288413,
+     "reads_ms": 14.014921693509812,
+     "calls": 1,
+     "observation_at": 42.4251151627107
+    },
+    {
+     "gen": 35,
+     "arrival": 43.60203859592835,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 120.0,
+     "reads_ms": 10.022171804595379,
+     "calls": 1,
+     "observation_at": 43.47603859592835
+    },
+    {
+     "gen": 36,
+     "arrival": 44.924439471849794,
+     "snapshot_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "acted_rect": [
+      200,
+      160,
+      110,
+      36
+     ],
+     "outcome": "ok",
+     "stale": false,
+     "verified": true,
+     "decision_ms": 151.58095793557268,
+     "reads_ms": 9.018725154940686,
+     "calls": 1,
+     "observation_at": 44.76685851391422
+    }
+   ]
+  }
+ },
+ "gates": {
+  "G1_p50_le_300_change_driven": {
+   "pass": true,
+   "detail": {
+    "notify-pruner": 34.5,
+    "notify-model": 233.1
+   }
+  },
+  "G2_zero_stale_change_driven": {
+   "pass": true,
+   "detail": {
+    "notify-pruner": 0,
+    "notify-model": 0
+   }
+  },
+  "G3_every_click_post_verified": {
+   "pass": true,
+   "detail": {
+    "poll-250": 1.0,
+    "notify-pruner": 1.0,
+    "notify-model": 1.0
+   }
+  },
+  "G5a_pruner_p50_le_60": {
+   "pass": true,
+   "detail": 34.5
+  },
+  "G4_ablation_without_verify_stales": {
+   "pass": true,
+   "detail": 9
+  },
+  "G5b_model_p50_200_300_and_p95_gt_300": {
+   "pass": true,
+   "detail": {
+    "p50": 233.1,
+    "p95": 333.1
+   }
+  }
+ }
+}

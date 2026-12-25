@@ -477,5 +477,28 @@ class FakeStreamTrials(unittest.TestCase):
         self.assertGreaterEqual(stats["cancelled"], 1)
 
 
+class StreamPumpTests(unittest.TestCase):
+    def test_stream_source_pumps_run_loop_inside_poll(self):
+        from harness.skyfall_loop import StreamSource
+
+        class FakeStream:
+            def __init__(self):
+                self.pumps = []
+                self.changes = []
+
+            def pump(self, seconds):
+                self.pumps.append(seconds)
+                if len(self.pumps) == 1:
+                    from types import SimpleNamespace
+                    self.changes.append(SimpleNamespace(seq=0, first=1.0, last=1.2))
+
+        stream = FakeStream()
+        source = StreamSource(stream, pump_s=0.001)
+        events = source.poll()
+        self.assertEqual(stream.pumps, [0.001])
+        self.assertEqual(len(events), 1)
+        self.assertAlmostEqual(events[0].at, 1.2)
+
+
 if __name__ == "__main__":
     unittest.main()

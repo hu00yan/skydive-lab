@@ -419,6 +419,42 @@ def compile_target(force: bool = False) -> Path:
     return BIN
 
 
+def own_window(ax, pid: int, title: str = WINDOW_TITLE, tries: int = 80,
+               pause: float = 0.1):
+    """The title-matching AX window of a process we launched ourselves.
+
+    AXTitle on this box intermittently reads empty while the app is busy, which
+    makes a title-only lookup fail for seconds; fall back to AXMainWindow, then
+    to the first window that has children.
+    """
+    for _ in range(tries):
+        app = ax.app(pid)
+        windows = ax.attr(app, "AXWindows")
+        windows = windows if isinstance(windows, list) else []
+        for candidate in windows:
+            name = str(ax.attr(candidate, "AXTitle") or "")
+            if title.lower() in name.lower():
+                return candidate
+        main = ax.attr(app, "AXMainWindow")
+        if main:
+            return main
+        for candidate in windows:
+            if ax.children(candidate):
+                return candidate
+        time.sleep(pause)
+    raise LookupError(f"no AX window for pid {pid} after {tries} reads")
+
+
+def handle_for(ax, pid: int, path):
+    root = own_window(ax, pid)
+    for index in path:
+        kids = ax.children(root)
+        if index >= len(kids):
+            return None
+        root = kids[index]
+    return root
+
+
 def scan_pid(ax, pid: int, title: str, *, depth: int = 12, limit: int = 400):
     """pins.scan against a pid we launched ourselves (no app-name lookup)."""
     from harness.pins import Node, label_of, rect_of, window
@@ -426,7 +462,8 @@ def scan_pid(ax, pid: int, title: str, *, depth: int = 12, limit: int = 400):
     global _window_helper
     _window_helper = window
 
-    root, name = window(ax, ax.app(pid), title, tries=20, pause=0.1)
+    root = own_window(ax, pid)
+    name = str(ax.attr(root, "AXTitle") or title)
     nodes: list[Node] = []
 
     def visit(node, path, level):
@@ -442,16 +479,6 @@ def scan_pid(ax, pid: int, title: str, *, depth: int = 12, limit: int = 400):
 
     visit(root, (), 1)
     return nodes, name
-
-
-def handle_for(ax, pid: int, path):
-    root, _ = _window_helper(ax, ax.app(pid), WINDOW_TITLE, tries=5, pause=0.05)
-    for index in path:
-        kids = ax.children(root)
-        if index >= len(kids):
-            return None
-        root = kids[index]
-    return root
 
 
 def read_target(ax, pid: int):
@@ -483,16 +510,6 @@ def live_decision(arm: str, elements, model=None):
     return choice
 
 
-def live_press(ax, pid: int, el) -> float:
-    """AXPress the element; returns the wall time the press was sent."""
-    handle = handle_for(ax, pid, el.meta.get("path") or ())
-    if handle is None:
-        return time.time()
-    sent = time.time()
-    ax.perform(handle, "AXPress")
-    return sent
-
-
 def read_log(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -507,10 +524,67 @@ def read_log(path: Path) -> list[dict]:
     return out
 
 
+class TimerSource:
+    """A change source that ticks on a fixed period: the poll-250 arm."""
+
+    def __init__(self, period_s: float = POLL_PERIOD_MS / 1000.0):
+        self.period = period_s
+        self.next = time.perf_counter() + period_s
+
+    def poll(self):
+        from harness.skyfall_loop import Change
+
+        now = time.perf_counter()
+        if now >= self.next:
+            self.next = now + self.period
+            return [Change(now, "timer", "poll")]
+        return []
+
+
+def _frontmost_app(ax) -> str | None:
+    try:
+        pid = ax.front_pid()
+        if pid is None:
+            return None
+        name = ax.attr(ax.app(pid), "AXTitle")
+        return str(name) if name else None
+    except Exception:
+        return None
+
+
+def _restore_frontmost(name: str | None, ax) -> None:
+    if not name or name in ("reaction_target", "Skydive Reaction Target"):
+        return
+    try:
+        subprocess.run(["open", "-a", name], capture_output=True, timeout=15)
+    except Exception:
+        pass
+
+
+def _acquire_screen_lock(timeout: float = 600.0):
+    import fcntl
+
+    path = Path.home() / ".capy/locks/screen.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(path, "a+")
+    deadline = time.time() + timeout
+    while True:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fh
+        except BlockingIOError:
+            if time.time() >= deadline:
+                fh.close()
+                raise TimeoutError("screen lock busy")
+            time.sleep(0.5)
+
+
 def drive_live_arm(arm: str, seed: int, trials_n: int, log_path: Path,
                   hold=(0.06, 0.30), gap=(0.8, 1.6)) -> dict:
     from harness.driver_macos import CtypesAX
-    from harness.notify import Watcher
+    from harness.elements import Element
+    from harness.policy import Policy
+    from harness.skyfall_loop import StreamSource, SkyfallLoop, tree_verify
 
     ax = CtypesAX()
     compile_target()
@@ -526,77 +600,83 @@ def drive_live_arm(arm: str, seed: int, trials_n: int, log_path: Path,
         "--gap-min", str(gap[0]), "--gap-max", str(gap[1]),
         "--start-delay", "1.5", "--log", str(log_path)])
 
-    # wait for the window and attach an observer before the first show
-    nodes, _ = scan_pid(ax, proc.pid, WINDOW_TITLE)
-    watcher = Watcher(proc.pid, ax=ax).start()
-    seen = 0
-    attempts: list[dict] = []
-    reads = 0
-    read_costs: list[float] = []
-    clicks: list[dict] = []
-    t_end = time.time() + 1.5 + trials_n * (gap[1] + 0.6) + 8.0
-    poll_next = time.time()
+    # wait for the window, then attach the notification stream before the first show
+    try:
+        scan_pid(ax, proc.pid, WINDOW_TITLE)
+    except Exception:
+        proc.terminate()
+        raise
+    stream = None
+    if arm == "poll-250":
+        source = TimerSource()
+        policy = Policy("pruner")
+    else:
+        from harness.skyfall_notify import NotificationStream
+        stream = NotificationStream(proc.pid, ax=ax, targets=("app", "windows"),
+                                    quiet_ms=12.0).start()
+        source = StreamSource(stream, attr="changes", source="ax", pump_s=0.0005)
+        policy = Policy("pruner") if arm == "notify-pruner" else Policy("model", model)
 
+    reads = [0]
+    read_costs: list[float] = []
+    sent_times: list[float] = []
+    obs_times: list[float] = []
+    verify_absent: list[bool] = []
+    last_observe_wall = [0.0]
+
+    def observe():
+        el, read_ms, nodes = read_target(ax, proc.pid)
+        reads[0] += 1
+        read_costs.append(read_ms)
+        last_observe_wall[0] = time.time()
+        return [Element(n.role, n.label, n.x, n.y, n.w, n.h, "ax", 1.0, {"path": n.path})
+                for n in nodes]
+
+    def act(action):
+        el = action.element
+        obs_times.append(last_observe_wall[0])
+        handle = handle_for(ax, proc.pid, el.meta.get("path") or ())
+        if handle is None:
+            return
+        from harness.pins import label_of, rect_of
+        role, label = label_of(ax, handle)
+        rect = rect_of(ax, handle)
+        if (role != el.role or label.strip() != el.label.strip()
+                or rect is None or abs(rect[0] - el.x) > 2 or abs(rect[1] - el.y) > 2):
+            return
+        sent_times.append(time.time())
+        ax.perform(handle, "AXPress")
+
+    def confirm(choice):
+        # Close the gate->act window without changing the decision: the target
+        # must still be present at the same rect (one cheap tree read).
+        el = choice.element
+        if el is None:
+            return False
+        fresh, read_ms, _ = read_target(ax, proc.pid)
+        reads[0] += 1
+        read_costs.append(read_ms)
+        return fresh is not None and abs(fresh.x - el.x) <= 2 and abs(fresh.y - el.y) <= 2
+
+    def verify(before, after, choice):
+        verdict = tree_verify(before, after, choice)
+        verify_absent.append(not any(
+            e.role == "button" and e.label.strip().lower() == TARGET_LABEL.lower()
+            for e in after))
+        return verdict
+
+    loop = SkyfallLoop("Click the Target button", source=source, observe=observe,
+                       policy=policy, act=act, verify=verify,
+                       confirm=None if arm == "poll-250" else confirm)
+    t_end = time.time() + 1.5 + trials_n * (gap[1] + 0.6) + 10.0
     while time.time() < t_end:
+        loop.run_once()
         log = read_log(log_path)
         if any(e.get("ev") == "end" for e in log):
             break
-        wake = False
-        if arm == "poll-250":
-            now = time.time()
-            if now >= poll_next:
-                poll_next = now + POLL_PERIOD_MS / 1000.0
-                wake = True
-        else:
-            watcher.pump(0.03)
-            if len(watcher.events) > seen:
-                seen = len(watcher.events)
-                wake = True
-        if not wake:
-            continue
-
-        el, read_ms, nodes = read_target(ax, proc.pid)
-        reads += 1
-        read_costs.append(read_ms)
-        if el is None:
-            continue
-        from harness.elements import Element
-        elements = [Element(n.role, n.label, n.x, n.y, n.w, n.h, "ax", 1.0, {"path": n.path})
-                    for n in nodes]
-        decision_at = time.time()
-        choice = live_decision(arm, elements, model)
-        if choice.element is None:
-            continue
-        if arm != "poll-250":
-            fresh, fresh_ms, fresh_nodes = read_target(ax, proc.pid)
-            reads += 1
-            read_costs.append(fresh_ms)
-            if fresh is None:
-                continue
-            el = fresh
-            observation_at = time.time()
-        else:
-            observation_at = decision_at
-        sent = live_press(ax, proc.pid, el)
-        # post-click verification: re-read until the target is gone (bounded)
-        post_abs = False
-        for _ in range(8):
-            after, after_ms, _ = read_target(ax, proc.pid)
-            reads += 1
-            read_costs.append(after_ms)
-            if after is None:
-                post_abs = True
-                break
-            time.sleep(0.005)
-        attempts.append({"gen": None, "sent": sent, "observation_at": observation_at,
-                         "decision_ms": round(choice.ms, 1),
-                         "snapshot_rect": rect_of_el(choice.element),
-                         "post_absent": post_abs, "arm": arm})
-        clicks.append(attempts[-1])
-        # drain notifications that arrived during the click
-        watcher.pump(0.0)
-        seen = len(watcher.events)
-
+        time.sleep(0.002)
+    if stream is not None:
+        stream.stop()
     try:
         proc.wait(timeout=3.0)
     except subprocess.TimeoutExpired:
@@ -622,23 +702,27 @@ def drive_live_arm(arm: str, seed: int, trials_n: int, log_path: Path,
                     rect0=SLOT_A, rect1=SLOT_B) for gen in sorted(shows)]
 
     out_attempts: list[Attempt] = []
-    for att in attempts:
+    acted_records = [r for r in loop.records if r.act_ms is not None]
+    for i, sent in enumerate(sent_times):
+        obs_at = obs_times[i] if i < len(obs_times) else sent
         receipt, ridx = None, None
-        for i, r in enumerate(receipts):
-            if i in used:
+        for j, r in enumerate(receipts):
+            if j in used:
                 continue
-            if abs(r["t"] - att["sent"]) <= 0.5:
-                receipt, ridx = r, i
+            if abs(r["t"] - sent) <= 0.5:
+                receipt, ridx = r, j
                 break
+        post_absent = verify_absent[i] if i < len(verify_absent) else False
+        decision_ms = (acted_records[i].decide_ms if i < len(acted_records) and
+                       acted_records[i].decide_ms is not None else 0.0)
         if receipt is None:
-            out_attempts.append(Attempt(0, time.time(), att["snapshot_rect"], None,
-                                        "gone", True, False, att["decision_ms"],
-                                        0.0, 0, att["observation_at"]))
+            out_attempts.append(Attempt(0, time.time(), None, None, "gone", True, False,
+                                        decision_ms, 0.0, 0, obs_at))
             continue
         used.add(ridx)
         gen = receipt.get("gen", 0)
         change_between = [c for c in changes if c.get("gen") == gen
-                          and att["observation_at"] < c["t"] <= receipt["t"]]
+                          and obs_at < c["t"] <= receipt["t"]]
         if not receipt.get("visible", False):
             outcome = "gone"
         elif any(c["ev"] == "move" for c in change_between):
@@ -647,27 +731,63 @@ def drive_live_arm(arm: str, seed: int, trials_n: int, log_path: Path,
             outcome = "gone"
         else:
             outcome = "ok"
-        out_attempts.append(Attempt(gen, receipt["t"], att["snapshot_rect"],
+        out_attempts.append(Attempt(gen, receipt["t"], None,
                                     tuple(receipt.get("ax", ())) or None,
                                     outcome, outcome != "ok",
-                                    outcome == "ok" and att["post_absent"],
-                                    att["decision_ms"], 0.0, 1 if arm == "notify-model" else 0,
-                                    att["observation_at"]))
+                                    outcome == "ok" and post_absent,
+                                    decision_ms, 0.0, 1 if arm == "notify-model" else 0,
+                                    obs_at))
 
-    return {"name": arm, "trials": trials, "attempts": out_attempts, "reads": reads,
-            "read_costs": read_costs, "calls": sum(1 for a in out_attempts if a.calls),
-            "skipped": 0, "backend": "live", "basis": "live: real AX tree + AXObserver + AXPress"}
+    stats = loop.stats()
+    return {"name": arm, "trials": trials, "attempts": out_attempts, "reads": reads[0],
+            "read_costs": read_costs, "calls": stats["model_calls"],
+            "skipped": 0, "backend": "live", "basis": "live: real AX tree + AXObserver + AXPress",
+            "loop": stats, "loop_records": [r.as_dict() for r in loop.records]}
 
 
 def run_live(arms: list[str], seed: int, trials_n: int, outdir: Path) -> dict:
+    """Run each arm in its own interpreter: a second live arm in the same
+    process has stale AX/window-server state and misses windows (measured)."""
+    import os
+
     outdir.mkdir(parents=True, exist_ok=True)
+    isolated = os.environ.get("REACTION_LOCK_HELD") == "1"
+    lock = ax_top = before = None
+    if not isolated:
+        from harness.driver_macos import CtypesAX
+        lock = _acquire_screen_lock()
+        ax_top = CtypesAX()
+        before = _frontmost_app(ax_top)
+        print(f"frontmost before: {before!r}", flush=True)
     rows = {}
-    for arm in arms:
-        log_path = outdir / f"reaction-{arm}-{seed}.jsonl"
-        result = drive_live_arm(arm, seed, trials_n, log_path)
-        result.setdefault("basis", "live")
-        rows[arm] = summarize(result)
-        rows[arm]["log"] = str(log_path)
+    try:
+        for arm in arms:
+            arm_out = outdir / f"arm-{arm}-{seed}.json"
+            if isolated:
+                log_path = outdir / f"reaction-{arm}-{seed}.jsonl"
+                result = drive_live_arm(arm, seed, trials_n, log_path)
+                result.setdefault("basis", "live")
+                rows[arm] = summarize(result)
+                rows[arm]["log"] = str(log_path)
+                rows[arm]["loop"] = result.get("loop")
+                rows[arm]["loop_records"] = result.get("loop_records")
+                continue
+            cmd = [sys.executable, str(Path(__file__).resolve()), "--live",
+                   "--arm", arm, "--seed", str(seed), "--trials", str(trials_n),
+                   "--out", str(arm_out)]
+            env = dict(os.environ, REACTION_LOCK_HELD="1")
+            subprocess.run(cmd, env=env, check=True)
+            data = json.loads(arm_out.read_text())
+            rows[arm] = data["arms"][arm]
+        if isolated:
+            return {"mode": "live", "seed": seed, "trials_per_arm": trials_n,
+                    "arms": rows, "gates": gates(rows)}
+    finally:
+        if not isolated:
+            _restore_frontmost(before, ax_top)
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            lock.close()
     return {"mode": "live", "seed": seed, "trials_per_arm": trials_n,
             "arms": rows, "gates": gates(rows)}
 
@@ -698,7 +818,9 @@ def main() -> int:
                 else [args.arm] if args.arm else [])
         if not arms:
             ap.error("--live needs --all-arms or --arm NAME")
-        result = run_live(arms, args.seed, args.trials, args.out.parent / "reaction-logs")
+        parent = args.out.parent
+        result = run_live(arms, args.seed, args.trials,
+                          parent if parent.name == "reaction-logs" else parent / "reaction-logs")
     args.out.write_text(json.dumps(result, indent=1))
     for name, row in result["arms"].items():
         print(f"{name:24s} p50 {row['reaction_p50_ms']} p95 {row['reaction_p95_ms']} "

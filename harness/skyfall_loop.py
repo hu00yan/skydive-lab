@@ -143,21 +143,27 @@ class CompositeSource:
 class StreamSource:
     """Cursor-adapter for a stream that keeps its own list (Skyfall notify/capture).
 
-    The stream must be pumped elsewhere (its run loop or a listener thread); this
-    only turns whatever it has accumulated into `Change`s since the last poll.
-    `attr` is the list attribute: "changes" for `skyfall_notify.NotificationStream`
-    (fields `first`/`last`, perf_counter), "events" for `skyfall_capture.CaptureStream`
-    (field `t_wall`, epoch seconds -- converted onto the loop's clock).
+    If the stream has a `pump(seconds)` method (an AXObserver run-loop source),
+    `poll()` pumps it for `pump_s` first so callbacks are delivered and quiet
+    bursts close before the cursor reads them. `attr` is the list attribute:
+    "changes" for `skyfall_notify.NotificationStream` (fields `first`/`last`,
+    perf_counter), "events" for `skyfall_capture.CaptureStream` (field `t_wall`,
+    epoch seconds -- converted onto the loop's clock).
     """
 
-    def __init__(self, stream: Any, *, attr: str = "changes", source: str = "", clock=None):
+    def __init__(self, stream: Any, *, attr: str = "changes", source: str = "",
+                 clock=None, pump_s: float = 0.0005):
         self.stream = stream
         self.attr = attr
         self.source = source
         self.clock = clock
+        self.pump_s = max(0.0, float(pump_s))
         self.seen = 0
 
     def poll(self) -> list[Change]:
+        pump = getattr(self.stream, "pump", None)
+        if callable(pump):
+            pump(self.pump_s)
         items = list(getattr(self.stream, self.attr, []) or [])
         if len(items) < self.seen:
             self.seen = 0

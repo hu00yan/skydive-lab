@@ -216,6 +216,38 @@ def normalise_role(role: str | None) -> str:
     return ROLE_MAP.get(role, (role[2:].lower() if role.startswith("AX") else role.lower()))
 
 
+_NS_FRONT: tuple | None = None
+
+
+def ns_frontmost_pid() -> int | None:
+    """The frontmost application's pid via NSWorkspace (works with no windows)."""
+    global _NS_FRONT
+    if _NS_FRONT is None:
+        try:
+            ctypes.cdll.LoadLibrary("/System/Library/Frameworks/AppKit.framework/AppKit")
+            objc = ctypes.cdll.LoadLibrary("/usr/lib/libobjc.A.dylib")
+            objc.objc_getClass.restype = c_void_p
+            objc.objc_getClass.argtypes = [c_char_p]
+            objc.sel_registerName.restype = c_void_p
+            objc.sel_registerName.argtypes = [c_char_p]
+            msg_id = ctypes.CFUNCTYPE(c_void_p, c_void_p, c_void_p)(("objc_msgSend", objc))
+            msg_int = ctypes.CFUNCTYPE(c_int32, c_void_p, c_void_p)(("objc_msgSend", objc))
+            _NS_FRONT = (objc, msg_id, msg_int)
+        except Exception:  # noqa: BLE001 - missing AppKit only removes the preference
+            _NS_FRONT = False
+    if not _NS_FRONT:
+        return None
+    objc, msg_id, msg_int = _NS_FRONT
+    try:
+        def sel(name: str):
+            return objc.sel_registerName(name.encode())
+        workspace = msg_id(objc.objc_getClass(b"NSWorkspace"), sel("sharedWorkspace"))
+        app = msg_id(workspace, sel("frontmostApplication"))
+        return int(msg_int(app, sel("processIdentifier"))) or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 class CtypesAX:
     """The accessibility tree, as the OS exposes it. Swappable for tests."""
 
@@ -318,7 +350,16 @@ class CtypesAX:
         return out
 
     def front_pid(self) -> int | None:
-        """The frontmost application: first ordinary window layer, front to back."""
+        """The frontmost application, preferring NSWorkspace.
+
+        A windowless app (Finder right after its last window closed) can own
+        the menu bar while the CGWindow list still starts with the previous
+        app's windows; NSWorkspace reports the process macOS actually treats
+        as active, so it is asked first and the window list is the fallback.
+        """
+        pid = ns_frontmost_pid()
+        if pid:
+            return pid
         for win in self.window_list():
             if win["layer"] == 0 and win["owner"] not in ("Dock", "WindowManager"):
                 return win["pid"]
@@ -1001,12 +1042,26 @@ class MacDriver(ForegroundGate, Driver):
         element = self.ax.app(pid)
         return str(self.ax.attr(element, "AXTitle") or pid)
 
+    def _is_activated(self, app: str, window: str | None) -> bool:
+        try:
+            if app.lower() not in self.frontmost().lower():
+                return False
+            if window:
+                front_title = self._front_window_title(app) or ""
+                return window.strip().lower() in front_title.lower()
+            return True
+        except Unsupported:
+            return False
+
     def activate(self, app: str, window: str | None = None) -> dict:
         """Bring an app to the front. Only when the caller opted in and idle.
 
         With `window`, the app's standard window bearing that title is raised
         deterministically (AXRaise) and verified to be the front window; a
         different window (say Finder's Recents) is a refusal, not a fallback.
+        An app with no standard window (Finder after its last window closed)
+        ignores AppleScript `activate` while still returning 0, so opening a
+        window with `open -a` is what actually brings it forward.
         """
         self._guard_foreground()
         if not self.allow_foreground:
@@ -1018,18 +1073,23 @@ class MacDriver(ForegroundGate, Driver):
             self._raise_bound_window(app, window)
         deadline = time.time() + 3.0
         while time.time() < deadline:
-            try:
-                if app.lower() in self.frontmost().lower():
-                    if not window:
-                        return {"app": app, "frontmost": True,
-                                "via": activated.get("via")}
-                    front_title = self._front_window_title(app) or ""
-                    if window.strip().lower() in front_title.lower():
-                        return {"app": app, "frontmost": True, "window": window,
-                                "via": activated.get("via")}
-            except Unsupported:
-                pass
+            if self._is_activated(app, window):
+                receipt = {"app": app, "frontmost": True, "via": activated.get("via")}
+                if window:
+                    receipt["window"] = window
+                return receipt
             time.sleep(0.1)
+        if not window:
+            _element, windows = self._app_windows(app)
+            if not any(self._is_standard(w) for w in windows):
+                subprocess.run(["open", "-a", app], check=False, timeout=20,
+                               capture_output=True)
+                deadline = time.time() + 3.0
+                while time.time() < deadline:
+                    if self._is_activated(app, None):
+                        return {"app": app, "frontmost": True, "via": activated.get("via"),
+                                "window_opened": True}
+                    time.sleep(0.1)
         if window:
             front_title = self._front_window_title(app)
             raise WindowMismatch(

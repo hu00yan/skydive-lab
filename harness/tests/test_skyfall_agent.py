@@ -764,6 +764,37 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNone(choice.element)
         self.assertIn("does not say which", choice.detail)
 
+    def test_editable_area_resolves_by_role_when_the_editor_is_labelled_with_its_text(self):
+        tree = [Element("editor", "Wave4 line one", 40, 100, 600, 320, "ax",
+                        meta={"window_index": 0, "path": (0, 0, 1)}),
+                Element("text", "Edited", 10, 10, 50, 20, "ax"),
+                Element("text", "scratch.txt", 10, 30, 80, 20, "ax")]
+        choice = ElementPolicy().choose("editable area", tree)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.role, "editor")
+        self.assertEqual(choice.element.label, "Wave4 line one")
+        self.assertIn("by role", choice.detail)
+        choice = ElementPolicy().choose("focus editable area", tree)
+        self.assertEqual(choice.element.role, "editor")
+
+    def test_editable_role_fallback_prefers_focus_then_frontmost_and_refuses_ties(self):
+        same = Element("editor", "alpha", 40, 100, 600, 320, "ax",
+                       meta={"window_index": 0})
+        other = Element("editor", "beta", 260, 100, 600, 320, "ax",
+                        meta={"window_index": 1, "focused": True})
+        choice = ElementPolicy().choose("editable area", [same, other])
+        self.assertEqual(choice.element.label, "beta")
+        other.meta["focused"] = False
+        choice = ElementPolicy().choose("editable area", [same, other])
+        self.assertEqual(choice.element.label, "alpha")
+        tied = [Element("editor", "alpha", 40, 100, 600, 320, "ax",
+                        meta={"window_index": 0}),
+                Element("editor", "beta", 40, 100, 600, 320, "ax",
+                        meta={"window_index": 0})]
+        refused = ElementPolicy().choose("editable area", tied)
+        self.assertIsNone(refused.element)
+        self.assertIn("ambiguous", refused.detail)
+
     def test_missing_label_refuses(self):
         tree = [Element("row", "桌面", 10, 124, 160, 24, "code"),
                 Element("row", "文稿", 10, 152, 160, 24, "code")]

@@ -127,6 +127,28 @@ def prepare_start_state(spec: dict) -> dict:
     return report
 
 
+def reset_document_between_tasks(spec: dict) -> dict:
+    """Put the shared scratch document back to empty before the next task.
+
+    Finder windows and the flow library are left as they are: closing the
+    last Finder window is the state E10 measures, and recorded flows must
+    survive for the repeated task.
+    """
+    from harness.driver_macos import MacDriver
+    from harness.skyfall_agent import screen_lock
+    from harness.skyfall_setup import SetupError, restore_document
+
+    driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
+    with screen_lock():
+        try:
+            report = restore_document(spec, driver)
+        except SetupError as exc:
+            print(f"document reset FAILED before next task (pass stopped): {exc}")
+            raise SystemExit(2) from None
+    print("document reset: " + json.dumps(report, ensure_ascii=False))
+    return report
+
+
 def main() -> int:
     spec = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
     tasks = spec["tasks"]
@@ -139,7 +161,9 @@ def main() -> int:
     records = []
     restore_failures: list[dict] = []
     stopped: str | None = None
-    for task in tasks:
+    for task_index, task in enumerate(tasks):
+        if task_index:
+            reset_document_between_tasks(setup)
         plan_path = RUNS / f"{task['id']}.plan.json"
         plan_path.write_text(json.dumps({"steps": task["steps"]}, ensure_ascii=False),
                              encoding="utf-8")

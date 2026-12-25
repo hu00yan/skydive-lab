@@ -4,10 +4,11 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from harness.driver_macos import MacDriver
 from harness.skyfall_setup import (SetupError, clear_flows, ensure_files, prepare,
-                                   verify, verify_files)
+                                   restore_document, verify, verify_files)
 from harness.tests.test_driver import FakeAX, FakeDisplay, FakeEvents, FakeIdle, FakeSession, node
 
 
@@ -162,6 +163,53 @@ class WindowStateTests(unittest.TestCase):
                 # No AX at all: reset_finder cannot even see the app's windows.
                 prepare(spec, NoWindows(), run=lambda *a, **k: None,
                         wait=lambda s: None)
+
+
+class DocumentResetTests(unittest.TestCase):
+    def _doc_window(self, text=""):
+        area = node("AXTextArea", value=text, pos=(10, 60), size=(500, 300),
+                    actions=())
+        win = node("AXWindow", title="scratch.txt", pos=(0, 0), size=(600, 400),
+                   children=[area])
+        win["subrole"] = "AXStandardWindow"
+        return win
+
+    def test_verify_flags_text_left_in_the_scratch_document(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            spec["textedit_document"] = str(folder / "scratch.txt")
+            driver = _TwoAppDriver([], [self._doc_window("Wave4 line one")])
+            problems = "; ".join(verify(spec, driver))
+            self.assertIn("not empty", problems)
+
+    def test_restore_document_empties_the_file_and_requires_an_empty_editor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            (folder / "scratch.txt").write_text("Wave4 line one")
+            spec["textedit_document"] = str(folder / "scratch.txt")
+            windows = [self._doc_window("Wave4 line one")]
+            driver = _TwoAppDriver([], windows)
+
+            def stale(*_a, **_k):
+                return {"document": str(folder / "scratch.txt")}
+
+            with mock.patch("harness.skyfall_setup.reset_textedit", stale):
+                with self.assertRaises(SetupError) as caught:
+                    restore_document(spec, driver)
+            self.assertIn("not empty", str(caught.exception))
+            self.assertEqual((folder / "scratch.txt").stat().st_size, 0)
+
+            def reopen(*_a, **_k):
+                windows[:] = [self._doc_window("")]
+                return {"document": str(folder / "scratch.txt")}
+
+            with mock.patch("harness.skyfall_setup.reset_textedit", reopen):
+                report = restore_document(spec, driver)
+            self.assertEqual(report["textedit"]["document"], str(folder / "scratch.txt"))
 
 
 class _TwoAppAX:

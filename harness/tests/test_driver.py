@@ -864,3 +864,58 @@ class WindowBindingTests(unittest.TestCase):
         from harness.driver_macos import MacDriver as _MD
         self.assertEqual(
             inspect.signature(_MD.elements).parameters["depth"].default, 8)
+
+
+class WindowlessActivationTests(unittest.TestCase):
+    def test_activate_opens_a_window_when_the_app_has_none(self):
+        class WindowlessFinder(FakeAX):
+            def __init__(self):
+                super().__init__(name="Finder", pid=4242)
+                self.windows = []
+                self.root = None
+                self.opened = False
+
+            def front_pid(self):
+                return self.pid if self.opened else 9999
+
+            def app(self, pid):
+                if pid == 9999:
+                    return {"role": "AXApplication", "title": "Other", "desc": None,
+                            "value": None, "pos": (0, 0), "size": (0, 0),
+                            "children": [], "actions": [], "windows": []}
+                return super().app(pid)
+
+        ax = WindowlessFinder()
+        d = mac_driver(ax=ax, allow_foreground=True, idle=FakeIdle(3600))
+
+        def fake_run(argv, **_kw):
+            if argv[:3] == ["open", "-a", "Finder"]:
+                ax.opened = True
+                ax.windows = [node("AXWindow", title="Recents", pos=(0, 0),
+                                   size=(400, 300))]
+                ax.root = ax.windows[0]
+                return mock.Mock(returncode=0, stdout="", stderr="")
+            if "id of application" in argv[2]:
+                return mock.Mock(returncode=0, stdout="com.apple.finder\n", stderr="")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        ticks = iter(range(1000))
+        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run) as run, \
+                mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time",
+                           side_effect=lambda: next(ticks)):
+            receipt = d.activate("Finder")
+        self.assertTrue(receipt["frontmost"])
+        self.assertTrue(receipt.get("window_opened"))
+        commands = [c.args[0] for c in run.call_args_list if c.args]
+        self.assertIn(["open", "-a", "Finder"], commands)
+
+    def test_frontmost_prefers_nsworkspace_over_the_window_list(self):
+        from harness.driver_macos import CtypesAX
+        ax = object.__new__(CtypesAX)
+        with mock.patch("harness.driver_macos.ns_frontmost_pid", return_value=4242):
+            self.assertEqual(ax.front_pid(), 4242)
+        with mock.patch("harness.driver_macos.ns_frontmost_pid", return_value=None):
+            ax.window_list = lambda: [{"layer": 0, "pid": 77, "id": 1,
+                                       "owner": "Finder", "title": "x"}]
+            self.assertEqual(ax.front_pid(), 77)

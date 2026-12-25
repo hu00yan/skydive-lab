@@ -109,6 +109,22 @@ CLICKABLE_ROLES = frozenset({"button", "menubutton", "menu item", "checkbox", "r
 EDITABLE_ROLES = frozenset({"editor", "field"})
 
 
+def _pick_editable(elements: list[Element]) -> tuple[Element | None, str]:
+    """Disambiguate several editable controls: focused, frontmost, largest."""
+    if len(elements) == 1:
+        return elements[0], "the only one"
+    focused = [el for el in elements if (el.meta or {}).get("focused")]
+    if len(focused) == 1:
+        return focused[0], "the focused one"
+    in_front = [el for el in elements if (el.meta or {}).get("window_index") == 0]
+    pool = in_front or elements
+    biggest = max(el.area for el in pool)
+    top = [el for el in pool if el.area == biggest]
+    if len(top) == 1:
+        return top[0], "the largest one" + (" in the frontmost window" if in_front else "")
+    return None, f"{len(elements)} editable controls, none focused or largest"
+
+
 def _unique_editable(matches: list[Element]) -> Element | None:
     """Several identical unnamed editors: prefer the focused one, the frontmost
     window's, then the largest; still tied -> None (refuse as ambiguous)."""
@@ -116,16 +132,27 @@ def _unique_editable(matches: list[Element]) -> Element | None:
         return None
     if len({" ".join((el.label or "").lower().split()) for el in matches}) != 1:
         return None
-    focused = [el for el in matches if (el.meta or {}).get("focused")]
-    if len(focused) == 1:
-        return focused[0]
-    pool = matches
-    in_front = [el for el in matches if (el.meta or {}).get("window_index") == 0]
-    if in_front:
-        pool = in_front
-    biggest = max(el.area for el in pool)
-    top = [el for el in pool if el.area == biggest]
-    return top[0] if len(top) == 1 else None
+    return _pick_editable(matches)[0]
+
+
+EDITABLE_QUERY_ROLES = (
+    ("editable area", "editor"), ("text area", "editor"), ("text view", "editor"),
+    ("可编辑区域", "editor"), ("文本区域", "editor"), ("editor", "editor"),
+    ("text field", "field"), ("search field", "field"), ("text box", "field"),
+    ("textfield", "field"), ("输入框", "field"), ("文本框", "field"),
+)
+
+
+def _editable_role_for(query: str) -> str:
+    """`editable area` names a role, not a label: a TextEdit document with
+    text in it labels its editor with the document text."""
+    q = re.sub(r"\s+", " ", (query or "").strip().lower())
+    if not q:
+        return ""
+    for phrase, role in EDITABLE_QUERY_ROLES:
+        if phrase in q:
+            return role
+    return ""
 
 
 def _label_tier(query: str, label: str) -> int:
@@ -185,6 +212,21 @@ def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | No
         if tier:
             scored.append((tier, el))
     if not scored:
+        role = _editable_role_for(query)
+        if role:
+            pool = [el for el in elements if (el.role or "").lower() == role]
+            if not pool and role == "editor":
+                pool = [el for el in elements if (el.role or "").lower() == "field"]
+            if pool:
+                chosen, note = _pick_editable(pool)
+                if chosen is None:
+                    return AgentChoice(
+                        None, "none", 0.0,
+                        detail=f"editable role declined for {query!r}: {note}; ambiguous")
+                return AgentChoice(
+                    chosen, "pruner", 0.0,
+                    detail=f"the {role} for {query!r} by role: "
+                           f"{chosen.role}:{chosen.label!r} ({note})")
         return None
     top = max(tier for tier, _ in scored)
     matches = [el for tier, el in scored if tier == top]

@@ -289,19 +289,60 @@ def verify(spec: dict, driver) -> list[str]:
                 problems.append(
                     f"Finder window is not in {view!r} "
                     f"(value {(radio.meta or {}).get('value')!r})")
-    doc = spec.get("textedit_document")
-    if doc:
-        name = Path(str(doc)).expanduser().name
-        standard = [w for w in _windows(driver, "TextEdit") if w["standard"]]
-        matching = [w for w in standard if name.lower() in w["title"].lower()]
-        if len(matching) != 1:
-            problems.append(
-                f"TextEdit must have exactly one window for {name!r}; has "
-                f"{[w['title'] for w in standard]}")
-        others = [w["title"] for w in standard if w not in matching]
-        if others:
-            problems.append(f"extra TextEdit documents open: {others}")
+    problems += verify_document(spec, driver)
     return problems
+
+
+def verify_document(spec: dict, driver) -> list[str]:
+    """The scratch TextEdit document: one window, its editor empty."""
+    problems: list[str] = []
+    doc = spec.get("textedit_document")
+    if not doc:
+        return problems
+    name = Path(str(doc)).expanduser().name
+    standard = [w for w in _windows(driver, "TextEdit") if w["standard"]]
+    matching = [w for w in standard if name.lower() in w["title"].lower()]
+    if len(matching) != 1:
+        problems.append(
+            f"TextEdit must have exactly one window for {name!r}; has "
+            f"{[w['title'] for w in standard]}")
+    others = [w["title"] for w in standard if w not in matching]
+    if others:
+        problems.append(f"extra TextEdit documents open: {others}")
+    try:
+        elements = driver.elements(app="TextEdit")
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"TextEdit document cannot be read: {exc}")
+    else:
+        editors = [e for e in elements if (e.role or "").lower() == "editor"]
+        if len(editors) == 1:
+            value = (editors[0].meta or {}).get("value")
+            if isinstance(value, str) and value.strip():
+                problems.append(f"TextEdit document is not empty: {value[:40]!r}")
+    return problems
+
+
+def restore_document(spec: dict, driver, *, run=subprocess.run,
+                     wait=time.sleep) -> dict[str, Any]:
+    """Recreate the empty scratch document without touching the flow library.
+
+    Tasks share one plain-text document for the whole pass; between tasks the
+    previous task's text would otherwise still be in it (and would replace
+    the editor's synthetic label with the document text).
+    """
+    files = ensure_files(spec)
+    if not spec.get("textedit_document"):
+        return {"files": files, "textedit": None}
+    try:
+        textedit = reset_textedit(spec, driver, run=run, wait=wait)
+    except SetupError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise SetupError(f"document reset failed: {type(exc).__name__}: {exc}") from exc
+    problems = verify_document(spec, driver)
+    if problems:
+        raise SetupError("; ".join(problems))
+    return {"files": files, "textedit": textedit}
 
 
 def prepare(spec: dict, driver, *, clear_library: bool | None = None,

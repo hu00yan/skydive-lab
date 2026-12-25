@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Wave-4 live end-to-end evaluation: one pass over the pre-registered tasks.
+"""Wave-7 live end-to-end evaluation: one pass over the pre-registered tasks.
+
+Before the first task the runner recreates and verifies the starting state
+declared in `tasks.json` (`harness.skyfall_setup.prepare`): scratch folder
+contents, one Finder window on the scratch folder in icon view, one empty
+plain-text TextEdit document, an empty flow library. A pass that cannot
+reproduce that state stops before measuring anything.
 
 Each task runs the CLI live (`--live` takes the screen lock itself; no outer
-flock). The display is woken before each task (it may sleep while the console
-stays unlocked), and the previously frontmost app is verified restored after
-every task. No retries: a failed task is recorded as measured.
+flock). Finder/TextEdit steps are bound to the named window
+(`--window APP=TITLE`), so another window of the app in front is refused
+instead of clicked. The display is woken before each task (it may sleep while
+the console stays unlocked), and the previously frontmost app is verified
+restored after every task. No retries: a failed task is recorded as measured.
 """
 
 from __future__ import annotations
@@ -16,6 +24,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
 
@@ -41,23 +52,52 @@ def p50(values: list[float]) -> float | None:
     return round(ordered[len(ordered) // 2], 1)
 
 
+def window_args(bindings: dict[str, str]) -> list[str]:
+    out: list[str] = []
+    for app, title in (bindings or {}).items():
+        if title:
+            out += ["--window", f"{app}={title}"]
+    return out
+
+
+def prepare_start_state(spec: dict) -> dict:
+    from harness.driver_macos import MacDriver
+    from harness.skyfall_agent import screen_lock
+    from harness.skyfall_setup import SetupError, prepare
+
+    driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
+    with screen_lock():
+        try:
+            report = prepare(spec, driver)
+        except SetupError as exc:
+            print(f"setup FAILED (pass not started): {exc}")
+            raise SystemExit(2) from None
+    print("setup verified: " + json.dumps(report, ensure_ascii=False))
+    return report
+
+
 def main() -> int:
     spec = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
     tasks = spec["tasks"]
+    setup = spec.get("setup") or {}
+    bindings_default = setup.get("windows") or {}
     RUNS.mkdir(exist_ok=True)
     before = frontmost()
     print(f"frontmost before pass: {before!r}")
+    setup_report = prepare_start_state(setup)
     records = []
     stopped: str | None = None
     for task in tasks:
         plan_path = RUNS / f"{task['id']}.plan.json"
         plan_path.write_text(json.dumps({"steps": task["steps"]}, ensure_ascii=False),
                              encoding="utf-8")
+        bindings = bindings_default if task.get("bind", True) else {}
         wake_display()
         started = time.perf_counter()
         proc = subprocess.run(
             [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
-             "--live", "--min-idle", "0", "--json", "--plan", str(plan_path)],
+             "--live", "--min-idle", "0", "--json", "--plan", str(plan_path),
+             *window_args(bindings)],
             cwd=ROOT, capture_output=True, text=True, timeout=300)
         wall = time.perf_counter() - started
         try:
@@ -71,6 +111,7 @@ def main() -> int:
         payload["expected_steps"] = task.get("expected_steps")
         payload["returncode"] = proc.returncode
         payload["wall_seconds"] = round(wall, 2)
+        payload["window_bindings"] = bindings
         (RUNS / f"{task['id']}.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         steps = payload.get("steps") or []
@@ -89,6 +130,7 @@ def main() -> int:
             "reused": payload.get("reused"), "recorded": payload.get("recorded"),
             "flow_id": payload.get("flow_id"), "reason": payload.get("reason", ""),
             "reason_log": (payload.get("log") or [])[-4:],
+            "window_bindings": bindings,
             "wall_seconds": payload["wall_seconds"],
         }
         records.append(rec)
@@ -119,6 +161,7 @@ def main() -> int:
         "model_calls": sum(r["model_calls"] or 0 for r in records),
         "replans": sum(r["replans"] or 0 for r in records),
         "stale_clicks": sum(r["stale_clicks"] for r in records),
+        "setup": setup_report,
         "stopped": stopped,
     }
     (HERE / "summary.json").write_text(

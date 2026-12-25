@@ -16,7 +16,8 @@ import unittest
 from pathlib import Path
 
 from harness.elements import Element
-from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice,
+from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice, DriverDevice,
+                                  parse_window_bindings,
                                    ElementPolicy, JsonlFlowLibrary,
                                    MemoryLayerBridge, ModelPlanner, Plan,
                                    PlanStep, ScriptPlanner, SkyfallAgent,
@@ -721,6 +722,69 @@ class ScreenLockTests(unittest.TestCase):
             finally:
                 fcntl.flock(holder.fileno(), fcntl.LOCK_UN)
                 holder.close()
+
+
+# ------------------------------------------------------ window binding
+
+
+class FakeBoundDriver:
+    def __init__(self):
+        self.front = "Finder"
+        self.calls = []
+
+    def frontmost(self):
+        return self.front
+
+    def elements(self, **kw):
+        self.calls.append(("elements", kw))
+        return [Element("button", "back", 1, 1, 10, 10, "ax")]
+
+    def activate(self, app, **kw):
+        self.calls.append(("activate", app, kw))
+        return {"app": app, "frontmost": True}
+
+    def act(self, action, element=None, text=""):
+        return {"did": "executed", "action": action}
+
+
+class WindowBindingTests(unittest.TestCase):
+    def test_observe_reads_the_bound_window_of_the_front_app(self):
+        driver = FakeBoundDriver()
+        device = DriverDevice(driver, window_bindings={"Finder": "skyfall-eval"})
+        device.observe()
+        self.assertEqual(driver.calls[-1], ("elements", {"window": "skyfall-eval"}))
+
+    def test_observe_stays_unbound_for_another_app(self):
+        driver = FakeBoundDriver()
+        driver.front = "TextEdit"
+        device = DriverDevice(driver, window_bindings={"Finder": "skyfall-eval"})
+        device.observe()
+        self.assertEqual(driver.calls[-1], ("elements", {}))
+
+    def test_activate_passes_the_bound_window(self):
+        driver = FakeBoundDriver()
+        device = DriverDevice(driver, window_bindings={"Finder": "skyfall-eval"})
+        device.activate("Finder")
+        self.assertEqual(driver.calls[-1],
+                         ("activate", "Finder", {"window": "skyfall-eval"}))
+
+    def test_activate_falls_back_for_drivers_without_window_support(self):
+        class OldDriver(FakeBoundDriver):
+            def activate(self, app):
+                self.calls.append(("activate", app, {}))
+                return {"app": app, "frontmost": True}
+
+        driver = OldDriver()
+        device = DriverDevice(driver, window_bindings={"Finder": "skyfall-eval"})
+        self.assertTrue(device.activate("Finder")["frontmost"])
+        self.assertEqual(driver.calls[-1], ("activate", "Finder", {}))
+
+    def test_window_cli_values_are_app_equals_title(self):
+        self.assertEqual(
+            parse_window_bindings(["Finder=skyfall-eval", "TextEdit=scratch.txt"]),
+            {"Finder": "skyfall-eval", "TextEdit": "scratch.txt"})
+        with self.assertRaises(ValueError):
+            parse_window_bindings(["Finder"])
 
 
 if __name__ == "__main__":

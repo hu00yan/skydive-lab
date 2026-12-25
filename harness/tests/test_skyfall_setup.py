@@ -1,0 +1,253 @@
+"""The live eval's starting state: created, verified, and rebuilt when broken."""
+
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from harness.driver_macos import MacDriver
+from harness.skyfall_setup import (SetupError, clear_flows, ensure_files, prepare,
+                                   verify, verify_files)
+from harness.tests.test_driver import FakeAX, FakeDisplay, FakeEvents, FakeIdle, FakeSession, node
+
+
+def spec_for(folder: Path) -> dict:
+    return {
+        "folder": str(folder),
+        "files": {"alpha.txt": "alpha\n", "beta.txt": "beta\n"},
+        "empty_files": ["scratch.txt"],
+        "directories": ["archive"],
+        "remove_stale": ["gamma.txt", "gamma", "wave4-scratch"],
+        "remove_globs": ["Pasted *.fileloc"],
+        "clear_flows": False,
+    }
+
+
+class FileStateTests(unittest.TestCase):
+    def test_ensure_creates_the_state_and_verify_accepts_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            self.assertEqual((folder / "alpha.txt").read_text(), "alpha\n")
+            self.assertEqual((folder / "scratch.txt").stat().st_size, 0)
+            self.assertTrue((folder / "archive").is_dir())
+            self.assertEqual(verify_files(spec), [])
+
+    def test_verify_names_each_gap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            (folder / "alpha.txt").unlink()
+            (folder / "scratch.txt").write_text("leftover")
+            (folder / "gamma.txt").write_text("old rename")
+            (folder / "Pasted 2026-12-26 at 12.15.36 AM.fileloc").write_text("x")
+            problems = "; ".join(verify_files(spec))
+            self.assertIn("alpha.txt", problems)
+            self.assertIn("not empty: scratch.txt", problems)
+            self.assertIn("gamma.txt", problems)
+            self.assertIn(".fileloc", problems)
+
+    def test_ensure_removes_the_previous_pass_leavings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            (folder / "gamma.txt").write_text("renamed")
+            (folder / "wave4-scratch").mkdir()
+            (folder / "Pasted a.fileloc").write_text("x")
+            (folder / "scratch.txt").write_text("typed last pass")
+            report = ensure_files(spec)
+            self.assertNotIn("gamma.txt", [p.name for p in folder.iterdir()])
+            self.assertNotIn("wave4-scratch", [p.name for p in folder.iterdir()])
+            self.assertNotIn("Pasted a.fileloc", [p.name for p in folder.iterdir()])
+            self.assertEqual((folder / "scratch.txt").stat().st_size, 0)
+            self.assertIn("gamma.txt", report["removed"])
+            self.assertEqual(verify_files(spec), [])
+
+
+class FlowLibraryTests(unittest.TestCase):
+    def test_clear_flows_empties_the_flow_table_after_backing_up(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "memory.sqlite3"
+            con = sqlite3.connect(db)
+            con.execute("CREATE TABLE flows (name TEXT)")
+            con.executemany("INSERT INTO flows VALUES (?)", [("a",), ("b",)])
+            con.commit()
+            con.close()
+            out = clear_flows(db, backup_dir=Path(tmp) / "backup")
+            self.assertEqual(out["removed"], 2)
+            self.assertTrue(Path(out["backup"]).exists())
+            con = sqlite3.connect(db)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM flows").fetchone()[0], 0)
+            con.close()
+
+
+class WindowStateTests(unittest.TestCase):
+    def _finder_tree(self, title="skyfall-eval", view_value=1.0):
+        icon = node("AXRadioButton", title="icon view", value=view_value, pos=(60, 30),
+                    size=(20, 20))
+        listv = node("AXRadioButton", title="list view", value=0.0, pos=(90, 30),
+                     size=(20, 20))
+        win = node("AXWindow", title=title, size=(800, 500), children=[icon, listv])
+        win["subrole"] = "AXStandardWindow"
+        return win, icon
+
+    def _driver(self, windows):
+        ax = FakeAX(name="Finder", windows=windows)
+        return MacDriver(ax=ax, events=FakeEvents(), display=FakeDisplay(),
+                         idle=FakeIdle(3600), session=FakeSession(locked=False),
+                         probe_capture=False, allow_foreground=True)
+
+    def test_verify_passes_for_the_declared_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            win, _icon = self._finder_tree()
+            spec["finder_window"] = {"path": str(folder), "title": "skyfall-eval",
+                                     "view": "icon view"}
+            spec["textedit_document"] = str(folder / "scratch.txt")
+            textedit_win = node("AXWindow", title="scratch.txt", size=(600, 400))
+            textedit_win["subrole"] = "AXStandardWindow"
+            # Multi-app fake: pid_named must answer for both Finder and TextEdit.
+            driver = _TwoAppDriver([win], [textedit_win])
+            self.assertEqual(verify(spec, driver), [])
+
+    def test_verify_catches_a_front_recents_window_and_wrong_view(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            skyfall, _icon = self._finder_tree(view_value=0.0)
+            recents, _ = self._finder_tree(title="Recents")
+            spec["finder_window"] = {"path": str(folder), "title": "skyfall-eval",
+                                     "view": "icon view"}
+            problems = "; ".join(verify(spec, _TwoAppDriver([recents, skyfall], [])))
+            self.assertIn("extra Finder windows", problems)
+            self.assertIn("front window is 'Recents'", problems)
+            problems = "; ".join(verify(spec, _TwoAppDriver([skyfall], [])))
+            self.assertIn("not in 'icon view'", problems)
+            self.assertNotIn("front window is", problems)
+
+    def test_verify_names_a_missing_panel_and_missing_textedit_doc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            skyfall, _icon = self._finder_tree()
+            panel = node("AXWindow", title="View Options", size=(300, 200))
+            panel["subrole"] = "AXDialog"
+            spec["finder_window"] = {"path": str(folder), "title": "skyfall-eval",
+                                     "view": "icon view"}
+            spec["textedit_document"] = str(folder / "scratch.txt")
+            problems = "; ".join(verify(spec, _TwoAppDriver([skyfall], [])))
+            self.assertIn("TextEdit must have exactly one window", problems)
+            problems = "; ".join(verify(spec, _TwoAppDriver([panel, skyfall], [])))
+            self.assertIn("Finder panels open", problems)
+
+    def test_prepare_refuses_when_the_state_cannot_be_recreated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            spec["finder_window"] = {"path": str(folder), "title": "skyfall-eval",
+                                     "view": "icon view"}
+            ensure_files(spec)
+
+            class NoWindows:
+                pass
+
+            with self.assertRaises(SetupError):
+                # No AX at all: reset_finder cannot even see the app's windows.
+                prepare(spec, NoWindows(), run=lambda *a, **k: None,
+                        wait=lambda s: None)
+
+
+class _TwoAppAX:
+    def __init__(self, apps):
+        self.apps = apps  # name -> {"pid": int, "windows": [...]}
+
+    def trusted(self):
+        return True
+
+    def pid_named(self, name):
+        for app, data in self.apps.items():
+            if app.lower() == name.lower():
+                return data["pid"]
+        return None
+
+    def app(self, pid):
+        for name, data in self.apps.items():
+            if data["pid"] == pid:
+                return {"role": "AXApplication", "title": name, "windows": data["windows"],
+                        "children": data["windows"], "pos": (0, 0), "size": (0, 0)}
+        return None
+
+    def attr(self, element, name):
+        if name == "AXRole":
+            return element.get("role")
+        if name == "AXTitle":
+            return element.get("title")
+        if name == "AXDescription":
+            return element.get("desc")
+        if name == "AXValue":
+            return element.get("value")
+        if name == "AXPosition":
+            if element.get("pos") is None:
+                return None
+            return ("point", *element["pos"])
+        if name == "AXSize":
+            if element.get("size") is None:
+                return None
+            return ("size", *element["size"])
+        if name == "AXSubrole":
+            return element.get("subrole")
+        if name == "AXChildren":
+            return element.get("children", [])
+        if name == "AXWindows":
+            return element.get("windows", [])
+        if name == "AXFocused":
+            return False
+        return None
+
+    def children(self, element):
+        return element.get("children", [])
+
+    def actions(self, element):
+        return element.get("actions", [])
+
+    def perform(self, element, action="AXPress"):
+        if action == "AXRaise":
+            for data in self.apps.values():
+                wins = data["windows"]
+                for index, win in enumerate(wins):
+                    if win is element:
+                        wins.insert(0, wins.pop(index))
+                        break
+        return 0
+
+
+class _TwoAppDriver:
+    """A driver shell with just the pieces setup.verify reads."""
+
+    def __init__(self, finder_windows, textedit_windows):
+        self.ax = _TwoAppAX({"Finder": {"pid": 100, "windows": finder_windows},
+                             "TextEdit": {"pid": 200, "windows": textedit_windows}})
+        self.allow_foreground = True
+        self.settle = 0.0
+
+    def capabilities(self):
+        from harness.driver import Capabilities
+        return Capabilities("fake", True, True, True)
+
+    def elements(self, *, depth=8, limit=400, app=None, window=None):
+        from harness.driver_macos import MacDriver
+        real = MacDriver(ax=self.ax, events=FakeEvents(), display=FakeDisplay(),
+                         idle=FakeIdle(3600), session=FakeSession(locked=False),
+                         probe_capture=False, allow_foreground=True)
+        return real.elements(depth=depth, limit=limit, app=app, window=window)
+
+
+if __name__ == "__main__":
+    unittest.main()

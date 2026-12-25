@@ -1,9 +1,36 @@
 {
   "setup": {
-    "scratch_folder": "~/Documents/skyfall-eval",
-    "finder_window": "one Finder window on ~/Documents/skyfall-eval in icon view",
-    "textedit": "one plain-text TextEdit document, scratch.txt (empty), open",
-    "frontmost_restored_to": "the app that was in front when the pass started"
+    "folder": "~/Documents/skyfall-eval",
+    "files": {
+      "alpha.txt": "alpha\n",
+      "beta.txt": "beta\n"
+    },
+    "empty_files": [
+      "scratch.txt"
+    ],
+    "directories": [
+      "archive"
+    ],
+    "remove_stale": [
+      "gamma.txt",
+      "gamma",
+      "wave4-scratch"
+    ],
+    "remove_globs": [
+      "Pasted *.fileloc"
+    ],
+    "finder_window": {
+      "path": "~/Documents/skyfall-eval",
+      "title": "skyfall-eval",
+      "view": "icon view"
+    },
+    "textedit_document": "~/Documents/skyfall-eval/scratch.txt",
+    "windows": {
+      "Finder": "skyfall-eval",
+      "TextEdit": "scratch.txt"
+    },
+    "clear_flows": true,
+    "starting_state": "~/Documents/skyfall-eval holds alpha.txt, beta.txt, empty scratch.txt and archive/; one Finder window on it in icon view is the front Finder window; one plain-text TextEdit document scratch.txt (empty) is open; the flow library is empty; the previous frontmost app is restored after the pass."
   },
   "tasks": [
     {
@@ -12,8 +39,14 @@
       "expected_success": true,
       "expected_steps": 2,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "click", "target": "list view"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "list view"
+        }
       ]
     },
     {
@@ -22,9 +55,18 @@
       "expected_success": true,
       "expected_steps": 3,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "click", "target": "column view"},
-        {"action": "click", "target": "icon view"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "column view"
+        },
+        {
+          "action": "click",
+          "target": "icon view"
+        }
       ]
     },
     {
@@ -35,9 +77,18 @@
       "expected_steps": 3,
       "expect_memory": true,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "click", "target": "column view"},
-        {"action": "click", "target": "icon view"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "column view"
+        },
+        {
+          "action": "click",
+          "target": "icon view"
+        }
       ]
     },
     {
@@ -46,10 +97,22 @@
       "expected_success": true,
       "expected_steps": 4,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "key", "text": "cmd+shift+n"},
-        {"action": "type", "text": "wave4-scratch"},
-        {"action": "key", "text": "Return"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+shift+n"
+        },
+        {
+          "action": "type",
+          "text": "wave4-scratch"
+        },
+        {
+          "action": "key",
+          "text": "Return"
+        }
       ]
     },
     {
@@ -58,11 +121,26 @@
       "expected_success": true,
       "expected_steps": 5,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "key", "text": "cmd+j"},
-        {"action": "click", "target": "Show item info"},
-        {"action": "click", "target": "Show item info"},
-        {"action": "key", "text": "cmd+j"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+j"
+        },
+        {
+          "action": "click",
+          "target": "Show item info"
+        },
+        {
+          "action": "click",
+          "target": "Show item info"
+        },
+        {
+          "action": "key",
+          "text": "cmd+j"
+        }
       ]
     },
     {
@@ -71,9 +149,18 @@
       "expected_success": true,
       "expected_steps": 3,
       "steps": [
-        {"action": "open", "app": "TextEdit"},
-        {"action": "focus", "target": "editable area"},
-        {"action": "type", "text": "wave4 line one"}
+        {
+          "action": "open",
+          "app": "TextEdit"
+        },
+        {
+          "action": "focus",
+          "target": "editable area"
+        },
+        {
+          "action": "type",
+          "text": "wave4 line one"
+        }
       ]
     },
     {
@@ -82,9 +169,18 @@
       "expected_success": true,
       "expected_steps": 3,
       "steps": [
-        {"action": "open", "app": "TextEdit"},
-        {"action": "focus", "target": "editable area"},
-        {"action": "type", "text": "测试通过"}
+        {
+          "action": "open",
+          "app": "TextEdit"
+        },
+        {
+          "action": "focus",
+          "target": "editable area"
+        },
+        {
+          "action": "type",
+          "text": "测试通过"
+        }
       ]
     },
     {
@@ -93,11 +189,26 @@
       "expected_success": true,
       "expected_steps": 5,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "click", "target": "alpha.txt"},
-        {"action": "key", "text": "Return"},
-        {"action": "type", "text": "gamma"},
-        {"action": "key", "text": "Return"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "alpha.txt"
+        },
+        {
+          "action": "key",
+          "text": "Return"
+        },
+        {
+          "action": "type",
+          "text": "gamma"
+        },
+        {
+          "action": "key",
+          "text": "Return"
+        }
       ]
     },
     {
@@ -106,9 +217,18 @@
       "expected_success": true,
       "expected_steps": 3,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "click", "target": "gamma.txt"},
-        {"action": "key", "text": "cmd+delete"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "gamma.txt"
+        },
+        {
+          "action": "key",
+          "text": "cmd+delete"
+        }
       ]
     },
     {
@@ -117,8 +237,14 @@
       "expected_success": true,
       "expected_steps": 2,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "key", "text": "cmd+w"}
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+w"
+        }
       ]
     },
     {
@@ -127,10 +253,21 @@
       "expected_success": true,
       "expected_steps": 3,
       "steps": [
-        {"action": "open", "app": "Finder"},
-        {"action": "key", "text": "cmd+n"},
-        {"action": "click", "target": "绿色"}
-      ]
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+n"
+        },
+        {
+          "action": "click",
+          "target": "绿色"
+        }
+      ],
+      "bind": false,
+      "note": "opens its own new Finder window; runs unbound (no window title to bind)"
     }
   ]
 }

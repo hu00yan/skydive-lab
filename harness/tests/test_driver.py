@@ -7,6 +7,7 @@ driver is checked for the one thing it can promise without a Windows host --
 that it refuses, in the same shape, rather than pretending.
 """
 
+import contextlib
 import inspect
 import subprocess
 import unittest
@@ -14,8 +15,8 @@ from pathlib import Path
 from unittest import mock
 
 from harness.driver import (ACTIONS, FakeDriver, NullDriver, doctor, driver_by_name)
-from harness.driver_macos import (ForegroundBusy, MacDriver, flatten, keycode_for,
-                                  parse_combo)
+from harness.driver_macos import (CtypesEvents, ForegroundBusy, MacDriver,
+                                  WindowMismatch, flatten, keycode_for, parse_combo)
 from harness.driver_windows import UIA_PLAN, WindowsDriver
 from harness.elements import Element
 from harness.loop import AgentLoop
@@ -47,8 +48,9 @@ class FakeAX:
     """The slice of ApplicationServices the driver actually uses."""
 
     def __init__(self, root=None, *, trusted=True, pid=4242, name="Fake",
-                 window_id=61671):
-        self.root = root or CALCULATOR
+                 window_id=61671, windows=None):
+        self.windows = list(windows) if windows is not None else [root or CALCULATOR]
+        self.root = self.windows[0]
         self.trusted_flag = trusted
         self.pid = pid
         self.name = name
@@ -62,8 +64,8 @@ class FakeAX:
 
     def app(self, pid):
         return {"role": "AXApplication", "title": self.name, "desc": None, "value": None,
-                "pos": (0, 0), "size": (0, 0), "children": [self.root], "actions": [],
-                "windows": [self.root]}
+                "pos": (0, 0), "size": (0, 0), "children": list(self.windows), "actions": [],
+                "windows": list(self.windows)}
 
     def front_pid(self):
         return self.pid
@@ -86,6 +88,10 @@ class FakeAX:
             return ("size", *element["size"])
         if name == "AXChildren":
             return element["children"]
+        if name == "AXSubrole":
+            return element.get("subrole")
+        if name == "AXCloseButton":
+            return element.get("close")
         if name == "AXWindows":
             return element.get("windows") or []
         if name == "AXFocused":
@@ -108,6 +114,12 @@ class FakeAX:
 
     def perform(self, element, action="AXPress"):
         self.performed.append((element.get("desc") or element.get("title"), action))
+        if action == "AXRaise":
+            for index, win in enumerate(self.windows):
+                if win is element:
+                    self.windows.insert(0, self.windows.pop(index))
+                    self.root = self.windows[0]
+                    break
         return 0
 
     def focus(self, element):
@@ -365,9 +377,9 @@ class MacDriverTests(unittest.TestCase):
 
     def test_combo_parsing_is_explicit(self):
         self.assertEqual(parse_combo("cmd+s"), (1, 0x100000))
-        self.assertEqual(parse_combo("cmd+shift+s"), (1, 0x300000))
+        self.assertEqual(parse_combo("cmd+shift+s"), (1, 0x120000))
         self.assertEqual(parse_combo("Return"), (36, 0))
-        self.assertEqual(parse_combo("S"), (1, 0x200000))
+        self.assertEqual(parse_combo("S"), (1, 0x20000))
         with self.assertRaises(ValueError):
             parse_combo("hyper+q")
 
@@ -581,3 +593,152 @@ class NullAndWindowsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeCG:
+    """Just enough CoreGraphics for CtypesEvents: posted events are recorded."""
+
+    def __init__(self, flags=0, sticky=False):
+        self.source_flags = flags
+        self.sticky = sticky
+        self.posted = []
+
+    def CGEventCreateKeyboardEvent(self, _source, code, down):
+        return {"code": code, "down": down, "flags": None, "unicode": 0}
+
+    def CGEventSetFlags(self, event, flags):
+        event["flags"] = flags
+
+    def CGEventKeyboardSetUnicodeString(self, event, count, _buf):
+        event["unicode"] = count
+
+    def CGEventPost(self, _tap, event):
+        self.posted.append(dict(event))
+        if self.sticky:
+            return
+        if event["down"] and event["flags"]:
+            self.source_flags |= event["flags"]
+        if event["code"] in (55, 56, 58, 59) and event["down"] is False:
+            bit = {55: 0x100000, 56: 0x20000, 58: 0x80000, 59: 0x40000}[event["code"]]
+            self.source_flags &= ~bit
+
+    def CGEventSourceFlagsState(self, _state):
+        return self.source_flags
+
+    def CFRelease(self, _event):
+        pass
+
+
+class ModifierReleaseTests(unittest.TestCase):
+    @contextlib.contextmanager
+    def _events(self, cg):
+        fake = {"cg": cg, "cf": cg}
+        with mock.patch("harness.driver_macos._libs", lambda: fake):
+            yield CtypesEvents()
+
+    def test_chord_releases_modifiers_and_next_type_is_unflagged(self):
+        cg = FakeCG()
+        with self._events(cg) as events:
+            receipt = events.key("cmd+shift+n")
+            self.assertEqual(receipt["flags"], 0x120000)
+            self.assertEqual(receipt["modifiers_after"], 0)
+            chord_up = cg.posted[1]
+            self.assertFalse(chord_up["down"])
+            self.assertEqual(chord_up["flags"], 0)
+            releases = cg.posted[2:]
+            self.assertEqual({e["code"] for e in releases}, {55, 56})
+            self.assertTrue(all(e["flags"] == 0 and not e["down"] for e in releases))
+            cg.posted.clear()
+            typed = events.type_text("wave4")
+            self.assertEqual(typed["modifiers_before"], 0)
+            self.assertTrue(all(e["flags"] == 0 for e in cg.posted))
+            cg.posted.clear()
+            events.type_text("W")
+            self.assertTrue(all(e["flags"] == 0x20000 for e in cg.posted))
+
+    def test_stuck_modifier_is_cleared_before_typing(self):
+        cg = FakeCG(flags=0x100000)
+        with self._events(cg) as events:
+            receipt = events.type_text("ab")
+            self.assertEqual(receipt["modifiers_before"], 0x100000)
+            self.assertEqual(receipt["modifiers_after"], 0)
+            release = cg.posted[0]
+            self.assertEqual((release["code"], release["down"], release["flags"]),
+                             (55, False, 0))
+
+    def test_modifier_that_will_not_release_refuses_to_type(self):
+        cg = FakeCG(flags=0x100000, sticky=True)
+        with self._events(cg) as events:
+            with self.assertRaises(RuntimeError):
+                events.type_text("abc")
+            self.assertTrue(all(e["down"] is False and e["code"] == 55 for e in cg.posted))
+
+
+
+class WindowBindingTests(unittest.TestCase):
+    def _windows(self):
+        panel = node("AXCheckBox", title="Show item info", value=1.0,
+                     pos=(10, 10), size=(18, 18))
+        view_panel = node("AXWindow", title="View Options", size=(300, 200), children=[panel])
+        view_panel["subrole"] = "AXDialog"
+        back = node("AXButton", title="back", pos=(10, 30), size=(20, 20))
+        icon = node("AXRadioButton", title="icon view", value=1.0, pos=(60, 30),
+                    size=(20, 20))
+        skyfall = node("AXWindow", title="skyfall-eval", size=(800, 500),
+                       children=[back, icon])
+        skyfall["subrole"] = "AXStandardWindow"
+        recents = node("AXWindow", title="Recents", size=(800, 500), children=[
+            node("AXStaticText", value="1 item", pos=(10, 10), size=(50, 14), actions=())])
+        recents["subrole"] = "AXStandardWindow"
+        return skyfall, recents, view_panel
+
+    def test_bound_window_refuses_when_another_window_is_in_front(self):
+        skyfall, recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[recents, skyfall])
+        d = mac_driver(ax=ax)
+        with self.assertRaises(WindowMismatch) as ctx:
+            d.elements(app="Finder", window="skyfall-eval")
+        self.assertIn("Recents", str(ctx.exception))
+
+    def test_bound_window_refuses_when_it_is_not_open(self):
+        _skyfall, recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[recents])
+        d = mac_driver(ax=ax)
+        with self.assertRaises(WindowMismatch):
+            d.elements(app="Finder", window="skyfall-eval")
+
+    def test_bound_window_reads_its_own_tree(self):
+        skyfall, recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[skyfall, recents])
+        d = mac_driver(ax=ax)
+        labels = {e.label for e in d.elements(app="Finder", window="skyfall-eval")}
+        self.assertIn("back", labels)
+        self.assertIn("icon view", labels)
+        self.assertNotIn("1 item", labels)
+
+    def test_dialog_panel_stays_readable_over_the_bound_window(self):
+        skyfall, recents, panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[panel, skyfall, recents])
+        d = mac_driver(ax=ax)
+        labels = {e.label for e in d.elements(app="Finder", window="skyfall-eval")}
+        self.assertIn("Show item info", labels)
+        self.assertIn("back", labels)
+
+    def test_activate_raises_the_bound_window_instead_of_the_front_one(self):
+        skyfall, recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[recents, skyfall])
+        d = mac_driver(ax=ax, allow_foreground=True, idle=FakeIdle(3600))
+        with mock.patch("harness.driver_macos.subprocess.run") as run:
+            with d.foreground():
+                receipt = d.activate("Finder", window="skyfall-eval")
+        self.assertTrue(receipt["frontmost"])
+        self.assertEqual(receipt["window"], "skyfall-eval")
+        self.assertIn(("skyfall-eval", "AXRaise"), ax.performed)
+        opens = [c.args[0] for c in run.call_args_list if c.args]
+        self.assertIn(["open", "-a", "Finder"], opens)
+
+    def test_default_tree_depth_reaches_the_sidebar_tags(self):
+        import inspect
+        from harness.driver_macos import MacDriver as _MD
+        self.assertEqual(
+            inspect.signature(_MD.elements).parameters["depth"].default, 8)

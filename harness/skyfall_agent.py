@@ -755,18 +755,44 @@ class Device(Protocol):
 
 
 class DriverDevice:
-    """A `harness.driver` Driver as the agent's device."""
+    """A `harness.driver` Driver as the agent's device.
 
-    def __init__(self, driver):
+    `window_bindings` maps an app name to the window title its steps are bound
+    to (`{"Finder": "skyfall-eval"}`). Observations then read only that
+    window and refuse when another window of the app is in front, and
+    activating the app raises the bound window instead of whatever the app
+    opens at.
+    """
+
+    def __init__(self, driver, *, window_bindings: dict[str, str] | None = None):
         self.driver = driver
+        self.window_bindings = {k.strip().lower(): v.strip()
+                                for k, v in (window_bindings or {}).items()
+                                if k and str(v or "").strip()}
+
+    def _binding_for(self, app: str) -> str | None:
+        return self.window_bindings.get((app or "").strip().lower())
 
     def observe(self) -> list[Element]:
+        try:
+            front = self.driver.frontmost()
+        except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
+            front = ""
+        window = self._binding_for(front)
+        if window:
+            return self.driver.elements(window=window)
         return self.driver.elements()
 
     def act(self, action: str, element: Element | None = None, text: str = "") -> dict:
         return self.driver.act(action, element, text)
 
     def activate(self, app: str) -> dict:
+        window = self._binding_for(app)
+        if window:
+            try:
+                return self.driver.activate(app, window=window)
+            except TypeError:
+                pass
         return self.driver.activate(app)
 
     def frontmost(self) -> str:
@@ -1380,6 +1406,19 @@ def _stray_panel(elements: list[Element]) -> bool:
 # ---------------------------------------------------------------------- cli
 
 
+def parse_window_bindings(values: Iterable[str]) -> dict[str, str]:
+    """`["Finder=skyfall-eval", ...]` -> {"Finder": "skyfall-eval"}."""
+    out: dict[str, str] = {}
+    for raw in values or []:
+        if "=" not in raw:
+            raise ValueError(f"--window expects APP=TITLE, got {raw!r}")
+        app, title = raw.split("=", 1)
+        if not app.strip() or not title.strip():
+            raise ValueError(f"--window expects APP=TITLE, got {raw!r}")
+        out[app.strip()] = title.strip()
+    return out
+
+
 @contextlib.contextmanager
 def screen_lock(path: str | Path = SCREEN_LOCK, timeout: float = 600.0,
                 poll: float = 0.2):
@@ -1440,7 +1479,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--budget", type=float, default=60.0,
                         help="live only: seconds the foreground session may hold")
     parser.add_argument("--lock-timeout", type=float, default=600.0)
+    parser.add_argument("--window", action="append", default=[], metavar="APP=TITLE",
+                        help="live only: bind APP's steps to the window titled TITLE "
+                             "(repeatable; refuse when another window is in front)")
     args = parser.parse_args(argv)
+    bindings = parse_window_bindings(args.window)
 
     library = None if args.flows == "none" else open_library(args.flows)
     agent_kwargs = {"library": library, "max_replans": args.max_replans}
@@ -1465,8 +1508,8 @@ def main(argv: list[str] | None = None) -> int:
                 _print_result(result, args.json)
                 return 3
             with driver.foreground(budget=args.budget):
-                agent = SkyfallAgent(DriverDevice(driver), planner=planner,
-                                     **agent_kwargs)
+                agent = SkyfallAgent(DriverDevice(driver, window_bindings=bindings),
+                                     planner=planner, **agent_kwargs)
                 result = agent.run(args.instruction)
     except TimeoutError as exc:
         result = AgentResult(args.instruction, "failed", reason=str(exc))

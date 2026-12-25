@@ -25,7 +25,7 @@ import subprocess
 import tempfile
 import time
 from ctypes import (POINTER, Structure, byref, c_bool, c_char_p, c_double,
-                    c_int32, c_int64, c_long, c_uint16, c_uint32, c_void_p)
+                    c_int32, c_int64, c_long, c_uint16, c_uint32, c_uint64, c_void_p)
 from pathlib import Path
 
 from .driver import Capabilities, Driver, ForegroundBusy, ForegroundGate, Unsupported  # noqa: F401
@@ -44,6 +44,7 @@ kCGEventMouseMoved = 5
 kCGEventLeftMouseDragged = 6
 kCGHIDEventTap = 0
 kCGScrollEventUnitLine = 1
+kCGEventSourceStateHIDSystemState = 1
 kAXValueCGPointType = 1
 kAXValueCGSizeType = 2
 
@@ -126,6 +127,8 @@ def _libs():
         cg.CGEventKeyboardSetUnicodeString.argtypes = [c_void_p, c_long, POINTER(c_uint16)]
         cg.CGEventPost.restype = None
         cg.CGEventPost.argtypes = [c_uint32, c_void_p]
+        cg.CGEventSourceFlagsState.restype = c_uint64
+        cg.CGEventSourceFlagsState.argtypes = [c_int32]
         cg.CGEventCreate.restype = c_void_p
         cg.CGEventGetLocation.restype = CGPoint
         cg.CGEventGetLocation.argtypes = [c_void_p]
@@ -334,9 +337,12 @@ CHARS = {
 SHIFTED = {"!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7",
            "*": "8", "(": "9", ")": "0", "_": "-", "+": "=", "{": "[", "}": "]",
            "|": "\\", ":": ";", '"': "'", "<": ",", ">": ".", "?": "/", "~": "`"}
-MODIFIERS = {"cmd": 0x100000, "command": 0x100000, "shift": 0x200000,
+SHIFT_FLAG = 0x20000
+MODIFIERS = {"cmd": 0x100000, "command": 0x100000, "shift": SHIFT_FLAG,
              "alt": 0x80000, "option": 0x80000, "opt": 0x80000,
              "ctrl": 0x40000, "control": 0x40000, "fn": 0x800000}
+MODIFIER_MASK = 0x100000 | SHIFT_FLAG | 0x80000 | 0x40000 | 0x800000
+MODIFIER_KEYCODES = {0x100000: 55, SHIFT_FLAG: 56, 0x80000: 58, 0x40000: 59}
 
 BUTTONS = {"left": (kCGEventLeftMouseDown, kCGEventLeftMouseUp, 0),
            "right": (kCGEventRightMouseDown, kCGEventRightMouseUp, 1)}
@@ -361,7 +367,7 @@ def parse_combo(combo: str) -> tuple[int, int]:
     if name in CHARS:
         return CHARS[name], flags
     if len(name) == 1 and name.lower() in CHARS:
-        return CHARS[name.lower()], flags | 0x200000
+        return CHARS[name.lower()], flags | SHIFT_FLAG
     raise ValueError(f"unknown key {name!r} in combo {combo!r}")
 
 
@@ -406,15 +412,48 @@ class CtypesEvents:
         cf.CFRelease(event)
         return int(point.x), int(point.y)
 
+    def modifier_flags(self) -> int:
+        """Modifier bits the HID source will stamp on the next posted event."""
+        cg = _libs()["cg"]
+        return int(cg.CGEventSourceFlagsState(kCGEventSourceStateHIDSystemState)) & MODIFIER_MASK
+
+    def release_modifiers(self) -> dict:
+        """Post the modifier key-ups a chord left flagged, then re-read the state.
+
+        Posting a chord event with flags set does not travel with a matching
+        modifier key-up, so the HID source can keep reporting the modifier as
+        held; the next plain keystroke then arrives as a shortcut. Key-up
+        events for the modifier keycodes are what actually clear it.
+        """
+        cg, cf = _libs()["cg"], _libs()["cf"]
+        before = self.modifier_flags()
+        if before:
+            for mask, code in MODIFIER_KEYCODES.items():
+                if before & mask:
+                    event = cg.CGEventCreateKeyboardEvent(None, code, False)
+                    cg.CGEventSetFlags(event, 0)
+                    cg.CGEventPost(kCGHIDEventTap, event)
+                    cf.CFRelease(event)
+            time.sleep(0.02)
+        after = self.modifier_flags()
+        return {"before": before, "after": after}
+
     def type_text(self, text: str) -> dict:
         """Per-character key events, keycodes first and unicode only as fallback.
 
         Posting one unicode event per character loses characters and mangled
         the first one in testing; real keycodes with an explicit shift flag
         are what the apps actually see. Non-ASCII falls back to unicode
-        events, which is the one part of this path still unproven.
+        events, which is the one part of this path still unproven. Every
+        event carries its own flags (never inherited), and a modifier still
+        held after the release pass is a refusal, not a shortcut.
         """
         cg, cf = _libs()["cg"], _libs()["cf"]
+        mods = self.release_modifiers()
+        if mods["after"]:
+            raise RuntimeError(
+                f"modifier state still held after release (0x{mods['after']:x}); "
+                "refusing to type, characters would be delivered as shortcuts")
         posted, unicode_chars = 0, 0
         for char in text:
             mapped = keycode_for(char)
@@ -425,6 +464,7 @@ class CtypesEvents:
                 for down in (True, False):
                     event = cg.CGEventCreateKeyboardEvent(None, 0, down)
                     cg.CGEventKeyboardSetUnicodeString(event, count, buf)
+                    cg.CGEventSetFlags(event, 0)
                     cg.CGEventPost(kCGHIDEventTap, event)
                     cf.CFRelease(event)
                 unicode_chars += 1
@@ -432,25 +472,26 @@ class CtypesEvents:
                 code, shift = mapped
                 for down in (True, False):
                     event = cg.CGEventCreateKeyboardEvent(None, code, down)
-                    if shift:
-                        cg.CGEventSetFlags(event, 0x200000)
+                    cg.CGEventSetFlags(event, SHIFT_FLAG if shift else 0)
                     cg.CGEventPost(kCGHIDEventTap, event)
                     cf.CFRelease(event)
-                time.sleep(0.012)
+            time.sleep(0.012)
             posted += 1
-        return {"typed": text, "characters": posted, "unicode_fallback": unicode_chars}
+        return {"typed": text, "characters": posted, "unicode_fallback": unicode_chars,
+                "modifiers_before": mods["before"], "modifiers_after": mods["after"]}
 
     def key(self, combo: str) -> dict:
         cg, cf = _libs()["cg"], _libs()["cf"]
         code, flags = parse_combo(combo)
         for down in (True, False):
             event = cg.CGEventCreateKeyboardEvent(None, code, down)
-            if flags:
-                cg.CGEventSetFlags(event, flags)
+            cg.CGEventSetFlags(event, flags if down else 0)
             cg.CGEventPost(kCGHIDEventTap, event)
             cf.CFRelease(event)
             time.sleep(0.01)
-        return {"key": combo, "keycode": code, "flags": flags}
+        cleared = self.release_modifiers()
+        return {"key": combo, "keycode": code, "flags": flags,
+                "modifiers_before": cleared["before"], "modifiers_after": cleared["after"]}
 
     def scroll(self, dy: int, dx: int = 0) -> dict:
         cg, cf = _libs()["cg"], _libs()["cf"]
@@ -533,6 +574,10 @@ class CtypesDisplay:
 
 
 SYNTHETIC_LABELS = {"editor": "editable area", "field": "text field"}
+
+
+class WindowMismatch(Unsupported):
+    """A step bound to one window found another one in front instead."""
 
 
 def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) -> list[Element]:
@@ -678,7 +723,8 @@ class MacDriver(ForegroundGate, Driver):
                 raise Unsupported("could not identify the frontmost application")
         return self.ax.app(pid), pid
 
-    def elements(self, *, depth: int = 6, limit: int = 400, app: str | None = None) -> list[Element]:
+    def elements(self, *, depth: int = 8, limit: int = 400, app: str | None = None,
+                 window: str | None = None) -> list[Element]:
         caps = self.capabilities()
         if not caps.tree:
             raise Unsupported(caps.reason or "accessibility tree is unavailable")
@@ -687,7 +733,76 @@ class MacDriver(ForegroundGate, Driver):
         self.last_app = str(name)
         windows = self.ax.attr(element, "AXWindows")
         roots = windows if isinstance(windows, list) and windows else [element]
+        if window:
+            roots = self._bound_roots(roots, window, str(name or app or ""))
         return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit)
+
+    def _window_title(self, root) -> str:
+        return str(self.ax.attr(root, "AXTitle") or "")
+
+    def _is_standard(self, root) -> bool:
+        subrole = self.ax.attr(root, "AXSubrole")
+        if subrole in (None, ""):
+            return self.ax.attr(root, "AXRole") in (None, "AXWindow")
+        return subrole == "AXStandardWindow"
+
+    def _bound_roots(self, roots, window: str, app_name: str) -> list:
+        """Roots belonging to the bound window, refusing a different front window.
+
+        Panels and dialogs (anything that is not a standard window) stay in the
+        tree: the View Options panel belongs to the bound window's task even
+        while it is the frontmost window of the app.
+        """
+        wanted = window.strip().lower()
+        matched = [r for r in roots
+                   if self._is_standard(r) and wanted in self._window_title(r).lower()]
+        if not matched:
+            titles = [self._window_title(r) for r in roots]
+            raise WindowMismatch(
+                f"bound window {window!r} is not open in {app_name!r}; "
+                f"open windows are {titles}")
+        standards = [r for r in roots if self._is_standard(r)]
+        front = standards[0] if standards else None
+        if front is not None and front not in matched:
+            raise WindowMismatch(
+                f"bound window {window!r} is not the front window of {app_name!r}; "
+                f"the front window is {self._window_title(front)!r}")
+        return [r for r in roots if r in matched or not self._is_standard(r)]
+
+    def _app_windows(self, app: str):
+        pid = self.ax.pid_named(app)
+        if pid is None:
+            return None, []
+        element = self.ax.app(pid)
+        windows = self.ax.attr(element, "AXWindows")
+        return element, list(windows) if isinstance(windows, list) else []
+
+    def _raise_bound_window(self, app: str, window: str) -> None:
+        _element, windows = self._app_windows(app)
+        wanted = window.strip().lower()
+        match = next((w for w in windows
+                      if self._is_standard(w) and wanted in self._window_title(w).lower()), None)
+        if match is None:
+            titles = [self._window_title(w) for w in windows]
+            raise WindowMismatch(
+                f"bound window {window!r} is not open in {app!r}; open windows are {titles}")
+        self.ax.perform(match, "AXRaise")
+        time.sleep(self.settle)
+
+    def _front_window_title(self, app: str) -> str | None:
+        _element, windows = self._app_windows(app)
+        standards = [w for w in windows if self._is_standard(w)]
+        return self._window_title(standards[0]) if standards else None
+
+    def front_window_title(self, app: str | None = None) -> str | None:
+        """The title of an app's frontmost standard window, if it has one."""
+        name = app
+        if name is None:
+            pid = self.ax.front_pid()
+            if pid is None:
+                return None
+            name = str(self.ax.attr(self.ax.app(pid), "AXTitle") or "")
+        return self._front_window_title(name)
 
     def frontmost(self) -> str:
         pid = self.ax.front_pid()
@@ -696,22 +811,38 @@ class MacDriver(ForegroundGate, Driver):
         element = self.ax.app(pid)
         return str(self.ax.attr(element, "AXTitle") or pid)
 
-    def activate(self, app: str) -> dict:
-        """Bring an app to the front. Only when the caller opted in and idle."""
+    def activate(self, app: str, window: str | None = None) -> dict:
+        """Bring an app to the front. Only when the caller opted in and idle.
+
+        With `window`, the app's standard window bearing that title is raised
+        deterministically (AXRaise) and verified to be the front window; a
+        different window (say Finder's Recents) is a refusal, not a fallback.
+        """
         self._guard_foreground()
         if not self.allow_foreground:
             raise Unsupported(
                 "activate gated off (allow_foreground=False): raising an app takes the "
                 "foreground from whoever is using this machine")
         subprocess.run(["open", "-a", app], check=False, timeout=15, capture_output=True)
+        if window:
+            self._raise_bound_window(app, window)
         deadline = time.time() + 3.0
         while time.time() < deadline:
             try:
                 if app.lower() in self.frontmost().lower():
-                    return {"app": app, "frontmost": True}
+                    if not window:
+                        return {"app": app, "frontmost": True}
+                    front_title = self._front_window_title(app) or ""
+                    if window.strip().lower() in front_title.lower():
+                        return {"app": app, "frontmost": True, "window": window}
             except Unsupported:
                 pass
             time.sleep(0.1)
+        if window:
+            front_title = self._front_window_title(app)
+            raise WindowMismatch(
+                f"bound window {window!r} is not the front window of {app!r}; "
+                f"the front window is {front_title!r}")
         return {"app": app, "frontmost": False}
 
     def open_app(self, name: str) -> dict:

@@ -60,3 +60,26 @@ OAuth，token 二选一：`simular.token_from_opencode_db()`（直接读库，�
 它不接受"一步一 tick"：`plan(steps)` 一次跑完整份无障碍树计划，`observe()` 拿一次观察。
 `simular.parse_observation()` 把它的观察报告转成我们的 `Element` 列表，于是同一个
 `target.resolve()` 可以同时吃两边的观察——对照的是**定位**，不是两套坐标系。
+
+## 采集与变化检测（`skyfall_capture`）
+
+`harness/skyfall_capture.py` 驱动 `harness/skyfall_capture.swift`（ScreenCaptureKit `SCStream`，
+32 px tile luma diff），首次使用时用 `swiftc` 编译到 `~/.capy/work/skyfall-capture/bin/`。
+它输出带 epoch 时间戳、bbox 和 tile 计数的变化事件，供决策层订阅而不是轮询。
+
+```python
+from harness.skyfall_capture import CaptureStream
+with CaptureStream(fps=60, min_ratio=0.02) as stream:
+    for event in stream.events():
+        print(event.t_wall, event.bbox, event.changed_tiles)
+```
+
+```bash
+python3 -m harness.skyfall_capture --fps 60 --max-seconds 10          # 只打印事件
+python3 -m unittest harness.tests.test_skyfall_capture -v             # 假 helper，无需权限
+```
+
+实测（M1 Pro 3024×1964，2026-12-25，详见 `results/capture-bench.md`）：capture p50 0.1–0.26 ms，
+diff p50 0.6 ms / p95 2.6–3.2 ms，60 fps 流上翻转→事件反应 p50 18.8 ms / p95 24.7 ms，
+事件速率上限 48.2/s（受实际 54 fps 帧率限制），CPU：60 fps 静止 7.3%、4 fps 静止 1.5%。
+静止屏幕上 `min_ratio=0` 仍会有菜单栏时钟等单 tile 抖动（~2–3 事件/s），决策层应用 `min_ratio>=0.02` 去抖。

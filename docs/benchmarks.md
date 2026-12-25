@@ -1113,3 +1113,23 @@ window tree read 8 ms (derived), click delivery 6 ms (derived), poll period 250 
 0 stale, G1–G3 pass. (c) p50 ~245 ms, 0 stale with verify, G1–G3 pass but p95 ~390 ms
 (so the 300 ms bar is a p50 bar that the model arm only just clears). Latency of the
 on-device arm is the one to watch once the measurement is live.
+
+## 采集与变化检测层（Capture layer）——预注册
+
+预注册时间：2026-12-25T05:55Z，在任何真实帧采集之前写定。
+
+协议：Swift helper 用 ScreenCaptureKit `SCStream` 抓主显示器（32 px tile、稀疏 luma 网格、阈值 12、`min_ratio=0`），Python wrapper 解析 JSONL 事件；探测窗口（helper 自己的不抢焦点的 borderless NSWindow）每 N ms 黑/白翻转作为已知屏幕变化，事件时间戳减翻转时间戳 = 反应延迟。屏幕锁 `~/.capy/locks/screen.lock` 内运行；只在 idle 与 4 fps 段计 CPU（进程 CPU 秒 / wall 秒）。
+
+| 量 | 预测（p50） | 预测（p95 / 备注） |
+| --- | --- | --- |
+| capture（SCStream 回调入口 → 像素基址可读） | ≤ 1.5 ms | ≤ 4 ms |
+| tile diff（3024×1964 BGRA，~5890 tiles × 64 采样） | 3–10 ms | ≤ 15 ms |
+| 反应延迟（probe 翻转 → 事件发出，60 fps） | 20–45 ms | ≤ 70 ms |
+| 事件速率：4 Hz 翻转 | 4 /s（≥ 95% 命中） | 0.25 s 间隔 |
+| 事件速率：50 ms 翻转（最大速率） | ≥ 50 /s（受 60 fps 帧率限制） | ≈ 60 /s 上限 |
+| CPU：60 fps 静止（idle） | ≤ 25% 单核 | ≤ 35% |
+| CPU：4 fps 静止（idle） | ≤ 5% 单核 | ≤ 10% |
+| CPU：4 fps + 4 Hz 翻转 | ≤ 8% 单核 | ≤ 15% |
+
+判定：任一项超出预测上界，按实测记录并分析原因（不重跑改口）。"capture/diff" 从每帧日志取 p50/p95；"反应延迟" 只在能唯一配对（翻转后最近事件）的帧上统计。
+

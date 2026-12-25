@@ -143,6 +143,33 @@ def _label_tier(query: str, label: str) -> int:
     return 0
 
 
+def _mirrored_in_windows(matches: list[Element]) -> tuple[Element | None, str]:
+    """The same labelled row showing up in several app windows (e.g. Finder's
+    sidebar after `cmd+n`). Only certain when every match has the same role,
+    the same tail of its tree path, and exactly one sits in the frontmost
+    window; anything else stays ambiguous."""
+    if len(matches) < 2:
+        return None, ""
+    roles = {(el.role or "").lower() for el in matches}
+    if len(roles) != 1:
+        return None, ""
+    paths = [(el.meta or {}).get("path") for el in matches]
+    if any(not isinstance(path, (list, tuple)) or len(path) < 2 for path in paths):
+        return None, ""
+    tail = tuple(paths[0][-2:])
+    if any(tuple(path[-2:]) != tail for path in paths):
+        return None, ""
+    by_window: dict[int, list[Element]] = {}
+    for el in matches:
+        by_window.setdefault((el.meta or {}).get("window_index", 0), []).append(el)
+    if len(by_window) < 2:
+        return None, ""
+    front_index = min(by_window)
+    if len(by_window[front_index]) != 1:
+        return None, ""
+    return by_window[front_index][0], " (the same row in the frontmost window)"
+
+
 def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | None:
     """Deterministic label match for trees the English-only pruner cannot read.
 
@@ -170,13 +197,18 @@ def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | No
         else:
             editable = _unique_editable(matches)
             if editable is None:
-                tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
-                return AgentChoice(
-                    None, "none", 0.0,
-                    detail=f"unique-label declined: {len(matches)} {tier_name} matches for "
-                           f"{query!r} ({', '.join(e.label for e in matches[:4])}); ambiguous")
-            matches = [editable]
-            note = " (focused or frontmost editable area)"
+                mirrored, why = _mirrored_in_windows(matches)
+                if mirrored is None:
+                    tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
+                    return AgentChoice(
+                        None, "none", 0.0,
+                        detail=f"unique-label declined: {len(matches)} {tier_name} matches for "
+                               f"{query!r} ({', '.join(e.label for e in matches[:4])}); ambiguous")
+                matches = [mirrored]
+                note = why
+            else:
+                matches = [editable]
+                note = " (focused or frontmost editable area)"
     chosen = matches[0]
     tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
     return AgentChoice(chosen, "pruner", 0.0,
@@ -1009,6 +1041,17 @@ class SkyfallAgent:
                 index += 1
                 continue
 
+            if outcome.get("outcome") == "unverified-no-editor":
+                confirmed = self._confirm_typed_with_return(plan, index, outcome)
+                if confirmed is not None:
+                    for record in confirmed:
+                        record["index"] = len(steps_out)
+                        steps_out.append(record)
+                    log.append(f"step {index} type verified: {confirmed[0]['reason']}")
+                    log.append(f"step {index + 1} key verified: {confirmed[1]['reason']}")
+                    index += 2
+                    continue
+
             reason = outcome.get("reason", "step failed")
             log.append(f"step {index} {step.action} failed: {reason}")
             if self._cleanup_after_failure(step):
@@ -1258,16 +1301,23 @@ class SkyfallAgent:
                                      calls=calls)
         else:
             element = self._last_element
+        if element is None:
+            focused = [el for el in before
+                       if (el.role or "").lower() in EDITABLE_ROLES
+                       and (el.meta or {}).get("focused")]
+            if len(focused) == 1:
+                element = focused[0]
         try:
             receipt = self.device.act("type", element, step.text)
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("type", False, f"type: {type(exc).__name__}: {exc}",
                                  calls=calls)
         ok, why = self._verify_typed(element, step.text, before)
+        outcome = "verified" if ok else ("unverified-no-editor" if element is None else "unverified")
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("type", ok, why, calls=calls, text=step.text,
                              receipt=receipt, by="direct", ms=round(ms, 2),
-                             _element=element)
+                             outcome=outcome, _element=element)
 
     def _verify_typed(self, element: Element | None, expected: str,
                       before: list[Element]) -> tuple[bool, str]:
@@ -1295,6 +1345,49 @@ class SkyfallAgent:
             return True, (f"typed text present in tree text ({was} -> {now} "
                           f"occurrences); {why}")
         return False, f"{why}; typed text {expected!r} not in the tree text"
+
+    def _confirm_typed_with_return(self, plan: Plan, index: int,
+                                   typed: dict) -> list[dict] | None:
+        """A rename sheet with no readable editor is proven by its outcome.
+
+        Finder's new-folder sheet exposes no editor element to read back, so
+        the typed name is only observable once the following Return commits
+        it: the new tree must carry the typed text as a label change. If the
+        next step is not Return, or the tree does not show it, the step stays
+        a clean refusal.
+        """
+        if index + 1 >= len(plan.steps):
+            return None
+        key_step = plan.steps[index + 1]
+        if key_step.action != "key" or key_step.text.strip().lower() not in ("return", "enter"):
+            return None
+        text = str(typed.get("text") or "")
+        if not text:
+            return None
+        try:
+            before = self.device.observe()
+            receipt = self.device.act("key", None, key_step.text)
+            was = _label_hits(before, text)
+            after = self.device.observe()
+            deadline = time.perf_counter() + 1.2
+            while _label_hits(after, text) <= was and time.perf_counter() < deadline:
+                time.sleep(0.15)
+                after = self.device.observe()
+        except Exception:  # noqa: BLE001
+            return None
+        now = _label_hits(after, text)
+        if now <= was:
+            return None
+        type_record = _step_outcome(
+            "type", True,
+            f"no editor to read back; the new tree shows {text!r} as a label "
+            f"after Return ({was} -> {now})",
+            text=text, receipt=typed.get("receipt"), by="direct")
+        key_record = _step_outcome(
+            "key", True,
+            f"tree changed after {key_step.text}; {text!r} is now a label in the tree",
+            text=key_step.text, receipt=receipt)
+        return [type_record, key_record]
 
     def _pick(self, queries: list[str]) -> dict:
         try:
@@ -1373,6 +1466,14 @@ def _checkbox_toggle(before: list[Element], after: list[Element],
                               f"{before_value!r} -> {after_value!r}", 0.95)
     return Verdict(False, f"checkbox {target.label!r} value unchanged at "
                            f"{after_value!r} after the click", 0.9)
+
+
+def _label_hits(elements: list[Element], needle: str) -> int:
+    """How many elements carry `needle` in their own label (a folder row)."""
+    low = (needle or "").lower()
+    if not low:
+        return 0
+    return sum(1 for el in elements if low in (el.label or "").lower())
 
 
 def _text_hits(elements: list[Element], needle: str) -> int:

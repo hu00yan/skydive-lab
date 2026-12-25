@@ -40,6 +40,57 @@ def frontmost() -> str:
     return out.stdout.strip()
 
 
+def bundle_id(app: str) -> str | None:
+    """Bundle id for a display name or a running process name (river-pilot)."""
+    safe = app.replace('"', '\\"')
+    for script in (f'id of application "{safe}"',
+                   'tell application "System Events" to get bundle identifier of '
+                   f'first application process whose name is "{safe}"'):
+        try:
+            out = subprocess.run(["osascript", "-e", script], capture_output=True,
+                                 text=True, timeout=20)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        bid = (out.stdout or "").strip()
+        if out.returncode == 0 and bid and " " not in bid:
+            return bid
+    return None
+
+
+def activate_app(app: str) -> dict:
+    """Bring `app` frontmost with AppleScript (bundle id first) and verify it.
+
+    `open -a river-pilot` returned 0 eleven times without raising the app; an
+    activation is only counted when the frontmost app actually changed, and a
+    failure is reported instead of assumed.
+    """
+    attempts: list[dict] = []
+    bid = bundle_id(app)
+    safe = app.replace('"', '\\"')
+    scripts: list[tuple[str, str]] = []
+    if bid:
+        scripts.append(("bundle", f'tell application id "{bid}" to activate'))
+    scripts.append(("name", f'tell application "{safe}" to activate'))
+    scripts.append(("system-events",
+                    'tell application "System Events" to set frontmost of '
+                    f'(first application process whose name is "{safe}") to true'))
+    for via, script in scripts:
+        try:
+            proc = subprocess.run(["osascript", "-e", script], capture_output=True,
+                                  text=True, timeout=20)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            attempts.append({"via": via, "error": f"{type(exc).__name__}: {exc}"})
+            continue
+        time.sleep(0.4)
+        front = frontmost()
+        attempts.append({"via": via, "returncode": proc.returncode,
+                         "stderr": (proc.stderr or "").strip()[:200], "frontmost": front})
+        if app.lower() in front.lower():
+            return {"app": app, "restored": True, "via": via, "bundle_id": bid,
+                    "attempts": attempts}
+    return {"app": app, "restored": False, "bundle_id": bid, "attempts": attempts}
+
+
 def wake_display() -> None:
     subprocess.run(["caffeinate", "-u", "-t", "1"], timeout=10)
     time.sleep(0.6)
@@ -86,6 +137,7 @@ def main() -> int:
     print(f"frontmost before pass: {before!r}")
     setup_report = prepare_start_state(setup)
     records = []
+    restore_failures: list[dict] = []
     stopped: str | None = None
     for task in tasks:
         plan_path = RUNS / f"{task['id']}.plan.json"
@@ -145,8 +197,15 @@ def main() -> int:
             break
         after = frontmost()
         if before and before.lower() not in after.lower():
-            subprocess.run(["open", "-a", before], timeout=20)
-            print(f"    frontmost was {after!r}; restored {before!r}")
+            restore = activate_app(before)
+            if restore["restored"]:
+                print(f"    frontmost was {after!r}; restored {before!r} via {restore['via']}")
+            else:
+                restore_failures.append({"after_task": task["id"], "wanted": before,
+                                         "attempts": restore["attempts"]})
+                print(f"    restore FAILED: frontmost is "
+                      f"{(restore['attempts'][-1].get('frontmost') if restore['attempts'] else '?')!r}, "
+                      f"wanted {before!r}")
 
     first_pass = [r for r in records if not r["repeat_of"]]
     agg = {
@@ -162,6 +221,7 @@ def main() -> int:
         "replans": sum(r["replans"] or 0 for r in records),
         "stale_clicks": sum(r["stale_clicks"] for r in records),
         "setup": setup_report,
+        "restore_failures": restore_failures,
         "stopped": stopped,
     }
     (HERE / "summary.json").write_text(

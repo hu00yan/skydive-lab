@@ -62,6 +62,50 @@ class FrozenFinder(DemoDevice):
         return super().act(action, element, text)
 
 
+class RenameSheetFinder(DemoDevice):
+    """Finder's new-folder sheet: no readable editor, only Return shows the name.
+
+    Typing leaves the tree unchanged (the sheet's field is not in AX); the
+    following Return commits the rename, and the folder label appears in the
+    tree. With `commits=False` the label never shows and the step must refuse.
+    """
+
+    def __init__(self, *, commits: bool = True):
+        super().__init__()
+        self.app = "Finder"
+        self.folders = ["alpha.txt"]
+        self.sheet = False
+        self.pending = ""
+        self.commits = commits
+
+    def _finder_elements(self):
+        out = [Element("window", "skyfall-eval", 0, 0, 400, 24, "code")]
+        for index, name in enumerate(self.folders):
+            out.append(Element("cell", name, 220, 40 + index * 28, 240, 24, "code"))
+        if self.sheet:
+            out.append(Element("text", "untitled folder", 40, 100, 200, 20, "code"))
+        return out
+
+    def act(self, action, element=None, text=""):
+        self.actions.append({"action": action,
+                             "target": None if element is None else element.label,
+                             "text": text})
+        if action == "key" and text.lower() == "cmd+shift+n":
+            self.sheet = True
+            self.pending = "untitled folder"
+            return {"did": "key", "combo": text}
+        if action == "type":
+            self.pending = text
+            return {"did": "typed", "landed": True}
+        if action == "key" and text.lower() == "return":
+            if self.sheet:
+                self.sheet = False
+                if self.commits:
+                    self.folders.append(self.pending)
+            return {"did": "key", "combo": text}
+        return {"did": action}
+
+
 class DeafEditor(DemoDevice):
     """Keystrokes are posted but never land in the editor."""
 
@@ -430,6 +474,34 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual(result.status, "failed")
             self.assertIn("not in the tree text", result.reason)
 
+    def test_rename_sheet_without_an_editor_verifies_by_the_new_tree_label(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = RenameSheetFinder()
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("key", text="cmd+shift+n"),
+                PlanStep("type", text="wave4-scratch"),
+                PlanStep("key", text="Return")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("create folder wave4-scratch")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(len(result.steps), 3)
+            self.assertIn("wave4-scratch", device.folders)
+            self.assertIn("the new tree shows 'wave4-scratch' as a label",
+                          result.steps[1]["reason"])
+
+    def test_rename_sheet_stays_refused_when_the_label_never_shows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = RenameSheetFinder(commits=False)
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("key", text="cmd+shift+n"),
+                PlanStep("type", text="wave4-scratch"),
+                PlanStep("key", text="Return")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("create folder wave4-scratch")
+            self.assertEqual(result.status, "failed")
+            self.assertIn("not in the tree text", result.reason)
+            self.assertEqual(len(result.steps), 1)
+
     def test_barge_in_cancels_the_first_attempt_and_still_verifies_once(self):
         clock = FakeClock(0.0)
 
@@ -625,6 +697,38 @@ class PolicyTests(unittest.TestCase):
                            Element("row", "下载", 10, 124, 160, 24, "code")]
         picked = ElementPolicy().choose("下载", role_broken_tie)
         self.assertEqual(picked.element.role, "row")
+
+    def test_mirrored_label_in_two_windows_prefers_the_frontmost(self):
+        tree = [
+            Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
+                    {"window_index": 1, "path": (0, 0, 0, 18, 0, 0)}),
+            Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
+                    {"window_index": 0, "path": (0, 0, 0, 18, 0, 0)}),
+        ]
+        choice = ElementPolicy().choose("绿色", tree)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.meta["window_index"], 0)
+        self.assertIn("frontmost window", choice.detail)
+
+    def test_label_tie_inside_one_window_or_at_different_places_stays_refused(self):
+        same_window = [
+            Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
+                    {"window_index": 0, "path": (0, 0, 0, 18, 0, 0)}),
+            Element("text", "绿色", 341, 900, 113, 18, "ax", 1.0,
+                    {"window_index": 0, "path": (0, 0, 0, 19, 0, 0)}),
+        ]
+        refused = ElementPolicy().choose("绿色", same_window)
+        self.assertIsNone(refused.element)
+        self.assertIn("ambiguous", refused.detail)
+
+        different_places = [
+            Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
+                    {"window_index": 0, "path": (0, 0, 0, 18, 0, 0)}),
+            Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
+                    {"window_index": 1, "path": (0, 0, 0, 3, 0, 7)}),
+        ]
+        refused = ElementPolicy().choose("绿色", different_places)
+        self.assertIsNone(refused.element)
 
     def test_finder_file_icon_resolves_through_the_element_adapter(self):
         tree = [Element("window", "skyfall-eval", 0, 0, 900, 600, "code"),

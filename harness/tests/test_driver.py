@@ -14,7 +14,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from harness.driver import (ACTIONS, FakeDriver, NullDriver, doctor, driver_by_name)
+from harness.driver import (ACTIONS, FakeDriver, NullDriver, Unsupported, doctor,
+                            driver_by_name)
 from harness.driver_macos import (CtypesEvents, ForegroundBusy, MacDriver,
                                   WindowMismatch, flatten, keycode_for, parse_combo)
 from harness.driver_windows import UIA_PLAN, WindowsDriver
@@ -181,13 +182,42 @@ class FakeSession:
         return self.locked
 
 
+class FakeInputSource:
+    """Stands in for CtypesInputSource: records selection and restoration."""
+
+    def __init__(self, current="com.apple.keylayout.ABC",
+                 ascii_id="com.apple.keylayout.ABC"):
+        self.current = current
+        self.ascii_id = ascii_id
+        self.calls = []
+        self.fail_restore = False
+
+    def select_ascii(self):
+        self.calls.append(("select", self.current))
+        if not self.ascii_id:
+            raise Unsupported("no ASCII-capable keyboard input source is available")
+        if self.current == self.ascii_id:
+            return {"previous": self.current, "selected": self.current, "switched": False}
+        previous = self.current
+        self.current = self.ascii_id
+        return {"previous": previous, "selected": self.ascii_id, "switched": True}
+
+    def restore(self, previous):
+        self.calls.append(("restore", previous))
+        if self.fail_restore:
+            return {"restored": previous, "ok": False}
+        self.current = previous
+        return {"restored": previous, "ok": True}
+
+
 def mac_driver(**kw):
     ax = kw.pop("ax", None) or FakeAX()
     events = kw.pop("events", None) or FakeEvents()
     idle = kw.pop("idle", None) or FakeIdle()
     session = kw.pop("session", None) or FakeSession()
+    source = kw.pop("input_source", None) or FakeInputSource()
     return MacDriver(ax=ax, events=events, display=FakeDisplay(), idle=idle,
-                     session=session, probe_capture=False, **kw)
+                     session=session, probe_capture=False, input_source=source, **kw)
 
 
 class FlattenTests(unittest.TestCase):
@@ -431,14 +461,15 @@ class ForegroundGateTests(unittest.TestCase):
     def test_idle_machine_opens_a_session_and_restores_the_previous_app(self):
         events = FakeEvents()
         d = mac_driver(events=events, allow_foreground=True, idle=FakeIdle(300))
-        with mock.patch("harness.driver_macos.subprocess.run") as run:
+        ok = mock.Mock(returncode=0, stdout="com.example.fake\n", stderr="")
+        with mock.patch("harness.driver_macos.subprocess.run", return_value=ok) as run:
             with d.foreground(budget=30) as session:
                 self.assertEqual(session["previous"], "Fake")
                 d.act("type", None, "skydive-lab")
-            restore_calls = [c for c in run.call_args_list
-                             if c[0][0][:2] == ["open", "-a"]]
+            commands = [c.args[0] for c in run.call_args_list if c.args]
         self.assertEqual(events.calls, [("type", "skydive-lab")])
-        self.assertEqual(restore_calls[0][0][0], ["open", "-a", "Fake"])
+        self.assertIn(["osascript", "-e", 'tell application id "com.example.fake" to activate'],
+                      commands)
         self.assertGreaterEqual(d.last_foreground_seconds, 0.0)
 
     def test_session_budget_stops_further_input(self):
@@ -449,11 +480,14 @@ class ForegroundGateTests(unittest.TestCase):
 
     def test_restore_happens_even_when_the_body_raises(self):
         d = mac_driver(allow_foreground=True, idle=FakeIdle(300))
-        with mock.patch("harness.driver_macos.subprocess.run") as run:
+        ok = mock.Mock(returncode=0, stdout="com.example.fake\n", stderr="")
+        with mock.patch("harness.driver_macos.subprocess.run", return_value=ok) as run:
             with self.assertRaises(RuntimeError):
                 with d.foreground():
                     raise RuntimeError("boom")
-        self.assertTrue(any(c[0][0][:2] == ["open", "-a"] for c in run.call_args_list))
+        commands = [c.args[0] for c in run.call_args_list if c.args]
+        self.assertTrue(any(c[:2] == ["osascript", "-e"] and "activate" in c[2]
+                            for c in commands))
 
     def test_press_and_focus_stay_off_the_pointer_path(self):
         events = FakeEvents()
@@ -675,6 +709,92 @@ class ModifierReleaseTests(unittest.TestCase):
 
 
 
+class InputSourceTests(unittest.TestCase):
+    def test_typing_switches_to_ascii_and_restores_the_previous_source(self):
+        source = FakeInputSource(current="com.bytedance.inputmethod.doubaoime.pinyin")
+        events = FakeEvents()
+        d = mac_driver(events=events, input_source=source, allow_foreground=True)
+        with d.foreground():
+            receipt = d.act("type", None, "wave4 line one")
+        self.assertEqual(source.calls, [
+            ("select", "com.bytedance.inputmethod.doubaoime.pinyin"),
+            ("restore", "com.bytedance.inputmethod.doubaoime.pinyin")])
+        self.assertTrue(receipt["input_source"]["switched"])
+        self.assertEqual(receipt["input_source_restored"]["restored"],
+                         "com.bytedance.inputmethod.doubaoime.pinyin")
+        self.assertEqual(events.calls, [("type", "wave4 line one")])
+
+    def test_no_ascii_source_refuses_before_any_key(self):
+        source = FakeInputSource(current="com.bytedance.inputmethod.doubaoime.pinyin",
+                                 ascii_id="")
+        events = FakeEvents()
+        d = mac_driver(events=events, input_source=source, allow_foreground=True)
+        with d.foreground():
+            with self.assertRaises(Unsupported):
+                d.act("type", None, "wave4 line one")
+        self.assertEqual(events.calls, [])
+
+    def test_previous_source_is_restored_when_typing_raises(self):
+        source = FakeInputSource(current="com.bytedance.inputmethod.doubaoime.pinyin")
+
+        class Boom(FakeEvents):
+            def type_text(self, text):
+                raise RuntimeError("post failed")
+
+        d = mac_driver(events=Boom(), input_source=source, allow_foreground=True)
+        with d.foreground():
+            with self.assertRaises(RuntimeError):
+                d.act("type", None, "x")
+        self.assertEqual(source.current, "com.bytedance.inputmethod.doubaoime.pinyin")
+        self.assertEqual(source.calls[-1],
+                         ("restore", "com.bytedance.inputmethod.doubaoime.pinyin"))
+
+    def test_an_ascii_source_already_active_is_not_reselected(self):
+        source = FakeInputSource(current="com.apple.keylayout.ABC")
+        d = mac_driver(events=FakeEvents(), input_source=source, allow_foreground=True)
+        with d.foreground():
+            receipt = d.act("type", None, "ok")
+        self.assertFalse(receipt["input_source"]["switched"])
+        self.assertNotIn("input_source_restored", receipt)
+        self.assertEqual(source.calls, [("select", "com.apple.keylayout.ABC")])
+
+
+class ActivationTests(unittest.TestCase):
+    def test_activate_uses_the_bundle_id_and_reports_the_attempt(self):
+        from harness.driver_macos import activate_app
+        ok = mock.Mock(returncode=0, stdout="com.example.app\n", stderr="")
+        with mock.patch("harness.driver_macos.subprocess.run", return_value=ok) as run:
+            out = activate_app("River")
+        self.assertEqual(out["via"], "bundle")
+        self.assertEqual(out["bundle_id"], "com.example.app")
+        commands = [c.args[0] for c in run.call_args_list]
+        self.assertEqual(commands[0], ["osascript", "-e", 'id of application "River"'])
+        self.assertEqual(commands[1], ["osascript", "-e",
+                                       'tell application id "com.example.app" to activate'])
+
+    def test_activate_reports_failure_instead_of_assuming_it(self):
+        from harness.driver_macos import activate_app
+
+        def fake_run(argv, **_kw):
+            if "id of application" in argv[2]:
+                return mock.Mock(returncode=0, stdout="com.example.app\n", stderr="")
+            return mock.Mock(returncode=1, stdout="", stderr="not found")
+
+        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run):
+            out = activate_app("River")
+        self.assertIsNone(out["via"])
+        self.assertEqual([a["via"] for a in out["attempts"]],
+                         ["bundle", "name", "system-events"])
+
+    def test_bundle_id_resolves_a_running_process_name(self):
+        from harness.driver_macos import app_bundle_id
+        by_name = mock.Mock(returncode=1, stdout="", stderr="not found")
+        by_process = mock.Mock(returncode=0, stdout="ai.river.pilot\n", stderr="")
+        with mock.patch("harness.driver_macos.subprocess.run",
+                        side_effect=[by_name, by_process]):
+            self.assertEqual(app_bundle_id("river-pilot"), "ai.river.pilot")
+
+
 class WindowBindingTests(unittest.TestCase):
     def _windows(self):
         panel = node("AXCheckBox", title="Show item info", value=1.0,
@@ -728,14 +848,16 @@ class WindowBindingTests(unittest.TestCase):
         skyfall, recents, _panel = self._windows()
         ax = FakeAX(name="Finder", windows=[recents, skyfall])
         d = mac_driver(ax=ax, allow_foreground=True, idle=FakeIdle(3600))
-        with mock.patch("harness.driver_macos.subprocess.run") as run:
+        ok = mock.Mock(returncode=0, stdout="com.apple.finder\n", stderr="")
+        with mock.patch("harness.driver_macos.subprocess.run", return_value=ok) as run:
             with d.foreground():
                 receipt = d.activate("Finder", window="skyfall-eval")
         self.assertTrue(receipt["frontmost"])
         self.assertEqual(receipt["window"], "skyfall-eval")
         self.assertIn(("skyfall-eval", "AXRaise"), ax.performed)
-        opens = [c.args[0] for c in run.call_args_list if c.args]
-        self.assertIn(["open", "-a", "Finder"], opens)
+        commands = [c.args[0] for c in run.call_args_list if c.args]
+        self.assertIn(["osascript", "-e", 'tell application id "com.apple.finder" to activate'],
+                      commands)
 
     def test_default_tree_depth_reaches_the_sidebar_tags(self):
         import inspect

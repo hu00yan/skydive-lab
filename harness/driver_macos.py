@@ -34,6 +34,8 @@ from .elements import Element
 _AS_PATH = "/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices"
 _CF_PATH = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
 _CG_PATH = "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
+_HB_PATH = ("/System/Library/Frameworks/Carbon.framework/Frameworks/"
+            "HIToolbox.framework/HIToolbox")
 UTF8 = 0x08000100
 
 kCGEventLeftMouseDown = 1
@@ -94,6 +96,19 @@ def _libs():
         cf.CFRelease.restype = None
         cf.CFEqual.restype = c_bool
         cf.CFEqual.argtypes = [c_void_p, c_void_p]
+        cf.CFDictionaryCreate.restype = c_void_p
+        cf.CFDictionaryCreate.argtypes = [c_void_p, POINTER(c_void_p), POINTER(c_void_p),
+                                          c_long, c_void_p, c_void_p]
+
+        hb = ctypes.cdll.LoadLibrary(_HB_PATH)
+        hb.TISCopyCurrentKeyboardInputSource.restype = c_void_p
+        hb.TISCopyCurrentKeyboardInputSource.argtypes = []
+        hb.TISCreateInputSourceList.restype = c_void_p
+        hb.TISCreateInputSourceList.argtypes = [c_void_p, c_bool]
+        hb.TISGetInputSourceProperty.restype = c_void_p
+        hb.TISGetInputSourceProperty.argtypes = [c_void_p, c_void_p]
+        hb.TISSelectInputSource.restype = c_int32
+        hb.TISSelectInputSource.argtypes = [c_void_p]
 
         asx.AXIsProcessTrusted.restype = c_bool
         asx.AXUIElementCreateApplication.restype = c_void_p
@@ -143,7 +158,7 @@ def _libs():
         cg.CGDisplayModeGetPixelWidth.argtypes = [c_void_p]
         cg.CGDisplayModeGetWidth.restype = ctypes.c_size_t
         cg.CGDisplayModeGetWidth.argtypes = [c_void_p]
-        _LIBS.update(asx=asx, cf=cf, cg=cg)
+        _LIBS.update(asx=asx, cf=cf, cg=cg, hb=hb)
     return _LIBS
 
 
@@ -383,6 +398,123 @@ def keycode_for(char: str) -> tuple[int, bool] | None:
     return None
 
 
+TIS_ID = "TISPropertyInputSourceID"
+TIS_CATEGORY = "TISPropertyInputSourceCategory"
+TIS_ASCII_CAPABLE = "TISPropertyInputSourceIsASCIICapable"
+TIS_SELECTABLE = "TISPropertyInputSourceIsSelectCapable"
+TIS_KEYBOARD = "TISCategoryKeyboardInputSource"
+ASCII_LAYOUT_PREFERENCE = ("com.apple.keylayout.ABC", "com.apple.keylayout.US",
+                           "com.apple.keylayout.ABC-India", "com.apple.keylayout.USExtended")
+
+
+class CtypesInputSource:
+    """The system text input source (HIToolbox TIS), so typing can force ASCII.
+
+    A Pinyin IME composes hardware keycodes into pinyin candidates: posted
+    ASCII keycodes then arrive as composed CJK text, not as what was typed.
+    `select_ascii()` switches to an ASCII-capable keyboard layout for the
+    duration of a type call and `restore()` puts the previous source back;
+    when no ASCII source can be selected the call refuses before any key is
+    posted instead of typing garbage.
+    """
+
+    def _property(self, source, key: str):
+        return _libs()["hb"].TISGetInputSourceProperty(source, _cfstr(key))
+
+    def _is_true(self, value) -> bool:
+        cf = _libs()["cf"]
+        return bool(value) and bool(cf.CFBooleanGetValue(value))
+
+    def current_id(self) -> str:
+        hb = _libs()["hb"]
+        source = hb.TISCopyCurrentKeyboardInputSource()
+        if not source:
+            return ""
+        try:
+            return _to_str(self._property(source, TIS_ID)) or ""
+        finally:
+            _libs()["cf"].CFRelease(source)
+
+    def _properties(self, items: list[tuple[str, int]]):
+        """A CFDictionary of TIS filter properties plus the refs that own it."""
+        cf = _libs()["cf"]
+        keys = [_cfstr(name) for name, _value in items]
+        values = [value for _name, value in items]
+        key_array = (c_void_p * len(items))(*keys)
+        value_array = (c_void_p * len(items))(*values)
+        props = cf.CFDictionaryCreate(None, key_array, value_array, len(items),
+                                      None, None)
+        return props, (keys, values, key_array, value_array)
+
+    def _sources(self, properties: list[tuple[str, int]]) -> list[dict]:
+        hb = _libs()["hb"]
+        cf = _libs()["cf"]
+        props, _keep = self._properties(properties)
+        if not props:
+            return []
+        array = hb.TISCreateInputSourceList(props, False)
+        if not array:
+            return []
+        out: list[dict] = []
+        for index in range(cf.CFArrayGetCount(array)):
+            source = cf.CFArrayGetValueAtIndex(array, index)
+            out.append({
+                "id": _to_str(self._property(source, TIS_ID)) or "",
+                "source": source,
+                "array": array,
+                "selectable": self._is_true(self._property(source, TIS_SELECTABLE)),
+            })
+        return out
+
+    def ascii_sources(self) -> list[str]:
+        sources = self._sources([(TIS_ASCII_CAPABLE, _kCFBooleanTrue()),
+                                 (TIS_CATEGORY, _cfstr(TIS_KEYBOARD))])
+        ids = [s["id"] for s in sources if s["selectable"] and s["id"]]
+        ordered = [sid for sid in ASCII_LAYOUT_PREFERENCE if sid in ids]
+        rest = sorted(sid for sid in ids if sid not in ordered)
+        return ordered + rest
+
+    def select_ascii(self) -> dict:
+        current = self.current_id()
+        current_source = self._sources([(TIS_ID, _cfstr(current))]) if current else []
+        if current_source and self._is_true(
+                self._property(current_source[0]["source"], TIS_ASCII_CAPABLE)):
+            return {"previous": current, "selected": current, "switched": False}
+        candidates = [sid for sid in self.ascii_sources() if sid != current]
+        if not candidates:
+            raise Unsupported(
+                "no ASCII-capable keyboard input source is available (current "
+                f"{current or 'unknown'}); refusing to type through the active input method")
+        chosen = candidates[0]
+        selected = self._sources([(TIS_ID, _cfstr(chosen))])
+        if not selected:
+            raise Unsupported(f"could not load ASCII input source {chosen!r}")
+        status = _libs()["hb"].TISSelectInputSource(selected[0]["source"])
+        if status != 0:
+            raise Unsupported(f"TISSelectInputSource({chosen!r}) failed with OSStatus {status}")
+        deadline = time.time() + 1.0
+        while time.time() < deadline:
+            if self.current_id() == chosen:
+                break
+            time.sleep(0.05)
+        else:
+            raise Unsupported(f"input source switch to {chosen!r} did not take "
+                              f"(current is {self.current_id()!r})")
+        return {"previous": current, "selected": chosen, "switched": True}
+
+    def restore(self, previous: str) -> dict:
+        if not previous:
+            return {"restored": "", "ok": True}
+        if self.current_id() == previous:
+            return {"restored": previous, "ok": True}
+        sources = self._sources([(TIS_ID, _cfstr(previous))])
+        if not sources:
+            return {"restored": previous, "ok": False, "why": "source not found"}
+        status = _libs()["hb"].TISSelectInputSource(sources[0]["source"])
+        ok = status == 0 and self.current_id() == previous
+        return {"restored": previous, "ok": ok, "status": status}
+
+
 class CtypesEvents:
     """Pointer, keyboard and scroll events, posted at the HID tap."""
 
@@ -580,6 +712,60 @@ class WindowMismatch(Unsupported):
     """A step bound to one window found another one in front instead."""
 
 
+def app_bundle_id(app: str) -> str | None:
+    """Bundle id for an app name or a running process name.
+
+    System Events reports process names like `river-pilot` while the bundle is
+    `ai.river.pilot` and `id of application "river-pilot"` does not resolve;
+    asking System Events for the running process's bundle id does.
+    """
+    safe = app.replace('"', '\\"')
+    for script in (f'id of application "{safe}"',
+                   'tell application "System Events" to get bundle identifier of '
+                   f'first application process whose name is "{safe}"'):
+        try:
+            out = subprocess.run(["osascript", "-e", script], capture_output=True,
+                                 text=True, timeout=15)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        bundle = (out.stdout or "").strip()
+        if out.returncode == 0 and bundle and " " not in bundle:
+            return bundle
+    return None
+
+
+def activate_app(app: str) -> dict:
+    """Raise `app` with AppleScript (bundle id first) and say which attempt ran.
+
+    `open -a` returns 0 even when the app never comes forward (river-pilot did
+    this eleven times in a live pass), so callers verify the frontmost app
+    after this returns; `via` is None when every attempt failed.
+    """
+    attempts: list[dict] = []
+    bundle = app_bundle_id(app)
+    safe = app.replace('"', '\\"')
+    scripts: list[tuple[str, str]] = []
+    if bundle:
+        scripts.append(("bundle", f'tell application id "{bundle}" to activate'))
+    scripts.append(("name", f'tell application "{safe}" to activate'))
+    scripts.append(("system-events",
+                    'tell application "System Events" to set frontmost of '
+                    f'(first application process whose name is "{safe}") to true'))
+    for via, script in scripts:
+        try:
+            proc = subprocess.run(["osascript", "-e", script], capture_output=True,
+                                  text=True, timeout=20)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            attempts.append({"via": via, "error": f"{type(exc).__name__}: {exc}"})
+            continue
+        attempts.append({"via": via, "returncode": proc.returncode,
+                         "stderr": (proc.stderr or "").strip()[:200]})
+        if proc.returncode == 0:
+            time.sleep(0.2)
+            return {"app": app, "bundle_id": bundle, "via": via, "attempts": attempts}
+    return {"app": app, "bundle_id": bundle, "via": None, "attempts": attempts}
+
+
 def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) -> list[Element]:
     """Depth-first walk of an accessibility tree into labelled Elements.
 
@@ -587,12 +773,13 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
     used: an unlabelled box can never be resolved by text, and keeping it only
     makes lists longer. Root windows are numbered front-to-back (`window_index`
     0 is frontmost) so a tie across two windows can be decided in the frontmost
-    one. `value` (a checkbox's 0/1, an editor's text) and `focused` ride in
-    `meta` for verification and disambiguation.
+    one. `value` (a checkbox's 0/1, an editor's text), `focused` and the child
+    index `path` ride in `meta` for verification and disambiguation.
     """
     out: list[Element] = []
 
-    def visit(node, level: int, window_index: int, window_title: str) -> None:
+    def visit(node, level: int, window_index: int, window_title: str,
+              path: tuple = ()) -> None:
         if len(out) >= limit or level > depth:
             return
         role = normalise_role(ax.attr(node, "AXRole"))
@@ -610,15 +797,16 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
                 and isinstance(size, tuple) and size[0] == "size"
                 and label and size[1] > 0 and size[2] > 0):
             meta = {"handle": node, "app": app_name, "actions": ax.actions(node),
-                    "window": window_title, "window_index": window_index}
+                    "window": window_title, "window_index": window_index,
+                    "path": path}
             if isinstance(value, (str, bool, int, float)):
                 meta["value"] = value
             if ax.attr(node, "AXFocused"):
                 meta["focused"] = True
             out.append(Element(role, str(label), point[1], point[2], size[1], size[2],
                                "ax", 1.0, meta))
-        for kid in ax.children(node):
-            visit(kid, level + 1, window_index, window_title)
+        for index, kid in enumerate(ax.children(node)):
+            visit(kid, level + 1, window_index, window_title, path + (index,))
 
     for index, root in enumerate(roots):
         title = ax.attr(root, "AXTitle")
@@ -633,12 +821,14 @@ class MacDriver(ForegroundGate, Driver):
 
     def __init__(self, ax=None, events=None, display=None, idle=None, session=None, *,
                  settle: float = 0.15, probe_capture: bool = True,
-                 allow_foreground: bool = False, min_idle: int = 120):
+                 allow_foreground: bool = False, min_idle: int = 120,
+                 input_source=None):
         self.ax = ax if ax is not None else CtypesAX()
         self.events = events if events is not None else CtypesEvents()
         self.display = display if display is not None else CtypesDisplay()
         self.idle = idle if idle is not None else CtypesIdle()
         self.session = session if session is not None else CtypesSession()
+        self.input_source = input_source if input_source is not None else CtypesInputSource()
         # Seconds of HID silence required before foreground input may begin.
         self.min_idle = min_idle
         self._session: float | None = None
@@ -823,7 +1013,7 @@ class MacDriver(ForegroundGate, Driver):
             raise Unsupported(
                 "activate gated off (allow_foreground=False): raising an app takes the "
                 "foreground from whoever is using this machine")
-        subprocess.run(["open", "-a", app], check=False, timeout=15, capture_output=True)
+        activated = activate_app(app)
         if window:
             self._raise_bound_window(app, window)
         deadline = time.time() + 3.0
@@ -831,10 +1021,12 @@ class MacDriver(ForegroundGate, Driver):
             try:
                 if app.lower() in self.frontmost().lower():
                     if not window:
-                        return {"app": app, "frontmost": True}
+                        return {"app": app, "frontmost": True,
+                                "via": activated.get("via")}
                     front_title = self._front_window_title(app) or ""
                     if window.strip().lower() in front_title.lower():
-                        return {"app": app, "frontmost": True, "window": window}
+                        return {"app": app, "frontmost": True, "window": window,
+                                "via": activated.get("via")}
             except Unsupported:
                 pass
             time.sleep(0.1)
@@ -865,15 +1057,17 @@ class MacDriver(ForegroundGate, Driver):
         return self.session.screen_locked()
 
     def _restore(self, app: str) -> dict:
-        """Give the front back. Not gated: returning control is never the risk."""
-        subprocess.run(["open", "-a", app], check=False, timeout=15, capture_output=True)
+        """Give the front back with an activation that is verified, never assumed."""
+        activated = activate_app(app)
         deadline = time.time() + 3.0
         while time.time() < deadline:
             with contextlib.suppress(Unsupported):
                 if app.lower() in self.frontmost().lower():
-                    return {"restored": app, "frontmost": True}
+                    return {"restored": app, "frontmost": True,
+                            "via": activated.get("via")}
             time.sleep(0.1)
-        return {"restored": app, "frontmost": False}
+        return {"restored": app, "frontmost": False, "failed": True,
+                "via": activated.get("via"), "attempts": activated.get("attempts")}
 
     def click(self, x: int, y: int, *, button: str = "left", double: bool = False) -> dict:
         self._guard_foreground()
@@ -967,8 +1161,17 @@ class MacDriver(ForegroundGate, Driver):
 
     def type_text(self, text: str) -> dict:
         self._guard_foreground()
-        receipt = self.events.type_text(text)
+        switched = self.input_source.select_ascii()
+        restored = None
+        try:
+            receipt = self.events.type_text(text)
+        finally:
+            if switched.get("switched"):
+                restored = self.input_source.restore(switched.get("previous") or "")
         time.sleep(self.settle)
+        receipt["input_source"] = switched
+        if restored is not None:
+            receipt["input_source_restored"] = restored
         return receipt
 
     def key(self, combo: str) -> dict:

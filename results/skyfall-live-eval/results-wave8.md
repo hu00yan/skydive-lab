@@ -6,6 +6,10 @@ which takes the screen lock for setup and passes it to `python -m harness.skyfal
 verified the start state first (with the new scratch-document emptiness check); display woken
 (`caffeinate -u`) before each task; frontmost app restored and verified after every task; no retries.
 
+## Classification: flaky-environment pass
+
+Recorded as a **flaky-environment pass**, not a product regression: the 9 Finder failures came from a display that had been asleep ~30 min and was woken by `caffeinate -u`; a read-only post-pass diagnostic reproduced activation cleanly. The pass is kept here as measured, and the code observations below were addressed offline in wave 13.
+
 ## Pre-registration verdict
 
 Pre-registered expectation (`prereg-wave8.md`): **10/10 tasks, 36/36 steps**, floor 9/10, 34/36,

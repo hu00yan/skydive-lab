@@ -10,9 +10,12 @@ reproduce that state stops before measuring anything.
 Each task runs the CLI live (`--live` takes the screen lock itself; no outer
 flock). Finder/TextEdit steps are bound to the named window
 (`--window APP=TITLE`), so another window of the app in front is refused
-instead of clicked. The display is woken before each task (it may sleep while
-the console stays unlocked), and the previously frontmost app is verified
-restored after every task. No retries: a failed task is recorded as measured.
+instead of clicked. The display is woken before the pass and before each task
+(it may sleep while the console stays unlocked), and after `caffeinate -u` the
+runner waits (bounded) until an accessibility tree read succeeds; a session
+that never becomes readable stops the pass before measuring. The previously
+frontmost app is verified restored after every task. No retries: a failed task
+is recorded as measured.
 """
 
 from __future__ import annotations
@@ -40,60 +43,41 @@ def frontmost() -> str:
     return out.stdout.strip()
 
 
-def bundle_id(app: str) -> str | None:
-    """Bundle id for a display name or a running process name (river-pilot)."""
-    safe = app.replace('"', '\\"')
-    for script in (f'id of application "{safe}"',
-                   'tell application "System Events" to get bundle identifier of '
-                   f'first application process whose name is "{safe}"'):
-        try:
-            out = subprocess.run(["osascript", "-e", script], capture_output=True,
-                                 text=True, timeout=20)
-        except (OSError, subprocess.TimeoutExpired):
-            continue
-        bid = (out.stdout or "").strip()
-        if out.returncode == 0 and bid and " " not in bid:
-            return bid
-    return None
-
-
 def activate_app(app: str) -> dict:
-    """Bring `app` frontmost with AppleScript (bundle id first) and verify it.
+    """Bring `app` frontmost via the driver's verified activation chain."""
+    from harness.driver_macos import activate_app as verified_activate
 
-    `open -a river-pilot` returned 0 eleven times without raising the app; an
-    activation is only counted when the frontmost app actually changed, and a
-    failure is reported instead of assumed.
-    """
-    attempts: list[dict] = []
-    bid = bundle_id(app)
-    safe = app.replace('"', '\\"')
-    scripts: list[tuple[str, str]] = []
-    if bid:
-        scripts.append(("bundle", f'tell application id "{bid}" to activate'))
-    scripts.append(("name", f'tell application "{safe}" to activate'))
-    scripts.append(("system-events",
-                    'tell application "System Events" to set frontmost of '
-                    f'(first application process whose name is "{safe}") to true'))
-    for via, script in scripts:
-        try:
-            proc = subprocess.run(["osascript", "-e", script], capture_output=True,
-                                  text=True, timeout=20)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            attempts.append({"via": via, "error": f"{type(exc).__name__}: {exc}"})
-            continue
-        time.sleep(0.4)
-        front = frontmost()
-        attempts.append({"via": via, "returncode": proc.returncode,
-                         "stderr": (proc.stderr or "").strip()[:200], "frontmost": front})
-        if app.lower() in front.lower():
-            return {"app": app, "restored": True, "via": via, "bundle_id": bid,
-                    "attempts": attempts}
-    return {"app": app, "restored": False, "bundle_id": bid, "attempts": attempts}
+    out = verified_activate(app)
+    front = frontmost()
+    return {"app": app, "restored": bool(front) and app.lower() in front.lower(),
+            "via": out.get("via"), "front": front,
+            "attempts": out.get("attempts", [])}
 
 
-def wake_display() -> None:
+def session_readable() -> bool:
+    """A real accessibility read of the frontmost app element (not AppleScript)."""
+    from harness.driver_macos import CtypesAX
+
+    try:
+        ax = CtypesAX()
+        pid = ax.front_pid()
+        if pid is None:
+            return False
+        return bool(ax.attr(ax.app(pid), "AXTitle"))
+    except Exception:  # noqa: BLE001 - not readable yet
+        return False
+
+
+def wake_display(timeout: float = 10.0) -> bool:
+    """Wake the display and wait, bounded, until a tree read actually succeeds."""
     subprocess.run(["caffeinate", "-u", "-t", "1"], timeout=10)
-    time.sleep(0.6)
+    deadline = time.time() + timeout
+    while True:
+        if session_readable():
+            return True
+        if time.time() >= deadline:
+            return False
+        time.sleep(0.2)
 
 
 def p50(values: list[float]) -> float | None:
@@ -155,6 +139,11 @@ def main() -> int:
     setup = spec.get("setup") or {}
     bindings_default = setup.get("windows") or {}
     RUNS.mkdir(exist_ok=True)
+    readable = wake_display()
+    print(f"session readable after wake: {readable}")
+    if not readable:
+        print("session not readable after bounded wake wait (pass not started)")
+        return 2
     before = frontmost()
     print(f"frontmost before pass: {before!r}")
     setup_report = prepare_start_state(setup)
@@ -168,7 +157,10 @@ def main() -> int:
         plan_path.write_text(json.dumps({"steps": task["steps"]}, ensure_ascii=False),
                              encoding="utf-8")
         bindings = bindings_default if task.get("bind", True) else {}
-        wake_display()
+        if not wake_display():
+            print("session not readable before task (pass stopped)")
+            stopped = "session unreadable"
+            break
         started = time.perf_counter()
         proc = subprocess.run(
             [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],

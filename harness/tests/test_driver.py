@@ -33,6 +33,17 @@ def node(role, title=None, desc=None, value=None, pos=(0, 0), size=(10, 10),
             "actions": list(actions)}
 
 
+def tick_clock(step: float = 0.1):
+    """A monotonic fake clock for bounded-wait loops in tests."""
+    now = [0.0]
+
+    def tick() -> float:
+        now[0] += step
+        return now[0]
+
+    return tick
+
+
 CALCULATOR = node("AXWindow", title="Calculator", pos=(300, 450), size=(230, 408), children=[
     node("AXGroup", pos=(300, 450), size=(230, 408), children=[
         node("AXButton", desc="7", pos=(316, 643), size=(48, 48)),
@@ -764,8 +775,9 @@ class ActivationTests(unittest.TestCase):
         from harness.driver_macos import activate_app
         ok = mock.Mock(returncode=0, stdout="com.example.app\n", stderr="")
         with mock.patch("harness.driver_macos.subprocess.run", return_value=ok) as run:
-            out = activate_app("River")
+            out = activate_app("River", frontmost=lambda: "River")
         self.assertEqual(out["via"], "bundle")
+        self.assertTrue(out["frontmost"])
         self.assertEqual(out["bundle_id"], "com.example.app")
         commands = [c.args[0] for c in run.call_args_list]
         self.assertEqual(commands[0], ["osascript", "-e", 'id of application "River"'])
@@ -780,11 +792,84 @@ class ActivationTests(unittest.TestCase):
                 return mock.Mock(returncode=0, stdout="com.example.app\n", stderr="")
             return mock.Mock(returncode=1, stdout="", stderr="not found")
 
-        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run):
-            out = activate_app("River")
+        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run), \
+                mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time",
+                           side_effect=tick_clock()):
+            out = activate_app("River", frontmost=lambda: "Other")
         self.assertIsNone(out["via"])
+        self.assertFalse(out["frontmost"])
         self.assertEqual([a["via"] for a in out["attempts"]],
-                         ["bundle", "name", "system-events"])
+                         ["bundle", "name", "system-events", "open", "ax-raise"])
+
+    def test_a_zero_exit_that_did_not_activate_falls_through_to_the_next_script(self):
+        from harness.driver_macos import activate_app
+
+        front = {"name": "Other"}
+        seen = []
+
+        def fake_run(argv, **_kw):
+            seen.append(argv)
+            if "id of application" in argv[2]:
+                return mock.Mock(returncode=0, stdout="com.example.app\n", stderr="")
+            if argv[:3] == ["osascript", "-e", 'tell application "River" to activate']:
+                front["name"] = "River"
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run), \
+                mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            out = activate_app("River", frontmost=lambda: front["name"], timeout=0.05)
+        self.assertEqual(out["via"], "name")
+        self.assertEqual([(a["via"], a["confirmed"]) for a in out["attempts"]],
+                         [("bundle", False), ("name", True)])
+        self.assertIn(["osascript", "-e", 'tell application "River" to activate'], seen)
+        self.assertNotIn(["osascript", "-e",
+                          'tell application "System Events" to set frontmost of '
+                          '(first application process whose name is "River") to true'],
+                         seen)
+
+    def test_open_fallback_is_tried_after_the_scripts_silently_no_op(self):
+        from harness.driver_macos import activate_app
+
+        front = {"name": "Other"}
+
+        def fake_run(argv, **_kw):
+            if argv[:3] == ["open", "-a", "River"]:
+                front["name"] = "River"
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run), \
+                mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            out = activate_app("River", frontmost=lambda: front["name"], timeout=0.05)
+        self.assertEqual(out["via"], "open")
+        self.assertEqual(out["attempts"][-1]["via"], "open")
+        self.assertTrue(out["attempts"][-1]["confirmed"])
+
+    def test_ax_raise_is_the_last_resort(self):
+        from harness.driver_macos import activate_app
+
+        ax = FakeAX(name="River")
+        raised = {"done": False}
+
+        def perform(element, action="AXPress"):
+            if action == "AXRaise":
+                raised["done"] = True
+            return 0
+
+        ax.perform = perform
+
+        def fake_run(argv, **_kw):
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        with mock.patch("harness.driver_macos.subprocess.run", side_effect=fake_run), \
+                mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            out = activate_app("River", ax=ax, timeout=0.05,
+                               frontmost=lambda: "River" if raised["done"] else "Other")
+        self.assertEqual(out["via"], "ax-raise")
+        self.assertTrue(raised["done"])
 
     def test_bundle_id_resolves_a_running_process_name(self):
         from harness.driver_macos import app_bundle_id
@@ -858,6 +943,32 @@ class WindowBindingTests(unittest.TestCase):
         commands = [c.args[0] for c in run.call_args_list if c.args]
         self.assertIn(["osascript", "-e", 'tell application id "com.apple.finder" to activate'],
                       commands)
+
+    def test_activate_reports_not_frontmost_instead_of_a_bound_window_mismatch(self):
+        from harness.driver_macos import ActivationFailed
+        skyfall, recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[recents, skyfall])
+        app_of = ax.app
+
+        def app(pid):
+            if pid == 9999:
+                return {"role": "AXApplication", "title": "TextEdit", "desc": None,
+                        "value": None, "pos": (0, 0), "size": (0, 0),
+                        "children": [], "actions": [], "windows": []}
+            return app_of(pid)
+
+        ax.app = app
+        ax.front_pid = lambda: 9999
+        d = mac_driver(ax=ax, allow_foreground=True, idle=FakeIdle(3600))
+        ok = mock.Mock(returncode=0, stdout="com.apple.finder\n", stderr="")
+        with mock.patch("harness.driver_macos.subprocess.run", return_value=ok), \
+                mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            with self.assertRaises(ActivationFailed) as ctx:
+                d.activate("Finder", window="skyfall-eval")
+        message = str(ctx.exception)
+        self.assertIn("not frontmost", message)
+        self.assertNotIn("is not the front window", message)
 
     def test_default_tree_depth_reaches_the_sidebar_tags(self):
         import inspect

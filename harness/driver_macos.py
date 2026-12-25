@@ -753,6 +753,10 @@ class WindowMismatch(Unsupported):
     """A step bound to one window found another one in front instead."""
 
 
+class ActivationFailed(Unsupported):
+    """The app itself never came frontmost, so no window of it could be bound."""
+
+
 def app_bundle_id(app: str) -> str | None:
     """Bundle id for an app name or a running process name.
 
@@ -775,36 +779,119 @@ def app_bundle_id(app: str) -> str | None:
     return None
 
 
-def activate_app(app: str) -> dict:
-    """Raise `app` with AppleScript (bundle id first) and say which attempt ran.
+def frontmost_app_name(ax=None) -> str | None:
+    """The frontmost app's name via NSWorkspace's pid and its AX title."""
+    ax = ax if ax is not None else CtypesAX()
+    try:
+        pid = ax.front_pid()
+        if pid is None:
+            return None
+        title = ax.attr(ax.app(pid), "AXTitle")
+        return str(title) if title else None
+    except Exception:  # noqa: BLE001 - an unreadable frontmost is "not confirmed"
+        return None
 
-    `open -a` returns 0 even when the app never comes forward (river-pilot did
-    this eleven times in a live pass), so callers verify the frontmost app
-    after this returns; `via` is None when every attempt failed.
+
+def _raise_app_window(ax, app: str) -> bool:
+    """AXRaise the app's frontmost standard window as the last activation try."""
+    try:
+        pid = ax.pid_named(app)
+        if pid is None:
+            return False
+        windows = ax.attr(ax.app(pid), "AXWindows")
+        if not isinstance(windows, list) or not windows:
+            return False
+        standards = [w for w in windows
+                     if ax.attr(w, "AXSubrole") in (None, "", "AXStandardWindow")]
+        target = standards[0] if standards else windows[0]
+        return ax.perform(target, "AXRaise") == 0
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def activate_app(app: str, *, frontmost=None, ax=None, timeout: float = 1.5) -> dict:
+    """Raise `app` and confirm it is frontmost before returning, trying every fallback.
+
+    A script returning 0 says only that AppleScript ran, not that the app came
+    forward: after a long-idle display every script returned 0 while TextEdit
+    stayed in front. Each attempt is followed by a bounded frontmost poll
+    (`timeout` seconds); the chain is bundle id -> name -> System Events ->
+    `open -a` -> AXRaise, stopping at the first confirmation. `via` is None
+    only when the app never became frontmost.
     """
     attempts: list[dict] = []
     bundle = app_bundle_id(app)
     safe = app.replace('"', '\\"')
-    scripts: list[tuple[str, str]] = []
+
+    def current_front() -> str | None:
+        if frontmost is not None:
+            try:
+                return str(frontmost())
+            except Exception:  # noqa: BLE001
+                return None
+        return frontmost_app_name(ax)
+
+    def confirmed() -> tuple[bool, str | None]:
+        front = current_front()
+        return bool(front and app.lower() in front.lower()), front
+
+    def wait_confirmed() -> tuple[bool, str | None]:
+        deadline = time.time() + timeout
+        while True:
+            ok, front = confirmed()
+            if ok:
+                return True, front
+            if time.time() >= deadline:
+                return False, front
+            time.sleep(0.1)
+
+    def record(via: str, ok: bool, front: str | None, **extra) -> None:
+        attempts.append({"via": via, "confirmed": ok, "frontmost": front, **extra})
+
+    def finish(via: str | None) -> dict:
+        return {"app": app, "bundle_id": bundle, "via": via,
+                "frontmost": via is not None, "attempts": attempts}
+
+    steps: list[tuple[str, str | None]] = []
     if bundle:
-        scripts.append(("bundle", f'tell application id "{bundle}" to activate'))
-    scripts.append(("name", f'tell application "{safe}" to activate'))
-    scripts.append(("system-events",
-                    'tell application "System Events" to set frontmost of '
-                    f'(first application process whose name is "{safe}") to true'))
-    for via, script in scripts:
-        try:
-            proc = subprocess.run(["osascript", "-e", script], capture_output=True,
-                                  text=True, timeout=20)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            attempts.append({"via": via, "error": f"{type(exc).__name__}: {exc}"})
-            continue
-        attempts.append({"via": via, "returncode": proc.returncode,
-                         "stderr": (proc.stderr or "").strip()[:200]})
-        if proc.returncode == 0:
-            time.sleep(0.2)
-            return {"app": app, "bundle_id": bundle, "via": via, "attempts": attempts}
-    return {"app": app, "bundle_id": bundle, "via": None, "attempts": attempts}
+        steps.append(("bundle", f'tell application id "{bundle}" to activate'))
+    steps.append(("name", f'tell application "{safe}" to activate'))
+    steps.append(("system-events",
+                  'tell application "System Events" to set frontmost of '
+                  f'(first application process whose name is "{safe}") to true'))
+    steps.append(("open", None))
+    steps.append(("ax-raise", None))
+
+    for via, script in steps:
+        if via == "open":
+            try:
+                proc = subprocess.run(["open", "-a", app], capture_output=True,
+                                      text=True, timeout=20)
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                record(via, False, current_front(),
+                       error=f"{type(exc).__name__}: {exc}")
+                continue
+            ok, front = wait_confirmed() if proc.returncode == 0 else confirmed()
+            record(via, ok, front, returncode=proc.returncode,
+                   stderr=(proc.stderr or "").strip()[:200])
+        elif via == "ax-raise":
+            raised = _raise_app_window(ax if ax is not None else CtypesAX(), app)
+            ok, front = wait_confirmed() if raised else confirmed()
+            record(via, ok, front, returncode=0 if raised else 1)
+        else:
+            try:
+                proc = subprocess.run(["osascript", "-e", script], capture_output=True,
+                                      text=True, timeout=20)
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                record(via, False, current_front(),
+                       error=f"{type(exc).__name__}: {exc}")
+                continue
+            ok, front = wait_confirmed() if proc.returncode == 0 else confirmed()
+            record(via, ok, front, returncode=proc.returncode,
+                   stderr=(proc.stderr or "").strip()[:200])
+        if ok:
+            return finish(via)
+    return finish(None)
 
 
 def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) -> list[Element]:
@@ -1068,34 +1155,36 @@ class MacDriver(ForegroundGate, Driver):
             raise Unsupported(
                 "activate gated off (allow_foreground=False): raising an app takes the "
                 "foreground from whoever is using this machine")
-        activated = activate_app(app)
+        _element, before_windows = self._app_windows(app)
+        had_standard = any(self._is_standard(w) for w in before_windows)
+        activated = activate_app(app, frontmost=self.frontmost, ax=self.ax)
+        if not self._is_activated(app, None):
+            try:
+                front_name = self.frontmost()
+            except Unsupported:
+                front_name = None
+            if window:
+                raise ActivationFailed(
+                    f"{app!r} is not frontmost after activation "
+                    f"(frontmost is {front_name!r}); via={activated.get('via')!r}")
+            return {"app": app, "frontmost": False, "via": activated.get("via"),
+                    "attempts": activated.get("attempts"), "frontmost_app": front_name}
         if window:
             self._raise_bound_window(app, window)
-        deadline = time.time() + 3.0
-        while time.time() < deadline:
-            if self._is_activated(app, window):
-                receipt = {"app": app, "frontmost": True, "via": activated.get("via")}
-                if window:
-                    receipt["window"] = window
-                return receipt
-            time.sleep(0.1)
-        if not window:
-            _element, windows = self._app_windows(app)
-            if not any(self._is_standard(w) for w in windows):
-                subprocess.run(["open", "-a", app], check=False, timeout=20,
-                               capture_output=True)
-                deadline = time.time() + 3.0
-                while time.time() < deadline:
-                    if self._is_activated(app, None):
-                        return {"app": app, "frontmost": True, "via": activated.get("via"),
-                                "window_opened": True}
-                    time.sleep(0.1)
-        if window:
+            deadline = time.time() + 3.0
+            while time.time() < deadline:
+                if self._is_activated(app, window):
+                    return {"app": app, "frontmost": True, "via": activated.get("via"),
+                            "window": window}
+                time.sleep(0.1)
             front_title = self._front_window_title(app)
             raise WindowMismatch(
                 f"bound window {window!r} is not the front window of {app!r}; "
                 f"the front window is {front_title!r}")
-        return {"app": app, "frontmost": False}
+        receipt = {"app": app, "frontmost": True, "via": activated.get("via")}
+        if not had_standard:
+            receipt["window_opened"] = True
+        return receipt
 
     def open_app(self, name: str) -> dict:
         """Launch an app in the background (`open -g`): no foreground change."""
@@ -1118,7 +1207,7 @@ class MacDriver(ForegroundGate, Driver):
 
     def _restore(self, app: str) -> dict:
         """Give the front back with an activation that is verified, never assumed."""
-        activated = activate_app(app)
+        activated = activate_app(app, frontmost=self.frontmost, ax=self.ax)
         deadline = time.time() + 3.0
         while time.time() < deadline:
             with contextlib.suppress(Unsupported):

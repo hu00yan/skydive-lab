@@ -202,6 +202,21 @@ class FlattenTests(unittest.TestCase):
         self.assertEqual(editor[0].label, "editable area")
         self.assertEqual(resolve("editable area", els).element.label, "editable area")
 
+    def test_checkbox_value_focus_and_window_order_ride_in_meta(self):
+        panel = node("AXWindow", title="View Options", size=(300, 200), children=[
+            node("AXCheckBox", title="Show item info", value=1.0,
+                 pos=(10, 10), size=(18, 18)),
+        ])
+        checked = panel["children"][0]
+        ax = FakeAX(panel)
+        ax.focus_handle = checked
+        els = flatten(ax, [panel], app_name="Finder")
+        box = next(e for e in els if e.role == "checkbox")
+        self.assertEqual(box.meta["value"], 1.0)
+        self.assertTrue(box.meta["focused"])
+        self.assertEqual(box.meta["window_index"], 0)
+        self.assertEqual(box.meta["window"], "View Options")
+
     def test_roles_are_normalised(self):
         els = flatten(FakeAX(), [CALCULATOR])
         self.assertEqual({e.role for e in els} - {"text"}, {"window", "button"})
@@ -304,6 +319,19 @@ class MacDriverTests(unittest.TestCase):
         check = written.verify_typed(hit, "skydive-lab")
         self.assertTrue(check["ok"], check)
         self.assertEqual(check["seen"], "skydive-lab")
+
+    def test_text_read_back_falls_back_to_subtree_text(self):
+        tree = node("AXWindow", title="Untitled", size=(400, 300), children=[
+            node("AXTextArea", value=None, pos=(10, 40), size=(380, 250), actions=(),
+                 children=[node("AXStaticText", value="wave4 line one",
+                                pos=(12, 60), size=(300, 20), actions=())]),
+        ])
+        d = mac_driver(ax=FakeAX(tree))
+        editor = next(e for e in d.elements(app="Fake") if e.role == "editor")
+        self.assertEqual(editor.label, "editable area")
+        self.assertEqual(d.read_text(editor), "wave4 line one")
+        self.assertTrue(d.verify_typed(editor, "wave4 line one")["ok"])
+        self.assertFalse(d.verify_typed(editor, "something else")["ok"])
 
     def test_a_control_with_no_readable_value_says_so(self):
         d = mac_driver()

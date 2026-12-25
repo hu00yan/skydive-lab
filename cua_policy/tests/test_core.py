@@ -60,6 +60,61 @@ class DeterministicTests(unittest.TestCase):
         self.assertTrue(exact.ok)
         self.assertEqual(exact.node_id, "c")
 
+    def test_finder_file_icon_resolves_by_label(self):
+        tree = [node("win", "window", "skyfall-eval", 0, 0, 900, 600),
+                node("alpha", "image", "alpha.txt", 40, 80, 72, 72,
+                     actions=["AXOpen", "AXPress"]),
+                node("beta", "image", "beta.txt", 140, 80, 72, 72,
+                     actions=["AXOpen"])]
+        d = choose("Click alpha.txt", tree)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "alpha")
+        self.assertEqual(d.role, "image")
+
+    def test_file_icon_without_open_or_press_is_not_a_candidate(self):
+        tree = [node("deco", "image", "alpha.txt", 40, 80, 72, 72, actions=[]),
+                node("btn", "button", "Details", 200, 80, 80, 24, actions=["AXPress"])]
+        d = choose("Click alpha.txt", tree)
+        self.assertTrue(d.refused, d.reason)
+
+    def test_two_file_icons_with_the_same_label_stay_refused(self):
+        tree = [node("one", "image", "alpha.txt", 40, 80, 72, 72, actions=["AXOpen"]),
+                node("two", "image", "alpha.txt", 140, 80, 72, 72, actions=["AXOpen"])]
+        d = choose("Click alpha.txt", tree)
+        self.assertTrue(d.refused)
+        self.assertIn("2 candidates", d.reason)
+
+    def test_editable_area_prefers_the_focused_one(self):
+        tree = [node("a", "editor", "editable area", 40, 100, 600, 320),
+                node("b", "editor", "editable area", 260, 100, 600, 320)]
+        tree[1].state["focused"] = True
+        d = choose("focus editable area", tree)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "b")
+        self.assertEqual(d.by, "deterministic")
+
+    def test_editable_area_prefers_the_frontmost_window_then_the_largest(self):
+        tree = [node("back", "editor", "editable area", 40, 100, 900, 500,
+                     window_index=1),
+                node("front", "editor", "editable area", 700, 100, 300, 200,
+                     window_index=0)]
+        d = choose("focus editable area", tree)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "front")
+        same_window = [node("small", "editor", "editable area", 40, 100, 100, 40,
+                            window_index=0),
+                       node("big", "editor", "editable area", 200, 100, 600, 320,
+                            window_index=0)]
+        d = choose("focus editable area", same_window)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "big")
+
+    def test_editable_area_still_refused_when_nothing_breaks_the_tie(self):
+        tree = [node("a", "editor", "editable area", 40, 100, 600, 320),
+                node("b", "editor", "editable area", 40, 100, 600, 320)]
+        d = choose("focus editable area", tree)
+        self.assertTrue(d.refused, d.reason)
+
     def test_refusal_carries_the_reason(self):
         d = choose("Click the button.", ROW)
         self.assertTrue(d.refused)

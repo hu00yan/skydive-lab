@@ -540,11 +540,14 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
 
     Containers without a name are skipped, the same rule the AppleScript path
     used: an unlabelled box can never be resolved by text, and keeping it only
-    makes lists longer.
+    makes lists longer. Root windows are numbered front-to-back (`window_index`
+    0 is frontmost) so a tie across two windows can be decided in the frontmost
+    one. `value` (a checkbox's 0/1, an editor's text) and `focused` ride in
+    `meta` for verification and disambiguation.
     """
     out: list[Element] = []
 
-    def visit(node, level: int) -> None:
+    def visit(node, level: int, window_index: int, window_title: str) -> None:
         if len(out) >= limit or level > depth:
             return
         role = normalise_role(ax.attr(node, "AXRole"))
@@ -561,15 +564,20 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
         if (isinstance(point, tuple) and point[0] == "point"
                 and isinstance(size, tuple) and size[0] == "size"
                 and label and size[1] > 0 and size[2] > 0):
+            meta = {"handle": node, "app": app_name, "actions": ax.actions(node),
+                    "window": window_title, "window_index": window_index}
+            if isinstance(value, (str, bool, int, float)):
+                meta["value"] = value
+            if ax.attr(node, "AXFocused"):
+                meta["focused"] = True
             out.append(Element(role, str(label), point[1], point[2], size[1], size[2],
-                               "ax", 1.0,
-                               {"handle": node, "app": app_name,
-                                "actions": ax.actions(node)}))
+                               "ax", 1.0, meta))
         for kid in ax.children(node):
-            visit(kid, level + 1)
+            visit(kid, level + 1, window_index, window_title)
 
-    for root in roots:
-        visit(root, 1)
+    for index, root in enumerate(roots):
+        title = ax.attr(root, "AXTitle")
+        visit(root, 1, index, str(title or ""))
     return out
 
 
@@ -779,18 +787,52 @@ class MacDriver(ForegroundGate, Driver):
         return bool(self.ax.attr(handle, "AXFocused"))
 
     def read_text(self, element: Element) -> str:
-        """The control's AXValue: a text area or field answers with its text.
+        """The control's text: AXValue, else its subtree text, else the focused control.
 
         This is what makes a `type` verifiable instead of merely posted: the
         receipt from `CtypesEvents` says what was sent, this says what arrived.
+        TextEdit's text area does not always answer AXValue with a plain
+        string, so the subtree's text values and the system-wide focused
+        control are tried before giving up with `Unsupported`.
         """
         handle = element.meta.get("handle")
         if handle is None:
             raise Unsupported(f"{element.label!r} carries no accessibility handle")
-        value = self.ax.attr(handle, "AXValue")
-        if isinstance(value, str):
-            return value
+        for candidate in (handle, self.ax.focused_element()):
+            if candidate is None:
+                continue
+            value = self.ax.attr(candidate, "AXValue")
+            if isinstance(value, str):
+                return value
+            text = self.subtree_text(candidate)
+            if text:
+                return text
         raise Unsupported(f"{element.label!r} exposes no readable AXValue")
+
+    def subtree_text(self, handle, *, depth: int = 4, limit: int = 200) -> str:
+        """Text held under a control: string AXValues of descendants, and
+        static-text titles, joined. A button's own description is not its text."""
+        found: list[str] = []
+        seen = [0]
+
+        def walk(node, level: int) -> None:
+            if level > depth or seen[0] >= limit:
+                return
+            for kid in self.ax.children(node):
+                seen[0] += 1
+                if seen[0] >= limit:
+                    return
+                value = self.ax.attr(kid, "AXValue")
+                if isinstance(value, str) and value.strip():
+                    found.append(value)
+                elif normalise_role(self.ax.attr(kid, "AXRole")) == "text":
+                    title = self.ax.attr(kid, "AXTitle") or self.ax.attr(kid, "AXDescription")
+                    if isinstance(title, str) and title.strip():
+                        found.append(title)
+                walk(kid, level + 1)
+
+        walk(handle, 0)
+        return "\n".join(found)
 
     def type_text(self, text: str) -> dict:
         self._guard_foreground()

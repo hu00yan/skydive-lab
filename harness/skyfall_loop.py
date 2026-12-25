@@ -220,7 +220,10 @@ class Record:
 
 
 def _key(el: Element) -> tuple:
-    return (el.role, el.label, el.x, el.y, el.w, el.h)
+    meta = el.meta or {}
+    return (el.role, el.label, el.x, el.y, el.w, el.h,
+            meta.get("value") if not isinstance(meta.get("value"), (list, dict)) else None,
+            bool(meta.get("focused")))
 
 
 def tree_digest(elements: list[Element]) -> tuple:

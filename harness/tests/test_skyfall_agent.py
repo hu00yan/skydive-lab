@@ -71,6 +71,53 @@ class DeafEditor(DemoDevice):
         return super().act(action, element, text)
 
 
+class SilentEditor(DemoDevice):
+    """TextEdit whose AXValue read-back is unavailable, but the tree shows the text."""
+
+    def verify_typed(self, element, expected):
+        from harness.driver import Unsupported
+        raise Unsupported("'editable area' exposes no readable AXValue")
+
+
+class CheckboxPanelFinder(DemoDevice):
+    """Finder with a View Options sheet holding Show item info.
+
+    With `toggles=False` the click is delivered but the checkbox value does
+    not flip: the step must be unverified and the open sheet closed with escape.
+    """
+
+    def __init__(self, *, toggles: bool = True):
+        super().__init__()
+        self.app = "Finder"
+        self.toggles = toggles
+        self.checked = 0.0
+        self.panel_open = True
+        self.escaped = False
+
+    def _finder_elements(self):
+        out = super()._finder_elements()
+        if self.panel_open:
+            out.append(Element("sheet", "View Options", 300, 100, 260, 200, "code"))
+            out.append(Element("checkbox", "Show item info", 320, 140, 18, 18, "code",
+                               meta={"value": self.checked,
+                                     "actions": ["AXPress"]}))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if (action == "click" and element is not None
+                and element.label == "Show item info"):
+            self.actions.append({"action": "click", "target": element.label, "text": text})
+            if self.toggles:
+                self.checked = 1.0 if self.checked == 0.0 else 0.0
+            return {"did": "clicked", "label": element.label}
+        if action == "key" and text == "escape":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            self.escaped = True
+            self.panel_open = False
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
 class BurstSource:
     """Delivers one list item per poll: the trigger, then a newer event."""
 
@@ -329,6 +376,59 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual(library.flows(), [])
             self.assertIn("type failed", result.reason)
 
+    def test_checkbox_click_verifies_on_the_value_flip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = CheckboxPanelFinder()
+            planner = ScriptPlanner(Plan(
+                source="script",
+                steps=[PlanStep("click", target="Show item info")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("toggle Show item info")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.checked, 1.0)
+            self.assertIn("value changed", result.steps[0]["reason"])
+
+    def test_unverified_checkbox_fails_and_closes_the_stray_sheet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = CheckboxPanelFinder(toggles=False)
+            planner = ScriptPlanner(Plan(
+                source="script",
+                steps=[PlanStep("click", target="Show item info")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("toggle Show item info")
+            self.assertEqual(result.status, "failed")
+            self.assertIn("value unchanged", result.reason)
+            self.assertTrue(device.escaped)
+            self.assertFalse(device.panel_open)
+            self.assertTrue(any("stray panel" in line for line in result.log))
+
+    def test_typing_verifies_from_tree_text_when_ax_value_is_unreadable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = SilentEditor()
+            device.document = True
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("focus", target="editable area"),
+                PlanStep("type", text="wave4 line one")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("type into scratch")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.editor_text, "wave4 line one")
+            self.assertIn("tree text", result.steps[1]["reason"])
+
+    def test_typing_without_any_witness_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DeafEditor()
+            device.document = True
+            device.verify_typed = lambda element, expected: (_ for _ in ()).throw(
+                RuntimeError("unreadable"))
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("focus", target="editable area"),
+                PlanStep("type", text="hello")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("type into scratch")
+            self.assertEqual(result.status, "failed")
+            self.assertIn("not in the tree text", result.reason)
+
     def test_barge_in_cancels_the_first_attempt_and_still_verifies_once(self):
         clock = FakeClock(0.0)
 
@@ -524,6 +624,40 @@ class PolicyTests(unittest.TestCase):
                            Element("row", "下载", 10, 124, 160, 24, "code")]
         picked = ElementPolicy().choose("下载", role_broken_tie)
         self.assertEqual(picked.element.role, "row")
+
+    def test_finder_file_icon_resolves_through_the_element_adapter(self):
+        tree = [Element("window", "skyfall-eval", 0, 0, 900, 600, "code"),
+                Element("image", "alpha.txt", 40, 80, 72, 72, "ax",
+                        meta={"actions": ["AXOpen", "AXPress"]})]
+        choice = ElementPolicy().choose("alpha.txt", tree)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.label, "alpha.txt")
+        self.assertEqual(choice.by, "pruner")
+
+    def test_editable_area_tie_prefers_focus_then_frontmost_then_largest(self):
+        tree = [Element("editor", "editable area", 40, 100, 600, 320, "code",
+                        meta={"window_index": 1}),
+                Element("editor", "editable area", 260, 100, 600, 320, "code",
+                        meta={"window_index": 0})]
+        choice = ElementPolicy().choose("focus editable area", tree)
+        self.assertEqual(choice.element.x, 260)
+        tree[1].meta["focused"] = True
+        choice = ElementPolicy().choose("focus editable area", tree)
+        self.assertEqual(choice.element.x, 260)
+        both = [Element("editor", "editable area", 40, 100, 900, 500, "code",
+                        meta={"window_index": 1, "focused": True}),
+                Element("editor", "editable area", 260, 100, 300, 200, "code",
+                        meta={"window_index": 0, "focused": True})]
+        # Both focused is not decisive: the frontmost window still decides.
+        choice = ElementPolicy().choose("focus editable area", both)
+        self.assertEqual(choice.element.x, 260)
+
+    def test_editable_area_without_a_tie_break_stays_refused(self):
+        tree = [Element("editor", "editable area", 40, 100, 600, 320, "code"),
+                Element("editor", "editable area", 40, 100, 600, 320, "code")]
+        choice = ElementPolicy().choose("focus editable area", tree)
+        self.assertIsNone(choice.element)
+        self.assertIn("does not say which", choice.detail)
 
     def test_missing_label_refuses(self):
         tree = [Element("row", "桌面", 10, 124, 160, 24, "code"),

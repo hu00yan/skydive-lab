@@ -431,12 +431,21 @@ def _role_token(role: str) -> str:
     return token[2:] if token.startswith("ax") else token
 
 
+def _allows_open(el: TreeNode) -> bool:
+    """A Finder file icon is an `image` whose role lets a person open/press it."""
+    return (_role_token(el.role) == "image"
+            and any(a in (el.state.get("actions") or ())
+                    for a in ("AXOpen", "open", "invoke", "AXPress", "press")))
+
+
+def _actionable(el: TreeNode) -> bool:
+    return el.role.strip().lower() in ACTIONABLE or _allows_open(el)
+
+
 def _role_ok(el: TreeNode, role: str) -> bool:
     token = _role_token(role)
     if token == "file":
-        return (_role_token(el.role) == "image"
-                and any(a in (el.state.get("actions") or ())
-                       for a in ("AXOpen", "open", "invoke")))
+        return _allows_open(el)
     return _role_token(el.role) == token
 
 
@@ -479,9 +488,12 @@ def _score_all(elements: list[TreeNode], matched: list[TreeNode], chosen: TreeNo
         if id(el) in keep:
             if ordered:
                 i = rank_of.get(id(el), len(ordered))
-                sel = 1.0 if len(ordered) == 1 else max(0.0, 1.0 - i / (len(ordered) - 1))
-                why = ("matches the filters and the relation" if el is chosen
-                       else f"matches the filters, {i + 1} by the relation")
+                if el is chosen:
+                    sel = 1.0
+                    why = "matches the filters and the relation"
+                else:
+                    sel = max(0.0, 1.0 - i / (len(ordered) - 1)) if len(ordered) > 1 else 0.0
+                    why = f"matches the filters, {i + 1} by the relation"
             else:
                 sel = 1.0 if len(matched) == 1 else 0.0
                 why = "the only candidate" if len(matched) == 1 else "matches the filters"
@@ -492,6 +504,34 @@ def _score_all(elements: list[TreeNode], matched: list[TreeNode], chosen: TreeNo
             out.append(Candidate(el, 0.0, "does not match the filters"))
     out.sort(key=lambda c: (-c.score, c.element.y, c.element.x))
     return out
+
+
+def _editable_choice(matched: list[TreeNode]) -> tuple[TreeNode, str] | None:
+    """Disambiguate several unnamed `editable area` controls.
+
+    Two TextEdit windows both expose an editor labelled "editable area"; a
+    person means the one they can type into. Prefer, in order: the element
+    that already has keyboard focus, the one inside the frontmost window, and
+    the largest one. Still tied -> None, and the caller refuses as before.
+    """
+    if len(matched) < 2:
+        return None
+    if not all(_role_token(e.role) in ("editor", "field") for e in matched):
+        return None
+    if len({_norm(e.label) for e in matched}) != 1:
+        return None
+    focused = [e for e in matched if e.state.get("focused")]
+    if len(focused) == 1:
+        return focused[0], f"the focused {matched[0].role} among {len(matched)} identical ones"
+    in_front = [e for e in matched if e.state.get("window_index") == 0]
+    if in_front:
+        matched = in_front
+    biggest = max(e.area for e in matched)
+    top = [e for e in matched if e.area == biggest]
+    if len(top) == 1:
+        return top[0], (f"the largest {top[0].role} among {len(matched)} identical ones"
+                        + (" in the frontmost window" if in_front else ""))
+    return None
 
 
 # --------------------------------------------------------------------------- entry point
@@ -561,14 +601,13 @@ def rank(instruction: str, elements: list[TreeNode], *,
     elif q.extreme:
         # "The smaller one" with no role named: compare clickable things only.
         # A divider bar is smaller than every button and is never the answer.
-        pool = [e for e in elements if e.role.strip().lower() in ACTIONABLE] or \
-            list(elements)
+        # Finder file icons are images with AXOpen/AXPress, not buttons.
+        pool = [e for e in elements if _actionable(e)] or list(elements)
         if len(pool) < len(elements):
             q.notes.append(f"no role named; compared the {len(pool)} actionable of "
                            f"{len(elements)} elements")
     else:
-        pool = [e for e in elements if e.role.strip().lower() in ACTIONABLE] or \
-            list(elements)
+        pool = [e for e in elements if _actionable(e)] or list(elements)
 
     labels = q.labels or q.labels_full
     matched = [e for e in pool if _label_ok(e, labels) and _color_ok(e, colours)]
@@ -675,6 +714,12 @@ def rank(instruction: str, elements: list[TreeNode], *,
             chosen = exact[0]
             ordered = [chosen]
             reason = f"the only candidate whose label is named in the instruction ({_name(chosen)})"
+
+    if chosen is None and len(matched) > 1:
+        editable = _editable_choice(matched)
+        if editable is not None:
+            chosen, reason = editable
+            ordered = [chosen]
 
     if chosen is None:
         if len(matched) > 1:

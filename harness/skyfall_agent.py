@@ -93,7 +93,8 @@ def _to_nodes(elements: list[Element]) -> list[TreeNode]:
     for index, el in enumerate(elements):
         meta = el.meta or {}
         state = {k: meta[k] for k in ("color", "colour", "fill", "bg", "enabled",
-                                      "title", "text") if k in meta}
+                                      "title", "text", "actions", "value", "focused",
+                                      "window", "window_index") if k in meta}
         path = meta.get("path")
         nodes.append(TreeNode(str(index), el.role, el.label,
                               Rect(el.x, el.y, el.w, el.h),
@@ -104,7 +105,27 @@ def _to_nodes(elements: list[Element]) -> list[TreeNode]:
 
 CLICKABLE_ROLES = frozenset({"button", "menubutton", "menu item", "checkbox", "radio",
                              "field", "link", "tab", "slider", "switch", "row", "cell",
-                             "item", "menuitem"})
+                             "item", "menuitem", "image"})
+EDITABLE_ROLES = frozenset({"editor", "field"})
+
+
+def _unique_editable(matches: list[Element]) -> Element | None:
+    """Several identical unnamed editors: prefer the focused one, the frontmost
+    window's, then the largest; still tied -> None (refuse as ambiguous)."""
+    if not all((el.role or "").lower() in EDITABLE_ROLES for el in matches):
+        return None
+    if len({" ".join((el.label or "").lower().split()) for el in matches}) != 1:
+        return None
+    focused = [el for el in matches if (el.meta or {}).get("focused")]
+    if len(focused) == 1:
+        return focused[0]
+    pool = matches
+    in_front = [el for el in matches if (el.meta or {}).get("window_index") == 0]
+    if in_front:
+        pool = in_front
+    biggest = max(el.area for el in pool)
+    top = [el for el in pool if el.area == biggest]
+    return top[0] if len(top) == 1 else None
 
 
 def _label_tier(query: str, label: str) -> int:
@@ -140,21 +161,27 @@ def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | No
         return None
     top = max(tier for tier, _ in scored)
     matches = [el for tier, el in scored if tier == top]
+    note = ""
     if len(matches) > 1:
         clickable = [el for el in matches if (el.role or "").lower() in CLICKABLE_ROLES]
         if len(clickable) == 1:
             matches = clickable
+            note = " (the clickable one)"
         else:
-            tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
-            return AgentChoice(
-                None, "none", 0.0,
-                detail=f"unique-label declined: {len(matches)} {tier_name} matches for "
-                       f"{query!r} ({', '.join(e.label for e in matches[:4])}); ambiguous")
+            editable = _unique_editable(matches)
+            if editable is None:
+                tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
+                return AgentChoice(
+                    None, "none", 0.0,
+                    detail=f"unique-label declined: {len(matches)} {tier_name} matches for "
+                           f"{query!r} ({', '.join(e.label for e in matches[:4])}); ambiguous")
+            matches = [editable]
+            note = " (focused or frontmost editable area)"
     chosen = matches[0]
     tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
     return AgentChoice(chosen, "pruner", 0.0,
                        detail=f"unique {tier_name} label match for {query!r}: "
-                              f"{chosen.role}:{chosen.label!r}")
+                              f"{chosen.role}:{chosen.label!r}{note}")
 
 
 class ElementPolicy:
@@ -958,6 +985,8 @@ class SkyfallAgent:
 
             reason = outcome.get("reason", "step failed")
             log.append(f"step {index} {step.action} failed: {reason}")
+            if self._cleanup_after_failure(step):
+                log.append("closed a stray panel left open by the failed step (escape)")
             if replans >= self.max_replans:
                 return self._finish(instruction, "failed", started, log, steps_out,
                                     replans=replans, calls=calls, reused=reused,
@@ -1044,6 +1073,23 @@ class SkyfallAgent:
 
     # ------------------------------------------------------------- steps
 
+    def _cleanup_after_failure(self, step: PlanStep) -> bool:
+        """Close a panel/dialog a failed step left open so the next task is not poisoned."""
+        if step.action not in ("click", "press", "focus", "type", "key", "scroll"):
+            return False
+        try:
+            tree = self.device.observe()
+        except Exception:  # noqa: BLE001
+            return False
+        if not _stray_panel(tree):
+            return False
+        try:
+            self.device.act("key", None, "escape")
+            after = self.device.observe()
+        except Exception:  # noqa: BLE001
+            return False
+        return self._tree_key(tree) != self._tree_key(after) or not _stray_panel(after)
+
     def _run_step(self, step: PlanStep) -> dict:
         if step.action in TARGET_VERBS:
             return self._run_targeted(step)
@@ -1125,6 +1171,10 @@ class SkyfallAgent:
                         return Verdict(True, str(focus.get("why") or "focused"), 0.9)
                 except Exception:  # noqa: BLE001 - fall through to the tree check
                     pass
+            if step.action in ("click", "press"):
+                toggled = _checkbox_toggle(before, after, getattr(choice, "element", None))
+                if toggled is not None:
+                    return toggled
             for needle in needles:
                 low = needle.lower()
                 hit = any(low in (el.label or "").lower()
@@ -1163,6 +1213,10 @@ class SkyfallAgent:
         started = time.perf_counter()
         calls = 0
         element = None
+        try:
+            before = self.device.observe()
+        except Exception:  # noqa: BLE001 - a failed pre-read only removes one witness
+            before = []
         if step.target:
             queries = step.queries()
             outcome = self._pick(queries)
@@ -1183,21 +1237,38 @@ class SkyfallAgent:
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("type", False, f"type: {type(exc).__name__}: {exc}",
                                  calls=calls)
-        try:
-            if element is not None:
-                back = self.device.verify_typed(element, step.text)
-                ok = bool(back.get("ok"))
-                why = f"read back {back.get('seen')!r}"
-            else:
-                after = self.device.observe()
-                ok = any(step.text.lower() in (el.label or "").lower() for el in after)
-                why = "text present in tree" if ok else "text not found in tree"
-        except Exception as exc:  # noqa: BLE001
-            ok, why = False, f"read-back failed: {type(exc).__name__}: {exc}"
+        ok, why = self._verify_typed(element, step.text, before)
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("type", ok, why, calls=calls, text=step.text,
                              receipt=receipt, by="direct", ms=round(ms, 2),
                              _element=element)
+
+    def _verify_typed(self, element: Element | None, expected: str,
+                      before: list[Element]) -> tuple[bool, str]:
+        """Read the typed text back, or prove it landed by diffing the tree text.
+
+        A reader the platform cannot answer (TextEdit's AXValue is not a plain
+        string) is not a pass: the fresh tree is compared with the tree before
+        typing and the text must be newly present. No witness at all -> refused.
+        """
+        why = "no editor element to read back"
+        if element is not None:
+            try:
+                back = self.device.verify_typed(element, expected)
+                if back.get("ok"):
+                    return True, f"read back {back.get('seen')!r}"
+                why = f"read back {back.get('seen')!r}"
+            except Exception as exc:  # noqa: BLE001
+                why = f"read-back failed: {type(exc).__name__}: {exc}"
+        try:
+            after = self.device.observe()
+        except Exception as exc:  # noqa: BLE001
+            return False, f"{why}; tree re-read failed: {type(exc).__name__}: {exc}"
+        was, now = _text_hits(before, expected), _text_hits(after, expected)
+        if now > was:
+            return True, (f"typed text present in tree text ({was} -> {now} "
+                          f"occurrences); {why}")
+        return False, f"{why}; typed text {expected!r} not in the tree text"
 
     def _pick(self, queries: list[str]) -> dict:
         try:
@@ -1248,7 +1319,62 @@ class SkyfallAgent:
 
     @staticmethod
     def _tree_key(elements: list[Element]) -> tuple:
-        return tuple((e.role, e.label, e.x, e.y, e.w, e.h) for e in elements)
+        return tuple((e.role, e.label, e.x, e.y, e.w, e.h,
+                      (e.meta or {}).get("value"), bool((e.meta or {}).get("focused")))
+                     for e in elements)
+
+
+def _element_sig(el: Element) -> tuple:
+    return (el.role, el.label, el.x, el.y, el.w, el.h)
+
+
+def _checkbox_toggle(before: list[Element], after: list[Element],
+                     target: Element | None) -> Verdict | None:
+    """A checkbox click verifies on its own AXValue flipping 0 <-> 1."""
+    if target is None or (target.role or "").lower() != "checkbox":
+        return None
+    sig = _element_sig(target)
+    was = next((e for e in before if _element_sig(e) == sig), None)
+    now = next((e for e in after if _element_sig(e) == sig), None)
+    if was is None or now is None:
+        return None
+    before_value = (was.meta or {}).get("value")
+    after_value = (now.meta or {}).get("value")
+    if before_value is None or after_value is None:
+        return None
+    if before_value != after_value:
+        return Verdict(True, f"checkbox {target.label!r} value changed "
+                              f"{before_value!r} -> {after_value!r}", 0.95)
+    return Verdict(False, f"checkbox {target.label!r} value unchanged at "
+                           f"{after_value!r} after the click", 0.9)
+
+
+def _text_hits(elements: list[Element], needle: str) -> int:
+    """How many elements carry `needle` in their label or meta text/value."""
+    low = (needle or "").lower()
+    if not low:
+        return 0
+    hits = 0
+    for el in elements:
+        meta = el.meta or {}
+        texts = [el.label or "", str(meta.get("text") or ""),
+                 str(meta.get("title") or "")]
+        value = meta.get("value")
+        if isinstance(value, str):
+            texts.append(value)
+        if any(low in t.lower() for t in texts):
+            hits += 1
+    return hits
+
+
+def _stray_panel(elements: list[Element]) -> bool:
+    """A panel/dialog left open by a failed step (an extra window or a sheet)."""
+    if any((el.role or "").lower() in ("sheet", "dialog", "alert", "popover")
+           for el in elements):
+        return True
+    windows = {(el.meta or {}).get("window_index") for el in elements}
+    windows.discard(None)
+    return len(windows) > 1
 
 
 # ---------------------------------------------------------------------- cli

@@ -7,14 +7,18 @@ changes. This module wraps that as an object a loop can await:
     press(element)
     change = stream.wait_change(timeout=0.5)   # first coalesced burst, or None
 
-What the benchmark measured on this Mac (2026-12-25, Finder, 24 trials):
-the first callback lands ~7-15 ms after the AXPress call returns, and a single
-view flip delivers a burst of dozens of callbacks inside a few milliseconds.
-So the unit an agent loop consumes is the *burst*, not the callback: `wait_change`
-holds the run loop until the callbacks have been quiet for `quiet_ms`, then
-returns one `Change` with first/last timestamps, raw event count, and name
-counts. The retained raw events are bounded by `cap`; callbacks beyond the cap
-still advance the burst counters and are counted in `dropped`.
+What the benchmark measured on this Mac (2026-12-25, Finder, 24 trials,
+`results/notify-bench.md`): the first callback lands 0.07-1.1 ms after
+`AXUIElementPerformAction` returns (p50 0.14 ms, p95 0.85 ms), and a view
+flip delivers 5-15 raw callbacks (median 9) inside 0.2 ms; the AXPress call
+itself takes ~104 ms, so most of the wait is the synchronous action. A Quiet
+window of 6 ms sometimes splits off one trailing `AXValueChanged` a few ms
+later (reported as a second burst). The unit an agent loop consumes is the
+*burst*, not the callback: `wait_change` holds the run loop until the
+callbacks have been quiet for `quiet_ms`, then returns one `Change` with
+first/last timestamps, raw event count and name counts. The retained raw
+events are bounded by `cap`; callbacks beyond the cap still advance the burst
+counters and are counted in `dropped`.
 
 Read-only: it adds a run-loop source and observes. Nothing is raised, clicked
 or written.
@@ -164,6 +168,8 @@ class NotificationStream:
         cf.CFRunLoopAddSource.argtypes = [c_void_p, c_void_p, c_void_p]
         cf.CFRunLoopRemoveSource.argtypes = [c_void_p, c_void_p, c_void_p]
         cf.CFRunLoopRunInMode.restype = c_int32
+        # macOS declares CFRunLoopRunInMode(mode, seconds, returnAfterSourceHandled):
+        # three arguments; the mode is the run-loop mode string, not a loop ref.
         cf.CFRunLoopRunInMode.argtypes = [c_void_p, c_double, c_bool]
 
         self._callback = CALLBACK(self._on_event)
@@ -303,11 +309,8 @@ class NotificationStream:
     def _run(self, seconds: float) -> None:
         if self._loop is None:
             raise RuntimeError("start() first")
-        self._run_loop(self._loop, seconds)
-
-    def _run_loop(self, loop, seconds: float) -> None:
         cf = _libs()["cf"]
-        cf.CFRunLoopRunInMode(loop, max(seconds, 0.0), True)
+        cf.CFRunLoopRunInMode(_cfstr(_MODE), max(seconds, 0.0), False)
 
     def pump(self, seconds: float) -> list[Change]:
         """Run the loop for `seconds`, closing bursts as they go quiet."""

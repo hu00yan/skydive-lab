@@ -1,0 +1,1531 @@
+{
+ "app": "Finder",
+ "window": "Hybrid Folder",
+ "started": "2026-12-25T06:18:49Z",
+ "notifications": 26,
+ "quiet_ms": 6.0,
+ "timeout_s": 1.0,
+ "predictions": {
+  "P1_latency_p50_ms": [
+   0.1,
+   5.0
+  ],
+  "P1_latency_p95_ms_max": 25.0,
+  "P2_missed": 0,
+  "P3_burst_events_median": [
+   20,
+   150
+  ],
+  "P3_burst_span_p50_ms_max": 10.0,
+  "P4_cap": 16,
+  "P4_cap_drops_but_detects": true,
+  "P5_app_only_receives": true,
+  "P6_tree_read_p50_ms": [
+   800,
+   1500
+  ],
+  "P6_poll_interval_s": 0.4
+ },
+ "main": {
+  "trials": 24,
+  "verified": 24,
+  "excluded": [],
+  "missed": 0,
+  "latency_ms": {
+   "p50": 0.139,
+   "p95": 0.845,
+   "min": 0.073,
+   "max": 1.072
+  },
+  "burst_end_ms": {
+   "p50": 0.351,
+   "p95": 1.56,
+   "max": 1.93
+  },
+  "burst": {
+   "events_p50": 9,
+   "events_p95": 9,
+   "events_min": 5,
+   "events_max": 15,
+   "span_ms_p50": 0.217,
+   "span_ms_p95": 0.818
+  },
+  "stored_p50": 9,
+  "press_ms_p50": 104.471,
+  "one_burst_per_change": false,
+  "extra_bursts": 13,
+  "stream": {
+   "pid": 788,
+   "targets": [
+    "app",
+    "windows"
+   ],
+   "notifications": 26,
+   "added": 156,
+   "refused": 26,
+   "refused_list": [
+    "window5:AXValueChanged",
+    "window5:AXTitleChanged",
+    "window5:AXLayoutChanged",
+    "window5:AXFocusedUIElementChanged",
+    "window5:AXFocusedWindowChanged",
+    "window5:AXWindowCreated",
+    "window5:AXWindowMoved",
+    "window5:AXWindowResized",
+    "window5:AXWindowMiniaturized",
+    "window5:AXWindowDeminiaturized",
+    "window5:AXUIElementDestroyed",
+    "window5:AXSelectedChildrenChanged",
+    "window5:AXSelectedTextChanged",
+    "window5:AXSelectedRowsChanged",
+    "window5:AXSelectedColumnsChanged",
+    "window5:AXRowCountChanged",
+    "window5:AXRowExpanded",
+    "window5:AXRowCollapsed",
+    "window5:AXMenuOpened",
+    "window5:AXMenuClosed",
+    "window5:AXApplicationActivated",
+    "window5:AXApplicationDeactivated",
+    "window5:AXApplicationHidden",
+    "window5:AXApplicationShown",
+    "window5:AXMoved",
+    "window5:AXResized"
+   ],
+   "raw": 240,
+   "stored": 240,
+   "cap": 256,
+   "dropped": 0,
+   "bursts": 37,
+   "open_events": 0,
+   "max_burst": 54,
+   "median_burst": 5,
+   "max_span_ms": 0.86,
+   "callback_us_max": 884.1
+  },
+  "trials_raw": [
+   {
+    "action": "list view",
+    "stray_before": 54,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.255,
+    "ax_err": 0,
+    "wait_ms": 6.632,
+    "first_ms": 0.133,
+    "settle_ms": 0.35,
+    "burst_span_ms": 0.217,
+    "events": 15,
+    "stored": 15,
+    "burst_seq": 1,
+    "names": {
+     "AXUIElementDestroyed": 7,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.111,
+    "ax_err": 0,
+    "wait_ms": 6.702,
+    "first_ms": 0.252,
+    "settle_ms": 0.577,
+    "burst_span_ms": 0.325,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 2,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.536,
+    "ax_err": 0,
+    "wait_ms": 7.197,
+    "first_ms": 0.1,
+    "settle_ms": 0.351,
+    "burst_span_ms": 0.25,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 4,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.07,
+    "ax_err": 0,
+    "wait_ms": 14.487,
+    "first_ms": 0.742,
+    "settle_ms": 1.56,
+    "burst_span_ms": 0.818,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 5,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.099,
+    "ax_err": 0,
+    "wait_ms": 7.396,
+    "first_ms": 0.088,
+    "settle_ms": 0.279,
+    "burst_span_ms": 0.191,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 7,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.492,
+    "ax_err": 0,
+    "wait_ms": 7.77,
+    "first_ms": 0.26,
+    "settle_ms": 0.555,
+    "burst_span_ms": 0.295,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 8,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.062,
+    "ax_err": 0,
+    "wait_ms": 13.422,
+    "first_ms": 0.182,
+    "settle_ms": 0.806,
+    "burst_span_ms": 0.623,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 10,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.556,
+    "ax_err": 0,
+    "wait_ms": 8.437,
+    "first_ms": 0.262,
+    "settle_ms": 0.911,
+    "burst_span_ms": 0.649,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 11,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.105,
+    "ax_err": 0,
+    "wait_ms": 7.657,
+    "first_ms": 0.073,
+    "settle_ms": 0.23,
+    "burst_span_ms": 0.157,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 13,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.471,
+    "ax_err": 0,
+    "wait_ms": 7.359,
+    "first_ms": 0.147,
+    "settle_ms": 0.353,
+    "burst_span_ms": 0.206,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 14,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.835,
+    "ax_err": 0,
+    "wait_ms": 7.159,
+    "first_ms": 0.084,
+    "settle_ms": 0.247,
+    "burst_span_ms": 0.163,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 16,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.41,
+    "ax_err": 0,
+    "wait_ms": 7.289,
+    "first_ms": 0.286,
+    "settle_ms": 0.74,
+    "burst_span_ms": 0.453,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 17,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.064,
+    "ax_err": 0,
+    "wait_ms": 7.079,
+    "first_ms": 0.082,
+    "settle_ms": 0.265,
+    "burst_span_ms": 0.183,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 19,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.945,
+    "ax_err": 0,
+    "wait_ms": 14.337,
+    "first_ms": 0.845,
+    "settle_ms": 1.222,
+    "burst_span_ms": 0.377,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 20,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.399,
+    "ax_err": 0,
+    "wait_ms": 6.812,
+    "first_ms": 0.139,
+    "settle_ms": 0.3,
+    "burst_span_ms": 0.161,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 22,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.356,
+    "ax_err": 0,
+    "wait_ms": 6.672,
+    "first_ms": 0.278,
+    "settle_ms": 0.569,
+    "burst_span_ms": 0.291,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 23,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.943,
+    "ax_err": 0,
+    "wait_ms": 7.313,
+    "first_ms": 0.458,
+    "settle_ms": 0.988,
+    "burst_span_ms": 0.531,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 25,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.853,
+    "ax_err": 0,
+    "wait_ms": 6.423,
+    "first_ms": 0.103,
+    "settle_ms": 0.253,
+    "burst_span_ms": 0.15,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 26,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.93,
+    "ax_err": 0,
+    "wait_ms": 7.637,
+    "first_ms": 0.085,
+    "settle_ms": 0.295,
+    "burst_span_ms": 0.209,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 28,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.821,
+    "ax_err": 0,
+    "wait_ms": 6.878,
+    "first_ms": 0.075,
+    "settle_ms": 0.178,
+    "burst_span_ms": 0.103,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 29,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.847,
+    "ax_err": 0,
+    "wait_ms": 6.549,
+    "first_ms": 0.074,
+    "settle_ms": 0.238,
+    "burst_span_ms": 0.164,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 31,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.229,
+    "ax_err": 0,
+    "wait_ms": 14.245,
+    "first_ms": 1.072,
+    "settle_ms": 1.93,
+    "burst_span_ms": 0.858,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 32,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.003,
+    "ax_err": 0,
+    "wait_ms": 6.419,
+    "first_ms": 0.085,
+    "settle_ms": 0.243,
+    "burst_span_ms": 0.159,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 34,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.371,
+    "ax_err": 0,
+    "wait_ms": 7.844,
+    "first_ms": 0.076,
+    "settle_ms": 0.179,
+    "burst_span_ms": 0.103,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 35,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   }
+  ],
+  "registration": {
+   "added": 156,
+   "refused": 26,
+   "refused_list": [
+    "window5:AXApplicationActivated",
+    "window5:AXApplicationDeactivated",
+    "window5:AXApplicationHidden",
+    "window5:AXApplicationShown",
+    "window5:AXFocusedUIElementChanged",
+    "window5:AXFocusedWindowChanged",
+    "window5:AXLayoutChanged",
+    "window5:AXMenuClosed",
+    "window5:AXMenuOpened",
+    "window5:AXMoved",
+    "window5:AXResized",
+    "window5:AXRowCollapsed",
+    "window5:AXRowCountChanged",
+    "window5:AXRowExpanded",
+    "window5:AXSelectedChildrenChanged",
+    "window5:AXSelectedColumnsChanged",
+    "window5:AXSelectedRowsChanged",
+    "window5:AXSelectedTextChanged",
+    "window5:AXTitleChanged",
+    "window5:AXUIElementDestroyed",
+    "window5:AXValueChanged",
+    "window5:AXWindowCreated",
+    "window5:AXWindowDeminiaturized",
+    "window5:AXWindowMiniaturized",
+    "window5:AXWindowMoved",
+    "window5:AXWindowResized"
+   ],
+   "added_names": [
+    "AXApplicationActivated",
+    "AXApplicationDeactivated",
+    "AXApplicationHidden",
+    "AXApplicationShown",
+    "AXFocusedUIElementChanged",
+    "AXFocusedWindowChanged",
+    "AXLayoutChanged",
+    "AXMenuClosed",
+    "AXMenuOpened",
+    "AXMoved",
+    "AXResized",
+    "AXRowCollapsed",
+    "AXRowCountChanged",
+    "AXRowExpanded",
+    "AXSelectedChildrenChanged",
+    "AXSelectedColumnsChanged",
+    "AXSelectedRowsChanged",
+    "AXSelectedTextChanged",
+    "AXTitleChanged",
+    "AXUIElementDestroyed",
+    "AXValueChanged",
+    "AXWindowCreated",
+    "AXWindowDeminiaturized",
+    "AXWindowMiniaturized",
+    "AXWindowMoved",
+    "AXWindowResized"
+   ],
+   "initial_walk_ms": 395.2
+  },
+  "stray_bursts": [
+   54,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "capped": {
+  "trials": 6,
+  "verified": 6,
+  "excluded": [],
+  "missed": 0,
+  "latency_ms": {
+   "p50": 0.088,
+   "p95": 0.287,
+   "min": 0.078,
+   "max": 0.287
+  },
+  "burst_end_ms": {
+   "p50": 0.299,
+   "p95": 0.6,
+   "max": 0.6
+  },
+  "burst": {
+   "events_p50": 5,
+   "events_p95": 15,
+   "events_min": 5,
+   "events_max": 15,
+   "span_ms_p50": 0.221,
+   "span_ms_p95": 0.377
+  },
+  "stored_p50": 5,
+  "press_ms_p50": 104.487,
+  "one_burst_per_change": false,
+  "extra_bursts": 4,
+  "stream": {
+   "pid": 788,
+   "targets": [
+    "app",
+    "windows"
+   ],
+   "notifications": 26,
+   "added": 156,
+   "refused": 26,
+   "refused_list": [
+    "window5:AXValueChanged",
+    "window5:AXTitleChanged",
+    "window5:AXLayoutChanged",
+    "window5:AXFocusedUIElementChanged",
+    "window5:AXFocusedWindowChanged",
+    "window5:AXWindowCreated",
+    "window5:AXWindowMoved",
+    "window5:AXWindowResized",
+    "window5:AXWindowMiniaturized",
+    "window5:AXWindowDeminiaturized",
+    "window5:AXUIElementDestroyed",
+    "window5:AXSelectedChildrenChanged",
+    "window5:AXSelectedTextChanged",
+    "window5:AXSelectedRowsChanged",
+    "window5:AXSelectedColumnsChanged",
+    "window5:AXRowCountChanged",
+    "window5:AXRowExpanded",
+    "window5:AXRowCollapsed",
+    "window5:AXMenuOpened",
+    "window5:AXMenuClosed",
+    "window5:AXApplicationActivated",
+    "window5:AXApplicationDeactivated",
+    "window5:AXApplicationHidden",
+    "window5:AXApplicationShown",
+    "window5:AXMoved",
+    "window5:AXResized"
+   ],
+   "raw": 117,
+   "stored": 16,
+   "cap": 16,
+   "dropped": 101,
+   "bursts": 10,
+   "open_events": 0,
+   "max_burst": 66,
+   "median_burst": 5,
+   "max_span_ms": 0.974,
+   "callback_us_max": 286.2
+  },
+  "trials_raw": [
+   {
+    "action": "list view",
+    "stray_before": 66,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.601,
+    "ax_err": 0,
+    "wait_ms": 7.647,
+    "first_ms": 0.078,
+    "settle_ms": 0.299,
+    "burst_span_ms": 0.221,
+    "events": 15,
+    "stored": 15,
+    "burst_seq": 1,
+    "names": {
+     "AXUIElementDestroyed": 7,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.487,
+    "ax_err": 0,
+    "wait_ms": 6.83,
+    "first_ms": 0.154,
+    "settle_ms": 0.402,
+    "burst_span_ms": 0.247,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 2,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.196,
+    "ax_err": 0,
+    "wait_ms": 7.179,
+    "first_ms": 0.088,
+    "settle_ms": 0.295,
+    "burst_span_ms": 0.208,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 4,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.988,
+    "ax_err": 0,
+    "wait_ms": 7.476,
+    "first_ms": 0.287,
+    "settle_ms": 0.6,
+    "burst_span_ms": 0.313,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 5,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.4,
+    "ax_err": 0,
+    "wait_ms": 7.156,
+    "first_ms": 0.079,
+    "settle_ms": 0.255,
+    "burst_span_ms": 0.176,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 7,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 105.207,
+    "ax_err": 0,
+    "wait_ms": 7.507,
+    "first_ms": 0.191,
+    "settle_ms": 0.568,
+    "burst_span_ms": 0.377,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 8,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   }
+  ],
+  "registration": {
+   "added": 156,
+   "refused": 26,
+   "refused_list": [
+    "window5:AXApplicationActivated",
+    "window5:AXApplicationDeactivated",
+    "window5:AXApplicationHidden",
+    "window5:AXApplicationShown",
+    "window5:AXFocusedUIElementChanged",
+    "window5:AXFocusedWindowChanged",
+    "window5:AXLayoutChanged",
+    "window5:AXMenuClosed",
+    "window5:AXMenuOpened",
+    "window5:AXMoved",
+    "window5:AXResized",
+    "window5:AXRowCollapsed",
+    "window5:AXRowCountChanged",
+    "window5:AXRowExpanded",
+    "window5:AXSelectedChildrenChanged",
+    "window5:AXSelectedColumnsChanged",
+    "window5:AXSelectedRowsChanged",
+    "window5:AXSelectedTextChanged",
+    "window5:AXTitleChanged",
+    "window5:AXUIElementDestroyed",
+    "window5:AXValueChanged",
+    "window5:AXWindowCreated",
+    "window5:AXWindowDeminiaturized",
+    "window5:AXWindowMiniaturized",
+    "window5:AXWindowMoved",
+    "window5:AXWindowResized"
+   ],
+   "added_names": [
+    "AXApplicationActivated",
+    "AXApplicationDeactivated",
+    "AXApplicationHidden",
+    "AXApplicationShown",
+    "AXFocusedUIElementChanged",
+    "AXFocusedWindowChanged",
+    "AXLayoutChanged",
+    "AXMenuClosed",
+    "AXMenuOpened",
+    "AXMoved",
+    "AXResized",
+    "AXRowCollapsed",
+    "AXRowCountChanged",
+    "AXRowExpanded",
+    "AXSelectedChildrenChanged",
+    "AXSelectedColumnsChanged",
+    "AXSelectedRowsChanged",
+    "AXSelectedTextChanged",
+    "AXTitleChanged",
+    "AXUIElementDestroyed",
+    "AXValueChanged",
+    "AXWindowCreated",
+    "AXWindowDeminiaturized",
+    "AXWindowMiniaturized",
+    "AXWindowMoved",
+    "AXWindowResized"
+   ],
+   "initial_walk_ms": 411.7
+  },
+  "stray_bursts": [
+   66,
+   1,
+   1
+  ]
+ },
+ "app_only": {
+  "trials": 4,
+  "verified": 4,
+  "excluded": [],
+  "missed": 0,
+  "latency_ms": {
+   "p50": 0.141,
+   "p95": 0.206,
+   "min": 0.073,
+   "max": 0.206
+  },
+  "burst_end_ms": {
+   "p50": 0.429,
+   "p95": 0.693,
+   "max": 0.693
+  },
+  "burst": {
+   "events_p50": 9,
+   "events_p95": 15,
+   "events_min": 5,
+   "events_max": 15,
+   "span_ms_p50": 0.288,
+   "span_ms_p95": 0.487
+  },
+  "stored_p50": 9,
+  "press_ms_p50": 104.779,
+  "one_burst_per_change": false,
+  "extra_bursts": 3,
+  "stream": {
+   "pid": 788,
+   "targets": [
+    "app"
+   ],
+   "notifications": 26,
+   "added": 26,
+   "refused": 0,
+   "refused_list": [],
+   "raw": 102,
+   "stored": 102,
+   "cap": 256,
+   "dropped": 0,
+   "bursts": 7,
+   "open_events": 0,
+   "max_burst": 66,
+   "median_burst": 5,
+   "max_span_ms": 0.88,
+   "callback_us_max": 222.5
+  },
+  "trials_raw": [
+   {
+    "action": "list view",
+    "stray_before": 66,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.661,
+    "ax_err": 0,
+    "wait_ms": 6.538,
+    "first_ms": 0.082,
+    "settle_ms": 0.328,
+    "burst_span_ms": 0.246,
+    "events": 15,
+    "stored": 15,
+    "burst_seq": 1,
+    "names": {
+     "AXUIElementDestroyed": 7,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 104.779,
+    "ax_err": 0,
+    "wait_ms": 7.176,
+    "first_ms": 0.141,
+    "settle_ms": 0.429,
+    "burst_span_ms": 0.288,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 2,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "list view",
+    "stray_before": 1,
+    "before": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 103.523,
+    "ax_err": 0,
+    "wait_ms": 7.243,
+    "first_ms": 0.073,
+    "settle_ms": 0.253,
+    "burst_span_ms": 0.18,
+    "events": 9,
+    "stored": 9,
+    "burst_seq": 4,
+    "names": {
+     "AXUIElementDestroyed": 1,
+     "AXValueChanged": 5,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   },
+   {
+    "action": "icon view",
+    "before": {
+     "icon view": false,
+     "list view": true,
+     "column view": false,
+     "gallery view": false
+    },
+    "press_ms": 106.191,
+    "ax_err": 0,
+    "wait_ms": 7.474,
+    "first_ms": 0.206,
+    "settle_ms": 0.693,
+    "burst_span_ms": 0.487,
+    "events": 5,
+    "stored": 5,
+    "burst_seq": 5,
+    "names": {
+     "AXUIElementDestroyed": 2,
+     "AXFocusedUIElementChanged": 1,
+     "AXSelectedTextChanged": 2
+    },
+    "after": {
+     "icon view": true,
+     "list view": false,
+     "column view": false,
+     "gallery view": false
+    },
+    "verify": "radio_value",
+    "verified": true
+   }
+  ],
+  "registration": {
+   "added": 26,
+   "refused": 0,
+   "refused_list": [],
+   "added_names": [
+    "AXApplicationActivated",
+    "AXApplicationDeactivated",
+    "AXApplicationHidden",
+    "AXApplicationShown",
+    "AXFocusedUIElementChanged",
+    "AXFocusedWindowChanged",
+    "AXLayoutChanged",
+    "AXMenuClosed",
+    "AXMenuOpened",
+    "AXMoved",
+    "AXResized",
+    "AXRowCollapsed",
+    "AXRowCountChanged",
+    "AXRowExpanded",
+    "AXSelectedChildrenChanged",
+    "AXSelectedColumnsChanged",
+    "AXSelectedRowsChanged",
+    "AXSelectedTextChanged",
+    "AXTitleChanged",
+    "AXUIElementDestroyed",
+    "AXValueChanged",
+    "AXWindowCreated",
+    "AXWindowDeminiaturized",
+    "AXWindowMiniaturized",
+    "AXWindowMoved",
+    "AXWindowResized"
+   ],
+   "initial_walk_ms": 385.5
+  },
+  "stray_bursts": [
+   66,
+   1
+  ]
+ },
+ "poll": {
+  "basis": "derived from measured read cost; not a live poll run",
+  "interval_s": 0.4,
+  "read_ms": [
+   1664.0,
+   1288.9,
+   1310.5
+  ],
+  "read_ms_p50": 1310.5,
+  "derived_detection_ms_mean": 1510.5,
+  "derived_detection_ms_at_interval": 1710.5,
+  "versus_notify_p50": 1510.4
+ },
+ "checks": {
+  "P1_p50_in_range": true,
+  "P1_p50_below_prior_13ms": true,
+  "P1_p95_le_25ms": true,
+  "P2_zero_missed": true,
+  "P3_one_burst_per_change": false,
+  "P3_burst_events_median_in_range": false,
+  "P3_burst_span_p50_le_10ms": true,
+  "P4_cap_drops_but_detects": true,
+  "P5_app_only_receives": true,
+  "P5_some_refused": true,
+  "P6_read_p50_in_range": true
+ }
+}

@@ -1021,12 +1021,37 @@ class WindowlessActivationTests(unittest.TestCase):
         commands = [c.args[0] for c in run.call_args_list if c.args]
         self.assertIn(["open", "-a", "Finder"], commands)
 
-    def test_frontmost_prefers_nsworkspace_over_the_window_list(self):
+    def test_frontmost_prefers_the_fresh_reading_over_the_window_list(self):
         from harness.driver_macos import CtypesAX
         ax = object.__new__(CtypesAX)
-        with mock.patch("harness.driver_macos.ns_frontmost_pid", return_value=4242):
+        with mock.patch("harness.driver_macos.ls_frontmost_pid", return_value=5150):
+            self.assertEqual(ax.front_pid(), 5150)
+        with mock.patch("harness.driver_macos.ls_frontmost_pid", return_value=None), \
+                mock.patch("harness.driver_macos.ns_frontmost_pid", return_value=4242):
             self.assertEqual(ax.front_pid(), 4242)
-        with mock.patch("harness.driver_macos.ns_frontmost_pid", return_value=None):
+        with mock.patch("harness.driver_macos.ls_frontmost_pid", return_value=None), \
+                mock.patch("harness.driver_macos.ns_frontmost_pid", return_value=None):
             ax.window_list = lambda: [{"layer": 0, "pid": 77, "id": 1,
                                        "owner": "Finder", "title": "x"}]
             self.assertEqual(ax.front_pid(), 77)
+
+    def test_same_app_tolerates_hyphen_vs_space_spelling(self):
+        from harness.driver_macos import same_app
+        self.assertTrue(same_app("river-pilot", "River Pilot"))
+        self.assertTrue(same_app("Finder", "Finder"))
+        self.assertFalse(same_app("Finder", "TextEdit"))
+        self.assertFalse(same_app("Finder", None))
+
+    def test_ls_frontmost_pid_parses_the_front_asn_and_pid(self):
+        from harness.driver_macos import ls_frontmost_pid
+        front = mock.Mock(returncode=0, stderr="", stdout=(
+            '"Finder" ASN:0x0-0x26026: (in front)\n'))
+        info = mock.Mock(returncode=0, stderr="", stdout=(
+            '    "Finder" ASN:0x0-0x26026: (in front)\n    pid = 788 !cgsConnection\n'))
+        with mock.patch("harness.driver_macos.subprocess.run",
+                        side_effect=[front, info]) as run:
+            self.assertEqual(ls_frontmost_pid(), 788)
+        self.assertEqual(run.call_args_list[1].args[0][-1], "ASN:0x0-0x26026")
+        with mock.patch("harness.driver_macos.subprocess.run",
+                        return_value=mock.Mock(returncode=0, stdout="", stderr="")):
+            self.assertIsNone(ls_frontmost_pid())

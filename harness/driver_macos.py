@@ -248,6 +248,46 @@ def ns_frontmost_pid() -> int | None:
         return None
 
 
+def ls_frontmost_pid() -> int | None:
+    """The frontmost app's pid from LaunchServices, read fresh on every call.
+
+    NSWorkspace's `frontmostApplication` stayed at the process's launch-time
+    app in a ctypes-only process (Finder came forward while it kept answering
+    river-pilot), so it cannot confirm an activation. `lsappinfo front` is the
+    live answer from launchd's LaunchServices database.
+    """
+    try:
+        front = subprocess.run(["lsappinfo", "front"], capture_output=True,
+                               text=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    lines = (front.stdout or "").strip().splitlines()
+    if not lines or "ASN:" not in lines[0]:
+        return None
+    asn = "ASN:" + lines[0].split("ASN:", 1)[1].split()[0].rstrip(":")
+    try:
+        info = subprocess.run(["lsappinfo", "info", "-only", "pid", asn],
+                              capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    for token in (info.stdout or "").replace("=", " ").split():
+        if token.isdigit():
+            return int(token)
+    return None
+
+
+def _norm_app(name: str) -> str:
+    return "".join(ch for ch in name.lower() if ch.isalnum())
+
+
+def same_app(app: str, front: str | None) -> bool:
+    """Compare app names across spellings: `river-pilot` vs `River Pilot`."""
+    if not front:
+        return False
+    a, b = _norm_app(app), _norm_app(front)
+    return bool(a and b and (a in b or b in a))
+
+
 class CtypesAX:
     """The accessibility tree, as the OS exposes it. Swappable for tests."""
 
@@ -357,9 +397,10 @@ class CtypesAX:
         app's windows; NSWorkspace reports the process macOS actually treats
         as active, so it is asked first and the window list is the fallback.
         """
-        pid = ns_frontmost_pid()
-        if pid:
-            return pid
+        for probe in (ls_frontmost_pid, ns_frontmost_pid):
+            pid = probe()
+            if pid:
+                return pid
         for win in self.window_list():
             if win["layer"] == 0 and win["owner"] not in ("Dock", "WindowManager"):
                 return win["pid"]
@@ -833,7 +874,7 @@ def activate_app(app: str, *, frontmost=None, ax=None, timeout: float = 1.5) -> 
 
     def confirmed() -> tuple[bool, str | None]:
         front = current_front()
-        return bool(front and app.lower() in front.lower()), front
+        return same_app(app, front), front
 
     def wait_confirmed() -> tuple[bool, str | None]:
         deadline = time.time() + timeout
@@ -1131,7 +1172,7 @@ class MacDriver(ForegroundGate, Driver):
 
     def _is_activated(self, app: str, window: str | None) -> bool:
         try:
-            if app.lower() not in self.frontmost().lower():
+            if not same_app(app, self.frontmost()):
                 return False
             if window:
                 front_title = self._front_window_title(app) or ""

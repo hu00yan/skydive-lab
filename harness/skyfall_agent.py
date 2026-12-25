@@ -1310,9 +1310,10 @@ class SkyfallAgent:
             front = str(self.device.frontmost())
         except Exception:  # noqa: BLE001
             front = ""
-        names = {app.lower()} | {zh.lower() for zh, en in APP_ALIASES.items()
-                                 if en.lower() == app.lower()}
-        ok = any(name in front.lower() for name in names)
+        from .driver_macos import same_app
+
+        names = [app] + [zh for zh, en in APP_ALIASES.items() if en.lower() == app.lower()]
+        ok = any(same_app(name, front) for name in names)
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome(
             "open", ok,

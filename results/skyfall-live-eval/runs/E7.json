@@ -34,18 +34,18 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
+  "reason": "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None",
   "log": [
     "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
-    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
+    "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None"
   ],
-  "wall_ms": 3801.27,
+  "wall_ms": 8861.77,
   "task_id": "E7",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
   "returncode": 1,
-  "wall_seconds": 4.58,
+  "wall_seconds": 9.5,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

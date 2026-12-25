@@ -1,0 +1,146 @@
+{
+ "app": "TextEdit",
+ "target": "the word Save",
+ "repeats": 5,
+ "frontmost_before": "Tabbit",
+ "textedit_was_running": false,
+ "started": "2026-12-25T14:58:39Z",
+ "window": {
+  "id": 64938,
+  "frame": [
+   152,
+   73,
+   673,
+   439
+  ],
+  "scale": 2.0
+ },
+ "load_ms": 9549.2,
+ "capture_p50_ms": 193.2,
+ "call_p50_ms": 1351.3,
+ "total_p50_ms": 1544.6,
+ "total_p95_ms": 2997.4,
+ "capture_ms": [
+  318.2,
+  193.2,
+  195.7,
+  187.8,
+  174.1
+ ],
+ "call_ms": [
+  2679.2,
+  1351.3,
+  1254.0,
+  1386.5,
+  1249.9
+ ],
+ "rows": [
+  {
+   "i": 0,
+   "capture_ms": 318.2,
+   "call_ms": 2679.2,
+   "total_ms": 2997.4,
+   "size": [
+    1346,
+    878
+   ],
+   "point": [
+    182,
+    172
+   ],
+   "grid": [
+    226,
+    44
+   ],
+   "raw": "```json\n[\n  {\"point\": [226, 44]}\n]\n```",
+   "error": "",
+   "shot": "~/.capy/work/skyfall-vision/textedit-scratch-0.png"
+  },
+  {
+   "i": 1,
+   "capture_ms": 193.2,
+   "call_ms": 1351.3,
+   "total_ms": 1544.6,
+   "size": [
+    1346,
+    878
+   ],
+   "point": [
+    182,
+    172
+   ],
+   "grid": [
+    226,
+    44
+   ],
+   "raw": "```json\n[\n  {\"point\": [226, 44]}\n]\n```",
+   "error": "",
+   "shot": "~/.capy/work/skyfall-vision/textedit-scratch-1.png"
+  },
+  {
+   "i": 2,
+   "capture_ms": 195.7,
+   "call_ms": 1254.0,
+   "total_ms": 1449.7,
+   "size": [
+    1346,
+    878
+   ],
+   "point": [
+    182,
+    172
+   ],
+   "grid": [
+    226,
+    44
+   ],
+   "raw": "```json\n[\n  {\"point\": [226, 44]}\n]\n```",
+   "error": "",
+   "shot": "~/.capy/work/skyfall-vision/textedit-scratch-2.png"
+  },
+  {
+   "i": 3,
+   "capture_ms": 187.8,
+   "call_ms": 1386.5,
+   "total_ms": 1574.4,
+   "size": [
+    1346,
+    878
+   ],
+   "point": [
+    182,
+    172
+   ],
+   "grid": [
+    226,
+    44
+   ],
+   "raw": "```json\n[\n  {\"point\": [226, 44]}\n]\n```",
+   "error": "",
+   "shot": "~/.capy/work/skyfall-vision/textedit-scratch-3.png"
+  },
+  {
+   "i": 4,
+   "capture_ms": 174.1,
+   "call_ms": 1249.9,
+   "total_ms": 1424.1,
+   "size": [
+    1346,
+    878
+   ],
+   "point": [
+    182,
+    172
+   ],
+   "grid": [
+    226,
+    44
+   ],
+   "raw": "```json\n[\n  {\"point\": [226, 44]}\n]\n```",
+   "error": "",
+   "shot": "~/.capy/work/skyfall-vision/textedit-scratch-4.png"
+  }
+ ],
+ "frontmost_after": "Tabbit",
+ "finished": "2026-12-25T14:59:03Z"
+}

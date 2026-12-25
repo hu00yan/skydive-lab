@@ -83,3 +83,21 @@ python3 -m unittest harness.tests.test_skyfall_capture -v             # 假 help
 diff p50 0.6 ms / p95 2.6–3.2 ms，60 fps 流上翻转→事件反应 p50 18.8 ms / p95 24.7 ms，
 事件速率上限 48.2/s（受实际 54 fps 帧率限制），CPU：60 fps 静止 7.3%、4 fps 静止 1.5%。
 静止屏幕上 `min_ratio=0` 仍会有菜单栏时钟等单 tile 抖动（~2–3 事件/s），决策层应用 `min_ratio>=0.02` 去抖。
+
+## 视觉兜底（`skyfall_vision`）
+
+树里没有带标签的元素（画布、图片预览、游戏）且策略拒绝时，`VisionFallback` 截目标窗口、
+问视觉定位器要一个点，再把点包成 `Element` 交给 `SkyfallLoop`——门控、act、verify 仍是循环的。
+树里有标签的拒绝原样放行，不送视觉。免费路线是端侧 Gemma 4 E2B（litert venv 的视觉后端），
+无需 API key、0 token；`StubGrounder` / `StubGrabber` 供测试和无视觉模型的机器使用。
+
+```bash
+python3 -m harness.skyfall_vision --selftest                 # 离线 stub，无屏无模型
+~/.capy/work/skyfall-eval/venv-litert/bin/python -m harness.skyfall_vision \
+    --measure --app TextEdit --target "the word Save" --repeats 5   # 活体计时（需持 screen.lock）
+python3 -m unittest harness.tests.test_skyfall_vision -v      # 22 个测试
+```
+
+实测（2026-12-25，详见 `results/vision-fallback.md`）：引擎加载 9.5 s 一次性；每步兜底
+capture p50 193 ms + ground call 稳态 p50 1303 ms ≈ **1.50 s/步**（首次调用 2.68 s）；
+窗口截图与 AX frame 的尺度不符（缩略图）会被 `WindowGrabber` 拒绝而不是拿去定位。

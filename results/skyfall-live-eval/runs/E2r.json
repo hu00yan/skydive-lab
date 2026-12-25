@@ -1,9 +1,9 @@
 {
   "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
-  "status": "failed",
-  "plan_source": "script",
+  "status": "done",
+  "plan_source": "memory",
   "plan": {
-    "source": "script",
+    "source": "memory",
     "note": "",
     "steps": [
       {
@@ -20,24 +20,96 @@
       }
     ]
   },
-  "steps": [],
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 651.1,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "column view",
+      "target": {
+        "role": "radio",
+        "label": "column view",
+        "x": 931,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 883.028,
+      "decide_ms": 4.627,
+      "act_ms": 210.983,
+      "verify_ms": 568.991,
+      "react_ms": 887.791,
+      "ms": 1667.94,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: radio:'icon view' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "icon view",
+      "target": {
+        "role": "radio",
+        "label": "icon view",
+        "x": 850,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 501.026,
+      "decide_ms": 0.929,
+      "act_ms": 189.985,
+      "verify_ms": 540.969,
+      "react_ms": 502.037,
+      "ms": 1233.21,
+      "expect": "",
+      "index": 2
+    }
+  ],
   "replans": 0,
   "calls": 0,
-  "reused": false,
-  "flow_id": null,
+  "reused": true,
+  "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
   "recorded": false,
-  "reason": "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None",
+  "reason": "",
   "log": [
-    "plan (script): open Finder; click column view; click icon view",
-    "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None"
+    "flow library hit: skyfall:skylive e2: switch the finder window to column view and back to icon view",
+    "plan (memory): open Finder; click column view; click icon view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 8835.61,
+  "wall_ms": 3554.01,
   "task_id": "E2r",
   "repeat_of": "E2",
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 1,
-  "wall_seconds": 9.5,
+  "returncode": 0,
+  "wall_seconds": 4.22,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

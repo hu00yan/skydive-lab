@@ -34,7 +34,7 @@
         "via": "bundle",
         "window": "scratch.txt"
       },
-      "ms": 498.86,
+      "ms": 558.17,
       "index": 0
     },
     {
@@ -54,12 +54,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 352.971,
-      "decide_ms": 4.052,
-      "act_ms": 151.531,
-      "verify_ms": 28.617,
-      "react_ms": 357.257,
-      "ms": 553.56,
+      "observe_ms": 381.054,
+      "decide_ms": 4.255,
+      "act_ms": 155.409,
+      "verify_ms": 73.762,
+      "react_ms": 385.423,
+      "ms": 626.79,
       "expect": "",
       "index": 1
     },
@@ -92,7 +92,7 @@
           "status": 0
         }
       },
-      "ms": 271.33,
+      "ms": 312.93,
       "outcome": "verified",
       "index": 2
     }
@@ -109,13 +109,13 @@
     "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
     "step 2 type verified: read back '测试通过'"
   ],
-  "wall_ms": 1326.31,
+  "wall_ms": 1499.69,
   "task_id": "E6",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 1.91,
+  "wall_seconds": 2.11,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

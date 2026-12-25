@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
-  "status": "failed",
+  "status": "done",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -16,24 +16,68 @@
       }
     ]
   },
-  "steps": [],
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 698.61,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: radio:'list view' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "list view",
+      "target": {
+        "role": "radio",
+        "label": "list view",
+        "x": 890,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 862.658,
+      "decide_ms": 4.421,
+      "act_ms": 220.262,
+      "verify_ms": 594.634,
+      "react_ms": 867.239,
+      "ms": 1682.31,
+      "expect": "",
+      "index": 1
+    }
+  ],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": null,
-  "recorded": false,
-  "reason": "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None",
+  "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
+  "recorded": true,
+  "reason": "",
   "log": [
     "plan (script): open Finder; click list view",
-    "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None"
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 8876.14,
+  "wall_ms": 2382.75,
   "task_id": "E1",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
-  "returncode": 1,
-  "wall_seconds": 9.52,
+  "returncode": 0,
+  "wall_seconds": 3.07,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

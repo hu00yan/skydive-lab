@@ -20,24 +20,43 @@
       }
     ]
   },
-  "steps": [],
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 697.03,
+      "index": 0
+    }
+  ],
   "replans": 0,
   "calls": 0,
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None",
+  "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
   "log": [
     "plan (script): open Finder; click gamma.txt; key cmd+delete",
-    "step 0 open failed: activate: ActivationFailed: 'Finder' is not frontmost after activation (frontmost is 'TextEdit'); via=None"
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
+    "closed a stray panel left open by the failed step (escape)"
   ],
-  "wall_ms": 8825.06,
+  "wall_ms": 2781.34,
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 9.49,
+  "wall_seconds": 3.45,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

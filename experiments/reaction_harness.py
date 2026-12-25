@@ -516,16 +516,15 @@ def drive_live_arm(arm: str, seed: int, trials_n: int, log_path: Path,
     compile_target()
     if log_path.exists():
         log_path.unlink()
+    model = None
+    if arm == "notify-model":
+        from harness.skyfall import SkyfallModel
+        model = SkyfallModel(str(MODEL_PATH), cache_dir=str(CACHE_PATH))
     proc = subprocess.Popen([
         str(BIN), "--seed", str(seed), "--trials", str(trials_n),
         "--hold-min", str(hold[0]), "--hold-max", str(hold[1]),
         "--gap-min", str(gap[0]), "--gap-max", str(gap[1]),
         "--start-delay", "1.5", "--log", str(log_path)])
-
-    model = None
-    if arm == "notify-model":
-        from harness.skyfall import SkyfallModel
-        model = SkyfallModel(str(MODEL_PATH), cache_dir=str(CACHE_PATH))
 
     # wait for the window and attach an observer before the first show
     nodes, _ = scan_pid(ax, proc.pid, WINDOW_TITLE)

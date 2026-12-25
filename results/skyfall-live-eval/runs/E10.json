@@ -26,17 +26,17 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')",
+  "reason": "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'TextEdit')",
   "log": [
     "plan (script): open Finder; key cmd+n; click 绿色",
-    "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')"
+    "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'TextEdit')"
   ],
-  "wall_ms": 3499.76,
+  "wall_ms": 3619.05,
   "task_id": "E10",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 4.36,
+  "wall_seconds": 4.41,
   "window_bindings": {}
 }

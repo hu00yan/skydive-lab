@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E9: close the Finder window",
-  "status": "done",
+  "status": "failed",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -16,64 +16,24 @@
       }
     ]
   },
-  "steps": [
-    {
-      "action": "open",
-      "verified": true,
-      "reason": "frontmost is 'Finder'",
-      "by": "direct",
-      "calls": 0,
-      "app": "Finder",
-      "receipt": {
-        "app": "Finder",
-        "frontmost": true,
-        "window": "skyfall-eval",
-        "via": "bundle"
-      },
-      "ms": 674.25,
-      "index": 0
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "cmd+w",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "cmd+w",
-        "key": "cmd+w",
-        "keycode": 13,
-        "flags": 1048576,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 1147.78,
-      "index": 1
-    }
-  ],
+  "steps": [],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": "skyfall:skylive e9: close the finder window",
-  "recorded": true,
-  "reason": "",
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
   "log": [
     "plan (script): open Finder; key cmd+w",
-    "step 0 open verified: frontmost is 'Finder'",
-    "step 1 key verified: tree changed after key"
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
   ],
-  "wall_ms": 1823.63,
+  "wall_ms": 3759.28,
   "task_id": "E9",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
-  "returncode": 0,
-  "wall_seconds": 2.68,
+  "returncode": 1,
+  "wall_seconds": 4.54,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

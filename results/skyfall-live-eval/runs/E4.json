@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
-  "status": "done",
+  "status": "failed",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -28,141 +28,24 @@
       }
     ]
   },
-  "steps": [
-    {
-      "action": "open",
-      "verified": true,
-      "reason": "frontmost is 'Finder'",
-      "by": "direct",
-      "calls": 0,
-      "app": "Finder",
-      "receipt": {
-        "app": "Finder",
-        "frontmost": true,
-        "window": "skyfall-eval",
-        "via": "bundle"
-      },
-      "ms": 695.43,
-      "index": 0
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "cmd+j",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "cmd+j",
-        "key": "cmd+j",
-        "keycode": 38,
-        "flags": 1048576,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 1609.37,
-      "index": 1
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "Show item info",
-      "target": {
-        "role": "checkbox",
-        "label": "Show item info",
-        "x": 755,
-        "y": 377,
-        "w": 97,
-        "h": 16
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 442.794,
-      "decide_ms": 4.755,
-      "act_ms": 191.105,
-      "verify_ms": 466.787,
-      "react_ms": 447.655,
-      "ms": 1105.6,
-      "expect": "",
-      "index": 2
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "Show item info",
-      "target": {
-        "role": "checkbox",
-        "label": "Show item info",
-        "x": 755,
-        "y": 377,
-        "w": 97,
-        "h": 16
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 459.943,
-      "decide_ms": 0.778,
-      "act_ms": 187.841,
-      "verify_ms": 444.811,
-      "react_ms": 460.766,
-      "ms": 1093.45,
-      "expect": "",
-      "index": 3
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "cmd+j",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "cmd+j",
-        "key": "cmd+j",
-        "keycode": 38,
-        "flags": 1048576,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 1065.96,
-      "index": 4
-    }
-  ],
+  "steps": [],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": "skyfall:skylive e4: toggle show item info on and off in the finder view options, then close the panel",
-  "recorded": true,
-  "reason": "",
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
   "log": [
     "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
-    "step 0 open verified: frontmost is 'Finder'",
-    "step 1 key verified: tree changed after key",
-    "step 2 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
-    "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
-    "step 4 key verified: tree changed after key"
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
   ],
-  "wall_ms": 5571.97,
+  "wall_ms": 3782.16,
   "task_id": "E4",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
-  "returncode": 0,
-  "wall_seconds": 6.4,
+  "returncode": 1,
+  "wall_seconds": 4.57,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

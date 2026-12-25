@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
-  "status": "done",
+  "status": "failed",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -28,148 +28,24 @@
       }
     ]
   },
-  "steps": [
-    {
-      "action": "open",
-      "verified": true,
-      "reason": "frontmost is 'Finder'",
-      "by": "direct",
-      "calls": 0,
-      "app": "Finder",
-      "receipt": {
-        "app": "Finder",
-        "frontmost": true,
-        "window": "skyfall-eval",
-        "via": "bundle"
-      },
-      "ms": 666.93,
-      "index": 0
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "tree re-read: tree changed, image:'alpha.txt' still present (confidence 0.50)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "alpha.txt",
-      "target": {
-        "role": "image",
-        "label": "alpha.txt",
-        "x": 522,
-        "y": 205,
-        "w": 64,
-        "h": 64
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 959.495,
-      "decide_ms": 4.469,
-      "act_ms": 206.199,
-      "verify_ms": 483.035,
-      "react_ms": 964.104,
-      "ms": 1653.46,
-      "expect": "",
-      "index": 1
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "Return",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "Return",
-        "key": "Return",
-        "keycode": 36,
-        "flags": 0,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 1204.45,
-      "index": 2
-    },
-    {
-      "action": "type",
-      "verified": true,
-      "reason": "read back 'gamma.txt'",
-      "by": "direct",
-      "calls": 0,
-      "text": "gamma",
-      "receipt": {
-        "did": "executed",
-        "action": "type",
-        "driver": "macos",
-        "target": "image:'alpha.txt'@554,237 (64x64, ax)",
-        "text": "gamma",
-        "typed": "gamma",
-        "characters": 5,
-        "unicode_fallback": 0,
-        "modifiers_before": 0,
-        "modifiers_after": 0,
-        "input_source": {
-          "previous": "com.apple.inputmethod.SCIM.ITABC",
-          "selected": "com.apple.keylayout.ABC",
-          "switched": true
-        },
-        "input_source_restored": {
-          "restored": "com.apple.inputmethod.SCIM.ITABC",
-          "ok": true,
-          "status": 0
-        }
-      },
-      "ms": 758.54,
-      "outcome": "verified",
-      "index": 3
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "Return",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "Return",
-        "key": "Return",
-        "keycode": 36,
-        "flags": 0,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 1225.67,
-      "index": 4
-    }
-  ],
+  "steps": [],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": "skyfall:skylive e7: rename alpha.txt to gamma in the finder window",
-  "recorded": true,
-  "reason": "",
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
   "log": [
     "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
-    "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click verified: tree re-read: tree changed, image:'alpha.txt' still present (confidence 0.50)",
-    "step 2 key verified: tree changed after key",
-    "step 3 type verified: read back 'gamma.txt'",
-    "step 4 key verified: tree changed after key"
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
   ],
-  "wall_ms": 5511.09,
+  "wall_ms": 3801.27,
   "task_id": "E7",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
-  "returncode": 0,
-  "wall_seconds": 6.38,
+  "returncode": 1,
+  "wall_seconds": 4.58,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

@@ -1,12 +1,12 @@
 {
   "aggregate": {
     "tasks": 10,
-    "successes": 8,
-    "success_rate": 0.8,
-    "steps_verified": 31,
+    "successes": 2,
+    "success_rate": 0.2,
+    "steps_verified": 6,
     "steps_planned": 36,
-    "verification_pass_rate": 0.861,
-    "p50_step_ms": 1093.5,
+    "verification_pass_rate": 0.167,
+    "p50_step_ms": 586.7,
     "model_calls": 0,
     "replans": 0,
     "stale_clicks": 0,
@@ -17,7 +17,7 @@
       },
       "flows": {
         "removed": 0,
-        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-013105.bak",
+        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-020302.bak",
         "db": "~/Library/Application Support/skydive/memory.sqlite3"
       },
       "finder": {
@@ -37,177 +37,146 @@
       "id": "E1",
       "repeat_of": null,
       "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
-      "status": "done",
-      "success": true,
-      "steps_verified": 2,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 2,
-      "p50_step_ms": 1695.0,
-      "step_ms": [
-        674.96,
-        1695.05
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
         "plan (script): open Finder; click list view",
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 3.21
+      "wall_seconds": 4.57
     },
     {
       "id": "E2",
       "repeat_of": null,
       "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
-      "status": "done",
-      "success": true,
-      "steps_verified": 3,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 3,
-      "p50_step_ms": 1217.9,
-      "step_ms": [
-        660.92,
-        1649.45,
-        1217.93
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
         "plan (script): open Finder; click column view; click icon view",
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
-        "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.35
+      "wall_seconds": 4.53
     },
     {
       "id": "E2r",
       "repeat_of": "E2",
       "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
-      "status": "done",
-      "success": true,
-      "steps_verified": 3,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 3,
-      "p50_step_ms": 1167.8,
-      "step_ms": [
-        675.98,
-        1642.83,
-        1167.79
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
-      "plan_source": "memory",
-      "reused": true,
+      "verified_ratio": 0.0,
+      "plan_source": "script",
+      "reused": false,
       "recorded": false,
-      "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
-      "reason": "",
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
-        "plan (memory): open Finder; click column view; click icon view",
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
-        "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
+        "plan (script): open Finder; click column view; click icon view",
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.32
+      "wall_seconds": 4.55
     },
     {
       "id": "E3",
       "repeat_of": null,
       "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
-      "status": "done",
-      "success": true,
-      "steps_verified": 4,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 4,
-      "p50_step_ms": 1257.4,
-      "step_ms": [
-        649.78,
-        1789.22,
-        866.83,
-        1257.43
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e3: create a folder named wave4-scratch in the current finder folder",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 key verified: tree changed after key",
-        "step 2 type verified: read back 'wave4-scratch'",
-        "step 3 key verified: tree changed after key"
+        "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 5.4
+      "wall_seconds": 4.55
     },
     {
       "id": "E4",
       "repeat_of": null,
       "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
-      "status": "done",
-      "success": true,
-      "steps_verified": 5,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 5,
-      "p50_step_ms": 1093.5,
-      "step_ms": [
-        695.43,
-        1609.37,
-        1105.6,
-        1093.45,
-        1065.96
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e4: toggle show item info on and off in the finder view options, then close the panel",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
-        "step 1 key verified: tree changed after key",
-        "step 2 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
-        "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
-        "step 4 key verified: tree changed after key"
+        "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 6.4
+      "wall_seconds": 4.57
     },
     {
       "id": "E5",
@@ -217,11 +186,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 566.4,
+      "p50_step_ms": 586.7,
       "step_ms": [
-        657.19,
-        566.42,
-        429.09
+        692.4,
+        586.72,
+        415.35
       ],
       "model_calls": 0,
       "replans": 0,
@@ -242,144 +211,129 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.5
+      "wall_seconds": 2.46
     },
     {
       "id": "E6",
       "repeat_of": null,
       "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
-      "status": "failed",
-      "success": false,
-      "steps_verified": 1,
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 679.5,
+      "p50_step_ms": 572.3,
       "step_ms": [
-        679.48
+        712.31,
+        572.31,
+        276.94
       ],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.333,
+      "verified_ratio": 1.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['Wave4 line one', 'Edited', '—', 'scratch.txt', 'line number', 'Select']",
+      "recorded": true,
+      "flow_id": "skyfall:skylive e6: type chinese text into the textedit scratch document",
+      "reason": "",
       "reason_log": [
         "plan (script): open TextEdit; focus editable area; type 测试通过",
         "step 0 open verified: frontmost is 'TextEdit'",
-        "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['Wave4 line one', 'Edited', '—', 'scratch.txt', 'line number', 'Select']"
+        "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 2 type verified: read back '测试通过'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.17
+      "wall_seconds": 2.37
     },
     {
       "id": "E7",
       "repeat_of": null,
       "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
-      "status": "done",
-      "success": true,
-      "steps_verified": 5,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 5,
-      "p50_step_ms": 1204.5,
-      "step_ms": [
-        666.93,
-        1653.46,
-        1204.45,
-        758.54,
-        1225.67
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e7: rename alpha.txt to gamma in the finder window",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
-        "step 1 click verified: tree re-read: tree changed, image:'alpha.txt' still present (confidence 0.50)",
-        "step 2 key verified: tree changed after key",
-        "step 3 type verified: read back 'gamma.txt'",
-        "step 4 key verified: tree changed after key"
+        "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 6.38
+      "wall_seconds": 4.58
     },
     {
       "id": "E8",
       "repeat_of": null,
       "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
-      "status": "done",
-      "success": true,
-      "steps_verified": 3,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 3,
-      "p50_step_ms": 1142.2,
-      "step_ms": [
-        683.49,
-        1631.3,
-        1142.23
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
         "plan (script): open Finder; click gamma.txt; key cmd+delete",
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
-        "step 2 key verified: tree changed after key"
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.3
+      "wall_seconds": 4.52
     },
     {
       "id": "E9",
       "repeat_of": null,
       "instruction": "skylive E9: close the Finder window",
-      "status": "done",
-      "success": true,
-      "steps_verified": 2,
+      "status": "failed",
+      "success": false,
+      "steps_verified": 0,
       "steps_expected": 2,
-      "p50_step_ms": 1147.8,
-      "step_ms": [
-        674.25,
-        1147.78
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 1.0,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": true,
-      "flow_id": "skyfall:skylive e9: close the finder window",
-      "reason": "",
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
       "reason_log": [
         "plan (script): open Finder; key cmd+w",
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 key verified: tree changed after key"
+        "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.68
+      "wall_seconds": 4.54
     },
     {
       "id": "E10",
@@ -399,13 +353,13 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')",
+      "reason": "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'TextEdit')",
       "reason_log": [
         "plan (script): open Finder; key cmd+n; click 绿色",
-        "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')"
+        "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'TextEdit')"
       ],
       "window_bindings": {},
-      "wall_seconds": 4.36
+      "wall_seconds": 4.41
     }
   ]
 }

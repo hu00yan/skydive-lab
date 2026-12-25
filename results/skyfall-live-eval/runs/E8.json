@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
-  "status": "done",
+  "status": "failed",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -20,91 +20,24 @@
       }
     ]
   },
-  "steps": [
-    {
-      "action": "open",
-      "verified": true,
-      "reason": "frontmost is 'Finder'",
-      "by": "direct",
-      "calls": 0,
-      "app": "Finder",
-      "receipt": {
-        "app": "Finder",
-        "frontmost": true,
-        "window": "skyfall-eval",
-        "via": "bundle"
-      },
-      "ms": 683.49,
-      "index": 0
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "gamma.txt",
-      "target": {
-        "role": "image",
-        "label": "gamma.txt",
-        "x": 522,
-        "y": 205,
-        "w": 64,
-        "h": 64
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 892.987,
-      "decide_ms": 4.634,
-      "act_ms": 208.758,
-      "verify_ms": 524.638,
-      "react_ms": 897.833,
-      "ms": 1631.3,
-      "expect": "",
-      "index": 1
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "cmd+delete",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "cmd+delete",
-        "key": "cmd+delete",
-        "keycode": 51,
-        "flags": 1048576,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 1142.23,
-      "index": 2
-    }
-  ],
+  "steps": [],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
-  "recorded": true,
-  "reason": "",
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
   "log": [
     "plan (script): open Finder; click gamma.txt; key cmd+delete",
-    "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
-    "step 2 key verified: tree changed after key"
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
   ],
-  "wall_ms": 3458.77,
+  "wall_ms": 3750.01,
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 0,
-  "wall_seconds": 4.3,
+  "returncode": 1,
+  "wall_seconds": 4.52,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

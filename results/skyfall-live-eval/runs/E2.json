@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
-  "status": "done",
+  "status": "failed",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -20,95 +20,24 @@
       }
     ]
   },
-  "steps": [
-    {
-      "action": "open",
-      "verified": true,
-      "reason": "frontmost is 'Finder'",
-      "by": "direct",
-      "calls": 0,
-      "app": "Finder",
-      "receipt": {
-        "app": "Finder",
-        "frontmost": true,
-        "window": "skyfall-eval",
-        "via": "bundle"
-      },
-      "ms": 660.92,
-      "index": 0
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "column view",
-      "target": {
-        "role": "radio",
-        "label": "column view",
-        "x": 931,
-        "y": 148,
-        "w": 40,
-        "h": 36
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 888.145,
-      "decide_ms": 4.471,
-      "act_ms": 214.307,
-      "verify_ms": 542.222,
-      "react_ms": 892.83,
-      "ms": 1649.45,
-      "expect": "",
-      "index": 1
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "tree re-read: radio:'icon view' is gone after the action (confidence 0.90)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "icon view",
-      "target": {
-        "role": "radio",
-        "label": "icon view",
-        "x": 850,
-        "y": 148,
-        "w": 40,
-        "h": 36
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 534.447,
-      "decide_ms": 0.801,
-      "act_ms": 188.056,
-      "verify_ms": 494.429,
-      "react_ms": 535.282,
-      "ms": 1217.93,
-      "expect": "",
-      "index": 2
-    }
-  ],
+  "steps": [],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
-  "recorded": true,
-  "reason": "",
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'",
   "log": [
     "plan (script): open Finder; click column view; click icon view",
-    "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
-    "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not the front window of 'Finder'; the front window is 'skyfall-eval'"
   ],
-  "wall_ms": 3530.58,
+  "wall_ms": 3751.09,
   "task_id": "E2",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 0,
-  "wall_seconds": 4.35,
+  "returncode": 1,
+  "wall_seconds": 4.53,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

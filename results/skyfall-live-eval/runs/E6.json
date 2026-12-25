@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
-  "status": "failed",
+  "status": "done",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -31,31 +31,91 @@
       "receipt": {
         "app": "TextEdit",
         "frontmost": true,
-        "window": "scratch.txt",
-        "via": "bundle"
+        "via": "bundle",
+        "window": "scratch.txt"
       },
-      "ms": 679.48,
+      "ms": 712.31,
       "index": 0
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'editable area' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "editable area",
+        "x": 221,
+        "y": 105,
+        "w": 656,
+        "h": 384
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 374.759,
+      "decide_ms": 4.253,
+      "act_ms": 154.755,
+      "verify_ms": 23.002,
+      "react_ms": 379.278,
+      "ms": 572.31,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '测试通过'",
+      "by": "direct",
+      "calls": 0,
+      "text": "测试通过",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'editable area'@549,297 (656x384, ax)",
+        "text": "测试通过",
+        "typed": "测试通过",
+        "characters": 4,
+        "unicode_fallback": 4,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 276.94,
+      "outcome": "verified",
+      "index": 2
     }
   ],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": null,
-  "recorded": false,
-  "reason": "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['Wave4 line one', 'Edited', '—', 'scratch.txt', 'line number', 'Select']",
+  "flow_id": "skyfall:skylive e6: type chinese text into the textedit scratch document",
+  "recorded": true,
+  "reason": "",
   "log": [
     "plan (script): open TextEdit; focus editable area; type 测试通过",
     "step 0 open verified: frontmost is 'TextEdit'",
-    "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['Wave4 line one', 'Edited', '—', 'scratch.txt', 'line number', 'Select']"
+    "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+    "step 2 type verified: read back '测试通过'"
   ],
-  "wall_ms": 1283.72,
+  "wall_ms": 1564.22,
   "task_id": "E6",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 1,
-  "wall_seconds": 2.17,
+  "returncode": 0,
+  "wall_seconds": 2.37,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

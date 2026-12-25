@@ -31,10 +31,10 @@
       "receipt": {
         "app": "TextEdit",
         "frontmost": true,
-        "window": "scratch.txt",
-        "via": "bundle"
+        "via": "bundle",
+        "window": "scratch.txt"
       },
-      "ms": 657.19,
+      "ms": 692.4,
       "index": 0
     },
     {
@@ -54,12 +54,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 357.166,
-      "decide_ms": 4.73,
-      "act_ms": 157.475,
-      "verify_ms": 36.402,
-      "react_ms": 362.077,
-      "ms": 566.42,
+      "observe_ms": 381.36,
+      "decide_ms": 4.261,
+      "act_ms": 154.836,
+      "verify_ms": 27.092,
+      "react_ms": 385.901,
+      "ms": 586.72,
       "expect": "",
       "index": 1
     },
@@ -92,7 +92,7 @@
           "status": 0
         }
       },
-      "ms": 429.09,
+      "ms": 415.35,
       "outcome": "verified",
       "index": 2
     }
@@ -109,13 +109,13 @@
     "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
     "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
   ],
-  "wall_ms": 1654.82,
+  "wall_ms": 1696.6,
   "task_id": "E5",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 2.5,
+  "wall_seconds": 2.46,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

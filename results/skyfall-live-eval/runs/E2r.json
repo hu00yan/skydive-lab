@@ -31,9 +31,10 @@
       "receipt": {
         "app": "Finder",
         "frontmost": true,
-        "window": "skyfall-eval"
+        "window": "skyfall-eval",
+        "via": "bundle"
       },
-      "ms": 367.33,
+      "ms": 675.98,
       "index": 0
     },
     {
@@ -53,12 +54,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 1107.471,
-      "decide_ms": 5.458,
-      "act_ms": 210.171,
-      "verify_ms": 677.403,
-      "react_ms": 1113.157,
-      "ms": 2000.79,
+      "observe_ms": 866.019,
+      "decide_ms": 4.453,
+      "act_ms": 211.669,
+      "verify_ms": 560.404,
+      "react_ms": 870.67,
+      "ms": 1642.83,
       "expect": "",
       "index": 1
     },
@@ -79,12 +80,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 558.247,
-      "decide_ms": 0.846,
-      "act_ms": 188.732,
-      "verify_ms": 609.406,
-      "react_ms": 559.132,
-      "ms": 1357.43,
+      "observe_ms": 491.415,
+      "decide_ms": 0.831,
+      "act_ms": 190.178,
+      "verify_ms": 485.163,
+      "react_ms": 492.282,
+      "ms": 1167.79,
       "expect": "",
       "index": 2
     }
@@ -102,13 +103,13 @@
     "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
     "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 3728.47,
+  "wall_ms": 3488.55,
   "task_id": "E2r",
   "repeat_of": "E2",
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 4.23,
+  "wall_seconds": 4.32,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

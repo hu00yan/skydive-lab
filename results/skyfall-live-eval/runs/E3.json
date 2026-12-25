@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
-  "status": "failed",
+  "status": "done",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -35,9 +35,10 @@
       "receipt": {
         "app": "Finder",
         "frontmost": true,
-        "window": "skyfall-eval"
+        "window": "skyfall-eval",
+        "via": "bundle"
       },
-      "ms": 355.5,
+      "ms": 649.78,
       "index": 0
     },
     {
@@ -59,30 +60,85 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1911.44,
+      "ms": 1789.22,
       "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'wave4-scratch'",
+      "by": "direct",
+      "calls": 0,
+      "text": "wave4-scratch",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'untitled folder'@554,395 (82x15, ax)",
+        "text": "wave4-scratch",
+        "typed": "wave4-scratch",
+        "characters": 13,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 866.83,
+      "outcome": "verified",
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1257.43,
+      "index": 3
     }
   ],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": null,
-  "recorded": false,
-  "reason": "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
+  "flow_id": "skyfall:skylive e3: create a folder named wave4-scratch in the current finder folder",
+  "recorded": true,
+  "reason": "",
   "log": [
     "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key",
-    "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
-    "closed a stray panel left open by the failed step (escape)"
+    "step 2 type verified: read back 'wave4-scratch'",
+    "step 3 key verified: tree changed after key"
   ],
-  "wall_ms": 4933.61,
+  "wall_ms": 4565.4,
   "task_id": "E3",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 4,
-  "returncode": 1,
-  "wall_seconds": 5.45,
+  "returncode": 0,
+  "wall_seconds": 5.4,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

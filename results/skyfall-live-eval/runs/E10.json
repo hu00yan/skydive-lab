@@ -20,63 +20,23 @@
       }
     ]
   },
-  "steps": [
-    {
-      "action": "open",
-      "verified": true,
-      "reason": "frontmost is 'Finder'",
-      "by": "direct",
-      "calls": 0,
-      "app": "Finder",
-      "receipt": {
-        "app": "Finder",
-        "frontmost": true
-      },
-      "ms": 640.7,
-      "index": 0
-    },
-    {
-      "action": "key",
-      "verified": true,
-      "reason": "tree changed after key",
-      "by": "direct",
-      "calls": 0,
-      "text": "cmd+n",
-      "receipt": {
-        "did": "executed",
-        "action": "key",
-        "driver": "macos",
-        "target": null,
-        "text": "cmd+n",
-        "key": "cmd+n",
-        "keycode": 45,
-        "flags": 1048576,
-        "modifiers_before": 0,
-        "modifiers_after": 0
-      },
-      "ms": 2363.54,
-      "index": 1
-    }
-  ],
+  "steps": [],
   "replans": 0,
   "calls": 0,
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 2 click failed: 绿色: unique-label declined: 2 exact matches for '绿色' (绿色, 绿色); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (绿色, 绿色, Add “绿色” label); this one is the model's call)",
+  "reason": "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')",
   "log": [
     "plan (script): open Finder; key cmd+n; click 绿色",
-    "step 0 open verified: frontmost is 'Finder'",
-    "step 1 key verified: tree changed after key",
-    "step 2 click failed: 绿色: unique-label declined: 2 exact matches for '绿色' (绿色, 绿色); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (绿色, 绿色, Add “绿色” label); this one is the model's call)",
-    "closed a stray panel left open by the failed step (escape)"
+    "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')"
   ],
-  "wall_ms": 6303.89,
+  "wall_ms": 3499.76,
   "task_id": "E10",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 6.97,
+  "wall_seconds": 4.36,
   "window_bindings": {}
 }

@@ -27,9 +27,10 @@
       "receipt": {
         "app": "Finder",
         "frontmost": true,
-        "window": "skyfall-eval"
+        "window": "skyfall-eval",
+        "via": "bundle"
       },
-      "ms": 345.98,
+      "ms": 674.96,
       "index": 0
     },
     {
@@ -49,12 +50,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 1084.946,
-      "decide_ms": 4.422,
-      "act_ms": 206.546,
-      "verify_ms": 638.663,
-      "react_ms": 1089.511,
-      "ms": 1934.87,
+      "observe_ms": 894.953,
+      "decide_ms": 4.429,
+      "act_ms": 209.326,
+      "verify_ms": 586.027,
+      "react_ms": 899.593,
+      "ms": 1695.05,
       "expect": "",
       "index": 1
     }
@@ -70,13 +71,13 @@
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 2282.43,
+  "wall_ms": 2372.02,
   "task_id": "E1",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
   "returncode": 0,
-  "wall_seconds": 2.78,
+  "wall_seconds": 3.21,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

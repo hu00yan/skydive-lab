@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
-  "status": "failed",
+  "status": "done",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -31,9 +31,10 @@
       "receipt": {
         "app": "TextEdit",
         "frontmost": true,
-        "window": "scratch.txt"
+        "window": "scratch.txt",
+        "via": "bundle"
       },
-      "ms": 257.85,
+      "ms": 657.19,
       "index": 0
     },
     {
@@ -53,36 +54,68 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 433.662,
-      "decide_ms": 5.825,
-      "act_ms": 158.139,
-      "verify_ms": 31.888,
-      "react_ms": 439.62,
-      "ms": 644.63,
+      "observe_ms": 357.166,
+      "decide_ms": 4.73,
+      "act_ms": 157.475,
+      "verify_ms": 36.402,
+      "react_ms": 362.077,
+      "ms": 566.42,
       "expect": "",
       "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'",
+      "by": "direct",
+      "calls": 0,
+      "text": "wave4 line one",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'editable area'@549,297 (656x384, ax)",
+        "text": "wave4 line one",
+        "typed": "wave4 line one",
+        "characters": 14,
+        "unicode_fallback": 2,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 429.09,
+      "outcome": "verified",
+      "index": 2
     }
   ],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": null,
-  "recorded": false,
-  "reason": "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
+  "flow_id": "skyfall:skylive e5: type wave4 line one into the textedit scratch document",
+  "recorded": true,
+  "reason": "",
   "log": [
     "plan (script): open TextEdit; focus editable area; type wave4 line one",
     "step 0 open verified: frontmost is 'TextEdit'",
     "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-    "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
-    "closed a stray panel left open by the failed step (escape)"
+    "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
   ],
-  "wall_ms": 1603.77,
+  "wall_ms": 1654.82,
   "task_id": "E5",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 1,
-  "wall_seconds": 2.11,
+  "returncode": 0,
+  "wall_seconds": 2.5,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

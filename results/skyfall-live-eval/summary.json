@@ -1,12 +1,12 @@
 {
   "aggregate": {
     "tasks": 10,
-    "successes": 6,
-    "success_rate": 0.6,
-    "steps_verified": 30,
+    "successes": 8,
+    "success_rate": 0.8,
+    "steps_verified": 31,
     "steps_planned": 36,
-    "verification_pass_rate": 0.833,
-    "p50_step_ms": 1202.2,
+    "verification_pass_rate": 0.861,
+    "p50_step_ms": 1093.5,
     "model_calls": 0,
     "replans": 0,
     "stale_clicks": 0,
@@ -16,8 +16,8 @@
         "removed": []
       },
       "flows": {
-        "removed": 4,
-        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-005306.bak",
+        "removed": 0,
+        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-013105.bak",
         "db": "~/Library/Application Support/skydive/memory.sqlite3"
       },
       "finder": {
@@ -29,6 +29,7 @@
         "document": "~/Documents/skyfall-eval/scratch.txt"
       }
     },
+    "restore_failures": [],
     "stopped": null
   },
   "tasks": [
@@ -40,10 +41,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 1934.9,
+      "p50_step_ms": 1695.0,
       "step_ms": [
-        345.98,
-        1934.87
+        674.96,
+        1695.05
       ],
       "model_calls": 0,
       "replans": 0,
@@ -63,7 +64,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.78
+      "wall_seconds": 3.21
     },
     {
       "id": "E2",
@@ -73,11 +74,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 1351.0,
+      "p50_step_ms": 1217.9,
       "step_ms": [
-        397.03,
-        2094.94,
-        1350.96
+        660.92,
+        1649.45,
+        1217.93
       ],
       "model_calls": 0,
       "replans": 0,
@@ -108,11 +109,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 1357.4,
+      "p50_step_ms": 1167.8,
       "step_ms": [
-        367.33,
-        2000.79,
-        1357.43
+        675.98,
+        1642.83,
+        1167.79
       ],
       "model_calls": 0,
       "replans": 0,
@@ -133,41 +134,43 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.23
+      "wall_seconds": 4.32
     },
     {
       "id": "E3",
       "repeat_of": null,
       "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
-      "status": "failed",
-      "success": false,
-      "steps_verified": 2,
+      "status": "done",
+      "success": true,
+      "steps_verified": 4,
       "steps_expected": 4,
-      "p50_step_ms": 1911.4,
+      "p50_step_ms": 1257.4,
       "step_ms": [
-        355.5,
-        1911.44
+        649.78,
+        1789.22,
+        866.83,
+        1257.43
       ],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.5,
+      "verified_ratio": 1.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
+      "recorded": true,
+      "flow_id": "skyfall:skylive e3: create a folder named wave4-scratch in the current finder folder",
+      "reason": "",
       "reason_log": [
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key",
-        "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
-        "closed a stray panel left open by the failed step (escape)"
+        "step 2 type verified: read back 'wave4-scratch'",
+        "step 3 key verified: tree changed after key"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 5.45
+      "wall_seconds": 5.4
     },
     {
       "id": "E4",
@@ -177,13 +180,13 @@
       "success": true,
       "steps_verified": 5,
       "steps_expected": 5,
-      "p50_step_ms": 1157.0,
+      "p50_step_ms": 1093.5,
       "step_ms": [
-        386.44,
-        1694.98,
-        1122.71,
-        1156.99,
-        1202.2
+        695.43,
+        1609.37,
+        1105.6,
+        1093.45,
+        1065.96
       ],
       "model_calls": 0,
       "replans": 0,
@@ -204,41 +207,42 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 6.2
+      "wall_seconds": 6.4
     },
     {
       "id": "E5",
       "repeat_of": null,
       "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
-      "status": "failed",
-      "success": false,
-      "steps_verified": 2,
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 644.6,
+      "p50_step_ms": 566.4,
       "step_ms": [
-        257.85,
-        644.63
+        657.19,
+        566.42,
+        429.09
       ],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.667,
+      "verified_ratio": 1.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
+      "recorded": true,
+      "flow_id": "skyfall:skylive e5: type wave4 line one into the textedit scratch document",
+      "reason": "",
       "reason_log": [
+        "plan (script): open TextEdit; focus editable area; type wave4 line one",
         "step 0 open verified: frontmost is 'TextEdit'",
         "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-        "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
-        "closed a stray panel left open by the failed step (escape)"
+        "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.11
+      "wall_seconds": 2.5
     },
     {
       "id": "E6",
@@ -248,9 +252,9 @@
       "success": false,
       "steps_verified": 1,
       "steps_expected": 3,
-      "p50_step_ms": 257.8,
+      "p50_step_ms": 679.5,
       "step_ms": [
-        257.77
+        679.48
       ],
       "model_calls": 0,
       "replans": 0,
@@ -260,17 +264,17 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['蛙哥 ', 'Edited', '—', 'scratch.txt', 'line number', 'Select']",
+      "reason": "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['Wave4 line one', 'Edited', '—', 'scratch.txt', 'line number', 'Select']",
       "reason_log": [
         "plan (script): open TextEdit; focus editable area; type 测试通过",
         "step 0 open verified: frontmost is 'TextEdit'",
-        "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['蛙哥 ', 'Edited', '—', 'scratch.txt', 'line number', 'Select']"
+        "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['Wave4 line one', 'Edited', '—', 'scratch.txt', 'line number', 'Select']"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 1.48
+      "wall_seconds": 2.17
     },
     {
       "id": "E7",
@@ -280,13 +284,13 @@
       "success": true,
       "steps_verified": 5,
       "steps_expected": 5,
-      "p50_step_ms": 1230.9,
+      "p50_step_ms": 1204.5,
       "step_ms": [
-        367.81,
-        1828.51,
-        1240.71,
-        762.36,
-        1230.92
+        666.93,
+        1653.46,
+        1204.45,
+        758.54,
+        1225.67
       ],
       "model_calls": 0,
       "replans": 0,
@@ -307,7 +311,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 5.94
+      "wall_seconds": 6.38
     },
     {
       "id": "E8",
@@ -317,11 +321,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 1228.7,
+      "p50_step_ms": 1142.2,
       "step_ms": [
-        391.31,
-        1771.83,
-        1228.73
+        683.49,
+        1631.3,
+        1142.23
       ],
       "model_calls": 0,
       "replans": 0,
@@ -342,7 +346,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.01
+      "wall_seconds": 4.3
     },
     {
       "id": "E9",
@@ -352,10 +356,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 1399.4,
+      "p50_step_ms": 1147.8,
       "step_ms": [
-        346.32,
-        1399.4
+        674.25,
+        1147.78
       ],
       "model_calls": 0,
       "replans": 0,
@@ -375,7 +379,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.35
+      "wall_seconds": 2.68
     },
     {
       "id": "E10",
@@ -383,30 +387,25 @@
       "instruction": "skylive E10: open a new Finder window and show the green tag",
       "status": "failed",
       "success": false,
-      "steps_verified": 2,
+      "steps_verified": 0,
       "steps_expected": 3,
-      "p50_step_ms": 2363.5,
-      "step_ms": [
-        640.7,
-        2363.54
-      ],
+      "p50_step_ms": null,
+      "step_ms": [],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.667,
+      "verified_ratio": 0.0,
       "plan_source": "script",
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 2 click failed: 绿色: unique-label declined: 2 exact matches for '绿色' (绿色, 绿色); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (绿色, 绿色, Add “绿色” label); this one is the model's call)",
+      "reason": "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')",
       "reason_log": [
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 key verified: tree changed after key",
-        "step 2 click failed: 绿色: unique-label declined: 2 exact matches for '绿色' (绿色, 绿色); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (绿色, 绿色, Add “绿色” label); this one is the model's call)",
-        "closed a stray panel left open by the failed step (escape)"
+        "plan (script): open Finder; key cmd+n; click 绿色",
+        "step 0 open failed: 'Finder' is not frontmost after activate (frontmost 'River Pilot')"
       ],
       "window_bindings": {},
-      "wall_seconds": 6.97
+      "wall_seconds": 4.36
     }
   ]
 }

@@ -39,9 +39,10 @@
       "receipt": {
         "app": "Finder",
         "frontmost": true,
-        "window": "skyfall-eval"
+        "window": "skyfall-eval",
+        "via": "bundle"
       },
-      "ms": 367.81,
+      "ms": 666.93,
       "index": 0
     },
     {
@@ -61,12 +62,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 1090.003,
-      "decide_ms": 4.545,
-      "act_ms": 213.16,
-      "verify_ms": 520.528,
-      "react_ms": 1094.783,
-      "ms": 1828.51,
+      "observe_ms": 959.495,
+      "decide_ms": 4.469,
+      "act_ms": 206.199,
+      "verify_ms": 483.035,
+      "react_ms": 964.104,
+      "ms": 1653.46,
       "expect": "",
       "index": 1
     },
@@ -89,7 +90,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1240.71,
+      "ms": 1204.45,
       "index": 2
     },
     {
@@ -109,9 +110,20 @@
         "characters": 5,
         "unicode_fallback": 0,
         "modifiers_before": 0,
-        "modifiers_after": 0
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
       },
-      "ms": 762.36,
+      "ms": 758.54,
+      "outcome": "verified",
       "index": 3
     },
     {
@@ -133,7 +145,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1230.92,
+      "ms": 1225.67,
       "index": 4
     }
   ],
@@ -151,13 +163,13 @@
     "step 3 type verified: read back 'gamma.txt'",
     "step 4 key verified: tree changed after key"
   ],
-  "wall_ms": 5432.36,
+  "wall_ms": 5511.09,
   "task_id": "E7",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
   "returncode": 0,
-  "wall_seconds": 5.94,
+  "wall_seconds": 6.38,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

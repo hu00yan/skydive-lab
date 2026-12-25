@@ -31,9 +31,10 @@
       "receipt": {
         "app": "Finder",
         "frontmost": true,
-        "window": "skyfall-eval"
+        "window": "skyfall-eval",
+        "via": "bundle"
       },
-      "ms": 391.31,
+      "ms": 683.49,
       "index": 0
     },
     {
@@ -53,12 +54,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 1076.118,
-      "decide_ms": 4.606,
-      "act_ms": 205.301,
-      "verify_ms": 485.312,
-      "react_ms": 1080.944,
-      "ms": 1771.83,
+      "observe_ms": 892.987,
+      "decide_ms": 4.634,
+      "act_ms": 208.758,
+      "verify_ms": 524.638,
+      "react_ms": 897.833,
+      "ms": 1631.3,
       "expect": "",
       "index": 1
     },
@@ -81,7 +82,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1228.73,
+      "ms": 1142.23,
       "index": 2
     }
   ],
@@ -97,13 +98,13 @@
     "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
     "step 2 key verified: tree changed after key"
   ],
-  "wall_ms": 3394.16,
+  "wall_ms": 3458.77,
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 4.01,
+  "wall_seconds": 4.3,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

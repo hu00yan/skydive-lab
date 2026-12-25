@@ -39,9 +39,10 @@
       "receipt": {
         "app": "Finder",
         "frontmost": true,
-        "window": "skyfall-eval"
+        "window": "skyfall-eval",
+        "via": "bundle"
       },
-      "ms": 386.44,
+      "ms": 695.43,
       "index": 0
     },
     {
@@ -63,7 +64,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1694.98,
+      "ms": 1609.37,
       "index": 1
     },
     {
@@ -83,12 +84,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 464.994,
-      "decide_ms": 4.921,
-      "act_ms": 186.486,
-      "verify_ms": 466.175,
-      "react_ms": 470.001,
-      "ms": 1122.71,
+      "observe_ms": 442.794,
+      "decide_ms": 4.755,
+      "act_ms": 191.105,
+      "verify_ms": 466.787,
+      "react_ms": 447.655,
+      "ms": 1105.6,
       "expect": "",
       "index": 2
     },
@@ -109,12 +110,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 507.849,
-      "decide_ms": 0.804,
-      "act_ms": 190.558,
-      "verify_ms": 457.709,
-      "react_ms": 508.69,
-      "ms": 1156.99,
+      "observe_ms": 459.943,
+      "decide_ms": 0.778,
+      "act_ms": 187.841,
+      "verify_ms": 444.811,
+      "react_ms": 460.766,
+      "ms": 1093.45,
       "expect": "",
       "index": 3
     },
@@ -137,7 +138,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1202.2,
+      "ms": 1065.96,
       "index": 4
     }
   ],
@@ -155,13 +156,13 @@
     "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
     "step 4 key verified: tree changed after key"
   ],
-  "wall_ms": 5565.93,
+  "wall_ms": 5571.97,
   "task_id": "E4",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
   "returncode": 0,
-  "wall_seconds": 6.2,
+  "wall_seconds": 6.4,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

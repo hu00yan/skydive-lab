@@ -211,6 +211,27 @@ class DocumentResetTests(unittest.TestCase):
                 report = restore_document(spec, driver)
             self.assertEqual(report["textedit"]["document"], str(folder / "scratch.txt"))
 
+    def test_restore_document_leaves_the_previous_tasks_files_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "scratch"
+            spec = spec_for(folder)
+            ensure_files(spec)
+            (folder / "gamma.txt").write_text("renamed\n")
+            (folder / "wave4-scratch").mkdir()
+            (folder / "scratch.txt").write_text("Wave4 line one")
+            spec["textedit_document"] = str(folder / "scratch.txt")
+            driver = _TwoAppDriver([], [self._doc_window("")])
+
+            def reopen(*_a, **_k):
+                return {"document": str(folder / "scratch.txt")}
+
+            with mock.patch("harness.skyfall_setup.reset_textedit", reopen):
+                report = restore_document(spec, driver)
+            self.assertEqual((folder / "scratch.txt").stat().st_size, 0)
+            self.assertEqual((folder / "gamma.txt").read_text(), "renamed\n")
+            self.assertTrue((folder / "wave4-scratch").is_dir())
+            self.assertEqual(report["emptied"], str(folder / "scratch.txt"))
+
 
 class _TwoAppAX:
     def __init__(self, apps):

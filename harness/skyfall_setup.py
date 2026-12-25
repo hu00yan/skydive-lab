@@ -324,15 +324,20 @@ def verify_document(spec: dict, driver) -> list[str]:
 
 def restore_document(spec: dict, driver, *, run=subprocess.run,
                      wait=time.sleep) -> dict[str, Any]:
-    """Recreate the empty scratch document without touching the flow library.
+    """Empty the scratch document between tasks and touch no other file.
 
     Tasks share one plain-text document for the whole pass; between tasks the
     previous task's text would otherwise still be in it (and would replace
-    the editor's synthetic label with the document text).
+    the editor's synthetic label with the document text). Files the previous
+    task produced stay put (E7's rename leaves gamma.txt for E8), so this
+    never re-applies the setup's stale-file list.
     """
-    files = ensure_files(spec)
-    if not spec.get("textedit_document"):
-        return {"files": files, "textedit": None}
+    doc = spec.get("textedit_document")
+    if not doc:
+        return {"emptied": None, "textedit": None}
+    target = Path(str(doc)).expanduser()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("", encoding="utf-8")
     try:
         textedit = reset_textedit(spec, driver, run=run, wait=wait)
     except SetupError:
@@ -342,7 +347,7 @@ def restore_document(spec: dict, driver, *, run=subprocess.run,
     problems = verify_document(spec, driver)
     if problems:
         raise SetupError("; ".join(problems))
-    return {"files": files, "textedit": textedit}
+    return {"emptied": str(target), "textedit": textedit}
 
 
 def prepare(spec: dict, driver, *, clear_library: bool | None = None,

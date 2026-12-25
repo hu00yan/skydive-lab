@@ -1090,11 +1090,34 @@ class MacDriver(ForegroundGate, Driver):
         element, _pid = self._app_element(app)
         name = self.ax.attr(element, "AXTitle") or (app or "")
         self.last_app = str(name)
-        windows = self.ax.attr(element, "AXWindows")
-        roots = windows if isinstance(windows, list) and windows else [element]
         if window:
+            roots = self._window_roots(element, window) or [element]
             roots = self._bound_roots(roots, window, str(name or app or ""))
+        else:
+            windows = self.ax.attr(element, "AXWindows")
+            roots = windows if isinstance(windows, list) and windows else [element]
         return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit)
+
+    def _window_roots(self, element, window: str) -> list:
+        """AXWindows, re-read briefly while the bound window's title is unreadable.
+
+        An accessibility read can answer None for AXTitle for a moment after
+        a window is raised or closed; an empty title list is then an
+        incomplete read, not proof that the bound window is gone.
+        """
+        wanted = window.strip().lower()
+        deadline = time.time() + 0.8
+        while True:
+            windows = self.ax.attr(element, "AXWindows")
+            roots = list(windows) if isinstance(windows, list) else []
+            titles = [(standard, self._window_title(r)) for r in roots
+                      for standard in (self._is_standard(r),)]
+            if any(standard and wanted in title.lower() for standard, title in titles):
+                return roots
+            unreadable = any(standard and not title for standard, title in titles)
+            if not unreadable or time.time() >= deadline:
+                return roots
+            time.sleep(0.1)
 
     def _window_title(self, root) -> str:
         return str(self.ax.attr(root, "AXTitle") or "")
@@ -1137,7 +1160,9 @@ class MacDriver(ForegroundGate, Driver):
         return element, list(windows) if isinstance(windows, list) else []
 
     def _raise_bound_window(self, app: str, window: str) -> None:
-        _element, windows = self._app_windows(app)
+        element, windows = self._app_windows(app)
+        if element is not None:
+            windows = self._window_roots(element, window)
         wanted = window.strip().lower()
         match = next((w for w in windows
                       if self._is_standard(w) and wanted in self._window_title(w).lower()), None)

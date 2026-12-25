@@ -921,6 +921,36 @@ class WindowBindingTests(unittest.TestCase):
         self.assertIn("icon view", labels)
         self.assertNotIn("1 item", labels)
 
+    def test_bound_window_rereads_a_transiently_empty_title(self):
+        skyfall, _recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[skyfall])
+        real_attr = ax.attr
+        reads = []
+
+        def attr(element, name):
+            if name == "AXTitle" and element is skyfall:
+                reads.append(name)
+                return None if len(reads) == 1 else "skyfall-eval"
+            return real_attr(element, name)
+
+        ax.attr = attr
+        d = mac_driver(ax=ax)
+        with mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            labels = {e.label for e in d.elements(app="Finder", window="skyfall-eval")}
+        self.assertIn("back", labels)
+        self.assertGreaterEqual(len(reads), 2)
+
+    def test_unreadable_bound_title_still_refuses_after_the_wait(self):
+        skyfall, _recents, _panel = self._windows()
+        skyfall["title"] = None
+        ax = FakeAX(name="Finder", windows=[skyfall])
+        d = mac_driver(ax=ax)
+        with mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            with self.assertRaises(WindowMismatch):
+                d.elements(app="Finder", window="skyfall-eval")
+
     def test_dialog_panel_stays_readable_over_the_bound_window(self):
         skyfall, recents, panel = self._windows()
         ax = FakeAX(name="Finder", windows=[panel, skyfall, recents])

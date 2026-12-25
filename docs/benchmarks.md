@@ -1066,3 +1066,50 @@ a letter (often followed by a stray `<think>` block) but chooses the wrong one
 26 times: its published contract is screenshot -> JSON click/box/drag/not_found,
 so AX-tree candidate letters are out of distribution. Latency alone already
 fails the 224 ms gate (p95 563 ms). No code in the harness was changed.
+
+### Test 4 — live reaction harness: synthetic pre-registration (2026-12-25)
+
+Goal (local-skydive bar): a random target-app change (show/hide/move) is detected
+and clicked with **p50 reaction <= 300 ms over >= 20 trials**, **zero stale clicks**
+when the target is cancelled or moves, and **every action verified by re-reading
+the tree**. This pre-registration is written before `experiments/reaction_harness.py`
+exists; the first run is the virtual-time synthetic stream, not the desktop.
+
+**World (synthetic, virtual time, seed 20261225).** 36 trials per arm, shuffled:
+24 `show` (target appears and stays), 6 `cancel` (appears, hides after a hold),
+6 `move` (appears, jumps to a second slot after a hold). Gap between trial starts
+uniform 0.8–1.6 s; hold uniform 60–300 ms after the show; move delta (+140, +40) px.
+A click is **stale** if any state change (hide or move) happened after the
+observation the click was based on and before the click lands. Reaction = click
+delivery time minus the show event, scored on the 24 plain-show trials only.
+
+**Clock model (all derived from the measured budget, none measured in this run):**
+notify delivery 13 ms (measured earlier), pruner 0.2 ms (measured), on-device model
+latency ~ N(210, 90) ms clipped to [120, 420] (matches measured p50 210 / p95 359),
+window tree read 8 ms (derived), click delivery 6 ms (derived), poll period 250 ms.
+
+**Arms (identical target query "Target"):**
+
+- **(a) `poll-250`** — turn-based: full read every 250 ms; when the target is
+  visible, decide and click from that snapshot (no pre-click re-read); one
+  post-click verification read.
+- **(b) `notify-pruner`** — change-driven: wait for the AX notification, read,
+  `harness.prune.rank` decides, **pre-click re-read** (aborts if gone, adopts the
+  current rect if moved), click, post-click re-read.
+- **(c) `notify-model`** — same as (b) but the on-device model makes the decision
+  (same pre/post re-read).
+
+**Gates (pre-registered):**
+
+- G1: (b) and (c) p50 reaction **<= 300 ms** on their 24 show trials.
+- G2: (b) and (c) have **0 stale clicks** across all 36 trials.
+- G3: **100%** of clicks in every arm have a post-click re-read that confirms the
+  target left the tree.
+- G4 (ablation, expected to fail): (c) *without* the pre-click re-read should show
+  >= 1 stale click; recorded to show the verify step is what earns G2.
+- G5: (b) p50 <= 60 ms; (c) p50 in (200, 300) ms and p95 > 300 ms.
+
+**Predictions:** (a) p50 ~140 ms, 1–3 stale clicks, G1 pass / G2 fail. (b) p50 ~35 ms,
+0 stale, G1–G3 pass. (c) p50 ~245 ms, 0 stale with verify, G1–G3 pass but p95 ~390 ms
+(so the 300 ms bar is a p50 bar that the model arm only just clears). Latency of the
+on-device arm is the one to watch once the measurement is live.

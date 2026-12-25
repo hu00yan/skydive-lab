@@ -1,0 +1,504 @@
+"""The agent on a fake event stream: instruction -> plan -> verified flow.
+
+No screen, no model server, no GUI. Every targeted step runs through the real
+`SkyfallLoop` and the real `cua_policy.Policy` (via `ElementPolicy`), against a
+synthetic Finder/TextEdit device and an in-memory fake clock.
+"""
+
+from __future__ import annotations
+
+import fcntl
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from harness.elements import Element
+from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice,
+                                   ElementPolicy, JsonlFlowLibrary,
+                                   MemoryLayerBridge, ModelPlanner, Plan,
+                                   PlanStep, SkyfallAgent, TemplatePlanner,
+                                   normalize_instruction, plan_step_from_dict,
+                                   screen_lock)
+from harness.skyfall_loop import Change, FakeClock
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+# ----------------------------------------------------------- fake devices
+
+
+class SparseFinder(DemoDevice):
+    """Finder with a sidebar that has no Downloads row: the policy must refuse."""
+
+    SIDEBAR = ("最近使用", "桌面")
+
+
+class StubbornDownloadFinder(DemoDevice):
+    """Clicking 下载 does nothing; every other click behaves normally."""
+
+    def act(self, action, element=None, text=""):
+        if action == "click" and self.app == "Finder" and element is not None \
+                and element.label == "下载":
+            self.actions.append({"action": "click", "target": element.label, "text": text})
+            return {"did": "clicked", "label": element.label}
+        return super().act(action, element, text)
+
+
+class FrozenFinder(DemoDevice):
+    """Clicks are delivered but Finder's tree never changes."""
+
+    def act(self, action, element=None, text=""):
+        if action == "click" and self.app == "Finder":
+            self.actions.append({"action": "click",
+                                 "target": None if element is None else element.label,
+                                 "text": text})
+            return {"did": "clicked"}
+        return super().act(action, element, text)
+
+
+class DeafEditor(DemoDevice):
+    """Keystrokes are posted but never land in the editor."""
+
+    def act(self, action, element=None, text=""):
+        if action == "type":
+            self.actions.append({"action": "type", "target": None, "text": text})
+            return {"did": "typed", "landed": False}
+        return super().act(action, element, text)
+
+
+class BurstSource:
+    """Delivers one list item per poll: the trigger, then a newer event."""
+
+    def __init__(self, changes):
+        self.pending = list(changes)
+
+    def poll(self):
+        return [self.pending.pop(0)] if self.pending else []
+
+
+class ReplanPlanner(TemplatePlanner):
+    """After the first failure, replaces the step with a different target."""
+
+    def __init__(self, replacement: PlanStep):
+        self.replacement = replacement
+        self.replans = 0
+
+    def replan(self, instruction, plan, index, failure):
+        self.replans += 1
+        return Plan([self.replacement], source="test:replan")
+
+
+class FakeLaneOne:
+    """A memory-layer object that uses lane-1 style method names."""
+
+    def __init__(self):
+        self.saved = []
+
+    def save_flow(self, flow):
+        stored = {**flow, "id": f"lane1-{len(self.saved) + 1}"}
+        self.saved.append(stored)
+        return stored
+
+    def find_flow(self, instruction):
+        found = None
+        for flow in self.saved:
+            if flow.get("instruction") == instruction:
+                found = flow
+        return found
+
+
+def _library(tmp: str) -> JsonlFlowLibrary:
+    return JsonlFlowLibrary(Path(tmp) / "flows.jsonl")
+
+
+# --------------------------------------------------------------- templates
+
+
+class TemplateTests(unittest.TestCase):
+    def test_chinese_finder_downloads_template(self):
+        plan = TemplatePlanner().plan("打开 Finder 的下载文件夹")
+        self.assertIsNotNone(plan)
+        self.assertEqual(plan.source, "template:finder-folder")
+        self.assertEqual([s.action for s in plan.steps], ["open", "click"])
+        self.assertEqual(plan.steps[0].app, "Finder")
+        self.assertEqual(plan.steps[1].target, "下载")
+        self.assertEqual(plan.steps[1].alternatives, ["Downloads"])
+
+    def test_english_finder_template_prefers_the_english_label(self):
+        plan = TemplatePlanner().plan("open the documents folder in Finder")
+        self.assertEqual(plan.steps[1].target, "Documents")
+        self.assertEqual(plan.steps[1].alternatives, ["文稿"])
+
+    def test_open_app_template_and_alias(self):
+        self.assertEqual(TemplatePlanner().plan("打开备忘录").steps[0].app, "Notes")
+        self.assertEqual(TemplatePlanner().plan("open Calculator").steps[0].app,
+                         "Calculator")
+
+    def test_textedit_new_document_template(self):
+        plan = TemplatePlanner().plan("在 TextEdit 新建文稿并输入 hello world")
+        self.assertEqual([s.action for s in plan.steps], ["open", "click", "focus", "type"])
+        self.assertEqual(plan.steps[1].target, "新建文稿")
+        self.assertEqual(plan.steps[3].text, "hello world")
+        self.assertEqual(plan.steps[3].expect, "hello world")
+
+    def test_textedit_without_new_document_skips_the_click(self):
+        plan = TemplatePlanner().plan("在 TextEdit 中输入 你好")
+        self.assertEqual([s.action for s in plan.steps], ["open", "focus", "type"])
+        self.assertEqual(plan.steps[-1].text, "你好")
+
+    def test_unknown_instruction_is_unplanned(self):
+        self.assertIsNone(TemplatePlanner().plan("explain quantum mechanics"))
+
+
+# --------------------------------------------------------------- planning
+
+
+class PlannerTests(unittest.TestCase):
+    def test_model_planner_parses_json(self):
+        reply = json.dumps({"steps": [{"action": "open", "app": "Finder"},
+                                      {"action": "click", "target": "下载"}]})
+        planner = ModelPlanner(lambda prompt: reply)
+        plan = planner.plan("去下载目录")
+        self.assertEqual(plan.source, "model")
+        self.assertEqual([s.action for s in plan.steps], ["open", "click"])
+
+    def test_model_planner_rejects_coordinates(self):
+        reply = json.dumps({"steps": [{"action": "click", "target": "x", "x": 10, "y": 20}]})
+        planner = ModelPlanner(lambda prompt: reply)
+        self.assertIsNone(planner.plan("click there"))
+        self.assertIn("coordinates", planner.errors[-1])
+
+    def test_model_planner_rejects_garbage_and_bad_verbs(self):
+        planner = ModelPlanner(lambda prompt: "I would click the button")
+        self.assertIsNone(planner.plan("do something"))
+        planner = ModelPlanner(lambda prompt: json.dumps(
+            {"steps": [{"action": "teleport", "target": "x"}]}))
+        self.assertIsNone(planner.plan("do something"))
+
+    def test_step_validation(self):
+        with self.assertRaises(ValueError):
+            plan_step_from_dict({"action": "click", "px": 4})
+        with self.assertRaises(ValueError):
+            plan_step_from_dict({"action": "type"})
+        with self.assertRaises(ValueError):
+            plan_step_from_dict({"action": "open"})
+        ok = plan_step_from_dict({"action": "click", "target": "下载"})
+        self.assertEqual(ok.queries(), ["下载"])
+
+    def test_composite_prefers_template_then_model(self):
+        model = ModelPlanner(lambda prompt: json.dumps(
+            {"steps": [{"action": "open", "app": "Finder"},
+                       {"action": "click", "target": "下载"}]}))
+        planner = CompositePlanner(TemplatePlanner(), model)
+        templated = planner.plan("打开 Finder 的下载文件夹")
+        self.assertEqual(templated.source, "template:finder-folder")
+        modelled = planner.plan("去下载目录")
+        self.assertEqual(modelled.source, "model")
+
+
+# ------------------------------------------------------------- offline run
+
+
+class AgentRunTests(unittest.TestCase):
+    def test_finder_flow_verifies_through_the_loop_and_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            device = DemoDevice()
+            agent = SkyfallAgent(device, library=library)
+            result = agent.run("打开 Finder 的下载文件夹")
+            self.assertEqual(result.status, "done")
+            self.assertEqual(result.plan_source, "template:finder-folder")
+            self.assertEqual(len(result.steps), 2)
+            self.assertTrue(all(s["verified"] for s in result.steps))
+            self.assertEqual(result.steps[1]["by"], "pruner")
+            self.assertEqual(result.calls, 0)
+            self.assertTrue(result.recorded)
+            self.assertIsNotNone(result.flow_id)
+            self.assertEqual(device.folder, "下载")
+            flows = library.flows()
+            self.assertEqual(len(flows), 1)
+            flow = flows[0]
+            self.assertEqual(flow["outcome"], "verified")
+            self.assertEqual(flow["normalized"],
+                             normalize_instruction("打开 Finder 的下载文件夹"))
+            self.assertEqual(flow["model_calls"], 0)
+            self.assertEqual(flow["by"]["pruner"], 1)
+            self.assertEqual(flow["apps"], ["Finder"])
+            self.assertEqual(len(flow["plan"]), 2)
+
+    def test_textedit_flow_focuses_then_types_and_reads_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DemoDevice()
+            agent = SkyfallAgent(device, library=_library(tmp))
+            result = agent.run("在 TextEdit 新建文稿并输入 hello")
+            self.assertEqual(result.status, "done")
+            self.assertEqual([s["action"] for s in result.steps],
+                             ["open", "click", "focus", "type"])
+            self.assertEqual(device.editor_text, "hello")
+            self.assertIn("hello", result.steps[-1]["reason"])
+
+    def test_second_run_reuses_the_recorded_flow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            first = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertTrue(first.recorded)
+
+            class ExplodingPlanner:
+                def plan(self, instruction):
+                    raise AssertionError("the planner must not be called on a flow hit")
+
+            second = SkyfallAgent(DemoDevice(), planner=ExplodingPlanner(),
+                                  library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(second.status, "done")
+            self.assertTrue(second.reused)
+            self.assertFalse(second.recorded)
+            self.assertEqual(second.flow_id, first.flow_id)
+            self.assertEqual(second.plan_source, "memory")
+            self.assertEqual(len(library.flows()), 1)
+
+    def test_policy_refusal_is_a_failure_with_no_click_and_no_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            device = SparseFinder()
+            agent = SkyfallAgent(device, library=library)
+            result = agent.run("打开 Finder 的下载文件夹")
+            self.assertEqual(result.status, "failed")
+            self.assertFalse(result.recorded)
+            self.assertEqual(library.flows(), [])
+            clicks = [a for a in device.actions if a["action"] == "click"]
+            self.assertEqual(clicks, [])
+            self.assertIn("click failed", result.reason)
+
+    def test_action_that_does_not_change_the_tree_is_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            agent = SkyfallAgent(FrozenFinder(), library=library)
+            result = agent.run("打开 Finder 的下载文件夹")
+            self.assertEqual(result.status, "failed")
+            self.assertEqual(library.flows(), [])
+            self.assertEqual(result.steps[0]["verified"], True)
+            self.assertIn("failed", result.reason)
+
+    def test_failed_step_replans_through_the_planner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            planner = ReplanPlanner(PlanStep("click", target="文稿",
+                                             alternatives=["Documents"]))
+            device = StubbornDownloadFinder()
+            agent = SkyfallAgent(device, planner=planner, library=library)
+            result = agent.run("打开 Finder 的下载文件夹")
+            self.assertEqual(result.status, "done")
+            self.assertEqual(result.replans, 1)
+            self.assertEqual(planner.replans, 1)
+            self.assertEqual(device.folder, "文稿")
+            self.assertTrue(result.recorded)
+            self.assertEqual(result.plan["steps"][-1]["target"], "文稿")
+
+    def test_type_that_does_not_read_back_is_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            agent = SkyfallAgent(DeafEditor(), library=library)
+            result = agent.run("在 TextEdit 新建文稿并输入 hello")
+            self.assertEqual(result.status, "failed")
+            self.assertEqual(library.flows(), [])
+            self.assertIn("type failed", result.reason)
+
+    def test_barge_in_cancels_the_first_attempt_and_still_verifies_once(self):
+        clock = FakeClock(0.0)
+
+        def factory(trigger: Change) -> BurstSource:
+            return BurstSource([trigger,
+                                Change(trigger.at + 0.001, "probe", "changed")])
+
+        device = DemoDevice()
+        agent = SkyfallAgent(device, clock=clock, source_factory=factory)
+        result = agent.run("打开 Finder 的下载文件夹")
+        self.assertEqual(result.status, "done")
+        clicks = [a for a in device.actions if a["action"] == "click"]
+        self.assertEqual(len(clicks), 1)
+        click_step = result.steps[1]
+        self.assertTrue(click_step["verified"])
+        self.assertEqual(click_step["cancelled"], 1)
+
+    def test_stale_stored_flow_falls_back_to_a_fresh_plan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            library.record({
+                "instruction": "打开 Finder 的下载文件夹",
+                "outcome": "verified",
+                "plan": [{"action": "open", "app": "Finder"},
+                         {"action": "click", "target": "不存在的地方"}],
+                "steps": [],
+            })
+            device = DemoDevice()
+            result = SkyfallAgent(device, library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(result.status, "done")
+            self.assertFalse(result.reused)
+            self.assertTrue(result.recorded)
+            self.assertEqual(result.replans, 1)
+            self.assertEqual(device.folder, "下载")
+
+    def test_model_plan_runs_end_to_end(self):
+        reply = json.dumps({"steps": [{"action": "open", "app": "Finder"},
+                                      {"action": "click", "target": "下载"}]})
+        planner = CompositePlanner(TemplatePlanner(), ModelPlanner(lambda prompt: reply))
+        device = DemoDevice()
+        result = SkyfallAgent(device, planner=planner).run("带我去看看下载")
+        self.assertEqual(result.status, "done")
+        self.assertEqual(result.plan_source, "model")
+        self.assertEqual(device.folder, "下载")
+
+
+# ------------------------------------------------------------- memory bridge
+
+
+class MemoryBridgeTests(unittest.TestCase):
+    def test_bridge_adapts_lane_one_method_names(self):
+        backend = FakeLaneOne()
+        bridge = MemoryLayerBridge(backend)
+        agent = SkyfallAgent(DemoDevice(), library=bridge)
+        first = agent.run("打开 Finder 的下载文件夹")
+        self.assertEqual(first.status, "done")
+        self.assertEqual(first.flow_id, "lane1-1")
+        self.assertEqual(len(backend.saved), 1)
+        second = agent.run("打开 Finder 的下载文件夹")
+        self.assertTrue(second.reused)
+        self.assertEqual(second.flow_id, "lane1-1")
+        self.assertEqual(len(backend.saved), 1)
+
+    def test_bridge_supports_canonical_lookup_and_record(self):
+        class Canonical:
+            def __init__(self):
+                self.flows = {}
+
+            def record(self, flow):
+                self.flows[normalize_instruction(flow["instruction"])] = flow
+                return {**flow, "id": "canon-1"}
+
+            def lookup(self, instruction):
+                return self.flows.get(normalize_instruction(instruction))
+
+        backend = Canonical()
+        bridge = MemoryLayerBridge(backend)
+        stored = bridge.record({"instruction": "X", "plan": [], "outcome": "verified"})
+        self.assertEqual(stored["id"], "canon-1")
+        self.assertEqual(bridge.lookup(" x ")["instruction"], "X")
+
+    def test_library_lookup_normalises_and_ignores_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            library = _library(tmp)
+            library.record({"instruction": "Open   Finder", "outcome": "failed",
+                            "plan": [{"action": "open", "app": "Finder"}]})
+            self.assertIsNone(library.lookup("open finder"))
+            library.record({"instruction": "Open   Finder", "outcome": "verified",
+                            "plan": [{"action": "open", "app": "Finder"}]})
+            self.assertIsNotNone(library.lookup("open finder"))
+
+    def test_open_library_falls_back_to_jsonl(self):
+        from harness.skyfall_agent import open_library
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "flows.jsonl"
+            library = open_library(path)
+            self.assertIsInstance(library, JsonlFlowLibrary)
+
+
+# ------------------------------------------------------------------ policy
+
+
+class PolicyTests(unittest.TestCase):
+    def test_element_policy_uses_cua_policy_first(self):
+        tree = [Element("button", "Approve", 100, 300, 120, 40, "code"),
+                Element("button", "Delete", 420, 300, 120, 40, "code")]
+        choice = ElementPolicy().choose("Click the Delete button.", tree)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.label, "Delete")
+        self.assertEqual(choice.by, "pruner")
+        self.assertEqual(choice.calls, 0)
+
+    def test_unicode_label_fallback_is_unique_only(self):
+        tree = [Element("row", "下载", 10, 124, 160, 24, "code"),
+                Element("row", "文稿", 10, 152, 160, 24, "code")]
+        choice = ElementPolicy().choose("下载", tree)
+        self.assertEqual(choice.element.label, "下载")
+        self.assertIn("unique exact label", choice.detail)
+
+        tied = [Element("row", "下载", 10, 124, 160, 24, "code"),
+                Element("row", "下载", 10, 152, 160, 24, "code")]
+        refused = ElementPolicy().choose("下载", tied)
+        self.assertIsNone(refused.element)
+        self.assertIn("ambiguous", refused.detail)
+
+        role_broken_tie = [Element("text", "下载", 10, 10, 160, 24, "code"),
+                           Element("row", "下载", 10, 124, 160, 24, "code")]
+        picked = ElementPolicy().choose("下载", role_broken_tie)
+        self.assertEqual(picked.element.role, "row")
+
+    def test_missing_label_refuses(self):
+        tree = [Element("row", "桌面", 10, 124, 160, 24, "code"),
+                Element("row", "文稿", 10, 152, 160, 24, "code")]
+        choice = ElementPolicy().choose("下载", tree)
+        self.assertIsNone(choice.element)
+
+
+# --------------------------------------------------------------------- cli
+
+
+class CliTests(unittest.TestCase):
+    def test_cli_offline_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            flows = Path(tmp) / "flows.jsonl"
+            proc = subprocess.run(
+                [sys.executable, "-m", "harness.skyfall_agent",
+                 "打开 Finder 的下载文件夹", "--json", "--flows", str(flows)],
+                cwd=ROOT, capture_output=True, text=True, timeout=60)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["status"], "done")
+            self.assertTrue(payload["recorded"])
+            self.assertEqual(len(payload["steps"]), 2)
+            self.assertTrue(flows.exists())
+
+    def test_cli_offline_unplanned_exits_nonzero(self):
+        proc = subprocess.run(
+            [sys.executable, "-m", "harness.skyfall_agent",
+             "explain quantum mechanics", "--flows", "none"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("unplanned", proc.stdout)
+
+
+# ------------------------------------------------------------- screen lock
+
+
+class ScreenLockTests(unittest.TestCase):
+    def test_lock_is_exclusive_and_released(self):
+        import time
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "screen.lock"
+            with screen_lock(path, timeout=1.0):
+                other = path.open("a+")
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(other.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                other.close()
+            with screen_lock(path, timeout=1.0):
+                pass
+
+    def test_lock_times_out_when_held(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "screen.lock"
+            holder = path.open("a+")
+            fcntl.flock(holder.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                with self.assertRaises(TimeoutError):
+                    with screen_lock(path, timeout=0.1, poll=0.01):
+                        pass
+            finally:
+                fcntl.flock(holder.fileno(), fcntl.LOCK_UN)
+                holder.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

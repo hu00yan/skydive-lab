@@ -1,0 +1,1271 @@
+"""The Skydive agent: one typed instruction -> a small verified flow of steps.
+
+The reaction spine already answers "how do I act once, without acting on a
+stale observation?". This file adds the missing layer above it -- a whole
+instruction:
+
+    instruction -> plan (template first, model only when no template fits)
+                -> for each step: choose via cua_policy, act, verify
+                -> on failure: replan (alternative target or planner repair)
+                -> on success: record the flow in the memory layer's flow library
+
+Every targeted step is run by `harness.skyfall_loop.SkyfallLoop`, not by a
+parallel implementation: a synthetic change event triggers the step, the
+loop re-reads the tree, asks the policy (`cua_policy.Policy` behind the
+loop's `choose(query, elements)` contract), re-checks for a newer event at
+the barge-in gate, acts, and re-reads the tree to verify. A flow that was
+recorded earlier is looked up by the memory layer first and replayed; if a
+replayed step stops verifying, the agent falls back to a fresh plan.
+
+The memory layer (lane 1) interface this module needs, and the only two calls
+it makes on it, is:
+
+    lookup(instruction: str) -> dict | None
+        the most recent verified flow for that instruction, or None. A flow
+        dict carries `id`, `instruction`, `plan` (list of step dicts that
+        `PlanStep` accepts) and `steps` (what actually happened).
+    record(flow: dict) -> dict
+        store a verified flow; returns the stored flow (ideally with `id`).
+
+`harness.skyfall_agent` never edits or owns that file. A backend with any of
+the usual method names (`lookup`/`lookup_flow`/`find_flow`/`get_flow`,
+`record`/`record_flow`/`save_flow`/`add_flow`) is adapted by
+`MemoryLayerBridge`; `JsonlFlowLibrary` is a small file-backed reference
+implementation used when no memory layer is available (offline CLI, tests).
+
+CLI (offline, against a fake event stream and a synthetic Finder/TextEdit):
+
+    python -m harness.skyfall_agent "打开 Finder 的下载文件夹"
+
+Live mode takes `~/.capy/locks/screen.lock` itself (the same lock the other
+live arms use) and goes through the foreground gate:
+
+    python -m harness.skyfall_agent "打开 Finder 的下载文件夹" --live --min-idle 0
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import fcntl
+import json
+import re
+import sys
+import time
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterable, Protocol
+
+from cua_policy import Policy as CuaPolicy
+from cua_policy import Rect, TreeNode
+
+from .elements import Element
+from .skyfall_loop import Change, ListSource, SkyfallLoop, SystemClock, tree_verify
+from .verify import Verdict
+
+TARGET_VERBS = ("click", "press", "focus")
+DIRECT_VERBS = ("open", "type", "key", "scroll")
+ACTIONS = TARGET_VERBS + DIRECT_VERBS
+SCREEN_LOCK = Path.home() / ".capy/locks/screen.lock"
+DEFAULT_FLOWS = Path.home() / ".capy/work/skyfall-agent/flows.jsonl"
+FLOW_SCHEMA = 1
+
+
+# --------------------------------------------------------------- decisions
+
+
+@dataclass
+class AgentChoice:
+    """The loop's `choose(query, elements)` answer, backed by cua_policy."""
+
+    element: Element | None
+    by: str                      # "pruner" | "model" | "none"
+    ms: float
+    calls: int = 0
+    detail: str = ""
+    decision: dict = field(default_factory=dict)
+
+
+def _to_nodes(elements: list[Element]) -> list[TreeNode]:
+    nodes: list[TreeNode] = []
+    for index, el in enumerate(elements):
+        meta = el.meta or {}
+        state = {k: meta[k] for k in ("color", "colour", "fill", "bg", "enabled",
+                                      "title", "text") if k in meta}
+        path = meta.get("path")
+        nodes.append(TreeNode(str(index), el.role, el.label,
+                              Rect(el.x, el.y, el.w, el.h),
+                              tuple(path) if isinstance(path, (list, tuple)) else (),
+                              state))
+    return nodes
+
+
+CLICKABLE_ROLES = frozenset({"button", "menubutton", "menu item", "checkbox", "radio",
+                             "field", "link", "tab", "slider", "switch", "row", "cell",
+                             "item", "menuitem"})
+
+
+def _label_tier(query: str, label: str) -> int:
+    """3 exact, 2 prefix, 1 substring, 0 none - Unicode-safe, case-folded."""
+    q = re.sub(r"\s+", " ", (query or "").strip().lower())
+    text = re.sub(r"\s+", " ", (label or "").strip().lower())
+    if not q or not text:
+        return 0
+    if q == text:
+        return 3
+    if text.startswith(q) or q.startswith(text):
+        return 2
+    if len(q) >= 2 and q in text:
+        return 1
+    return 0
+
+
+def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | None:
+    """Deterministic label match for trees the English-only pruner cannot read.
+
+    `cua_policy._pruner._norm` keeps `[a-z0-9# ]` only, so a Chinese query is
+    parsed as empty and the pruner refuses every non-Latin label. When the
+    pruner refuses, an exact (then prefix, then substring) label match is
+    still certain if it is unique; a tie is refused rather than broken by
+    position. No model, no coordinates.
+    """
+    scored: list[tuple[int, Element]] = []
+    for el in elements:
+        tier = _label_tier(query, el.label)
+        if tier:
+            scored.append((tier, el))
+    if not scored:
+        return None
+    top = max(tier for tier, _ in scored)
+    matches = [el for tier, el in scored if tier == top]
+    if len(matches) > 1:
+        clickable = [el for el in matches if (el.role or "").lower() in CLICKABLE_ROLES]
+        if len(clickable) == 1:
+            matches = clickable
+        else:
+            tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
+            return AgentChoice(
+                None, "none", 0.0,
+                detail=f"unique-label declined: {len(matches)} {tier_name} matches for "
+                       f"{query!r} ({', '.join(e.label for e in matches[:4])}); ambiguous")
+    chosen = matches[0]
+    tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
+    return AgentChoice(chosen, "pruner", 0.0,
+                       detail=f"unique {tier_name} label match for {query!r}: "
+                              f"{chosen.role}:{chosen.label!r}")
+
+
+class ElementPolicy:
+    """`cua_policy.Policy` behind the loop's `choose(query, elements)` contract.
+
+    `cua_policy` decides over `TreeNode`s; the harness and the loop speak
+    `Element`. The adapter converts both ways and keeps the original Element
+    (with its accessibility handle in `meta`) for the chosen node, so the act
+    step still has everything the driver needs. `last` keeps the most recent
+    choice so a following `type` step can read its text back.
+
+    The policy is consulted first. Only when it refuses does a deterministic
+    unique-label match (`unique_label_choice`) get a turn, because the pruner's
+    vocabulary is English-only while the tree may be Chinese.
+    """
+
+    def __init__(self, model=None, *, min_confidence: str = "certain",
+                 policy: CuaPolicy | None = None, label_fallback: bool = True):
+        self.policy = policy or CuaPolicy(model, min_confidence=min_confidence)
+        self.label_fallback = label_fallback
+        self.last: AgentChoice | None = None
+        self.decisions: list[dict] = []
+
+    def choose(self, query: str, elements: list[Element]) -> AgentChoice:
+        started = time.perf_counter()
+        if not elements:
+            choice = AgentChoice(None, "none", 0.0, detail="the tree is empty")
+            self.last = choice
+            return choice
+        decision = self.policy.choose(query, _to_nodes(elements))
+        ms = (time.perf_counter() - started) * 1000
+        self.decisions.append(decision.as_dict())
+        if decision.ok and decision.node_id is not None:
+            element = elements[int(decision.node_id)]
+            by = "pruner" if decision.by == "deterministic" else decision.by
+            choice = AgentChoice(element, by if by in ("pruner", "model") else "none",
+                                 ms, calls=decision.model_calls, detail=decision.reason,
+                                 decision=decision.as_dict())
+            self.last = choice
+            return choice
+        if self.label_fallback and decision.by == "none" and decision.model_calls == 0:
+            fallback = unique_label_choice(query, elements)
+            if fallback is not None and fallback.element is not None:
+                fallback.ms = ms
+                fallback.detail = f"{fallback.detail} (cua_policy declined: {decision.reason})"
+                fallback.decision = decision.as_dict()
+                self.decisions.append({"status": "chosen", "by": "deterministic",
+                                       "reason": fallback.detail})
+                self.last = fallback
+                return fallback
+            if fallback is not None:
+                fallback.ms = ms
+                fallback.detail = f"{fallback.detail} (cua_policy declined: {decision.reason})"
+                self.last = fallback
+                return fallback
+        choice = AgentChoice(None, "none", ms, calls=decision.model_calls,
+                             detail=decision.reason, decision=decision.as_dict())
+        self.last = choice
+        return choice
+
+    @property
+    def model_calls(self) -> int:
+        return sum(int(d.get("model_calls") or 0) for d in self.decisions)
+
+
+# ------------------------------------------------------------------- plans
+
+
+@dataclass
+class PlanStep:
+    action: str                    # click | press | focus | open | type | key | scroll
+    target: str = ""               # natural-language target for the policy
+    alternatives: list[str] = field(default_factory=list)
+    text: str = ""                 # text for type/key, app for open
+    app: str = ""                  # app the step belongs to (open)
+    expect: str = ""               # a substring that would prove the effect
+    expect_any: list[str] = field(default_factory=list)
+    note: str = ""
+
+    def queries(self) -> list[str]:
+        out: list[str] = []
+        for query in [self.target, *self.alternatives]:
+            if query and query not in out:
+                out.append(query)
+        return out
+
+    def as_dict(self) -> dict:
+        out: dict[str, Any] = {"action": self.action}
+        for key in ("target", "alternatives", "text", "app", "expect", "expect_any", "note"):
+            value = getattr(self, key)
+            if value:
+                out[key] = value
+        return out
+
+
+@dataclass
+class Plan:
+    steps: list[PlanStep]
+    source: str = ""               # template:<name> | model | model:replan | memory
+    note: str = ""
+
+    def as_dict(self) -> dict:
+        return {"source": self.source, "note": self.note,
+                "steps": [step.as_dict() for step in self.steps]}
+
+
+COORD_KEYS = ("x", "y", "px", "py", "coord", "coords", "point", "position")
+STEP_KEYS = frozenset({"action", "target", "alternatives", "text", "app", "expect",
+                       "expect_any", "note"})
+
+
+def plan_step_from_dict(raw: dict) -> PlanStep:
+    """One step from a plan dict; rejects coordinates and unknown verbs."""
+    if not isinstance(raw, dict):
+        raise ValueError(f"a step must be an object, got {type(raw).__name__}")
+    extra = set(raw) - STEP_KEYS
+    if extra & set(COORD_KEYS):
+        raise ValueError("a plan names targets, never coordinates")
+    if extra:
+        raise ValueError(f"unknown step fields: {sorted(extra)}")
+    action = str(raw.get("action", "")).strip().lower()
+    if action not in ACTIONS:
+        raise ValueError(f"unsupported action {action!r}; known: {', '.join(ACTIONS)}")
+    alternatives = raw.get("alternatives") or []
+    if not isinstance(alternatives, list) or not all(isinstance(a, str) for a in alternatives):
+        raise ValueError("alternatives must be a list of strings")
+    expect_any = raw.get("expect_any") or []
+    if not isinstance(expect_any, list) or not all(isinstance(a, str) for a in expect_any):
+        raise ValueError("expect_any must be a list of strings")
+    step = PlanStep(
+        action=action,
+        target=str(raw.get("target", "") or "").strip(),
+        alternatives=[a.strip() for a in alternatives if a.strip()],
+        text=str(raw.get("text", "") or ""),
+        app=str(raw.get("app", "") or "").strip(),
+        expect=str(raw.get("expect", "") or ""),
+        expect_any=[a.strip() for a in expect_any if a.strip()],
+        note=str(raw.get("note", "") or ""))
+    if action in TARGET_VERBS and not step.target:
+        raise ValueError(f"{action} needs a target")
+    if action == "type" and not step.text:
+        raise ValueError("type needs text")
+    if action == "open" and not (step.app or step.text):
+        raise ValueError("open needs an app")
+    if action == "key" and not step.text:
+        raise ValueError("key needs text")
+    if action == "scroll" and not step.text:
+        step.text = "-1"
+    return step
+
+
+def plan_from_dicts(steps: list[dict], *, source: str = "", note: str = "") -> Plan:
+    return Plan([plan_step_from_dict(s) for s in steps], source=source, note=note)
+
+
+# --------------------------------------------------------------- templates
+
+
+FOLDERS: dict[str, tuple[str, str]] = {
+    "下载": ("下载", "Downloads"), "downloads": ("下载", "Downloads"),
+    "文稿": ("文稿", "Documents"), "documents": ("文稿", "Documents"),
+    "桌面": ("桌面", "Desktop"), "desktop": ("桌面", "Desktop"),
+    "应用程序": ("应用程序", "Applications"), "applications": ("应用程序", "Applications"),
+}
+
+APP_ALIASES = {
+    "访达": "Finder", "文本编辑": "TextEdit", "备忘录": "Notes", "计算器": "Calculator",
+    "终端": "Terminal", "系统设置": "System Settings", "日历": "Calendar",
+    "邮件": "Mail", "音乐": "Music", "图片": "Photos", "预览": "Preview",
+    "活动监视器": "Activity Monitor", "字典": "Dictionary", "地图": "Maps",
+}
+
+FINDER_HINT = re.compile(r"finder|访达", re.I)
+FOLDER_ASK = re.compile(
+    r"(?:打开|进入|查看|open|show|go\s+to)\s*(?:the\s+)?"
+    r"(?:finder\s*(?:的|中|里|的文件夹|\s)*)?"
+    r"(?:the\s+|名(?:为|叫)\s*[\"'“]?)?"
+    r"(?P<folder>下载|downloads|文稿|documents|桌面|desktop|应用程序|applications)",
+    re.I)
+FOLDER_WORD = re.compile(r"文件夹|目录|folder", re.I)
+TEXTEDIT_HINT = re.compile(r"textedit|文本编辑", re.I)
+TYPE_BODY = re.compile(
+    r"(?:输入|键入|写入|写|type|write)\s*(?:下面的?)?(?:文字|内容|文本|text)?\s*[:：]?\s*"
+    r"[\"'“”「」『』]?(?P<body>.+?)[\"'“”「」『』]?\s*$", re.I)
+NEW_DOC_HINT = re.compile(r"新建|新文档|新的?文档|new\s*(?:document|doc|file)", re.I)
+OPEN_APP = re.compile(
+    r"^(?:请|please)?\s*(?:(?:打开|启动)\s*|(?:open|launch|start)\s+)"
+    r"(?:应用(?:程序)?\s*|the\s+app\s+|app\s+)?"
+    r"(?P<app>[\w\u4e00-\u9fff .&+'-]+?)\s*$", re.I)
+
+
+def _has_cjk(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+
+
+def _folder_steps(instruction: str) -> Plan | None:
+    if not FINDER_HINT.search(instruction):
+        return None
+    match = FOLDER_ASK.search(instruction)
+    if not match:
+        return None
+    key = match.group("folder").lower()
+    zh, en = FOLDERS[key]
+    ordered = [zh, en] if _has_cjk(instruction) else [en, zh]
+    return Plan([PlanStep("open", app="Finder"),
+                 PlanStep("click", target=ordered[0], alternatives=ordered[1:],
+                          app="Finder", expect_any=[zh, en], note=f"folder {zh}")],
+                source="template:finder-folder")
+
+
+def _textedit_steps(instruction: str) -> Plan | None:
+    if not TEXTEDIT_HINT.search(instruction):
+        return None
+    match = TYPE_BODY.search(instruction)
+    if not match:
+        return None
+    body = match.group("body").strip().strip("\"'“”「」『』")
+    if not body:
+        return None
+    steps = [PlanStep("open", app="TextEdit")]
+    if NEW_DOC_HINT.search(instruction):
+        steps.append(PlanStep("click", target="新建文稿",
+                              alternatives=["New Document", "新建"], app="TextEdit"))
+    steps.append(PlanStep("focus", target="editable area",
+                          alternatives=["文本区域", "text field", "text area"]))
+    steps.append(PlanStep("type", text=body, expect=body))
+    return Plan(steps, source="template:textedit")
+
+
+def _open_app_steps(instruction: str) -> Plan | None:
+    match = OPEN_APP.match(instruction.strip())
+    if not match:
+        return None
+    app = match.group("app").strip().strip("的").strip()
+    if not app:
+        return None
+    if app in APP_ALIASES:
+        app = APP_ALIASES[app]
+    if FOLDER_WORD.search(app) or any(k in app.lower() for k in FOLDERS):
+        return None
+    if app.lower() in ("the downloads folder", "downloads folder"):
+        return None
+    app = app[:1].upper() + app[1:] if app.islower() else app
+    return Plan([PlanStep("open", app=app)], source="template:open-app")
+
+
+TEMPLATES: tuple[tuple[str, Callable[[str], Plan | None]], ...] = (
+    ("finder-folder", _folder_steps),
+    ("textedit", _textedit_steps),
+    ("open-app", _open_app_steps),
+)
+
+
+class TemplatePlanner:
+    """Plans the common shapes without a model; anything else is unplanned."""
+
+    def plan(self, instruction: str) -> Plan | None:
+        for _name, builder in TEMPLATES:
+            plan = builder(instruction)
+            if plan is not None and plan.steps:
+                return plan
+        return None
+
+    def replan(self, instruction: str, plan: Plan, index: int, failure: dict) -> Plan | None:
+        return None
+
+
+PLAN_PROMPT = """You plan a short sequence of GUI steps for a macOS computer-use agent.
+Reply with JSON only, no prose:
+{{"steps": [{{"action": "open|click|focus|type|key", "target": "what to click (words, never coordinates)", "text": "text to type or key combo", "app": "app name"}}]}}
+Rules: open launches or focuses an app; click/focus name an element by its visible label;
+type writes the given text into the focused field; keep the plan to at most 5 steps;
+never include coordinates. Use Chinese or English labels as they appear on screen.
+Examples:
+- "打开 Finder 的下载文件夹" -> {{"steps": [{{"action": "open", "app": "Finder"}}, {{"action": "click", "target": "下载", "alternatives": ["Downloads"]}}]}}
+- "在 TextEdit 新建文稿并输入 hello" -> {{"steps": [{{"action": "open", "app": "TextEdit"}}, {{"action": "click", "target": "新建文稿", "alternatives": ["New Document"]}}, {{"action": "focus", "target": "editable area"}}, {{"action": "type", "text": "hello"}}]}}
+Task: {instruction}
+"""
+
+REPLAN_PROMPT = """A GUI step failed while running this task: {instruction}
+Remaining plan: {remaining}
+Failed step: {failed}
+Reason: {reason}
+Reply with JSON only: a replacement for the failed step and the steps after it.
+Every step names a target in words (never coordinates). Same schema as:
+{{"steps": [{{"action": "open|click|focus|type|key", "target": "...", "text": "...", "app": "..."}}]}}
+"""
+
+
+def _parse_plan_json(raw: str) -> list[dict]:
+    text = (raw or "").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I).strip()
+    start = text.find("{")
+    if start < 0:
+        raise ValueError("no JSON object in the reply")
+    obj, _end = json.JSONDecoder().raw_decode(text[start:])
+    steps = obj.get("steps")
+    if not isinstance(steps, list) or not steps:
+        raise ValueError("JSON has no non-empty 'steps' list")
+    return steps
+
+
+class ModelPlanner:
+    """Plan from any text model: `complete(prompt) -> str` answering JSON.
+
+    Only names, never coordinates: a plan with an `x`/`y` field is rejected
+    outright, so a model cannot place a click.
+    """
+
+    def __init__(self, complete: Callable[[str], str], *, max_steps: int = 5):
+        self.complete = complete
+        self.max_steps = max_steps
+        self.errors: list[str] = []
+
+    def plan(self, instruction: str) -> Plan | None:
+        prompt = PLAN_PROMPT.format(instruction=instruction)
+        try:
+            steps = _parse_plan_json(self.complete(prompt))
+            plan = plan_from_dicts(steps[:self.max_steps], source="model")
+        except Exception as exc:  # noqa: BLE001 - a bad reply is an unplanned task
+            self.errors.append(str(exc))
+            return None
+        return plan
+
+    def replan(self, instruction: str, plan: Plan, index: int, failure: dict) -> Plan | None:
+        remaining = [s.as_dict() for s in plan.steps[index + 1:]]
+        prompt = REPLAN_PROMPT.format(
+            instruction=instruction, remaining=json.dumps(remaining, ensure_ascii=False),
+            failed=json.dumps(plan.steps[index].as_dict(), ensure_ascii=False),
+            reason=failure.get("reason", ""))
+        try:
+            steps = _parse_plan_json(self.complete(prompt))
+            return plan_from_dicts(steps[:self.max_steps], source="model:replan")
+        except Exception as exc:  # noqa: BLE001
+            self.errors.append(str(exc))
+            return None
+
+
+class CompositePlanner:
+    """Templates first, a model only when no template fits."""
+
+    def __init__(self, *planners):
+        self.planners = [p for p in planners if p is not None]
+
+    def plan(self, instruction: str) -> Plan | None:
+        for planner in self.planners:
+            plan = planner.plan(instruction)
+            if plan is not None and plan.steps:
+                return plan
+        return None
+
+    def replan(self, instruction: str, plan: Plan, index: int, failure: dict) -> Plan | None:
+        for planner in self.planners:
+            if hasattr(planner, "replan"):
+                new = planner.replan(instruction, plan, index, failure)
+                if new is not None and new.steps:
+                    return new
+        return None
+
+
+# ------------------------------------------------------------- flow library
+
+
+def normalize_instruction(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
+
+
+class FlowLibrary(Protocol):
+    def lookup(self, instruction: str) -> dict | None: ...
+    def record(self, flow: dict) -> dict: ...
+
+
+class JsonlFlowLibrary:
+    """File-backed reference flow library: one verified flow per JSON line."""
+
+    def __init__(self, path: str | Path):
+        self.path = Path(path)
+
+    def record(self, flow: dict) -> dict:
+        stored = dict(flow)
+        stored.setdefault("id", "flow-" + uuid.uuid4().hex[:12])
+        stored.setdefault("schema", FLOW_SCHEMA)
+        stored.setdefault("recorded_at",
+                          datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        stored["normalized"] = normalize_instruction(stored.get("instruction", ""))
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(stored, ensure_ascii=False) + "\n")
+        return stored
+
+    def lookup(self, instruction: str) -> dict | None:
+        if not self.path.exists():
+            return None
+        key = normalize_instruction(instruction)
+        found: dict | None = None
+        for line in self.path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                flow = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (flow.get("normalized") == key and flow.get("outcome") == "verified"
+                    and flow.get("plan")):
+                found = flow
+        return found
+
+    def flows(self) -> list[dict]:
+        if not self.path.exists():
+            return []
+        out = []
+        for line in self.path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                with contextlib.suppress(json.JSONDecodeError):
+                    out.append(json.loads(line))
+        return out
+
+
+class MemoryLayerBridge:
+    """Adapt lane 1's flow library to `lookup` / `record` without editing it.
+
+    The agent only needs `lookup(instruction)` and `record(flow)`. If lane 1
+    names them differently, this bridge maps to the first callable it finds.
+    """
+
+    LOOKUP_NAMES = ("lookup", "lookup_flow", "find_flow", "get_flow")
+    RECORD_NAMES = ("record", "record_flow", "save_flow", "add_flow")
+
+    def __init__(self, backend: Any):
+        self.backend = backend
+
+    def _method(self, names: Iterable[str]) -> Callable | None:
+        for name in names:
+            method = getattr(self.backend, name, None)
+            if callable(method):
+                return method
+        return None
+
+    def lookup(self, instruction: str) -> dict | None:
+        method = self._method(self.LOOKUP_NAMES)
+        if method is None:
+            return None
+        flow = method(instruction)
+        if isinstance(flow, dict):
+            return flow
+        as_dict = getattr(flow, "as_dict", None)
+        return as_dict() if callable(as_dict) else None
+
+    def record(self, flow: dict) -> dict:
+        method = self._method(self.RECORD_NAMES)
+        if method is None:
+            return flow
+        stored = method(flow)
+        return stored if isinstance(stored, dict) else flow
+
+
+def discover_memory_layer() -> Any | None:
+    """Best-effort handle on lane 1's library when it is importable."""
+    try:
+        from importlib import import_module
+        module = import_module("harness.skyfall_memory")
+    except Exception:  # noqa: BLE001 - no memory layer on this checkout
+        return None
+    for name in ("default_library", "library", "open_library"):
+        factory = getattr(module, name, None)
+        if callable(factory):
+            with contextlib.suppress(Exception):
+                return factory()
+    return None
+
+
+def open_library(path: str | Path | None = None) -> FlowLibrary:
+    if path is not None:
+        return JsonlFlowLibrary(path)
+    backend = discover_memory_layer()
+    if backend is not None:
+        return MemoryLayerBridge(backend)
+    return JsonlFlowLibrary(DEFAULT_FLOWS)
+
+
+# ------------------------------------------------------------------- device
+
+
+class Device(Protocol):
+    def observe(self) -> list[Element]: ...
+    def act(self, action: str, element: Element | None = None, text: str = "") -> dict: ...
+    def activate(self, app: str) -> dict: ...
+    def frontmost(self) -> str: ...
+    def verify_focus(self, element: Element) -> dict: ...
+    def verify_typed(self, element: Element, expected: str) -> dict: ...
+
+
+class DriverDevice:
+    """A `harness.driver` Driver as the agent's device."""
+
+    def __init__(self, driver):
+        self.driver = driver
+
+    def observe(self) -> list[Element]:
+        return self.driver.elements()
+
+    def act(self, action: str, element: Element | None = None, text: str = "") -> dict:
+        return self.driver.act(action, element, text)
+
+    def activate(self, app: str) -> dict:
+        return self.driver.activate(app)
+
+    def frontmost(self) -> str:
+        return self.driver.frontmost()
+
+    def verify_focus(self, element: Element) -> dict:
+        return self.driver.verify_focus(element)
+
+    def verify_typed(self, element: Element, expected: str) -> dict:
+        return self.driver.verify_typed(element, expected)
+
+    def screen_locked(self) -> bool | None:
+        try:
+            return self.driver.screen_locked()
+        except Exception:  # noqa: BLE001
+            return None
+
+
+class DemoDevice:
+    """A synthetic Finder + TextEdit screen for the offline CLI and tests.
+
+    It behaves like the real thing on the two flows the templates produce:
+    activating an app changes the frontmost app, clicking a sidebar row opens
+    that folder (and changes the tree), New Document shows an editor, and
+    typing lands only in a focused editor and is read back by `verify_typed`.
+    """
+
+    SIDEBAR = ("最近使用", "应用程序", "桌面", "下载", "文稿")
+    FOLDER_FILES = {"下载": ("report.pdf", "notes.txt"), "文稿": ("letter.txt",)}
+
+    def __init__(self):
+        self.app = "TextEdit"
+        self.folder = "最近使用"
+        self.document = False
+        self.editor_text = ""
+        self.focused: str | None = None
+        self.focus_history: list[str] = []
+        self.actions: list[dict] = []
+
+    def _finder_elements(self) -> list[Element]:
+        out = [Element("text", f"Finder — {self.folder}", 0, 0, 400, 24, "code")]
+        for index, name in enumerate(self.SIDEBAR):
+            out.append(Element("row", name, 10, 40 + index * 28, 160, 24, "code",
+                               meta={"selected": name == self.folder}))
+        for index, name in enumerate(self.FOLDER_FILES.get(self.folder, ())):
+            out.append(Element("cell", name, 220, 40 + index * 28, 240, 24, "code"))
+        return out
+
+    def _textedit_elements(self) -> list[Element]:
+        out = [Element("text", "TextEdit", 0, 0, 400, 24, "code")]
+        if not self.document:
+            out.append(Element("button", "新建文稿", 40, 60, 120, 32, "code"))
+        else:
+            out.append(Element("editor", "editable area", 40, 100, 600, 320, "code",
+                               meta={"text": self.editor_text}))
+        return out
+
+    def observe(self) -> list[Element]:
+        return self._finder_elements() if self.app == "Finder" else self._textedit_elements()
+
+    def _find(self, element: Element) -> Element | None:
+        for candidate in self.observe():
+            if (candidate.role, candidate.label) == (element.role, element.label):
+                return candidate
+        return None
+
+    def act(self, action: str, element: Element | None = None, text: str = "") -> dict:
+        self.actions.append({"action": action,
+                             "target": None if element is None else element.label,
+                             "text": text})
+        if action == "click":
+            hit = self._find(element) if element is not None else None
+            if hit is None:
+                return {"did": "missed"}
+            if self.app == "Finder" and hit.label in self.SIDEBAR:
+                self.folder = hit.label
+            elif self.app == "TextEdit" and hit.label in ("新建文稿", "New Document"):
+                self.document = True
+                self.editor_text = ""
+            return {"did": "clicked", "label": hit.label}
+        if action == "focus":
+            hit = self._find(element) if element is not None else None
+            if hit is None:
+                return {"did": "missed"}
+            self.focused = hit.label
+            self.focus_history.append(hit.label)
+            return {"did": "focused", "label": hit.label}
+        if action == "type":
+            if self.focused in ("editable area", "文本区域", "text field") and self.document:
+                self.editor_text = text
+                return {"did": "typed", "landed": True}
+            return {"did": "typed", "landed": False}
+        if action == "key":
+            return {"did": "key", "combo": text}
+        if action == "scroll":
+            return {"did": "scroll"}
+        return {"did": action}
+
+    def activate(self, app: str) -> dict:
+        self.app = app
+        self.focused = None
+        return {"app": app, "frontmost": True}
+
+    def frontmost(self) -> str:
+        return self.app
+
+    def verify_focus(self, element: Element) -> dict:
+        ok = self.focused == element.label
+        return {"ok": ok, "why": f"{element.label!r} {'has' if ok else 'does not have'} keyboard focus"}
+
+    def verify_typed(self, element: Element, expected: str) -> dict:
+        seen = self.editor_text if self.document else ""
+        return {"expected": expected, "seen": seen, "ok": bool(expected) and expected in seen}
+
+
+# -------------------------------------------------------------------- agent
+
+
+@dataclass
+class AgentResult:
+    instruction: str
+    status: str                       # done | failed | unplanned
+    plan_source: str = ""
+    steps: list[dict] = field(default_factory=list)
+    replans: int = 0
+    calls: int = 0
+    reused: bool = False
+    flow_id: str | None = None
+    recorded: bool = False
+    reason: str = ""
+    log: list[str] = field(default_factory=list)
+    wall_ms: float = 0.0
+    plan: dict | None = None
+
+    def as_dict(self) -> dict:
+        return {
+            "instruction": self.instruction, "status": self.status,
+            "plan_source": self.plan_source, "plan": self.plan,
+            "steps": self.steps, "replans": self.replans, "calls": self.calls,
+            "reused": self.reused, "flow_id": self.flow_id, "recorded": self.recorded,
+            "reason": self.reason, "log": self.log, "wall_ms": round(self.wall_ms, 2),
+        }
+
+
+def _step_outcome(action: str, verified: bool, reason: str, **extra) -> dict:
+    out = {"action": action, "verified": verified, "reason": reason,
+           "by": "direct", "calls": 0}
+    out.update(extra)
+    return out
+
+
+class SkyfallAgent:
+    """Instruction -> plan -> verified steps through the reaction spine."""
+
+    def __init__(self, device: Device, *, policy: ElementPolicy | None = None,
+                 planner: Any = None, library: Any = None, clock=None,
+                 max_replans: int = 2, max_attempts: int = 64,
+                 source_factory: Callable[[Change], Any] | None = None):
+        self.device = device
+        self.policy = policy if policy is not None else ElementPolicy()
+        self.planner = planner if planner is not None else TemplatePlanner()
+        self.library = library
+        self.clock = clock or SystemClock()
+        self.max_replans = max(0, int(max_replans))
+        self.max_attempts = max(1, int(max_attempts))
+        self.source_factory = source_factory or (
+            lambda trigger: ListSource([trigger], clock=self.clock))
+        self._last_element: Element | None = None
+
+    # ------------------------------------------------------------- the run
+
+    def run(self, instruction: str) -> AgentResult:
+        started = time.perf_counter()
+        log: list[str] = []
+        calls = 0
+        reused = False
+        stored_flow: dict | None = None
+        plan: Plan | None = None
+
+        if self.library is not None:
+            stored_flow = self.library.lookup(instruction)
+            if stored_flow:
+                try:
+                    plan = plan_from_dicts(list(stored_flow.get("plan") or []),
+                                           source="memory")
+                    reused = True
+                    log.append(f"flow library hit: {stored_flow.get('id', '?')}")
+                except ValueError as exc:
+                    log.append(f"stored flow unusable ({exc}); planning fresh")
+                    plan = None
+                    reused = False
+        if plan is None:
+            plan = self.planner.plan(instruction)
+        if plan is None or not plan.steps:
+            return self._finish(instruction, "unplanned", started, log,
+                                reason="no template or model produced a plan")
+        log.append(f"plan ({plan.source}): " + "; ".join(
+            f"{s.action} {s.target or s.text or s.app}" for s in plan.steps))
+
+        steps_out: list[dict] = []
+        index = 0
+        replans = 0
+        self._last_element = None
+        while index < len(plan.steps):
+            step = plan.steps[index]
+            outcome = self._run_step(step)
+            calls += int(outcome.get("calls") or 0)
+            if outcome["verified"]:
+                outcome["index"] = len(steps_out)
+                steps_out.append(outcome)
+                if outcome.get("_element") is not None:
+                    self._last_element = outcome["_element"]
+                log.append(f"step {index} {step.action} verified: {outcome['reason']}")
+                index += 1
+                continue
+
+            reason = outcome.get("reason", "step failed")
+            log.append(f"step {index} {step.action} failed: {reason}")
+            if replans >= self.max_replans:
+                return self._finish(instruction, "failed", started, log, steps_out,
+                                    replans=replans, calls=calls, reused=reused,
+                                    reason=f"step {index} {step.action} failed and no replans "
+                                           f"left: {reason}", plan=plan)
+
+            if reused:
+                fresh = self.planner.plan(instruction)
+                if fresh is not None and fresh.steps:
+                    plan = fresh
+                    reused = False
+                    stored_flow = None
+                    steps_out = []
+                    index = 0
+                    replans += 1
+                    self._last_element = None
+                    log.append(f"stored flow stale; replan {replans} from scratch "
+                               f"({plan.source})")
+                    continue
+                return self._finish(instruction, "failed", started, log, steps_out,
+                                    replans=replans, calls=calls, reused=reused,
+                                    reason="stored flow went stale and no fresh plan")
+            repaired = self.planner.replan(instruction, plan, index, outcome)
+            if repaired is not None and repaired.steps:
+                plan.steps[index:index + 1] = list(repaired.steps)
+                replans += 1
+                log.append(f"replan {replans}: {repaired.source} -> " + "; ".join(
+                    f"{s.action} {s.target or s.text or s.app}" for s in repaired.steps))
+                continue
+            return self._finish(instruction, "failed", started, log, steps_out,
+                                replans=replans, calls=calls, reused=reused,
+                                reason=f"step {index} {step.action} failed: {reason}",
+                                plan=plan)
+
+        flow = self._flow(instruction, plan, steps_out, replans, calls)
+        flow_id = stored_flow.get("id") if (reused and stored_flow) else None
+        recorded = False
+        if self.library is not None and not reused:
+            stored = self.library.record(flow)
+            recorded = True
+            if isinstance(stored, dict):
+                flow_id = stored.get("id") or flow_id
+        result = self._finish(instruction, "done", started, log, steps_out,
+                              replans=replans, calls=calls, reused=reused,
+                              flow_id=flow_id, recorded=recorded, plan=plan)
+        return result
+
+    def _finish(self, instruction, status, started, log, steps_out=None, *,
+                replans=0, calls=0, reused=False, flow_id=None, recorded=False,
+                reason="", plan: Plan | None = None) -> AgentResult:
+        clean = [{k: v for k, v in step.items() if not k.startswith("_")}
+                 for step in (steps_out or [])]
+        return AgentResult(
+            instruction=instruction, status=status,
+            plan_source=plan.source if plan is not None else "",
+            steps=clean, replans=replans, calls=calls, reused=reused,
+            flow_id=flow_id, recorded=recorded, reason=reason, log=list(log),
+            wall_ms=(time.perf_counter() - started) * 1000.0,
+            plan=plan.as_dict() if plan is not None else None)
+
+    def _flow(self, instruction: str, plan: Plan, steps_out: list[dict],
+              replans: int, calls: int) -> dict:
+        clean = [{k: v for k, v in step.items() if not k.startswith("_")}
+                 for step in steps_out]
+        return {
+            "schema": FLOW_SCHEMA,
+            "kind": "skyfall.flow",
+            "instruction": instruction,
+            "normalized": normalize_instruction(instruction),
+            "outcome": "verified",
+            "apps": [s.app for s in plan.steps if s.app][:1],
+            "plan": [s.as_dict() for s in plan.steps],
+            "steps": clean,
+            "by": {
+                "pruner": sum(1 for s in clean if s.get("by") == "pruner"),
+                "model": sum(1 for s in clean if s.get("by") == "model"),
+                "direct": sum(1 for s in clean if s.get("by") == "direct"),
+            },
+            "model_calls": calls,
+            "replans": replans,
+            "plan_source": plan.source,
+            "wall_ms": round(sum(float(s.get("ms") or 0) for s in clean), 2),
+        }
+
+    # ------------------------------------------------------------- steps
+
+    def _run_step(self, step: PlanStep) -> dict:
+        if step.action in TARGET_VERBS:
+            return self._run_targeted(step)
+        if step.action == "type":
+            return self._run_type(step)
+        if step.action == "open":
+            return self._run_open(step)
+        if step.action == "key":
+            return self._run_key(step)
+        if step.action == "scroll":
+            return self._run_scroll(step)
+        return _step_outcome(step.action, False, f"no runner for {step.action!r}")
+
+    def _run_targeted(self, step: PlanStep) -> dict:
+        queries = step.queries()
+        if not queries:
+            return _step_outcome(step.action, False, "no target to resolve")
+        attempts: list[dict] = []
+        for query in queries:
+            outcome = self._run_targeted_query(step, query)
+            if outcome["verified"]:
+                return outcome
+            attempts.append(outcome)
+        real = next((o for o in attempts if o.get("outcome") != "idle"), None)
+        chosen = real or attempts[-1]
+        chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
+        return chosen
+
+    def _run_targeted_query(self, step: PlanStep, query: str) -> dict:
+        trigger = Change(self.clock.now(), "agent", f"step:{step.action}")
+        source = self.source_factory(trigger)
+        loop = SkyfallLoop(
+            query, source=source, observe=self.device.observe, policy=self.policy,
+            act=lambda action: self._act_target(step, action.element),
+            verify=self._verify_for(step), clock=self.clock,
+            max_attempts=self.max_attempts)
+        started = time.perf_counter()
+        records = loop.run_once()
+        ms = (time.perf_counter() - started) * 1000.0
+        if not records:
+            return _step_outcome(step.action, False, "no change event was delivered",
+                                 query=query, outcome="idle", ms=round(ms, 2))
+        cancelled = sum(1 for r in records if r.outcome == "cancelled")
+        verified_rec = next((r for r in reversed(records) if r.outcome == "verified"), None)
+        final = records[-1]
+        calls = sum(r.calls for r in records)
+        choice = self.policy.last
+        if verified_rec is not None:
+            return _step_outcome(
+                step.action, True, verified_rec.reason, query=query, by=verified_rec.by,
+                calls=calls, target=verified_rec.target, outcome="verified",
+                cancelled=cancelled, observe_ms=verified_rec.observe_ms,
+                decide_ms=verified_rec.decide_ms, act_ms=verified_rec.act_ms,
+                verify_ms=verified_rec.verify_ms, react_ms=verified_rec.react_ms,
+                ms=round(ms, 2), expect=step.expect or "",
+                _element=choice.element if choice is not None else None)
+        outcome_name = ("idle" if final.outcome == "idle" else
+                        "cancelled" if final.outcome == "cancelled" else
+                        "error" if final.outcome == "error" else "unverified")
+        return _step_outcome(
+            step.action, False, final.reason or final.outcome, query=query,
+            outcome=outcome_name, calls=calls, target=final.target,
+            cancelled=cancelled, by=final.by, observe_ms=final.observe_ms,
+            decide_ms=final.decide_ms, ms=round(ms, 2), expect=step.expect or "")
+
+    def _act_target(self, step: PlanStep, element: Element | None) -> dict:
+        return self.device.act(step.action, element, step.text)
+
+    EXPECT_ROLES = frozenset({"window", "text", "heading", "title"})
+
+    def _verify_for(self, step: PlanStep) -> Callable:
+        needles = [s for s in [step.expect, *step.expect_any] if s]
+
+        def check(before: list[Element], after: list[Element], choice) -> Verdict:
+            if step.action == "focus":
+                try:
+                    focus = self.device.verify_focus(choice.element)
+                    if focus.get("ok"):
+                        return Verdict(True, str(focus.get("why") or "focused"), 0.9)
+                except Exception:  # noqa: BLE001 - fall through to the tree check
+                    pass
+            for needle in needles:
+                low = needle.lower()
+                hit = any(low in (el.label or "").lower()
+                          and (el.role or "").lower() in self.EXPECT_ROLES for el in after)
+                if hit:
+                    label = step.expect if needle == step.expect else needle
+                    return Verdict(True, f"expected state present: {label!r}", 0.9)
+            return tree_verify(before, after, choice)
+        return check
+
+    def _run_open(self, step: PlanStep) -> dict:
+        app = step.app or step.text
+        if not app:
+            return _step_outcome("open", False, "open needs an app")
+        started = time.perf_counter()
+        try:
+            receipt = self.device.activate(app)
+        except Exception as exc:  # noqa: BLE001 - a refused activation is a step failure
+            return _step_outcome("open", False, f"activate: {type(exc).__name__}: {exc}",
+                                 app=app, ms=round((time.perf_counter() - started) * 1000, 2))
+        try:
+            front = str(self.device.frontmost())
+        except Exception:  # noqa: BLE001
+            front = ""
+        names = {app.lower()} | {zh.lower() for zh, en in APP_ALIASES.items()
+                                 if en.lower() == app.lower()}
+        ok = any(name in front.lower() for name in names)
+        ms = (time.perf_counter() - started) * 1000.0
+        return _step_outcome(
+            "open", ok,
+            f"frontmost is {front!r}" if ok else
+            f"{app!r} is not frontmost after activate (frontmost {front!r})",
+            app=app, receipt=receipt, ms=round(ms, 2))
+
+    def _run_type(self, step: PlanStep) -> dict:
+        started = time.perf_counter()
+        calls = 0
+        element = None
+        if step.target:
+            queries = step.queries()
+            outcome = self._pick(queries)
+            calls += outcome["calls"]
+            if outcome["element"] is None:
+                return _step_outcome("type", False, outcome["reason"], calls=calls,
+                                     outcome="idle", ms=round((time.perf_counter() - started) * 1000, 2))
+            element = outcome["element"]
+            try:
+                self.device.act("focus", element)
+            except Exception as exc:  # noqa: BLE001
+                return _step_outcome("type", False, f"focus: {type(exc).__name__}: {exc}",
+                                     calls=calls)
+        else:
+            element = self._last_element
+        try:
+            receipt = self.device.act("type", element, step.text)
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome("type", False, f"type: {type(exc).__name__}: {exc}",
+                                 calls=calls)
+        try:
+            if element is not None:
+                back = self.device.verify_typed(element, step.text)
+                ok = bool(back.get("ok"))
+                why = f"read back {back.get('seen')!r}"
+            else:
+                after = self.device.observe()
+                ok = any(step.text.lower() in (el.label or "").lower() for el in after)
+                why = "text present in tree" if ok else "text not found in tree"
+        except Exception as exc:  # noqa: BLE001
+            ok, why = False, f"read-back failed: {type(exc).__name__}: {exc}"
+        ms = (time.perf_counter() - started) * 1000.0
+        return _step_outcome("type", ok, why, calls=calls, text=step.text,
+                             receipt=receipt, by="direct", ms=round(ms, 2),
+                             _element=element)
+
+    def _pick(self, queries: list[str]) -> dict:
+        try:
+            tree = self.device.observe()
+        except Exception as exc:  # noqa: BLE001
+            return {"element": None, "calls": 0,
+                    "reason": f"observe: {type(exc).__name__}: {exc}"}
+        reasons = []
+        calls = 0
+        for query in queries:
+            choice = self.policy.choose(query, tree)
+            calls += int(choice.calls or 0)
+            if choice.element is not None:
+                return {"element": choice.element, "calls": calls, "reason": choice.detail}
+            reasons.append(f"{query!r}: {choice.detail}")
+        return {"element": None, "calls": calls, "reason": "; ".join(reasons)}
+
+    def _run_key(self, step: PlanStep) -> dict:
+        started = time.perf_counter()
+        try:
+            before = self.device.observe()
+            receipt = self.device.act("key", None, step.text)
+            after = self.device.observe()
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
+                                 text=step.text)
+        changed = self._tree_key(before) != self._tree_key(after)
+        ok = changed
+        why = "tree changed after key" if changed else "tree unchanged after key"
+        ms = (time.perf_counter() - started) * 1000.0
+        return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
+                             ms=round(ms, 2))
+
+    def _run_scroll(self, step: PlanStep) -> dict:
+        started = time.perf_counter()
+        try:
+            before = self.device.observe()
+            receipt = self.device.act("scroll", None, step.text)
+            after = self.device.observe()
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome("scroll", False, f"scroll: {type(exc).__name__}: {exc}",
+                                 text=step.text)
+        changed = self._tree_key(before) != self._tree_key(after)
+        ms = (time.perf_counter() - started) * 1000.0
+        return _step_outcome("scroll", changed,
+                             "tree changed after scroll" if changed else "tree unchanged",
+                             text=step.text, receipt=receipt, ms=round(ms, 2))
+
+    @staticmethod
+    def _tree_key(elements: list[Element]) -> tuple:
+        return tuple((e.role, e.label, e.x, e.y, e.w, e.h) for e in elements)
+
+
+# ---------------------------------------------------------------------- cli
+
+
+@contextlib.contextmanager
+def screen_lock(path: str | Path = SCREEN_LOCK, timeout: float = 600.0,
+                poll: float = 0.2):
+    """Exclusive flock on the shared screen lock; never holds it past the block."""
+    lock_path = Path(path)
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = lock_path.open("a+")
+    deadline = time.monotonic() + timeout
+    try:
+        while True:
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError(
+                        f"screen lock {lock_path} is held (waited {timeout:.0f}s)") from None
+                time.sleep(poll)
+        yield
+    finally:
+        with contextlib.suppress(OSError):
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        handle.close()
+
+
+def _print_result(result: AgentResult, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(result.as_dict(), ensure_ascii=False, indent=2))
+        return
+    print(f"instruction: {result.instruction}")
+    print(f"status: {result.status}  plan: {result.plan_source}  "
+          f"steps: {sum(1 for s in result.steps if s.get('verified'))}/{len(result.steps)}  "
+          f"calls: {result.calls}  replans: {result.replans}  wall: {result.wall_ms:.1f} ms")
+    for line in result.log:
+        print(f"  {line}")
+    if result.flow_id:
+        print(f"flow: {result.flow_id} ({'recorded' if result.recorded else 'reused'})")
+    if result.reason and result.status != "done":
+        print(f"reason: {result.reason}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m harness.skyfall_agent",
+        description="Instruction -> small verified plan -> flow recorded in the memory layer.")
+    parser.add_argument("instruction", help="what to do, e.g. 打开 Finder 的下载文件夹")
+    parser.add_argument("--live", action="store_true",
+                        help="run against the real screen (takes the shared screen lock)")
+    parser.add_argument("--json", action="store_true", help="print the result as JSON")
+    parser.add_argument("--flows", default=None,
+                        help="flow library JSONL path (default: memory layer, else ~/.capy/work/skyfall-agent/flows.jsonl)")
+    parser.add_argument("--max-replans", type=int, default=2)
+    parser.add_argument("--min-idle", type=int, default=0,
+                        help="live only: HID idle seconds required before foreground input")
+    parser.add_argument("--budget", type=float, default=60.0,
+                        help="live only: seconds the foreground session may hold")
+    parser.add_argument("--lock-timeout", type=float, default=600.0)
+    args = parser.parse_args(argv)
+
+    library = None if args.flows == "none" else open_library(args.flows)
+    agent_kwargs = {"library": library, "max_replans": args.max_replans}
+
+    if not args.live:
+        device = DemoDevice()
+        agent = SkyfallAgent(device, planner=TemplatePlanner(), **agent_kwargs)
+        result = agent.run(args.instruction)
+        _print_result(result, args.json)
+        return 0 if result.status == "done" else 1
+
+    from .driver_macos import MacDriver
+
+    try:
+        with screen_lock(args.lock_timeout):
+            driver = MacDriver(allow_foreground=True, min_idle=args.min_idle)
+            locked = driver.screen_locked()
+            if locked:
+                result = AgentResult(args.instruction, "failed",
+                                     reason="screen is locked; AX hides every window")
+                _print_result(result, args.json)
+                return 3
+            with driver.foreground(budget=args.budget):
+                agent = SkyfallAgent(DriverDevice(driver), planner=TemplatePlanner(),
+                                     **agent_kwargs)
+                result = agent.run(args.instruction)
+    except TimeoutError as exc:
+        result = AgentResult(args.instruction, "failed", reason=str(exc))
+        _print_result(result, args.json)
+        return 4
+    _print_result(result, args.json)
+    return 0 if result.status == "done" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

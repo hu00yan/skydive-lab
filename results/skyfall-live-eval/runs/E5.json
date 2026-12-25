@@ -30,9 +30,10 @@
       "app": "TextEdit",
       "receipt": {
         "app": "TextEdit",
-        "frontmost": true
+        "frontmost": true,
+        "window": "scratch.txt"
       },
-      "ms": 140.82,
+      "ms": 257.85,
       "index": 0
     },
     {
@@ -52,12 +53,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 447.87,
-      "decide_ms": 4.591,
-      "act_ms": 151.826,
-      "verify_ms": 38.45,
-      "react_ms": 452.601,
-      "ms": 650.95,
+      "observe_ms": 433.662,
+      "decide_ms": 5.825,
+      "act_ms": 158.139,
+      "verify_ms": 31.888,
+      "react_ms": 439.62,
+      "ms": 644.63,
       "expect": "",
       "index": 1
     }
@@ -67,18 +68,23 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text",
+  "reason": "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
   "log": [
     "plan (script): open TextEdit; focus editable area; type wave4 line one",
     "step 0 open verified: frontmost is 'TextEdit'",
     "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-    "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text"
+    "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
+    "closed a stray panel left open by the failed step (escape)"
   ],
-  "wall_ms": 2684.7,
+  "wall_ms": 1603.77,
   "task_id": "E5",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 3.3
+  "wall_seconds": 2.11,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
 }

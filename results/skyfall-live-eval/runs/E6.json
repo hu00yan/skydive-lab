@@ -30,36 +30,11 @@
       "app": "TextEdit",
       "receipt": {
         "app": "TextEdit",
-        "frontmost": true
+        "frontmost": true,
+        "window": "scratch.txt"
       },
-      "ms": 157.84,
+      "ms": 257.77,
       "index": 0
-    },
-    {
-      "action": "focus",
-      "verified": true,
-      "reason": "'editable area' has keyboard focus (confidence 0.90)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "editable area",
-      "target": {
-        "role": "editor",
-        "label": "editable area",
-        "x": 250,
-        "y": 202,
-        "w": 586,
-        "h": 382
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 496.934,
-      "decide_ms": 4.703,
-      "act_ms": 150.764,
-      "verify_ms": 58.815,
-      "react_ms": 501.788,
-      "ms": 724.18,
-      "expect": "",
-      "index": 1
     }
   ],
   "replans": 0,
@@ -67,18 +42,21 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 2 type failed: read back ''; typed text '测试通过' not in the tree text",
+  "reason": "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['蛙哥 ', 'Edited', '—', 'scratch.txt', 'line number', 'Select']",
   "log": [
     "plan (script): open TextEdit; focus editable area; type 测试通过",
     "step 0 open verified: frontmost is 'TextEdit'",
-    "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-    "step 2 type failed: read back ''; typed text '测试通过' not in the tree text"
+    "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['蛙哥 ', 'Edited', '—', 'scratch.txt', 'line number', 'Select']"
   ],
-  "wall_ms": 1462.09,
+  "wall_ms": 1045.24,
   "task_id": "E6",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 2.04
+  "wall_seconds": 1.48,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
 }

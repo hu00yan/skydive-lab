@@ -26,9 +26,10 @@
       "app": "Finder",
       "receipt": {
         "app": "Finder",
-        "frontmost": true
+        "frontmost": true,
+        "window": "skyfall-eval"
       },
-      "ms": 95.42,
+      "ms": 346.32,
       "index": 0
     },
     {
@@ -46,9 +47,11 @@
         "text": "cmd+w",
         "key": "cmd+w",
         "keycode": 13,
-        "flags": 1048576
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
       },
-      "ms": 960.31,
+      "ms": 1399.4,
       "index": 1
     }
   ],
@@ -63,11 +66,15 @@
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key"
   ],
-  "wall_ms": 1057.77,
+  "wall_ms": 1747.89,
   "task_id": "E9",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
   "returncode": 0,
-  "wall_seconds": 1.52
+  "wall_seconds": 2.35,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
 }

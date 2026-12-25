@@ -1,15 +1,34 @@
 {
   "aggregate": {
     "tasks": 10,
-    "successes": 4,
-    "success_rate": 0.4,
-    "steps_verified": 25,
+    "successes": 6,
+    "success_rate": 0.6,
+    "steps_verified": 30,
     "steps_planned": 36,
-    "verification_pass_rate": 0.694,
-    "p50_step_ms": 400.7,
+    "verification_pass_rate": 0.833,
+    "p50_step_ms": 1202.2,
     "model_calls": 0,
     "replans": 0,
     "stale_clicks": 0,
+    "setup": {
+      "files": {
+        "folder": "~/Documents/skyfall-eval",
+        "removed": []
+      },
+      "flows": {
+        "removed": 4,
+        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-005306.bak",
+        "db": "~/Library/Application Support/skydive/memory.sqlite3"
+      },
+      "finder": {
+        "window": "skyfall-eval",
+        "view": "icon view",
+        "folder": "~/Documents/skyfall-eval"
+      },
+      "textedit": {
+        "document": "~/Documents/skyfall-eval/scratch.txt"
+      }
+    },
     "stopped": null
   },
   "tasks": [
@@ -21,10 +40,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 885.3,
+      "p50_step_ms": 1934.9,
       "step_ms": [
-        87.35,
-        885.29
+        345.98,
+        1934.87
       ],
       "model_calls": 0,
       "replans": 0,
@@ -40,7 +59,11 @@
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
       ],
-      "wall_seconds": 1.45
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 2.78
     },
     {
       "id": "E2",
@@ -50,11 +73,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 431.7,
+      "p50_step_ms": 1351.0,
       "step_ms": [
-        75.86,
-        905.26,
-        431.74
+        397.03,
+        2094.94,
+        1350.96
       ],
       "model_calls": 0,
       "replans": 0,
@@ -71,7 +94,11 @@
         "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
         "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
       ],
-      "wall_seconds": 1.87
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 4.35
     },
     {
       "id": "E2r",
@@ -81,11 +108,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 468.7,
+      "p50_step_ms": 1357.4,
       "step_ms": [
-        96.8,
-        896.6,
-        468.69
+        367.33,
+        2000.79,
+        1357.43
       ],
       "model_calls": 0,
       "replans": 0,
@@ -102,7 +129,11 @@
         "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
         "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
       ],
-      "wall_seconds": 1.96
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 4.23
     },
     {
       "id": "E3",
@@ -112,10 +143,10 @@
       "success": false,
       "steps_verified": 2,
       "steps_expected": 4,
-      "p50_step_ms": 1186.8,
+      "p50_step_ms": 1911.4,
       "step_ms": [
-        94.29,
-        1186.76
+        355.5,
+        1911.44
       ],
       "model_calls": 0,
       "replans": 0,
@@ -127,12 +158,16 @@
       "flow_id": null,
       "reason": "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
       "reason_log": [
-        "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key",
-        "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text"
+        "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
+        "closed a stray panel left open by the failed step (escape)"
       ],
-      "wall_seconds": 3.96
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 5.45
     },
     {
       "id": "E4",
@@ -142,13 +177,13 @@
       "success": true,
       "steps_verified": 5,
       "steps_expected": 5,
-      "p50_step_ms": 400.7,
+      "p50_step_ms": 1157.0,
       "step_ms": [
-        86.39,
-        816.49,
-        408.38,
-        400.74,
-        368.4
+        386.44,
+        1694.98,
+        1122.71,
+        1156.99,
+        1202.2
       ],
       "model_calls": 0,
       "replans": 0,
@@ -161,11 +196,15 @@
       "reason": "",
       "reason_log": [
         "step 1 key verified: tree changed after key",
-        "step 2 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
-        "step 3 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+        "step 2 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+        "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
         "step 4 key verified: tree changed after key"
       ],
-      "wall_seconds": 2.54
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 6.2
     },
     {
       "id": "E5",
@@ -175,10 +214,10 @@
       "success": false,
       "steps_verified": 2,
       "steps_expected": 3,
-      "p50_step_ms": 651.0,
+      "p50_step_ms": 644.6,
       "step_ms": [
-        140.82,
-        650.95
+        257.85,
+        644.63
       ],
       "model_calls": 0,
       "replans": 0,
@@ -188,14 +227,18 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text",
+      "reason": "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
       "reason_log": [
-        "plan (script): open TextEdit; focus editable area; type wave4 line one",
         "step 0 open verified: frontmost is 'TextEdit'",
         "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-        "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text"
+        "step 2 type failed: read back \"蛙哥 lin'eo'ne\"; typed text 'wave4 line one' not in the tree text",
+        "closed a stray panel left open by the failed step (escape)"
       ],
-      "wall_seconds": 3.3
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 2.11
     },
     {
       "id": "E6",
@@ -203,70 +246,11 @@
       "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
       "status": "failed",
       "success": false,
-      "steps_verified": 2,
-      "steps_expected": 3,
-      "p50_step_ms": 724.2,
-      "step_ms": [
-        157.84,
-        724.18
-      ],
-      "model_calls": 0,
-      "replans": 0,
-      "stale_clicks": 0,
-      "verified_ratio": 0.667,
-      "plan_source": "script",
-      "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 2 type failed: read back ''; typed text '测试通过' not in the tree text",
-      "reason_log": [
-        "plan (script): open TextEdit; focus editable area; type 测试通过",
-        "step 0 open verified: frontmost is 'TextEdit'",
-        "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-        "step 2 type failed: read back ''; typed text '测试通过' not in the tree text"
-      ],
-      "wall_seconds": 2.04
-    },
-    {
-      "id": "E7",
-      "repeat_of": null,
-      "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
-      "status": "failed",
-      "success": false,
-      "steps_verified": 1,
-      "steps_expected": 5,
-      "p50_step_ms": 94.7,
-      "step_ms": [
-        94.7
-      ],
-      "model_calls": 0,
-      "replans": 0,
-      "stale_clicks": 0,
-      "verified_ratio": 0.2,
-      "plan_source": "script",
-      "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
-      "reason_log": [
-        "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
-        "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
-        "closed a stray panel left open by the failed step (escape)"
-      ],
-      "wall_seconds": 1.51
-    },
-    {
-      "id": "E8",
-      "repeat_of": null,
-      "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
-      "status": "failed",
-      "success": false,
       "steps_verified": 1,
       "steps_expected": 3,
-      "p50_step_ms": 88.8,
+      "p50_step_ms": 257.8,
       "step_ms": [
-        88.76
+        257.77
       ],
       "model_calls": 0,
       "replans": 0,
@@ -276,14 +260,89 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+      "reason": "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['蛙哥 ', 'Edited', '—', 'scratch.txt', 'line number', 'Select']",
+      "reason_log": [
+        "plan (script): open TextEdit; focus editable area; type 测试通过",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 focus failed: editable area: deterministic declined: no element matches 'editable area'; the pool has ['蛙哥 ', 'Edited', '—', 'scratch.txt', 'line number', 'Select']"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 1.48
+    },
+    {
+      "id": "E7",
+      "repeat_of": null,
+      "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+      "status": "done",
+      "success": true,
+      "steps_verified": 5,
+      "steps_expected": 5,
+      "p50_step_ms": 1230.9,
+      "step_ms": [
+        367.81,
+        1828.51,
+        1240.71,
+        762.36,
+        1230.92
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e7: rename alpha.txt to gamma in the finder window",
+      "reason": "",
+      "reason_log": [
+        "step 1 click verified: tree re-read: tree changed, image:'alpha.txt' still present (confidence 0.50)",
+        "step 2 key verified: tree changed after key",
+        "step 3 type verified: read back 'gamma.txt'",
+        "step 4 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 5.94
+    },
+    {
+      "id": "E8",
+      "repeat_of": null,
+      "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 1228.7,
+      "step_ms": [
+        391.31,
+        1771.83,
+        1228.73
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
+      "reason": "",
       "reason_log": [
         "plan (script): open Finder; click gamma.txt; key cmd+delete",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
-        "closed a stray panel left open by the failed step (escape)"
+        "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+        "step 2 key verified: tree changed after key"
       ],
-      "wall_seconds": 1.48
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 4.01
     },
     {
       "id": "E9",
@@ -293,10 +352,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 960.3,
+      "p50_step_ms": 1399.4,
       "step_ms": [
-        95.42,
-        960.31
+        346.32,
+        1399.4
       ],
       "model_calls": 0,
       "replans": 0,
@@ -312,7 +371,11 @@
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key"
       ],
-      "wall_seconds": 1.52
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt"
+      },
+      "wall_seconds": 2.35
     },
     {
       "id": "E10",
@@ -322,10 +385,10 @@
       "success": false,
       "steps_verified": 2,
       "steps_expected": 3,
-      "p50_step_ms": 1163.7,
+      "p50_step_ms": 2363.5,
       "step_ms": [
-        100.17,
-        1163.72
+        640.7,
+        2363.54
       ],
       "model_calls": 0,
       "replans": 0,
@@ -335,14 +398,15 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+      "reason": "step 2 click failed: 绿色: unique-label declined: 2 exact matches for '绿色' (绿色, 绿色); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (绿色, 绿色, Add “绿色” label); this one is the model's call)",
       "reason_log": [
-        "plan (script): open Finder; key cmd+n; click 绿色",
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key",
-        "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']"
+        "step 2 click failed: 绿色: unique-label declined: 2 exact matches for '绿色' (绿色, 绿色); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (绿色, 绿色, Add “绿色” label); this one is the model's call)",
+        "closed a stray panel left open by the failed step (escape)"
       ],
-      "wall_seconds": 2.42
+      "window_bindings": {},
+      "wall_seconds": 6.97
     }
   ]
 }

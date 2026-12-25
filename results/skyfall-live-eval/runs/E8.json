@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
-  "status": "failed",
+  "status": "done",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -30,29 +30,82 @@
       "app": "Finder",
       "receipt": {
         "app": "Finder",
-        "frontmost": true
+        "frontmost": true,
+        "window": "skyfall-eval"
       },
-      "ms": 88.76,
+      "ms": 391.31,
       "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "gamma.txt",
+      "target": {
+        "role": "image",
+        "label": "gamma.txt",
+        "x": 522,
+        "y": 205,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 1076.118,
+      "decide_ms": 4.606,
+      "act_ms": 205.301,
+      "verify_ms": 485.312,
+      "react_ms": 1080.944,
+      "ms": 1771.83,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+delete",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+delete",
+        "key": "cmd+delete",
+        "keycode": 51,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1228.73,
+      "index": 2
     }
   ],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": null,
-  "recorded": false,
-  "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+  "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
+  "recorded": true,
+  "reason": "",
   "log": [
     "plan (script): open Finder; click gamma.txt; key cmd+delete",
     "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
-    "closed a stray panel left open by the failed step (escape)"
+    "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+    "step 2 key verified: tree changed after key"
   ],
-  "wall_ms": 1019.75,
+  "wall_ms": 3394.16,
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 1,
-  "wall_seconds": 1.48
+  "returncode": 0,
+  "wall_seconds": 4.01,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
 }

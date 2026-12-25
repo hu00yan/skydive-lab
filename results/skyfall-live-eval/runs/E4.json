@@ -38,9 +38,10 @@
       "app": "Finder",
       "receipt": {
         "app": "Finder",
-        "frontmost": true
+        "frontmost": true,
+        "window": "skyfall-eval"
       },
-      "ms": 86.39,
+      "ms": 386.44,
       "index": 0
     },
     {
@@ -58,36 +59,12 @@
         "text": "cmd+j",
         "key": "cmd+j",
         "keycode": 38,
-        "flags": 1048576
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
       },
-      "ms": 816.49,
+      "ms": 1694.98,
       "index": 1
-    },
-    {
-      "action": "click",
-      "verified": true,
-      "reason": "checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
-      "by": "pruner",
-      "calls": 0,
-      "query": "Show item info",
-      "target": {
-        "role": "checkbox",
-        "label": "Show item info",
-        "x": 755,
-        "y": 377,
-        "w": 97,
-        "h": 16
-      },
-      "outcome": "verified",
-      "cancelled": 0,
-      "observe_ms": 109.127,
-      "decide_ms": 4.206,
-      "act_ms": 185.399,
-      "verify_ms": 109.519,
-      "react_ms": 113.432,
-      "ms": 408.38,
-      "expect": "",
-      "index": 2
     },
     {
       "action": "click",
@@ -106,12 +83,38 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 90.329,
-      "decide_ms": 0.467,
-      "act_ms": 186.971,
-      "verify_ms": 122.901,
-      "react_ms": 90.832,
-      "ms": 400.74,
+      "observe_ms": 464.994,
+      "decide_ms": 4.921,
+      "act_ms": 186.486,
+      "verify_ms": 466.175,
+      "react_ms": 470.001,
+      "ms": 1122.71,
+      "expect": "",
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Show item info",
+      "target": {
+        "role": "checkbox",
+        "label": "Show item info",
+        "x": 755,
+        "y": 377,
+        "w": 97,
+        "h": 16
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 507.849,
+      "decide_ms": 0.804,
+      "act_ms": 190.558,
+      "verify_ms": 457.709,
+      "react_ms": 508.69,
+      "ms": 1156.99,
       "expect": "",
       "index": 3
     },
@@ -130,9 +133,11 @@
         "text": "cmd+j",
         "key": "cmd+j",
         "keycode": 38,
-        "flags": 1048576
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
       },
-      "ms": 368.4,
+      "ms": 1202.2,
       "index": 4
     }
   ],
@@ -146,15 +151,19 @@
     "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key",
-    "step 2 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
-    "step 3 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+    "step 2 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+    "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
     "step 4 key verified: tree changed after key"
   ],
-  "wall_ms": 2082.33,
+  "wall_ms": 5565.93,
   "task_id": "E4",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
   "returncode": 0,
-  "wall_seconds": 2.54
+  "wall_seconds": 6.2,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
 }

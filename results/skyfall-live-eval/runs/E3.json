@@ -34,9 +34,10 @@
       "app": "Finder",
       "receipt": {
         "app": "Finder",
-        "frontmost": true
+        "frontmost": true,
+        "window": "skyfall-eval"
       },
-      "ms": 94.29,
+      "ms": 355.5,
       "index": 0
     },
     {
@@ -54,9 +55,11 @@
         "text": "cmd+shift+n",
         "key": "cmd+shift+n",
         "keycode": 45,
-        "flags": 3145728
+        "flags": 1179648,
+        "modifiers_before": 0,
+        "modifiers_after": 0
       },
-      "ms": 1186.76,
+      "ms": 1911.44,
       "index": 1
     }
   ],
@@ -70,13 +73,18 @@
     "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key",
-    "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text"
+    "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
+    "closed a stray panel left open by the failed step (escape)"
   ],
-  "wall_ms": 3310.76,
+  "wall_ms": 4933.61,
   "task_id": "E3",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 4,
   "returncode": 1,
-  "wall_seconds": 3.96
+  "wall_seconds": 5.45,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
 }

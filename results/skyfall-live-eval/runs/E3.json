@@ -36,7 +36,7 @@
         "app": "Finder",
         "frontmost": true
       },
-      "ms": 597.6,
+      "ms": 94.29,
       "index": 0
     },
     {
@@ -56,7 +56,7 @@
         "keycode": 45,
         "flags": 3145728
       },
-      "ms": 1306.15,
+      "ms": 1186.76,
       "index": 1
     }
   ],
@@ -65,18 +65,18 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 2 type failed: text not found in tree",
+  "reason": "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
   "log": [
     "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key",
-    "step 2 type failed: text not found in tree"
+    "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text"
   ],
-  "wall_ms": 3805.89,
+  "wall_ms": 3310.76,
   "task_id": "E3",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 4,
   "returncode": 1,
-  "wall_seconds": 4.44
+  "wall_seconds": 3.96
 }

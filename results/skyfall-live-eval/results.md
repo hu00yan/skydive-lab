@@ -1,5 +1,7 @@
 # Local Skydive wave 4 — live end-to-end evaluation (measured 2026-12-25 23:20–23:21 CST)
 
+> Wave 5 re-run (2026-12-26 00:15 CST): see `results-wave5.md` — 4/10 tasks, 25/36 steps.
+
 One pass over the tasks frozen in `tasks.json` / `prereg.md`, run through
 `python -m harness.skyfall_agent "<instruction>" --live --min-idle 0 --json --plan ...`.
 The CLI took `~/.capy/locks/screen.lock` itself (no outer flock) for every task;

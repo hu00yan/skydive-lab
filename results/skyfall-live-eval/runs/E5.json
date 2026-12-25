@@ -32,7 +32,7 @@
         "app": "TextEdit",
         "frontmost": true
       },
-      "ms": 456.77,
+      "ms": 140.82,
       "index": 0
     },
     {
@@ -52,12 +52,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 521.467,
-      "decide_ms": 4.693,
-      "act_ms": 154.916,
-      "verify_ms": 37.918,
-      "react_ms": 526.304,
-      "ms": 744.73,
+      "observe_ms": 447.87,
+      "decide_ms": 4.591,
+      "act_ms": 151.826,
+      "verify_ms": 38.45,
+      "react_ms": 452.601,
+      "ms": 650.95,
       "expect": "",
       "index": 1
     }
@@ -67,18 +67,18 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 2 type failed: read-back failed: Unsupported: 'editable area' exposes no readable AXValue",
+  "reason": "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text",
   "log": [
     "plan (script): open TextEdit; focus editable area; type wave4 line one",
     "step 0 open verified: frontmost is 'TextEdit'",
     "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-    "step 2 type failed: read-back failed: Unsupported: 'editable area' exposes no readable AXValue"
+    "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text"
   ],
-  "wall_ms": 2736.3,
+  "wall_ms": 2684.7,
   "task_id": "E5",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 3.46
+  "wall_seconds": 3.3
 }

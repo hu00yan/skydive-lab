@@ -28,13 +28,13 @@
         "app": "Finder",
         "frontmost": true
       },
-      "ms": 758.39,
+      "ms": 87.35,
       "index": 0
     },
     {
       "action": "click",
       "verified": true,
-      "reason": "tree re-read: tree changed, radio:'list view' still present (confidence 0.50)",
+      "reason": "tree re-read: radio:'list view' is gone after the action (confidence 0.90)",
       "by": "pruner",
       "calls": 0,
       "query": "list view",
@@ -48,12 +48,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 928.536,
-      "decide_ms": 5.091,
-      "act_ms": 226.8,
-      "verify_ms": 195.36,
-      "react_ms": 933.874,
-      "ms": 1355.96,
+      "observe_ms": 516.122,
+      "decide_ms": 4.693,
+      "act_ms": 211.278,
+      "verify_ms": 152.988,
+      "react_ms": 520.956,
+      "ms": 885.29,
       "expect": "",
       "index": 1
     }
@@ -67,13 +67,13 @@
   "log": [
     "plan (script): open Finder; click list view",
     "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click verified: tree re-read: tree changed, radio:'list view' still present (confidence 0.50)"
+    "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 2118.11,
+  "wall_ms": 977.23,
   "task_id": "E1",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
   "returncode": 0,
-  "wall_seconds": 2.86
+  "wall_seconds": 1.45
 }

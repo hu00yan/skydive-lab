@@ -1,12 +1,12 @@
 {
   "aggregate": {
     "tasks": 10,
-    "successes": 3,
-    "success_rate": 0.3,
-    "steps_verified": 21,
+    "successes": 4,
+    "success_rate": 0.4,
+    "steps_verified": 25,
     "steps_planned": 36,
-    "verification_pass_rate": 0.583,
-    "p50_step_ms": 634.7,
+    "verification_pass_rate": 0.694,
+    "p50_step_ms": 400.7,
     "model_calls": 0,
     "replans": 0,
     "stale_clicks": 0,
@@ -21,10 +21,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 1356.0,
+      "p50_step_ms": 885.3,
       "step_ms": [
-        758.39,
-        1355.96
+        87.35,
+        885.29
       ],
       "model_calls": 0,
       "replans": 0,
@@ -38,9 +38,9 @@
       "reason_log": [
         "plan (script): open Finder; click list view",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: tree changed, radio:'list view' still present (confidence 0.50)"
+        "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
       ],
-      "wall_seconds": 2.86
+      "wall_seconds": 1.45
     },
     {
       "id": "E2",
@@ -50,11 +50,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 576.2,
+      "p50_step_ms": 431.7,
       "step_ms": [
-        576.21,
-        1014.19,
-        449.44
+        75.86,
+        905.26,
+        431.74
       ],
       "model_calls": 0,
       "replans": 0,
@@ -68,10 +68,10 @@
       "reason_log": [
         "plan (script): open Finder; click column view; click icon view",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
-        "step 2 click verified: tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)"
+        "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+        "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
       ],
-      "wall_seconds": 2.66
+      "wall_seconds": 1.87
     },
     {
       "id": "E2r",
@@ -81,11 +81,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 679.3,
+      "p50_step_ms": 468.7,
       "step_ms": [
-        679.28,
-        908.51,
-        465.78
+        96.8,
+        896.6,
+        468.69
       ],
       "model_calls": 0,
       "replans": 0,
@@ -99,10 +99,10 @@
       "reason_log": [
         "plan (memory): open Finder; click column view; click icon view",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click verified: tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
-        "step 2 click verified: tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)"
+        "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+        "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
       ],
-      "wall_seconds": 2.72
+      "wall_seconds": 1.96
     },
     {
       "id": "E3",
@@ -112,10 +112,10 @@
       "success": false,
       "steps_verified": 2,
       "steps_expected": 4,
-      "p50_step_ms": 1306.2,
+      "p50_step_ms": 1186.8,
       "step_ms": [
-        597.6,
-        1306.15
+        94.29,
+        1186.76
       ],
       "model_calls": 0,
       "replans": 0,
@@ -125,44 +125,47 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 2 type failed: text not found in tree",
+      "reason": "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text",
       "reason_log": [
         "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key",
-        "step 2 type failed: text not found in tree"
+        "step 2 type failed: no editor element to read back; typed text 'wave4-scratch' not in the tree text"
       ],
-      "wall_seconds": 4.44
+      "wall_seconds": 3.96
     },
     {
       "id": "E4",
       "repeat_of": null,
       "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
-      "status": "failed",
-      "success": false,
-      "steps_verified": 2,
+      "status": "done",
+      "success": true,
+      "steps_verified": 5,
       "steps_expected": 5,
-      "p50_step_ms": 927.9,
+      "p50_step_ms": 400.7,
       "step_ms": [
-        602.83,
-        927.89
+        86.39,
+        816.49,
+        408.38,
+        400.74,
+        368.4
       ],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.4,
+      "verified_ratio": 1.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 2 click failed: Show item info: tree re-read unchanged; checkbox:'Show item info' still present (confidence 0.80)",
+      "recorded": true,
+      "flow_id": "skyfall:skylive e4: toggle show item info on and off in the finder view options, then close the panel",
+      "reason": "",
       "reason_log": [
-        "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
-        "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key",
-        "step 2 click failed: Show item info: tree re-read unchanged; checkbox:'Show item info' still present (confidence 0.80)"
+        "step 2 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
+        "step 3 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+        "step 4 key verified: tree changed after key"
       ],
-      "wall_seconds": 2.76
+      "wall_seconds": 2.54
     },
     {
       "id": "E5",
@@ -172,10 +175,10 @@
       "success": false,
       "steps_verified": 2,
       "steps_expected": 3,
-      "p50_step_ms": 744.7,
+      "p50_step_ms": 651.0,
       "step_ms": [
-        456.77,
-        744.73
+        140.82,
+        650.95
       ],
       "model_calls": 0,
       "replans": 0,
@@ -185,14 +188,14 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 2 type failed: read-back failed: Unsupported: 'editable area' exposes no readable AXValue",
+      "reason": "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text",
       "reason_log": [
         "plan (script): open TextEdit; focus editable area; type wave4 line one",
         "step 0 open verified: frontmost is 'TextEdit'",
         "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-        "step 2 type failed: read-back failed: Unsupported: 'editable area' exposes no readable AXValue"
+        "step 2 type failed: read back ''; typed text 'wave4 line one' not in the tree text"
       ],
-      "wall_seconds": 3.46
+      "wall_seconds": 3.3
     },
     {
       "id": "E6",
@@ -200,27 +203,29 @@
       "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
       "status": "failed",
       "success": false,
-      "steps_verified": 1,
+      "steps_verified": 2,
       "steps_expected": 3,
-      "p50_step_ms": 462.1,
+      "p50_step_ms": 724.2,
       "step_ms": [
-        462.07
+        157.84,
+        724.18
       ],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.333,
+      "verified_ratio": 0.667,
       "plan_source": "script",
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 1 focus failed: editable area: unique-label declined: 2 exact matches for 'editable area' (editable area, editable area); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (editable area, editable area); this one is the model's call)",
+      "reason": "step 2 type failed: read back ''; typed text '测试通过' not in the tree text",
       "reason_log": [
         "plan (script): open TextEdit; focus editable area; type 测试通过",
         "step 0 open verified: frontmost is 'TextEdit'",
-        "step 1 focus failed: editable area: unique-label declined: 2 exact matches for 'editable area' (editable area, editable area); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (editable area, editable area); this one is the model's call)"
+        "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 2 type failed: read back ''; typed text '测试通过' not in the tree text"
       ],
-      "wall_seconds": 1.6
+      "wall_seconds": 2.04
     },
     {
       "id": "E7",
@@ -230,9 +235,9 @@
       "success": false,
       "steps_verified": 1,
       "steps_expected": 5,
-      "p50_step_ms": 613.2,
+      "p50_step_ms": 94.7,
       "step_ms": [
-        613.21
+        94.7
       ],
       "model_calls": 0,
       "replans": 0,
@@ -242,13 +247,14 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']",
+      "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
       "reason_log": [
         "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']"
+        "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+        "closed a stray panel left open by the failed step (escape)"
       ],
-      "wall_seconds": 1.99
+      "wall_seconds": 1.51
     },
     {
       "id": "E8",
@@ -258,9 +264,9 @@
       "success": false,
       "steps_verified": 1,
       "steps_expected": 3,
-      "p50_step_ms": 592.9,
+      "p50_step_ms": 88.8,
       "step_ms": [
-        592.87
+        88.76
       ],
       "model_calls": 0,
       "replans": 0,
@@ -270,13 +276,14 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']",
+      "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
       "reason_log": [
         "plan (script): open Finder; click gamma.txt; key cmd+delete",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']"
+        "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+        "closed a stray panel left open by the failed step (escape)"
       ],
-      "wall_seconds": 2.03
+      "wall_seconds": 1.48
     },
     {
       "id": "E9",
@@ -286,10 +293,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 1100.7,
+      "p50_step_ms": 960.3,
       "step_ms": [
-        633.6,
-        1100.74
+        95.42,
+        960.31
       ],
       "model_calls": 0,
       "replans": 0,
@@ -305,7 +312,7 @@
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key"
       ],
-      "wall_seconds": 2.62
+      "wall_seconds": 1.52
     },
     {
       "id": "E10",
@@ -315,10 +322,10 @@
       "success": false,
       "steps_verified": 2,
       "steps_expected": 3,
-      "p50_step_ms": 1383.3,
+      "p50_step_ms": 1163.7,
       "step_ms": [
-        634.71,
-        1383.34
+        100.17,
+        1163.72
       ],
       "model_calls": 0,
       "replans": 0,
@@ -328,14 +335,14 @@
       "reused": false,
       "recorded": false,
       "flow_id": null,
-      "reason": "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']",
+      "reason": "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
       "reason_log": [
         "plan (script): open Finder; key cmd+n; click 绿色",
         "step 0 open verified: frontmost is 'Finder'",
         "step 1 key verified: tree changed after key",
-        "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']"
+        "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']"
       ],
-      "wall_seconds": 2.93
+      "wall_seconds": 2.42
     }
   ]
 }

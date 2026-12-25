@@ -32,7 +32,7 @@
         "app": "Finder",
         "frontmost": true
       },
-      "ms": 592.87,
+      "ms": 88.76,
       "index": 0
     }
   ],
@@ -41,17 +41,18 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']",
+  "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
   "log": [
     "plan (script): open Finder; click gamma.txt; key cmd+delete",
     "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']"
+    "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+    "closed a stray panel left open by the failed step (escape)"
   ],
-  "wall_ms": 1268.65,
+  "wall_ms": 1019.75,
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 1,
-  "wall_seconds": 2.03
+  "wall_seconds": 1.48
 }

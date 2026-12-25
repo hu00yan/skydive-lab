@@ -32,13 +32,13 @@
         "app": "Finder",
         "frontmost": true
       },
-      "ms": 576.21,
+      "ms": 75.86,
       "index": 0
     },
     {
       "action": "click",
       "verified": true,
-      "reason": "tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
+      "reason": "tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
       "by": "pruner",
       "calls": 0,
       "query": "column view",
@@ -52,19 +52,19 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 612.251,
-      "decide_ms": 4.57,
-      "act_ms": 228.596,
-      "verify_ms": 168.595,
-      "react_ms": 617.045,
-      "ms": 1014.19,
+      "observe_ms": 505.297,
+      "decide_ms": 4.592,
+      "act_ms": 205.762,
+      "verify_ms": 189.389,
+      "react_ms": 510.036,
+      "ms": 905.26,
       "expect": "",
       "index": 1
     },
     {
       "action": "click",
       "verified": true,
-      "reason": "tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)",
+      "reason": "tree re-read: radio:'icon view' is gone after the action (confidence 0.90)",
       "by": "pruner",
       "calls": 0,
       "query": "icon view",
@@ -78,12 +78,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 115.27,
-      "decide_ms": 0.327,
-      "act_ms": 188.311,
-      "verify_ms": 145.395,
-      "react_ms": 115.694,
-      "ms": 449.44,
+      "observe_ms": 99.116,
+      "decide_ms": 0.362,
+      "act_ms": 190.719,
+      "verify_ms": 141.415,
+      "react_ms": 99.514,
+      "ms": 431.74,
       "expect": "",
       "index": 2
     }
@@ -97,14 +97,14 @@
   "log": [
     "plan (script): open Finder; click column view; click icon view",
     "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click verified: tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
-    "step 2 click verified: tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)"
+    "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 2042.26,
+  "wall_ms": 1414.6,
   "task_id": "E2",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 2.66
+  "wall_seconds": 1.87
 }

@@ -28,7 +28,7 @@
         "app": "Finder",
         "frontmost": true
       },
-      "ms": 633.6,
+      "ms": 95.42,
       "index": 0
     },
     {
@@ -48,7 +48,7 @@
         "keycode": 13,
         "flags": 1048576
       },
-      "ms": 1100.74,
+      "ms": 960.31,
       "index": 1
     }
   ],
@@ -63,11 +63,11 @@
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key"
   ],
-  "wall_ms": 1736.21,
+  "wall_ms": 1057.77,
   "task_id": "E9",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
   "returncode": 0,
-  "wall_seconds": 2.62
+  "wall_seconds": 1.52
 }

@@ -40,7 +40,7 @@
         "app": "Finder",
         "frontmost": true
       },
-      "ms": 613.21,
+      "ms": 94.7,
       "index": 0
     }
   ],
@@ -49,17 +49,18 @@
   "reused": false,
   "flow_id": null,
   "recorded": false,
-  "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']",
+  "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
   "log": [
     "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
     "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']"
+    "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['1 item', 'resize icon', 'back', 'forward', 'icon view', 'list view']",
+    "closed a stray panel left open by the failed step (escape)"
   ],
-  "wall_ms": 1338.12,
+  "wall_ms": 1023.33,
   "task_id": "E7",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
   "returncode": 1,
-  "wall_seconds": 1.99
+  "wall_seconds": 1.51
 }

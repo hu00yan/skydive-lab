@@ -17,21 +17,21 @@ the barge-in gate, acts, and re-reads the tree to verify. A flow that was
 recorded earlier is looked up by the memory layer first and replayed; if a
 replayed step stops verifying, the agent falls back to a fresh plan.
 
-The memory layer (lane 1) interface this module needs, and the only two calls
-it makes on it, is:
+The memory layer is lane 1's `harness.skyfall_memory` (used as given, never
+edited). Its flow API is a named state machine:
 
-    lookup(instruction: str) -> dict | None
-        the most recent verified flow for that instruction, or None. A flow
-        dict carries `id`, `instruction`, `plan` (list of step dicts that
-        `PlanStep` accepts) and `steps` (what actually happened).
-    record(flow: dict) -> dict
-        store a verified flow; returns the stored flow (ideally with `id`).
+    recall_flow(name=...) -> list[Flow]
+    save_flow(name, app=..., description=..., states=..., transitions=...)
 
-`harness.skyfall_agent` never edits or owns that file. A backend with any of
-the usual method names (`lookup`/`lookup_flow`/`find_flow`/`get_flow`,
-`record`/`record_flow`/`save_flow`/`add_flow`) is adapted by
-`MemoryLayerBridge`; `JsonlFlowLibrary` is a small file-backed reference
-implementation used when no memory layer is available (offline CLI, tests).
+`SkyfallMemoryLibrary` maps an N-step verified plan onto that schema: states
+`s0..sN`, transition i from `s_i` to `s_{i+1}` carrying the plan step's JSON in
+`action` and its expectation strings in `expect`, keyed by the flow name
+`skyfall:<normalized instruction>`. On a later run `recall_flow` restores the
+plan and the agent replays it; a stale replay falls back to a fresh plan.
+`FlowLibrary` (`lookup` / `record`) is the agent's thin view over the backend;
+`MemoryLayerBridge` still adapts any backend whose methods are named
+differently, and `JsonlFlowLibrary` is the offline fallback when the memory
+module is not importable.
 
 CLI (offline, against a fake event stream and a synthetic Finder/TextEdit):
 
@@ -612,28 +612,85 @@ class MemoryLayerBridge:
         return stored if isinstance(stored, dict) else flow
 
 
-def discover_memory_layer() -> Any | None:
-    """Best-effort handle on lane 1's library when it is importable."""
-    try:
-        from importlib import import_module
-        module = import_module("harness.skyfall_memory")
-    except Exception:  # noqa: BLE001 - no memory layer on this checkout
+def flow_name(instruction: str) -> str:
+    return "skyfall:" + normalize_instruction(instruction)
+
+
+class SkyfallMemoryLibrary:
+    """Lane 1's `harness.skyfall_memory.Memory` behind the agent's flow calls.
+
+    No edits to lane 1: this only calls `recall_flow(name=...)` and
+    `save_flow(name, app=, description=, states=, transitions=)`. A plan of N
+    steps becomes N+1 states (`s0` before the first step, `sN` after the
+    last); transition i stores the step's JSON in `action` and is keyed by
+    `expect`. The flow's description is the original instruction, its app the
+    first app the plan names.
+    """
+
+    def __init__(self, memory: Any):
+        self.memory = memory
+
+    @staticmethod
+    def _expectations(step: dict) -> list[str]:
+        out = []
+        for value in [step.get("expect"), *(step.get("expect_any") or [])]:
+            if value and value not in out:
+                out.append(str(value))
+        return out
+
+    def lookup(self, instruction: str) -> dict | None:
+        try:
+            flows = self.memory.recall_flow(name=flow_name(instruction), touch=True)
+        except Exception:  # noqa: BLE001 - a memory read must not break the run
+            return None
+        for flow in flows:
+            steps = []
+            for tr in getattr(flow, "transitions", ()) or ():
+                try:
+                    steps.append(json.loads(tr.action))
+                except (TypeError, ValueError):
+                    return None
+            if not steps:
+                return None
+            return {
+                "id": flow.name,
+                "instruction": flow.description or instruction,
+                "normalized": normalize_instruction(instruction),
+                "outcome": "verified",
+                "apps": [flow.app] if getattr(flow, "app", "") else [],
+                "plan": steps,
+                "uses": getattr(flow, "uses", 0),
+            }
         return None
-    for name in ("default_library", "library", "open_library"):
-        factory = getattr(module, name, None)
-        if callable(factory):
-            with contextlib.suppress(Exception):
-                return factory()
-    return None
+
+    def record(self, flow: dict) -> dict:
+        steps = list(flow.get("plan") or [])
+        if not steps:
+            return flow
+        state_names = [f"s{i}" for i in range(len(steps) + 1)]
+        transitions = [
+            {"from": state_names[i], "to": state_names[i + 1],
+             "action": json.dumps(step, ensure_ascii=False),
+             "expect": self._expectations(step)}
+            for i, step in enumerate(steps)]
+        apps = flow.get("apps") or []
+        app = apps[0] if apps else "any"
+        saved = self.memory.save_flow(
+            flow_name(flow.get("instruction", "")), app=app,
+            description=str(flow.get("instruction", "")),
+            states=state_names, transitions=transitions,
+            preconditions=[f"app:{app}"])
+        return {**flow, "id": saved.name}
 
 
 def open_library(path: str | Path | None = None) -> FlowLibrary:
     if path is not None:
         return JsonlFlowLibrary(path)
-    backend = discover_memory_layer()
-    if backend is not None:
-        return MemoryLayerBridge(backend)
-    return JsonlFlowLibrary(DEFAULT_FLOWS)
+    try:
+        from .skyfall_memory import default_memory
+    except Exception:  # noqa: BLE001 - no memory layer on this checkout
+        return JsonlFlowLibrary(DEFAULT_FLOWS)
+    return SkyfallMemoryLibrary(default_memory())
 
 
 # ------------------------------------------------------------------- device
@@ -701,7 +758,7 @@ class DemoDevice:
         self.actions: list[dict] = []
 
     def _finder_elements(self) -> list[Element]:
-        out = [Element("text", f"Finder — {self.folder}", 0, 0, 400, 24, "code")]
+        out = [Element("window", f"Finder — {self.folder}", 0, 0, 400, 24, "code")]
         for index, name in enumerate(self.SIDEBAR):
             out.append(Element("row", name, 10, 40 + index * 28, 160, 24, "code",
                                meta={"selected": name == self.folder}))
@@ -710,7 +767,7 @@ class DemoDevice:
         return out
 
     def _textedit_elements(self) -> list[Element]:
-        out = [Element("text", "TextEdit", 0, 0, 400, 24, "code")]
+        out = [Element("window", "TextEdit", 0, 0, 400, 24, "code")]
         if not self.document:
             out.append(Element("button", "新建文稿", 40, 60, 120, 32, "code"))
         else:
@@ -1033,7 +1090,7 @@ class SkyfallAgent:
     def _act_target(self, step: PlanStep, element: Element | None) -> dict:
         return self.device.act(step.action, element, step.text)
 
-    EXPECT_ROLES = frozenset({"window", "text", "heading", "title"})
+    EXPECT_ROLES = frozenset({"window", "heading", "title"})
 
     def _verify_for(self, step: PlanStep) -> Callable:
         needles = [s for s in [step.expect, *step.expect_any] if s]
@@ -1225,7 +1282,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="run against the real screen (takes the shared screen lock)")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
     parser.add_argument("--flows", default=None,
-                        help="flow library JSONL path (default: memory layer, else ~/.capy/work/skyfall-agent/flows.jsonl)")
+                        help="JSONL flow file instead of the memory layer "
+                             "(harness.skyfall_memory); 'none' disables the flow library")
     parser.add_argument("--max-replans", type=int, default=2)
     parser.add_argument("--min-idle", type=int, default=0,
                         help="live only: HID idle seconds required before foreground input")

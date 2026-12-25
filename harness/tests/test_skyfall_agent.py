@@ -19,9 +19,10 @@ from harness.elements import Element
 from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice,
                                    ElementPolicy, JsonlFlowLibrary,
                                    MemoryLayerBridge, ModelPlanner, Plan,
-                                   PlanStep, SkyfallAgent, TemplatePlanner,
-                                   normalize_instruction, plan_step_from_dict,
-                                   screen_lock)
+                                   PlanStep, SkyfallAgent, SkyfallMemoryLibrary,
+                                   TemplatePlanner, flow_name,
+                                   normalize_instruction, open_library,
+                                   plan_step_from_dict, screen_lock)
 from harness.skyfall_loop import Change, FakeClock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -403,6 +404,70 @@ class MemoryBridgeTests(unittest.TestCase):
             path = Path(tmp) / "flows.jsonl"
             library = open_library(path)
             self.assertIsInstance(library, JsonlFlowLibrary)
+
+
+class SkyfallMemoryTests(unittest.TestCase):
+    """Lane 1's `harness.skyfall_memory.Memory` used as given (not edited)."""
+
+    def _memory(self, tmp):
+        from harness.skyfall_memory import Memory
+        return Memory(Path(tmp) / "memory.sqlite3")
+
+    def test_agent_records_a_state_machine_flow_through_lane_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            library = SkyfallMemoryLibrary(memory)
+            first = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(first.status, "done")
+            self.assertTrue(first.recorded)
+            self.assertEqual(first.flow_id, flow_name("打开 Finder 的下载文件夹"))
+
+            flows = memory.recall_flow(name=flow_name("打开 Finder 的下载文件夹"), touch=False)
+            self.assertEqual(len(flows), 1)
+            flow = flows[0]
+            self.assertEqual(flow.app, "Finder")
+            self.assertEqual(flow.description, "打开 Finder 的下载文件夹")
+            self.assertEqual(flow.states, ("s0", "s1", "s2"))
+            self.assertEqual(len(flow.transitions), 2)
+            self.assertEqual(flow.transitions[0].src, "s0")
+            self.assertEqual(flow.transitions[0].dst, "s1")
+            first_step = json.loads(flow.transitions[0].action)
+            self.assertEqual(first_step, {"action": "open", "app": "Finder"})
+            second_step = json.loads(flow.transitions[1].action)
+            self.assertEqual(second_step["action"], "click")
+            self.assertEqual(second_step["target"], "下载")
+            self.assertIn("下载", flow.transitions[1].expect)
+            self.assertEqual(flow.preconditions, ("app:Finder",))
+
+    def test_second_run_replays_from_lane_one_and_reuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            library = SkyfallMemoryLibrary(memory)
+            first = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertTrue(first.recorded)
+            second = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(second.status, "done")
+            self.assertTrue(second.reused)
+            self.assertFalse(second.recorded)
+            self.assertEqual(second.plan_source, "memory")
+            self.assertEqual(second.flow_id, first.flow_id)
+            flow = memory.recall_flow(name=flow_name("打开 Finder 的下载文件夹"),
+                                      touch=False)[0]
+            self.assertEqual(flow.uses, 1)
+
+    def test_open_library_defaults_to_the_memory_layer(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = os.environ.get("SKYDIVE_MEMORY_DB")
+            os.environ["SKYDIVE_MEMORY_DB"] = str(Path(tmp) / "memory.sqlite3")
+            try:
+                library = open_library()
+                self.assertIsInstance(library, SkyfallMemoryLibrary)
+            finally:
+                if previous is None:
+                    os.environ.pop("SKYDIVE_MEMORY_DB", None)
+                else:
+                    os.environ["SKYDIVE_MEMORY_DB"] = previous
 
 
 # ------------------------------------------------------------------ policy

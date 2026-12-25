@@ -1,0 +1,60 @@
+{
+  "seed": 20261225,
+  "basis": "simulated (virtual time), not a Mac measurement",
+  "arms": [
+    {
+      "arm": "loop-pruner",
+      "basis": "simulated (virtual time)",
+      "trials": 36,
+      "show_trials": 24,
+      "hits_total": 36,
+      "show_hits": 24,
+      "show_hit_rate": 1.0,
+      "stale_clicks": 0,
+      "verified": 36,
+      "unverified": 0,
+      "verified_rate": 1.0,
+      "cancelled": 0,
+      "barge_in_cancels": 0,
+      "react_p50_ms": 27.2,
+      "react_p95_ms": 27.2,
+      "decide_p50_ms": 0.2,
+      "model_calls": 0,
+      "records": 48,
+      "outcomes": {
+        "verified": 36,
+        "unverified": 0,
+        "idle": 12,
+        "cancelled": 0,
+        "error": 0
+      }
+    },
+    {
+      "arm": "loop-model",
+      "basis": "simulated (virtual time)",
+      "trials": 36,
+      "show_trials": 24,
+      "hits_total": 32,
+      "show_hits": 24,
+      "show_hit_rate": 1.0,
+      "stale_clicks": 0,
+      "verified": 32,
+      "unverified": 0,
+      "verified_rate": 1.0,
+      "cancelled": 8,
+      "barge_in_cancels": 8,
+      "react_p50_ms": 239.58,
+      "react_p95_ms": 386.54,
+      "decide_p50_ms": 193.85,
+      "model_calls": 40,
+      "records": 48,
+      "outcomes": {
+        "verified": 32,
+        "unverified": 0,
+        "idle": 8,
+        "cancelled": 8,
+        "error": 0
+      }
+    }
+  ]
+}

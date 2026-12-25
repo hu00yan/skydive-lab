@@ -422,6 +422,28 @@ class TemplatePlanner:
         return None
 
 
+def load_script_plan(path: str | Path) -> Plan:
+    """A step script frozen before a live run; same schema as a model plan."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    raw = payload.get("steps") if isinstance(payload, dict) else payload
+    if not isinstance(raw, list) or not raw:
+        raise ValueError(f"{path}: expected a non-empty 'steps' list")
+    return plan_from_dicts(raw, source="script")
+
+
+class ScriptPlanner:
+    """A frozen script: the plan never changes, and there is nothing to repair."""
+
+    def __init__(self, plan: Plan):
+        self.frozen = plan
+
+    def plan(self, instruction: str) -> Plan | None:
+        return self.frozen
+
+    def replan(self, instruction: str, plan: Plan, index: int, failure: dict) -> Plan | None:
+        return None
+
+
 PLAN_PROMPT = """You plan a short sequence of GUI steps for a macOS computer-use agent.
 Reply with JSON only, no prose:
 {{"steps": [{{"action": "open|click|focus|type|key", "target": "what to click (words, never coordinates)", "text": "text to type or key combo", "app": "app name"}}]}}
@@ -1284,6 +1306,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--flows", default=None,
                         help="JSONL flow file instead of the memory layer "
                              "(harness.skyfall_memory); 'none' disables the flow library")
+    parser.add_argument("--plan", default=None,
+                        help="JSON file of frozen plan steps (source: script)")
     parser.add_argument("--max-replans", type=int, default=2)
     parser.add_argument("--min-idle", type=int, default=0,
                         help="live only: HID idle seconds required before foreground input")
@@ -1294,10 +1318,11 @@ def main(argv: list[str] | None = None) -> int:
 
     library = None if args.flows == "none" else open_library(args.flows)
     agent_kwargs = {"library": library, "max_replans": args.max_replans}
+    planner = ScriptPlanner(load_script_plan(args.plan)) if args.plan else TemplatePlanner()
 
     if not args.live:
         device = DemoDevice()
-        agent = SkyfallAgent(device, planner=TemplatePlanner(), **agent_kwargs)
+        agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
         result = agent.run(args.instruction)
         _print_result(result, args.json)
         return 0 if result.status == "done" else 1
@@ -1305,7 +1330,7 @@ def main(argv: list[str] | None = None) -> int:
     from .driver_macos import MacDriver
 
     try:
-        with screen_lock(args.lock_timeout):
+        with screen_lock(timeout=args.lock_timeout):
             driver = MacDriver(allow_foreground=True, min_idle=args.min_idle)
             locked = driver.screen_locked()
             if locked:
@@ -1314,7 +1339,7 @@ def main(argv: list[str] | None = None) -> int:
                 _print_result(result, args.json)
                 return 3
             with driver.foreground(budget=args.budget):
-                agent = SkyfallAgent(DriverDevice(driver), planner=TemplatePlanner(),
+                agent = SkyfallAgent(DriverDevice(driver), planner=planner,
                                      **agent_kwargs)
                 result = agent.run(args.instruction)
     except TimeoutError as exc:

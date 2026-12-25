@@ -1,0 +1,136 @@
+{
+  "setup": {
+    "scratch_folder": "~/Documents/skyfall-eval",
+    "finder_window": "one Finder window on ~/Documents/skyfall-eval in icon view",
+    "textedit": "one plain-text TextEdit document, scratch.txt (empty), open",
+    "frontmost_restored_to": "the app that was in front when the pass started"
+  },
+  "tasks": [
+    {
+      "id": "E1",
+      "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+      "expected_success": true,
+      "expected_steps": 2,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "click", "target": "list view"}
+      ]
+    },
+    {
+      "id": "E2",
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "click", "target": "column view"},
+        {"action": "click", "target": "icon view"}
+      ]
+    },
+    {
+      "id": "E2r",
+      "repeat_of": "E2",
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "expected_success": true,
+      "expected_steps": 3,
+      "expect_memory": true,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "click", "target": "column view"},
+        {"action": "click", "target": "icon view"}
+      ]
+    },
+    {
+      "id": "E3",
+      "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+      "expected_success": true,
+      "expected_steps": 4,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "key", "text": "cmd+shift+n"},
+        {"action": "type", "text": "wave4-scratch"},
+        {"action": "key", "text": "Return"}
+      ]
+    },
+    {
+      "id": "E4",
+      "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+      "expected_success": true,
+      "expected_steps": 5,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "key", "text": "cmd+j"},
+        {"action": "click", "target": "Show item info"},
+        {"action": "click", "target": "Show item info"},
+        {"action": "key", "text": "cmd+j"}
+      ]
+    },
+    {
+      "id": "E5",
+      "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {"action": "open", "app": "TextEdit"},
+        {"action": "focus", "target": "editable area"},
+        {"action": "type", "text": "wave4 line one"}
+      ]
+    },
+    {
+      "id": "E6",
+      "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {"action": "open", "app": "TextEdit"},
+        {"action": "focus", "target": "editable area"},
+        {"action": "type", "text": "测试通过"}
+      ]
+    },
+    {
+      "id": "E7",
+      "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+      "expected_success": true,
+      "expected_steps": 5,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "click", "target": "alpha.txt"},
+        {"action": "key", "text": "Return"},
+        {"action": "type", "text": "gamma"},
+        {"action": "key", "text": "Return"}
+      ]
+    },
+    {
+      "id": "E8",
+      "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "click", "target": "gamma.txt"},
+        {"action": "key", "text": "cmd+delete"}
+      ]
+    },
+    {
+      "id": "E9",
+      "instruction": "skylive E9: close the Finder window",
+      "expected_success": true,
+      "expected_steps": 2,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "key", "text": "cmd+w"}
+      ]
+    },
+    {
+      "id": "E10",
+      "instruction": "skylive E10: open a new Finder window and show the green tag",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {"action": "open", "app": "Finder"},
+        {"action": "key", "text": "cmd+n"},
+        {"action": "click", "target": "绿色"}
+      ]
+    }
+  ]
+}

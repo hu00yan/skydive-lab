@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Wave-4 live end-to-end evaluation: one pass over the pre-registered tasks.
+
+Each task runs the CLI live (`--live` takes the screen lock itself; no outer
+flock). The display is woken before each task (it may sleep while the console
+stays unlocked), and the previously frontmost app is verified restored after
+every task. No retries: a failed task is recorded as measured.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+RUNS = HERE / "runs"
+
+
+def frontmost() -> str:
+    out = subprocess.run(
+        ["osascript", "-e",
+         'tell application "System Events" to get name of first application process '
+         'whose frontmost is true'],
+        capture_output=True, text=True, timeout=20)
+    return out.stdout.strip()
+
+
+def wake_display() -> None:
+    subprocess.run(["caffeinate", "-u", "-t", "1"], timeout=10)
+    time.sleep(0.6)
+
+
+def p50(values: list[float]) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    return round(ordered[len(ordered) // 2], 1)
+
+
+def main() -> int:
+    spec = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
+    tasks = spec["tasks"]
+    RUNS.mkdir(exist_ok=True)
+    before = frontmost()
+    print(f"frontmost before pass: {before!r}")
+    records = []
+    stopped: str | None = None
+    for task in tasks:
+        plan_path = RUNS / f"{task['id']}.plan.json"
+        plan_path.write_text(json.dumps({"steps": task["steps"]}, ensure_ascii=False),
+                             encoding="utf-8")
+        wake_display()
+        started = time.perf_counter()
+        proc = subprocess.run(
+            [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
+             "--live", "--min-idle", "0", "--json", "--plan", str(plan_path)],
+            cwd=ROOT, capture_output=True, text=True, timeout=300)
+        wall = time.perf_counter() - started
+        try:
+            payload = json.loads(proc.stdout)
+        except Exception:  # noqa: BLE001 - keep the raw output for the report
+            payload = {"status": "error", "instruction": task["instruction"],
+                       "steps": [], "stdout": proc.stdout, "stderr": proc.stderr}
+        payload["task_id"] = task["id"]
+        payload["repeat_of"] = task.get("repeat_of")
+        payload["expected_success"] = task.get("expected_success")
+        payload["expected_steps"] = task.get("expected_steps")
+        payload["returncode"] = proc.returncode
+        payload["wall_seconds"] = round(wall, 2)
+        (RUNS / f"{task['id']}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        steps = payload.get("steps") or []
+        verified = sum(1 for s in steps if s.get("verified"))
+        stale = sum(int(s.get("cancelled") or 0) for s in steps)
+        lats = [float(s["ms"]) for s in steps if s.get("ms") is not None]
+        rec = {
+            "id": task["id"], "repeat_of": task.get("repeat_of"),
+            "instruction": task["instruction"], "status": payload.get("status"),
+            "success": bool(payload.get("status") == "done"),
+            "steps_verified": verified, "steps_expected": len(task["steps"]),
+            "p50_step_ms": p50(lats), "step_ms": lats, "model_calls": payload.get("calls"),
+            "replans": payload.get("replans"), "stale_clicks": stale,
+            "verified_ratio": round(verified / len(task["steps"]), 3),
+            "plan_source": payload.get("plan_source"),
+            "reused": payload.get("reused"), "recorded": payload.get("recorded"),
+            "flow_id": payload.get("flow_id"), "reason": payload.get("reason", ""),
+            "reason_log": (payload.get("log") or [])[-4:],
+            "wall_seconds": payload["wall_seconds"],
+        }
+        records.append(rec)
+        print(f"{rec['id']}: {rec['status']} steps {verified}/{len(task['steps'])} "
+              f"p50 {rec['p50_step_ms']} ms calls {rec['model_calls']} "
+              f"replans {rec['replans']} stale {stale} src {rec['plan_source']} "
+              f"reused {rec['reused']} wall {rec['wall_seconds']}s")
+        if rec["reason"]:
+            print(f"    reason: {rec['reason']}")
+        if proc.returncode == 3:
+            stopped = "console locked"
+            break
+        after = frontmost()
+        if before and before.lower() not in after.lower():
+            subprocess.run(["open", "-a", before], timeout=20)
+            print(f"    frontmost was {after!r}; restored {before!r}")
+
+    first_pass = [r for r in records if not r["repeat_of"]]
+    agg = {
+        "tasks": len(first_pass),
+        "successes": sum(1 for r in first_pass if r["success"]),
+        "success_rate": round(sum(1 for r in first_pass if r["success"]) / max(1, len(first_pass)), 3),
+        "steps_verified": sum(r["steps_verified"] for r in records),
+        "steps_planned": sum(r["steps_expected"] for r in records),
+        "verification_pass_rate": round(
+            sum(r["steps_verified"] for r in records) / max(1, sum(r["steps_expected"] for r in records)), 3),
+        "p50_step_ms": p50([ms for r in records for ms in (r.get("step_ms") or [])]),
+        "model_calls": sum(r["model_calls"] or 0 for r in records),
+        "replans": sum(r["replans"] or 0 for r in records),
+        "stale_clicks": sum(r["stale_clicks"] for r in records),
+        "stopped": stopped,
+    }
+    (HERE / "summary.json").write_text(
+        json.dumps({"aggregate": agg, "tasks": records}, ensure_ascii=False, indent=2),
+        encoding="utf-8")
+    print(json.dumps(agg, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

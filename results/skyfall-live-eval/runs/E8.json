@@ -1,0 +1,57 @@
+{
+  "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "gamma.txt"
+      },
+      {
+        "action": "key",
+        "text": "cmd+delete"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 592.87,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']",
+  "log": [
+    "plan (script): open Finder; click gamma.txt; key cmd+delete",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']"
+  ],
+  "wall_ms": 1268.65,
+  "task_id": "E8",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 2.03
+}

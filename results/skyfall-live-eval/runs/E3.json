@@ -1,0 +1,82 @@
+{
+  "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+shift+n"
+      },
+      {
+        "action": "type",
+        "text": "wave4-scratch"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 597.6,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+shift+n",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+shift+n",
+        "key": "cmd+shift+n",
+        "keycode": 45,
+        "flags": 3145728
+      },
+      "ms": 1306.15,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 2 type failed: text not found in tree",
+  "log": [
+    "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key",
+    "step 2 type failed: text not found in tree"
+  ],
+  "wall_ms": 3805.89,
+  "task_id": "E3",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 1,
+  "wall_seconds": 4.44
+}

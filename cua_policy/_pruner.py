@@ -200,7 +200,7 @@ def _norm(text: str) -> str:
     t = re.sub(r"n't\b", " not", t)
     t = re.sub(r"['\u2018\u2019\"]", "", t)
     t = t.replace("&", " and ").replace("-", "")
-    t = re.sub(r"[^a-z0-9# ]", " ", t)
+    t = re.sub(r"[^a-z0-9# \u3400-\u4dbf\u4e00-\u9fff]", " ", t)
     return " ".join(t.split())
 
 

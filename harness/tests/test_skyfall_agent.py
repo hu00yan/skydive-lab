@@ -19,8 +19,9 @@ from harness.elements import Element
 from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice,
                                    ElementPolicy, JsonlFlowLibrary,
                                    MemoryLayerBridge, ModelPlanner, Plan,
-                                   PlanStep, SkyfallAgent, SkyfallMemoryLibrary,
-                                   TemplatePlanner, flow_name,
+                                   PlanStep, ScriptPlanner, SkyfallAgent,
+                                   SkyfallMemoryLibrary, TemplatePlanner,
+                                   flow_name, load_script_plan,
                                    normalize_instruction, open_library,
                                    plan_step_from_dict, screen_lock)
 from harness.skyfall_loop import Change, FakeClock
@@ -198,6 +199,27 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(templated.source, "template:finder-folder")
         modelled = planner.plan("去下载目录")
         self.assertEqual(modelled.source, "model")
+
+    def test_script_plan_is_frozen_and_runs_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "plan.json"
+            path.write_text(json.dumps({"steps": [
+                {"action": "open", "app": "Finder"},
+                {"action": "click", "target": "下载"}]}), encoding="utf-8")
+            plan = load_script_plan(path)
+            self.assertEqual(plan.source, "script")
+            agent = SkyfallAgent(DemoDevice(), planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("scripted instruction")
+            self.assertEqual(result.status, "done")
+            self.assertEqual(result.plan_source, "script")
+            self.assertEqual([s["action"] for s in result.steps], ["open", "click"])
+            self.assertIsNone(ScriptPlanner(plan).replan("x", plan, 0, {}))
+            bad = Path(tmp) / "bad.json"
+            bad.write_text(json.dumps({"steps": [{"action": "click", "target": "x",
+                                                  "x": 1}]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_script_plan(bad)
 
 
 # ------------------------------------------------------------- offline run
@@ -483,12 +505,14 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(choice.by, "pruner")
         self.assertEqual(choice.calls, 0)
 
-    def test_unicode_label_fallback_is_unique_only(self):
+    def test_cjk_label_is_resolved_by_the_pruner_and_ties_stay_refused(self):
         tree = [Element("row", "下载", 10, 124, 160, 24, "code"),
                 Element("row", "文稿", 10, 152, 160, 24, "code")]
         choice = ElementPolicy().choose("下载", tree)
         self.assertEqual(choice.element.label, "下载")
-        self.assertIn("unique exact label", choice.detail)
+        self.assertEqual(choice.by, "pruner")
+        self.assertEqual(choice.calls, 0)
+        self.assertIn("only candidate", choice.detail)
 
         tied = [Element("row", "下载", 10, 124, 160, 24, "code"),
                 Element("row", "下载", 10, 152, 160, 24, "code")]

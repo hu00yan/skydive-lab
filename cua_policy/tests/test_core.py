@@ -47,6 +47,19 @@ class DeterministicTests(unittest.TestCase):
         self.assertTrue(d.ok)
         self.assertEqual(d.node_id, "c")
 
+    def test_cjk_label_is_kept_and_resolves(self):
+        tree = [node("a", "text", "下载", 10, 40, 120, 20),
+                node("b", "text", "绿色", 10, 120, 120, 20),
+                node("c", "button", "新建文稿", 40, 60, 120, 32)]
+        d = choose("绿色", tree)
+        self.assertTrue(d.ok)
+        self.assertEqual(d.node_id, "b")
+        self.assertEqual(d.label, "绿色")
+        self.assertEqual(d.by, "deterministic")
+        exact = choose("the 新建文稿 button", tree)
+        self.assertTrue(exact.ok)
+        self.assertEqual(exact.node_id, "c")
+
     def test_refusal_carries_the_reason(self):
         d = choose("Click the button.", ROW)
         self.assertTrue(d.refused)

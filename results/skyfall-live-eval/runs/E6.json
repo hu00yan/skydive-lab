@@ -1,0 +1,57 @@
+{
+  "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "TextEdit"
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "测试通过"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'TextEdit'",
+      "by": "direct",
+      "calls": 0,
+      "app": "TextEdit",
+      "receipt": {
+        "app": "TextEdit",
+        "frontmost": true
+      },
+      "ms": 462.07,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 focus failed: editable area: unique-label declined: 2 exact matches for 'editable area' (editable area, editable area); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (editable area, editable area); this one is the model's call)",
+  "log": [
+    "plan (script): open TextEdit; focus editable area; type 测试通过",
+    "step 0 open verified: frontmost is 'TextEdit'",
+    "step 1 focus failed: editable area: unique-label declined: 2 exact matches for 'editable area' (editable area, editable area); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (editable area, editable area); this one is the model's call)"
+  ],
+  "wall_ms": 1013.22,
+  "task_id": "E6",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 1.6
+}

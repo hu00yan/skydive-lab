@@ -1,0 +1,65 @@
+{
+  "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "alpha.txt"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "type",
+        "text": "gamma"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 613.21,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']",
+  "log": [
+    "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']"
+  ],
+  "wall_ms": 1338.12,
+  "task_id": "E7",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 1,
+  "wall_seconds": 1.99
+}

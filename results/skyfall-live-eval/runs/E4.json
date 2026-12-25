@@ -1,0 +1,86 @@
+{
+  "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+j"
+      },
+      {
+        "action": "click",
+        "target": "Show item info"
+      },
+      {
+        "action": "click",
+        "target": "Show item info"
+      },
+      {
+        "action": "key",
+        "text": "cmd+j"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 602.83,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+j",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+j",
+        "key": "cmd+j",
+        "keycode": 38,
+        "flags": 1048576
+      },
+      "ms": 927.89,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 2 click failed: Show item info: tree re-read unchanged; checkbox:'Show item info' still present (confidence 0.80)",
+  "log": [
+    "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key",
+    "step 2 click failed: Show item info: tree re-read unchanged; checkbox:'Show item info' still present (confidence 0.80)"
+  ],
+  "wall_ms": 1948.75,
+  "task_id": "E4",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 1,
+  "wall_seconds": 2.76
+}

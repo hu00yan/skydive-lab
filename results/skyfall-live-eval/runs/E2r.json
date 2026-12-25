@@ -1,0 +1,111 @@
+{
+  "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+  "status": "done",
+  "plan_source": "memory",
+  "plan": {
+    "source": "memory",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "column view"
+      },
+      {
+        "action": "click",
+        "target": "icon view"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 679.28,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "column view",
+      "target": {
+        "role": "radio",
+        "label": "column view",
+        "x": 931,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 572.464,
+      "decide_ms": 4.738,
+      "act_ms": 215.026,
+      "verify_ms": 116.089,
+      "react_ms": 577.611,
+      "ms": 908.51,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "icon view",
+      "target": {
+        "role": "radio",
+        "label": "icon view",
+        "x": 850,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 131.371,
+      "decide_ms": 0.322,
+      "act_ms": 187.948,
+      "verify_ms": 146.046,
+      "react_ms": 131.731,
+      "ms": 465.78,
+      "expect": "",
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": true,
+  "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "flow library hit: skyfall:skylive e2: switch the finder window to column view and back to icon view",
+    "plan (memory): open Finder; click column view; click icon view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
+    "step 2 click verified: tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)"
+  ],
+  "wall_ms": 2055.36,
+  "task_id": "E2r",
+  "repeat_of": "E2",
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 2.72
+}

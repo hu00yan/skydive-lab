@@ -1,0 +1,341 @@
+{
+  "aggregate": {
+    "tasks": 10,
+    "successes": 3,
+    "success_rate": 0.3,
+    "steps_verified": 21,
+    "steps_planned": 36,
+    "verification_pass_rate": 0.583,
+    "p50_step_ms": 634.7,
+    "model_calls": 0,
+    "replans": 0,
+    "stale_clicks": 0,
+    "stopped": null
+  },
+  "tasks": [
+    {
+      "id": "E1",
+      "repeat_of": null,
+      "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+      "status": "done",
+      "success": true,
+      "steps_verified": 2,
+      "steps_expected": 2,
+      "p50_step_ms": 1356.0,
+      "step_ms": [
+        758.39,
+        1355.96
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Finder; click list view",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: tree changed, radio:'list view' still present (confidence 0.50)"
+      ],
+      "wall_seconds": 2.86
+    },
+    {
+      "id": "E2",
+      "repeat_of": null,
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 576.2,
+      "step_ms": [
+        576.21,
+        1014.19,
+        449.44
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Finder; click column view; click icon view",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
+        "step 2 click verified: tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)"
+      ],
+      "wall_seconds": 2.66
+    },
+    {
+      "id": "E2r",
+      "repeat_of": "E2",
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 679.3,
+      "step_ms": [
+        679.28,
+        908.51,
+        465.78
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "memory",
+      "reused": true,
+      "recorded": false,
+      "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+      "reason": "",
+      "reason_log": [
+        "plan (memory): open Finder; click column view; click icon view",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: tree changed, radio:'column view' still present (confidence 0.50)",
+        "step 2 click verified: tree re-read: tree changed, radio:'icon view' still present (confidence 0.50)"
+      ],
+      "wall_seconds": 2.72
+    },
+    {
+      "id": "E3",
+      "repeat_of": null,
+      "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 2,
+      "steps_expected": 4,
+      "p50_step_ms": 1306.2,
+      "step_ms": [
+        597.6,
+        1306.15
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.5,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 2 type failed: text not found in tree",
+      "reason_log": [
+        "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key verified: tree changed after key",
+        "step 2 type failed: text not found in tree"
+      ],
+      "wall_seconds": 4.44
+    },
+    {
+      "id": "E4",
+      "repeat_of": null,
+      "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 2,
+      "steps_expected": 5,
+      "p50_step_ms": 927.9,
+      "step_ms": [
+        602.83,
+        927.89
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.4,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 2 click failed: Show item info: tree re-read unchanged; checkbox:'Show item info' still present (confidence 0.80)",
+      "reason_log": [
+        "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key verified: tree changed after key",
+        "step 2 click failed: Show item info: tree re-read unchanged; checkbox:'Show item info' still present (confidence 0.80)"
+      ],
+      "wall_seconds": 2.76
+    },
+    {
+      "id": "E5",
+      "repeat_of": null,
+      "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 2,
+      "steps_expected": 3,
+      "p50_step_ms": 744.7,
+      "step_ms": [
+        456.77,
+        744.73
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.667,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 2 type failed: read-back failed: Unsupported: 'editable area' exposes no readable AXValue",
+      "reason_log": [
+        "plan (script): open TextEdit; focus editable area; type wave4 line one",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 2 type failed: read-back failed: Unsupported: 'editable area' exposes no readable AXValue"
+      ],
+      "wall_seconds": 3.46
+    },
+    {
+      "id": "E6",
+      "repeat_of": null,
+      "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 3,
+      "p50_step_ms": 462.1,
+      "step_ms": [
+        462.07
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.333,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 focus failed: editable area: unique-label declined: 2 exact matches for 'editable area' (editable area, editable area); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (editable area, editable area); this one is the model's call)",
+      "reason_log": [
+        "plan (script): open TextEdit; focus editable area; type 测试通过",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 focus failed: editable area: unique-label declined: 2 exact matches for 'editable area' (editable area, editable area); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (editable area, editable area); this one is the model's call)"
+      ],
+      "wall_seconds": 1.6
+    },
+    {
+      "id": "E7",
+      "repeat_of": null,
+      "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 5,
+      "p50_step_ms": 613.2,
+      "step_ms": [
+        613.21
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.2,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']",
+      "reason_log": [
+        "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click failed: alpha.txt: deterministic declined: no element matches 'alpha txt'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']"
+      ],
+      "wall_seconds": 1.99
+    },
+    {
+      "id": "E8",
+      "repeat_of": null,
+      "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 3,
+      "p50_step_ms": 592.9,
+      "step_ms": [
+        592.87
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.333,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']",
+      "reason_log": [
+        "plan (script): open Finder; click gamma.txt; key cmd+delete",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Always open in gallery view', 'Browse in gallery view', 'Sort By:', 'Thumbnail size:', 'small thumbnail size', 'medium thumbnail size']"
+      ],
+      "wall_seconds": 2.03
+    },
+    {
+      "id": "E9",
+      "repeat_of": null,
+      "instruction": "skylive E9: close the Finder window",
+      "status": "done",
+      "success": true,
+      "steps_verified": 2,
+      "steps_expected": 2,
+      "p50_step_ms": 1100.7,
+      "step_ms": [
+        633.6,
+        1100.74
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e9: close the finder window",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Finder; key cmd+w",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key verified: tree changed after key"
+      ],
+      "wall_seconds": 2.62
+    },
+    {
+      "id": "E10",
+      "repeat_of": null,
+      "instruction": "skylive E10: open a new Finder window and show the green tag",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 2,
+      "steps_expected": 3,
+      "p50_step_ms": 1383.3,
+      "step_ms": [
+        634.71,
+        1383.34
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.667,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']",
+      "reason_log": [
+        "plan (script): open Finder; key cmd+n; click 绿色",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key verified: tree changed after key",
+        "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\u200a×\\u200a64']"
+      ],
+      "wall_seconds": 2.93
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "instruction": "skylive E9: close the Finder window",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+w"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 633.6,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+w",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+w",
+        "key": "cmd+w",
+        "keycode": 13,
+        "flags": 1048576
+      },
+      "ms": 1100.74,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e9: close the finder window",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "plan (script): open Finder; key cmd+w",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key"
+  ],
+  "wall_ms": 1736.21,
+  "task_id": "E9",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 2,
+  "returncode": 0,
+  "wall_seconds": 2.62
+}

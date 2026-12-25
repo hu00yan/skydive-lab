@@ -1,0 +1,79 @@
+{
+  "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "list view"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true
+      },
+      "ms": 758.39,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, radio:'list view' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "list view",
+      "target": {
+        "role": "radio",
+        "label": "list view",
+        "x": 890,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 928.536,
+      "decide_ms": 5.091,
+      "act_ms": 226.8,
+      "verify_ms": 195.36,
+      "react_ms": 933.874,
+      "ms": 1355.96,
+      "expect": "",
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "plan (script): open Finder; click list view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: tree changed, radio:'list view' still present (confidence 0.50)"
+  ],
+  "wall_ms": 2118.11,
+  "task_id": "E1",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 2,
+  "returncode": 0,
+  "wall_seconds": 2.86
+}

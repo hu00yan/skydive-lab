@@ -534,6 +534,10 @@ class TemplatePlanner:
     """Plans the common shapes without a model; anything else is unplanned."""
 
     def plan(self, instruction: str, prefix: str = "") -> Plan | None:
+        from . import instant
+        quick = instant.plan(instruction)
+        if quick is not None:
+            return quick
         for _name, builder in TEMPLATES:
             plan = builder(instruction)
             if plan is not None and plan.steps:
@@ -1440,6 +1444,13 @@ class SkyfallAgent:
                     reused = False
         if plan is None:
             plan = self._plan(instruction)
+        if plan is not None and plan.source == "instant:stop":
+            log.append("instant: stop word; nothing was done")
+            return self._finish(instruction, "done", started, log, reason="interrupted",
+                                plan=plan)
+        if plan is not None and plan.source == "instant:scroll-x":
+            from . import instant
+            return instant.run_scroll_x(self, instruction, plan, started, log)
         if plan is None or not plan.steps:
             return self._finish(instruction, "unplanned", started, log,
                                 reason="no template or model produced a plan")

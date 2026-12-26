@@ -34,7 +34,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 687.81,
+      "ms": 750.93,
       "index": 0
     },
     {
@@ -54,12 +54,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 960.782,
-      "decide_ms": 4.461,
-      "act_ms": 208.129,
-      "verify_ms": 575.439,
-      "react_ms": 965.378,
-      "ms": 1749.1,
+      "observe_ms": 1150.296,
+      "decide_ms": 4.773,
+      "act_ms": 218.05,
+      "verify_ms": 726.429,
+      "react_ms": 1155.21,
+      "ms": 2099.85,
       "expect": "",
       "index": 1
     },
@@ -80,12 +80,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 537.451,
-      "decide_ms": 0.958,
-      "act_ms": 191.679,
-      "verify_ms": 556.093,
-      "react_ms": 538.474,
-      "ms": 1286.44,
+      "observe_ms": 833.35,
+      "decide_ms": 0.897,
+      "act_ms": 186.037,
+      "verify_ms": 581.21,
+      "react_ms": 834.31,
+      "ms": 1601.77,
       "expect": "",
       "index": 2
     }
@@ -102,13 +102,13 @@
     "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
     "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 3725.46,
+  "wall_ms": 4454.53,
   "task_id": "E2",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 4.39,
+  "wall_seconds": 5.19,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

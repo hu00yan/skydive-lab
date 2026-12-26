@@ -38,7 +38,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 710.17,
+      "ms": 779.29,
       "index": 0
     },
     {
@@ -60,7 +60,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1778.95,
+      "ms": 2513.98,
       "index": 1
     },
     {
@@ -74,7 +74,7 @@
         "did": "executed",
         "action": "type",
         "driver": "macos",
-        "target": "field:'untitled folder'@554,395 (82x15, ax)",
+        "target": "field:'untitled folder'@554,283 (82x15, ax)",
         "text": "wave4-scratch",
         "typed": "wave4-scratch",
         "characters": 13,
@@ -92,7 +92,7 @@
           "status": 0
         }
       },
-      "ms": 891.01,
+      "ms": 1072.74,
       "outcome": "verified",
       "index": 2
     },
@@ -115,7 +115,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1308.75,
+      "ms": 1695.12,
       "index": 3
     }
   ],
@@ -132,13 +132,13 @@
     "step 2 type verified: read back 'wave4-scratch'",
     "step 3 key verified: tree changed after key"
   ],
-  "wall_ms": 4691.17,
+  "wall_ms": 6062.89,
   "task_id": "E3",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 4,
   "returncode": 0,
-  "wall_seconds": 5.37,
+  "wall_seconds": 6.84,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

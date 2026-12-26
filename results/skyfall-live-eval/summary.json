@@ -1,12 +1,12 @@
 {
   "aggregate": {
     "tasks": 10,
-    "successes": 8,
-    "success_rate": 0.8,
-    "steps_verified": 33,
+    "successes": 9,
+    "success_rate": 0.9,
+    "steps_verified": 35,
     "steps_planned": 36,
-    "verification_pass_rate": 0.917,
-    "p50_step_ms": 891.0,
+    "verification_pass_rate": 0.972,
+    "p50_step_ms": 1274.7,
     "model_calls": 0,
     "replans": 0,
     "stale_clicks": 0,
@@ -16,8 +16,8 @@
         "removed": []
       },
       "flows": {
-        "removed": 2,
-        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-030803.bak",
+        "removed": 8,
+        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261226-083148.bak",
         "db": "~/Library/Application Support/skydive/memory.sqlite3"
       },
       "finder": {
@@ -41,10 +41,10 @@
       "success": true,
       "steps_verified": 2,
       "steps_expected": 2,
-      "p50_step_ms": 1682.3,
+      "p50_step_ms": 1814.6,
       "step_ms": [
-        698.61,
-        1682.31
+        769.22,
+        1814.57
       ],
       "model_calls": 0,
       "replans": 0,
@@ -64,7 +64,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 3.07
+      "wall_seconds": 3.33
     },
     {
       "id": "E2",
@@ -74,11 +74,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 1286.4,
+      "p50_step_ms": 1601.8,
       "step_ms": [
-        687.81,
-        1749.1,
-        1286.44
+        750.93,
+        2099.85,
+        1601.77
       ],
       "model_calls": 0,
       "replans": 0,
@@ -99,7 +99,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.39
+      "wall_seconds": 5.19
     },
     {
       "id": "E2r",
@@ -109,11 +109,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 1233.2,
+      "p50_step_ms": 1801.0,
       "step_ms": [
-        651.1,
-        1667.94,
-        1233.21
+        839.2,
+        2098.81,
+        1801.03
       ],
       "model_calls": 0,
       "replans": 0,
@@ -134,7 +134,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 4.22
+      "wall_seconds": 5.74
     },
     {
       "id": "E3",
@@ -144,12 +144,12 @@
       "success": true,
       "steps_verified": 4,
       "steps_expected": 4,
-      "p50_step_ms": 1308.8,
+      "p50_step_ms": 1695.1,
       "step_ms": [
-        710.17,
-        1778.95,
-        891.01,
-        1308.75
+        779.29,
+        2513.98,
+        1072.74,
+        1695.12
       ],
       "model_calls": 0,
       "replans": 0,
@@ -170,7 +170,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 5.37
+      "wall_seconds": 6.84
     },
     {
       "id": "E4",
@@ -180,13 +180,13 @@
       "success": true,
       "steps_verified": 5,
       "steps_expected": 5,
-      "p50_step_ms": 1127.5,
+      "p50_step_ms": 1300.9,
       "step_ms": [
-        692.14,
-        1655.16,
-        1127.52,
-        1163.4,
-        1103.85
+        818.62,
+        2114.05,
+        1610.27,
+        1280.27,
+        1300.9
       ],
       "model_calls": 0,
       "replans": 0,
@@ -207,7 +207,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 6.42
+      "wall_seconds": 7.92
     },
     {
       "id": "E5",
@@ -217,11 +217,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 564.6,
+      "p50_step_ms": 623.6,
       "step_ms": [
-        564.58,
-        620.55,
-        498.41
+        623.57,
+        732.23,
+        438.91
       ],
       "model_calls": 0,
       "replans": 0,
@@ -236,13 +236,13 @@
         "plan (script): open TextEdit; focus editable area; type wave4 line one",
         "step 0 open verified: frontmost is 'TextEdit'",
         "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
-        "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
+        "step 2 type verified: read back 'wave4 line one'"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.3
+      "wall_seconds": 2.51
     },
     {
       "id": "E6",
@@ -252,11 +252,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 558.2,
+      "p50_step_ms": 1010.1,
       "step_ms": [
-        558.17,
-        626.79,
-        312.93
+        1010.06,
+        1274.69,
+        494.4
       ],
       "model_calls": 0,
       "replans": 0,
@@ -277,7 +277,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.11
+      "wall_seconds": 3.98
     },
     {
       "id": "E7",
@@ -287,13 +287,13 @@
       "success": true,
       "steps_verified": 5,
       "steps_expected": 5,
-      "p50_step_ms": 1217.0,
+      "p50_step_ms": 1353.1,
       "step_ms": [
-        698.03,
-        1625.85,
-        1216.97,
-        748.61,
-        1322.71
+        1014.64,
+        1930.24,
+        1353.12,
+        895.63,
+        1386.81
       ],
       "model_calls": 0,
       "replans": 0,
@@ -314,40 +314,42 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 6.3
+      "wall_seconds": 7.53
     },
     {
       "id": "E8",
       "repeat_of": null,
       "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
-      "status": "failed",
-      "success": false,
-      "steps_verified": 1,
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 697.0,
+      "p50_step_ms": 1378.0,
       "step_ms": [
-        697.03
+        763.34,
+        1935.27,
+        1378.04
       ],
       "model_calls": 0,
       "replans": 0,
       "stale_clicks": 0,
-      "verified_ratio": 0.333,
+      "verified_ratio": 1.0,
       "plan_source": "script",
       "reused": false,
-      "recorded": false,
-      "flow_id": null,
-      "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
+      "recorded": true,
+      "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
+      "reason": "",
       "reason_log": [
         "plan (script): open Finder; click gamma.txt; key cmd+delete",
         "step 0 open verified: frontmost is 'Finder'",
-        "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
-        "closed a stray panel left open by the failed step (escape)"
+        "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+        "step 2 key verified: tree changed after key"
       ],
       "window_bindings": {
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 3.45
+      "wall_seconds": 4.85
     },
     {
       "id": "E9",
@@ -357,9 +359,9 @@
       "success": false,
       "steps_verified": 1,
       "steps_expected": 2,
-      "p50_step_ms": 707.2,
+      "p50_step_ms": 781.3,
       "step_ms": [
-        707.24
+        781.33
       ],
       "model_calls": 0,
       "replans": 0,
@@ -379,7 +381,7 @@
         "Finder": "skyfall-eval",
         "TextEdit": "scratch.txt"
       },
-      "wall_seconds": 2.58
+      "wall_seconds": 2.91
     },
     {
       "id": "E10",
@@ -389,11 +391,11 @@
       "success": true,
       "steps_verified": 3,
       "steps_expected": 3,
-      "p50_step_ms": 1199.7,
+      "p50_step_ms": 1192.4,
       "step_ms": [
-        544.45,
-        1199.68,
-        1232.16
+        605.39,
+        1411.95,
+        1192.39
       ],
       "model_calls": 0,
       "replans": 0,
@@ -411,7 +413,7 @@
         "step 2 click verified: tree re-read: tree changed, text:'绿色' still present (confidence 0.50)"
       ],
       "window_bindings": {},
-      "wall_seconds": 3.7
+      "wall_seconds": 3.95
     }
   ]
 }

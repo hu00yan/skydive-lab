@@ -34,7 +34,7 @@
         "via": "bundle",
         "window_opened": true
       },
-      "ms": 544.45,
+      "ms": 605.39,
       "index": 0
     },
     {
@@ -54,9 +54,9 @@
         "keycode": 45,
         "flags": 1048576,
         "modifiers_before": 0,
-        "modifiers_after": 0
+        "modifiers_after": 1048576
       },
-      "ms": 1199.68,
+      "ms": 1411.95,
       "index": 1
     },
     {
@@ -76,12 +76,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 487.141,
-      "decide_ms": 4.462,
-      "act_ms": 190.757,
-      "verify_ms": 549.462,
-      "react_ms": 491.826,
-      "ms": 1232.16,
+      "observe_ms": 528.097,
+      "decide_ms": 5.038,
+      "act_ms": 191.4,
+      "verify_ms": 467.568,
+      "react_ms": 533.275,
+      "ms": 1192.39,
       "expect": "",
       "index": 2
     }
@@ -98,12 +98,12 @@
     "step 1 key verified: tree changed after key",
     "step 2 click verified: tree re-read: tree changed, text:'绿色' still present (confidence 0.50)"
   ],
-  "wall_ms": 2978.11,
+  "wall_ms": 3211.82,
   "task_id": "E10",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 3.7,
+  "wall_seconds": 3.95,
   "window_bindings": {}
 }

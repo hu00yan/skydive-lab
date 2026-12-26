@@ -30,7 +30,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 707.24,
+      "ms": 781.33,
       "index": 0
     }
   ],
@@ -45,13 +45,13 @@
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key failed: key: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['']"
   ],
-  "wall_ms": 1910.33,
+  "wall_ms": 2173.04,
   "task_id": "E9",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
   "returncode": 1,
-  "wall_seconds": 2.58,
+  "wall_seconds": 2.91,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

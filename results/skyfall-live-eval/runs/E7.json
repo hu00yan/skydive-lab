@@ -42,7 +42,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 698.03,
+      "ms": 1014.64,
       "index": 0
     },
     {
@@ -56,18 +56,18 @@
         "role": "image",
         "label": "alpha.txt",
         "x": 522,
-        "y": 205,
+        "y": 317,
         "w": 64,
         "h": 64
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 845.19,
-      "decide_ms": 4.423,
-      "act_ms": 218.535,
-      "verify_ms": 557.381,
-      "react_ms": 849.766,
-      "ms": 1625.85,
+      "observe_ms": 1130.132,
+      "decide_ms": 4.484,
+      "act_ms": 206.337,
+      "verify_ms": 588.991,
+      "react_ms": 1134.756,
+      "ms": 1930.24,
       "expect": "",
       "index": 1
     },
@@ -90,7 +90,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1216.97,
+      "ms": 1353.12,
       "index": 2
     },
     {
@@ -104,7 +104,7 @@
         "did": "executed",
         "action": "type",
         "driver": "macos",
-        "target": "image:'alpha.txt'@554,237 (64x64, ax)",
+        "target": "image:'alpha.txt'@554,349 (64x64, ax)",
         "text": "gamma",
         "typed": "gamma",
         "characters": 5,
@@ -122,7 +122,7 @@
           "status": 0
         }
       },
-      "ms": 748.61,
+      "ms": 895.63,
       "outcome": "verified",
       "index": 3
     },
@@ -145,7 +145,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1322.71,
+      "ms": 1386.81,
       "index": 4
     }
   ],
@@ -163,13 +163,13 @@
     "step 3 type verified: read back 'gamma.txt'",
     "step 4 key verified: tree changed after key"
   ],
-  "wall_ms": 5614.47,
+  "wall_ms": 6582.79,
   "task_id": "E7",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 5,
   "returncode": 0,
-  "wall_seconds": 6.3,
+  "wall_seconds": 7.53,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

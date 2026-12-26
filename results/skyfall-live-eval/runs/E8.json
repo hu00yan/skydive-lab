@@ -1,6 +1,6 @@
 {
   "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
-  "status": "failed",
+  "status": "done",
   "plan_source": "script",
   "plan": {
     "source": "script",
@@ -34,29 +34,77 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 697.03,
+      "ms": 763.34,
       "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "gamma.txt",
+      "target": {
+        "role": "image",
+        "label": "gamma.txt",
+        "x": 522,
+        "y": 317,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 1053.313,
+      "decide_ms": 4.588,
+      "act_ms": 210.354,
+      "verify_ms": 666.73,
+      "react_ms": 1058.037,
+      "ms": 1935.27,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+delete",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+delete",
+        "key": "cmd+delete",
+        "keycode": 51,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1378.04,
+      "index": 2
     }
   ],
   "replans": 0,
   "calls": 0,
   "reused": false,
-  "flow_id": null,
-  "recorded": false,
-  "reason": "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
+  "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
+  "recorded": true,
+  "reason": "",
   "log": [
     "plan (script): open Finder; click gamma.txt; key cmd+delete",
     "step 0 open verified: frontmost is 'Finder'",
-    "step 1 click failed: gamma.txt: deterministic declined: no element matches 'gamma txt'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
-    "closed a stray panel left open by the failed step (escape)"
+    "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+    "step 2 key verified: tree changed after key"
   ],
-  "wall_ms": 2781.34,
+  "wall_ms": 4078.53,
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
-  "returncode": 1,
-  "wall_seconds": 3.45,
+  "returncode": 0,
+  "wall_seconds": 4.85,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt"

@@ -16,7 +16,7 @@
       "pruner",
       "pruner"
     ],
-    "wall_ms": 989.7,
+    "wall_ms": 968.3,
     "reused": false,
     "recorded": true,
     "flow_id": "skyfall:skylive memory-measure: finder column view then icon view"
@@ -37,7 +37,7 @@
       "pin",
       "pin"
     ],
-    "wall_ms": 804.8,
+    "wall_ms": 793.3,
     "reused": true,
     "recorded": false,
     "flow_id": "skyfall:skylive memory-measure: finder column view then icon view"
@@ -45,7 +45,10 @@
   "store_after": {
     "summaries": 2,
     "pins": 2,
-    "flows": 1
+    "flows": 1,
+    "prefs": 0,
+    "task_state": 2,
+    "task_items": 0
   },
   "cross_session": {
     "process1": {
@@ -53,7 +56,7 @@
       "reused": false,
       "recorded": true,
       "reads": 2,
-      "summary_id": "run-20261226T004908-b785ca"
+      "summary_id": "run-20261226T195338-bf574e"
     },
     "process2": {
       "status": "done",
@@ -61,11 +64,11 @@
       "plan_source": "memory",
       "reads": 2,
       "pins_reused": 1,
-      "summary_id": "run-20261226T004908-d8a12c",
+      "summary_id": "run-20261226T195338-c5d98a",
       "prefix_lines": [
         "# Skydive memory",
         "## Recent sessions",
-        "- [run-20261226T004908-b785ca] task: 打开 Finder 的下载文件夹 / outcome: done via template:finder-folder; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:打开 finder 的下载文件夹 (record…",
+        "- [run-20261226T195338-bf574e] task: 打开 Finder 的下载文件夹 / outcome: done via template:finder-folder; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:打开 finder 的下载文件夹 (record…",
         "## Pins",
         "- Finder/* row '下载' at 10,124 160x24",
         "## Flows",
@@ -78,7 +81,10 @@
       "counts": {
         "summaries": 2,
         "pins": 1,
-        "flows": 1
+        "flows": 1,
+        "prefs": 0,
+        "task_state": 2,
+        "task_items": 0
       },
       "summary_line_counts": [
         4,

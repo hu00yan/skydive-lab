@@ -300,5 +300,210 @@ print(json.dumps({
             self.assertEqual((pin.role, pin.label, pin.rect), ("button", "OK", (1, 2, 3, 4)))
 
 
+class PrefTests(MemoryCase):
+    def test_scopes_rank_global_first_and_prefix_includes_them_whole(self) -> None:
+        with Memory(self.path) as m:
+            m.set_pref("tone", "short answers, no preamble", ts=10)
+            m.set_pref("csv-name", "date prefix", scope="TextEdit", ts=20)
+            m.set_pref("csv-name", "lower case", scope="Numbers", ts=30)
+            got = m.recall_prefs(app="TextEdit")
+            self.assertEqual([(p.scope, p.key) for p in got],
+                             [("global", "tone"), ("TextEdit", "csv-name")])
+            out = m.memory_prefix("TextEdit", max_tokens=400)
+            self.assertIn("## Prefs", out)
+            self.assertIn("[global] tone: short answers, no preamble", out)
+            self.assertIn("[TextEdit] csv-name: date prefix", out)
+            self.assertNotIn("Numbers", out)
+            finder = m.memory_prefix("Finder", max_tokens=400)
+            self.assertIn("[global] tone", finder)
+            self.assertNotIn("TextEdit", finder)
+
+    def test_long_pref_is_clipped_at_write_and_never_cut_in_the_prompt(self) -> None:
+        long_value = "always " + "very " * 60 + "long"
+        with Memory(self.path) as m:
+            saved = m.set_pref("style", long_value, ts=1)
+            self.assertLessEqual(len(saved.value), mem.MAX_PREF_VALUE_CHARS)
+            self.assertTrue(saved.value.endswith("…"))
+            for i in range(20):
+                m.remember_pin("TextEdit", f"w{i}", role="button",
+                               label=f"very long button label number {i}", path=(i,),
+                               rect=(0, i, 80, 20), ts=float(i + 2))
+            out = m.memory_prefix("TextEdit", max_tokens=90)
+            self.assertIn("## Prefs", out)
+            self.assertIn(f"style: {saved.value}", out)
+            self.assertLessEqual(estimate_tokens(out), 90)
+
+    def test_forget_pref(self) -> None:
+        with Memory(self.path) as m:
+            m.set_pref("tone", "plain", ts=1)
+            self.assertTrue(m.forget_pref("tone"))
+            self.assertFalse(m.forget_pref("tone"))
+            self.assertEqual(m.recall_prefs(), [])
+
+
+class TaskTests(MemoryCase):
+    def test_partial_updates_and_commit_step(self) -> None:
+        with Memory(self.path) as m:
+            state = m.save_task("run-1", goal="export the report as PDF", rules=["plain text", "no dialogs"],
+                                ts=10)
+            self.assertEqual(state.committed_step, 0)
+            self.assertEqual(state.created_at, 10)
+            m.commit_step("run-1", 1, plan_rev=1, ts=20)
+            state = m.commit_step("run-1", 0, next_hint="replan after barge-in", ts=30)
+            self.assertEqual(state.committed_step, 1)
+            self.assertEqual(state.plan_rev, 1)
+            self.assertEqual(state.goal, "export the report as PDF")
+            self.assertEqual(state.rules, ("plain text", "no dialogs"))
+            self.assertEqual(state.next_hint, "replan after barge-in")
+            self.assertEqual(state.created_at, 10)
+            self.assertEqual(state.updated_at, 30)
+            self.assertEqual(m.recall_task("run-1").status, "active")
+            self.assertIsNone(m.recall_task("nope"))
+
+    def test_task_items_upsert_status_and_per_session_cap(self) -> None:
+        with Memory(self.path) as m:
+            m.add_task_item("run-1", "menu-open", "step", "File menu is open", ts=1)
+            m.add_task_item("run-1", "menu-open", "step", "File menu is open", status="done", ts=5)
+            other = m.add_task_item("run-2", "note-1", "note", "keep me", ts=6)
+            self.assertEqual(other.session_id, "run-2")
+            for i in range(mem.MAX_TASK_ITEMS + 5):
+                m.add_task_item("run-1", f"item-{i}", "note", f"note {i}", ts=float(10 + i))
+            items = m.task_items("run-1", limit=200)
+            self.assertEqual(len(items), mem.MAX_TASK_ITEMS)
+            self.assertNotIn("menu-open", {i.id for i in items})
+            self.assertEqual([i.id for i in m.task_items("run-2")], ["note-1"])
+            updated = m.update_task_item("note-1", status="closed", ts=99)
+            self.assertEqual((updated.status, updated.updated_at), ("closed", 99))
+
+    def test_task_block_in_prefix_only_with_session_id(self) -> None:
+        with Memory(self.path) as m:
+            m.save_task("run-1", goal="rename budget.csv", rules=["lower case"], ts=1)
+            m.add_task_item("run-1", "step-1", "step", "typed the new name", ts=2)
+            m.commit_step("run-1", 1, next_hint="press Return", ts=3)
+            without = m.memory_prefix()
+            self.assertNotIn("## Task", without)
+            with_task = m.memory_prefix(session_id="run-1", max_tokens=300)
+            self.assertIn("## Task", with_task)
+            self.assertIn("goal: rename budget.csv", with_task)
+            self.assertIn("rules: lower case", with_task)
+            self.assertIn("plan rev 0, committed step 1, status active, next: press Return", with_task)
+            self.assertIn("[open] step: typed the new name", with_task)
+            self.assertLessEqual(estimate_tokens(with_task), 300)
+
+
+class RevisionTests(MemoryCase):
+    def test_every_write_bumps_revision_and_stale_base_is_refused(self) -> None:
+        with Memory(self.path) as m:
+            self.assertEqual(m.revision(), 0)
+            m.set_pref("tone", "plain", ts=1)
+            m.remember_pin("Finder", "main", role="button", label="ok", path=(0,), rect=(0, 0, 1, 1), ts=2)
+            m.save_flow("f", app="Finder", states=["a"], ts=3)
+            m.save_task("run-1", goal="g", ts=4)
+            m.add_task_item("run-1", "i1", "note", "b", ts=5)
+            self.assertEqual(m.revision(), 5)
+            base = m.revision()
+            m.save_task("run-1", committed_step=1, ts=6, base_revision=base)
+            self.assertEqual(m.revision(), 6)
+            with self.assertRaises(mem.RevisionConflict):
+                m.save_task("run-1", committed_step=2, ts=7, base_revision=base)
+            self.assertEqual(m.recall_task("run-1").committed_step, 1)
+            with self.assertRaises(mem.RevisionConflict):
+                m.save_flow("f", app="Finder", states=["a", "b"],
+                            transitions=[{"from": "a", "to": "b"}], ts=8, base_revision=base)
+            self.assertEqual(m.recall_flow("f", touch=False)[0].states, ("a",))
+
+
+class FreshnessTests(MemoryCase):
+    def test_pin_ttl_hides_pins_past_max_age(self) -> None:
+        with Memory(self.path) as m:
+            m.remember_pin("Finder", "main", role="button", label="ok", path=(0,), rect=(0, 0, 1, 1), ts=1000)
+            self.assertIsNotNone(m.lookup_pin("Finder", "main", touch=False, max_age=60, now=1050))
+            self.assertIsNone(m.lookup_pin("Finder", "main", touch=False, max_age=60, now=1100))
+            self.assertEqual(m.pins("Finder", max_age=60, now=1100), [])
+            self.assertEqual(len(m.pins("Finder", max_age=60, now=1050)), 1)
+
+    def test_two_pin_misses_tombstone_until_verified_again(self) -> None:
+        with Memory(self.path) as m:
+            m.remember_pin("Finder", "main", role="button", label="ok", path=(0, 1), rect=(0, 0, 1, 1), ts=1)
+            app, window, role, label, path = "Finder", "main", "button", "ok", (0, 1)
+            self.assertEqual(m.record_pin_miss(app, window, role=role, label=label, path=path, ts=2), 1)
+            self.assertIsNotNone(m.lookup_pin(app, window, role=role, label=label, touch=False))
+            self.assertEqual(m.record_pin_miss(app, window, role=role, label=label, path=path, ts=3), 2)
+            self.assertIsNone(m.lookup_pin(app, window, role=role, label=label, touch=False))
+            self.assertEqual(m.pins(app), [])
+            self.assertEqual(m.record_pin_miss(app, window, role=role, label="other", path=path), 0)
+            m.remember_pin(app, window, role=role, label=label, path=path, rect=(1, 2, 3, 4), ts=4)
+            found = m.lookup_pin(app, window, role=role, label=label, touch=False)
+            self.assertEqual((found.fails, found.rect), (0, (1, 2, 3, 4)))
+
+    def test_two_flow_misses_tombstone_a_flow(self) -> None:
+        with Memory(self.path) as m:
+            m.save_flow("save-pdf", app="TextEdit", states=["a"], ts=1)
+            m.record_flow_miss("save-pdf")
+            self.assertEqual(len(m.recall_flow("save-pdf", touch=False)), 1)
+            m.record_flow_miss("save-pdf")
+            self.assertEqual(m.recall_flow("save-pdf", touch=False), [])
+            self.assertEqual(m.recall_flow(app="TextEdit", touch=False), [])
+            m.save_flow("save-pdf", app="TextEdit", states=["a"], ts=2)
+            self.assertEqual(len(m.recall_flow("save-pdf", touch=False)), 1)
+            self.assertEqual(m.record_flow_miss("missing"), 0)
+
+
+class QueryRetrievalTests(MemoryCase):
+    def test_query_ranks_matching_pins_flows_and_summaries(self) -> None:
+        with Memory(self.path) as m:
+            m.remember_pin("Finder", "main", role="button", label="Cancel", path=(0,), rect=(0, 0, 1, 1), ts=1)
+            m.remember_pin("Finder", "main", role="row", label="Downloads", path=(1,), rect=(0, 10, 90, 20), ts=2)
+            m.save_flow("new-doc", app="TextEdit", description="Make a new document", states=["a"], ts=1)
+            for ts in (2, 3, 4):
+                m.recall_flow("new-doc", ts=ts)
+            m.save_flow("save-pdf", app="TextEdit", description="Export the document as PDF",
+                        states=["menu", "sheet", "done"],
+                        transitions=[{"from": "menu", "to": "sheet"}, {"from": "sheet", "to": "done"}],
+                        ts=5)
+            m.remember_summary("s-old", ["task: export a PDF from the menu", "outcome: done"], ts=1)
+            m.remember_summary("s-new", ["task: type a note into scratch", "outcome: done"], ts=2)
+            top_pin = m.search_pins("Finder", "downloads folder", limit=1)[0]
+            self.assertEqual(top_pin.label, "Downloads")
+            top_flow = m.recall_flow(app="TextEdit", query="export pdf", limit=1, touch=False)[0]
+            self.assertEqual(top_flow.name, "save-pdf")
+            top_sum = m.search_summaries("pdf export", limit=1)[0]
+            self.assertEqual(top_sum.session_id, "s-old")
+            out = m.memory_prefix("Finder", max_tokens=300, query="downloads")
+            self.assertIn("'Downloads'", out)
+            self.assertLessEqual(estimate_tokens(out), 300)
+
+
+class MigrationTests(MemoryCase):
+    def test_old_pin_and_flow_tables_gain_freshness_columns(self) -> None:
+        import sqlite3
+        con = sqlite3.connect(str(self.path))
+        con.executescript(
+            """
+            CREATE TABLE pins (id INTEGER PRIMARY KEY AUTOINCREMENT, app TEXT NOT NULL,
+                window TEXT NOT NULL, role TEXT NOT NULL, label TEXT NOT NULL, path TEXT NOT NULL,
+                rect TEXT NOT NULL, first_seen REAL NOT NULL, last_seen REAL NOT NULL,
+                UNIQUE(app, window, role, label, path));
+            CREATE TABLE flows (name TEXT PRIMARY KEY, app TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT '', preconditions TEXT NOT NULL, states TEXT NOT NULL,
+                transitions TEXT NOT NULL, uses INTEGER NOT NULL DEFAULT 0,
+                created_at REAL NOT NULL, updated_at REAL NOT NULL);
+            INSERT INTO pins(app, window, role, label, path, rect, first_seen, last_seen)
+                VALUES ('Finder', 'main', 'button', 'ok', '[0]', '[1,2,3,4]', 5, 6);
+            INSERT INTO flows(name, app, description, preconditions, states, transitions, uses, created_at, updated_at)
+                VALUES ('f', 'Finder', '', '[]', '["a"]', '[]', 0, 5, 6);
+            """
+        )
+        con.commit()
+        con.close()
+        with Memory(self.path) as m:
+            pin = m.lookup_pin("Finder", "main", touch=False)
+            self.assertEqual((pin.label, pin.fails, pin.verified_at), ("ok", 0, 0.0))
+            self.assertEqual(pin.fresh_at, 6.0)
+            flow = m.recall_flow("f", touch=False)[0]
+            self.assertEqual(flow.fails, 0)
+            self.assertEqual(m.record_pin_miss("Finder", "main", role="button", label="ok", path=(0,)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

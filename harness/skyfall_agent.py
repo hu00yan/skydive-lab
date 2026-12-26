@@ -830,22 +830,34 @@ class SkyfallMemoryLibrary:
             preconditions=[f"app:{app}"])
         return {**flow, "id": saved.name}
 
-    def prefix(self, app: str | None = None, *, max_tokens: int = 320) -> str:
+    def prefix(self, app: str | None = None, *, max_tokens: int = 320,
+               query: str | None = None, session_id: str | None = None) -> str:
         fn = getattr(self.memory, "memory_prefix", None)
         if not callable(fn):
             return ""
         try:
-            return str(fn(app, max_tokens=max_tokens) or "")
+            return str(fn(app, max_tokens=max_tokens, query=query, session_id=session_id) or "")
+        except TypeError:
+            pass
         except Exception:  # noqa: BLE001 - a memory read must not break the run
+            return ""
+        try:
+            return str(fn(app, max_tokens=max_tokens) or "")
+        except Exception:  # noqa: BLE001
             return ""
 
     def pins(self, app: str | None = None, *, window: str | None = None,
-             limit: int = 64) -> list[dict]:
+             limit: int = 64, max_age: float | None = None) -> list[dict]:
         fn = getattr(self.memory, "pins", None)
         if not callable(fn):
             return []
         try:
-            rows = fn(app, window=window, limit=limit)
+            rows = fn(app, window=window, limit=limit, max_age=max_age)
+        except TypeError:
+            try:
+                rows = fn(app, window=window, limit=limit)
+            except Exception:  # noqa: BLE001
+                return []
         except Exception:  # noqa: BLE001
             return []
         return [
@@ -853,6 +865,25 @@ class SkyfallMemoryLibrary:
              "path": list(r.path), "rect": list(r.rect)}
             for r in rows or []
         ]
+
+    def remember_pin_miss(self, app: str, window: str, *, role: str, label: str = "",
+                          path: Iterable[int] = ()) -> None:
+        fn = getattr(self.memory, "record_pin_miss", None)
+        if not callable(fn):
+            return
+        try:
+            fn(app, window, role=role, label=label, path=tuple(path))
+        except Exception:  # noqa: BLE001
+            pass
+
+    def save_task(self, session_id: str, **fields: Any) -> None:
+        fn = getattr(self.memory, "save_task", None)
+        if not callable(fn):
+            return
+        try:
+            fn(session_id, **fields)
+        except Exception:  # noqa: BLE001 - task state is best-effort
+            pass
 
     def remember_pin(self, app: str, window: str, *, role: str, label: str = "",
                      path: Iterable[int] = (), rect: Iterable[int] = (0, 0, 0, 0)) -> None:
@@ -1153,19 +1184,35 @@ class SkyfallAgent:
         self._carry_at = 0.0
         self._pins_reused = 0
         self._pins_learned = 0
+        self._session_id = ""
 
     def _memory_call(self, name: str, default: Any = None) -> Any:
         fn = getattr(self.library, name, None) if self.library is not None else None
         return fn if callable(fn) else default
 
-    def _memory_prefix(self) -> str:
+    def _memory_prefix(self, instruction: str = "") -> str:
         fn = self._memory_call("prefix")
         if fn is None:
             return ""
         try:
-            return str(fn(None) or "")
+            return str(fn(None, query=instruction or None, session_id=self._session_id or None) or "")
+        except TypeError:
+            pass
         except Exception:  # noqa: BLE001 - a memory read must not break the run
             return ""
+        try:
+            return str(fn(None) or "")
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def _task_write(self, **fields: Any) -> None:
+        fn = self._memory_call("save_task")
+        if fn is None or not self._session_id:
+            return
+        try:
+            fn(self._session_id, **fields)
+        except Exception:  # noqa: BLE001 - task state must not break the run
+            pass
 
     def _plan(self, instruction: str) -> Plan | None:
         try:
@@ -1215,7 +1262,13 @@ class SkyfallAgent:
             return None
         app, window = self._context()
         try:
-            rows = fn(app, window=None if window == "*" else window, limit=64)
+            rows = fn(app, window=None if window == "*" else window, limit=64,
+                      max_age=7 * 24 * 3600.0)
+        except TypeError:
+            try:
+                rows = fn(app, window=None if window == "*" else window, limit=64)
+            except Exception:  # noqa: BLE001
+                return None
         except Exception:  # noqa: BLE001
             return None
         queries = [q.strip().lower() for q in step.queries() if q.strip()]
@@ -1238,6 +1291,17 @@ class SkyfallAgent:
                 if best is None or score > best[0]:
                     best = (score, pin)
         return best[1] if best is not None else None
+
+    def _remember_pin_miss(self, pin: dict) -> None:
+        fn = self._memory_call("remember_pin_miss")
+        if fn is None:
+            return
+        try:
+            fn(str(pin.get("app") or ""), str(pin.get("window") or ""),
+               role=str(pin.get("role") or ""), label=str(pin.get("label") or ""),
+               path=tuple(pin.get("path") or ()))
+        except Exception:  # noqa: BLE001 - a memory write must not break the run
+            pass
 
     @staticmethod
     def _match_pin(pin: dict, tree: list[Element]) -> Element | None:
@@ -1354,7 +1418,9 @@ class SkyfallAgent:
         self._front_app = ""
         self._carry_tree = None
         self._carry_at = 0.0
-        self._prefix = self._memory_prefix()
+        self._session_id = ("run-" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+                            + "-" + uuid.uuid4().hex[:6])
+        self._prefix = self._memory_prefix(instruction)
         if self._prefix:
             log.append(f"memory prefix injected: {len(self._prefix.splitlines())} lines, "
                        f"{len(self._prefix)} chars")
@@ -1379,6 +1445,7 @@ class SkyfallAgent:
                                 reason="no template or model produced a plan")
         log.append(f"plan ({plan.source}): " + "; ".join(
             f"{s.action} {s.target or s.text or s.app}" for s in plan.steps))
+        self._task_write(goal=instruction, plan_rev=0, committed_step=0, status="active")
 
         steps_out: list[dict] = []
         index = 0
@@ -1398,6 +1465,8 @@ class SkyfallAgent:
                     self._learn_pin(outcome["_element"])
                 log.append(f"step {index} {step.action} verified: {outcome['reason']}")
                 index += 1
+                self._task_write(committed_step=index, plan_rev=replans,
+                                 next_hint=f"step {index - 1} verified")
                 continue
 
             if outcome.get("outcome") == "unverified-no-editor":
@@ -1409,6 +1478,8 @@ class SkyfallAgent:
                     log.append(f"step {index} type verified: {confirmed[0]['reason']}")
                     log.append(f"step {index + 1} key verified: {confirmed[1]['reason']}")
                     index += 2
+                    self._task_write(committed_step=index, plan_rev=replans,
+                                     next_hint=f"step {index - 1} verified")
                     continue
 
             reason = outcome.get("reason", "step failed")
@@ -1433,6 +1504,7 @@ class SkyfallAgent:
                     index = 0
                     replans += 1
                     self._last_element = None
+                    self._task_write(plan_rev=replans, next_hint="stored flow stale; replanned")
                     log.append(f"stored flow stale; replan {replans} from scratch "
                                f"({plan.source})")
                     continue
@@ -1443,6 +1515,8 @@ class SkyfallAgent:
             if repaired is not None and repaired.steps:
                 plan.steps[index:index + 1] = list(repaired.steps)
                 replans += 1
+                self._task_write(plan_rev=replans,
+                                 next_hint=("replan: " + str(reason))[:120])
                 log.append(f"replan {replans}: {repaired.source} -> " + "; ".join(
                     f"{s.action} {s.target or s.text or s.app}" for s in repaired.steps))
                 continue
@@ -1483,8 +1557,8 @@ class SkyfallAgent:
         fn = self._memory_call("record_summary")
         if fn is None:
             return ""
-        session_id = ("run-" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
-                      + "-" + uuid.uuid4().hex[:6])
+        session_id = self._session_id or ("run-" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+                                          + "-" + uuid.uuid4().hex[:6])
         verified = sum(1 for s in result.steps if s.get("verified"))
         outcome = "reused" if result.reused else "recorded" if result.recorded else "none"
         lines = [
@@ -1498,6 +1572,8 @@ class SkyfallAgent:
              f"next: flow '{result.flow_id or flow_name(result.instruction)}' "
              f"replays without planning"),
         ]
+        self._task_write(status="done" if result.status == "done" else "failed",
+                         next_hint=(result.reason or f"flow {result.flow_id or flow_name(result.instruction)}")[:120])
         try:
             return session_id if fn(session_id, lines) else ""
         except Exception:  # noqa: BLE001 - a summary write must not break the run
@@ -1556,7 +1632,10 @@ class SkyfallAgent:
                     if pinned is not None:
                         if pinned.get("verified"):
                             return pinned
+                        self._remember_pin_miss(pin)
                         self._carry_tree = None
+                    else:
+                        self._remember_pin_miss(pin)
             else:
                 self._carry_tree = None
             return self._run_targeted(step)

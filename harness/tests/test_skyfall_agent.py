@@ -793,6 +793,21 @@ class SkyfallMemoryTests(unittest.TestCase):
         self.assertIn("task: earlier task", prompts[0])
         self.assertIn("# Skydive memory", result.memory_prefix)
 
+    def test_task_state_and_prefs_are_wired_into_the_agent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            memory.set_pref("tone", "short answers", ts=1)
+            library = SkyfallMemoryLibrary(memory)
+            result = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(result.status, "done")
+            task = memory.recall_task(result.summary_id)
+            self.assertIsNotNone(task)
+            self.assertEqual(task.goal, "打开 Finder 的下载文件夹")
+            self.assertEqual(task.status, "done")
+            self.assertEqual(task.committed_step, len(result.steps))
+            self.assertEqual(task.created_at <= task.updated_at, True)
+            self.assertIn("[global] tone: short answers", result.memory_prefix)
+
     def test_ambiguous_pin_is_not_clicked(self):
         tree = [Element("row", "下载", 10, 10, 40, 20, "code"),
                 Element("row", "下载", 90, 90, 40, 20, "code")]

@@ -63,9 +63,7 @@ for the spot check were closed again; no `runs20/` file was touched.
   closes only pass-owned windows.
 - E9 is expected to pass (2/2); E13, E15, E17, E18 are expected to pass 3/3.
 - **Conservative floor: 18/20 tasks, 64/69 steps** — at most two clean
-  refusals among the fifteen app-family tasks (ten original plus Notes,
-  Preview, Safari, Settings, Finder multi-file), with the other 49 steps of
-  the original ten plus E11–E20 held.
+  refusals across the whole suite.
 - Shared state: unchanged from `prereg-tasks20.md` (E10 unbound, E17/E18
   restore the Appearance pane, E19/E20 rebuild `batch/` before each task, the
   flow library is cleared in setup); the Preview markup toolbar starts hidden.

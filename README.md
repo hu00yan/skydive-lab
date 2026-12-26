@@ -120,6 +120,14 @@ frontmost app restored on exit). Point `listen` at lane B's store with
 `--transcripts PATH` or `SKYDIVE_TRANSCRIPTS`; the format is one JSON object
 per line: `{"ts": epoch, "text": "..."}` (optional `speaker`, `final`).
 
+## One hotkey, one spoken instruction
+
+`python3 -m harness.voice_command listen --min-idle 300` registers a global
+shortcut (ctrl+alt+space), captures one utterance, transcribes it locally and
+runs it through `skyfall_agent`; a non-activating pill shows listening,
+transcript and result. `once --wav FILE` runs the same chain offline from a
+WAV. See `docs/voice-command.md`.
+
 ## What is not here
 
 Transport, multi-display composition, and model quality. `--source screen` is

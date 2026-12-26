@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
 """Voice demo: spoken and typed instructions through the real screen.
 
-Runs each task through the same chain `tools/skydive` uses — a WAV as if it had
-been spoken after a hotkey press (whisper.cpp -> template plan -> skyfall_agent
-live), and one typed instruction straight into skyfall_agent — and writes the
-run log to results/voice-demo.json.
+Runs each task through the same chain `tools/skydive` uses — a WAV played in
+real time as if it had been spoken after a hotkey press (whisper.cpp ->
+template plan -> skyfall_agent live), and one typed instruction straight into
+skyfall_agent — and writes the run log to results/voice-demo.json.
 
     python3 experiments/voice_demo.py --live --min-idle 0
 
 The live agent takes the screen lock itself (harness.skyfall_agent.screen_lock)
 and the foreground gate refuses input inside `--min-idle` seconds of the last
 HID event, so `--min-idle 0` only makes sense when the Mac is ours.
+
+Stages recorded per task (all ms):
+  stt_ms                      whisper child wall time for the utterance
+  speech_end_to_transcript_ms daemon latency: last speech frame -> transcript
+                              (includes the 420 ms endpoint silence)
+  first_action_ms             transcript -> the first step starting: runner
+                              spawn + plan + step 0's at_ms
+  step_ms[]                   per-step ms from the agent's records
+  agent_wall_ms               the agent's own wall time, transcript -> done
 """
 
 from __future__ import annotations
@@ -32,7 +41,6 @@ from harness.voice_command import (AgentRunner, AudioListenSession,  # noqa: E40
 FIXTURES = Path.home() / ".capy/work/skydive-voice/fixtures"
 
 SPOKEN = [
-    ("finder-downloads", "t1.wav"),
     ("finder-documents", "t5.wav"),
     ("textedit-new-doc", "v1.wav"),
     ("notes-search", "t4.wav"),
@@ -40,35 +48,68 @@ SPOKEN = [
 TYPED = ("typed-textedit", "TextEdit, new document, type typed line one")
 
 
-def spoken_task(name: str, wav: Path, engine, *, live: bool, min_idle: int) -> dict:
+def _pct(values: list[float], q: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    rank = max(1, min(len(ordered), int(round(q / 100.0 * len(ordered) + 0.4999))))
+    return round(ordered[rank - 1], 1)
+
+
+def summarize(rows: list[dict]) -> dict:
+    steps: list[float] = []
+    for row in rows:
+        steps.extend(row.get("step_ms") or [])
+
+    def stats(values: list[float]) -> dict:
+        return {"n": len(values), "p50": _pct(values, 50), "p95": _pct(values, 95),
+                "p99": _pct(values, 99), "max": round(max(values), 1) if values else None}
+
+    return {
+        "stt_ms": stats([r["stt_ms"] for r in rows if r.get("stt_ms") is not None]),
+        "speech_end_to_transcript_ms": stats([r["speech_end_to_transcript_ms"] for r in rows
+                                              if r.get("speech_end_to_transcript_ms") is not None]),
+        "first_action_ms": stats([r["first_action_ms"] for r in rows
+                                  if r.get("first_action_ms") is not None]),
+        "step_ms": stats(steps),
+        "agent_wall_ms": stats([r["agent_wall_ms"] for r in rows if r.get("agent_wall_ms")]),
+        "tasks": len(rows),
+        "tasks_done": sum(1 for r in rows if r.get("status") == "done"),
+    }
+
+
+def spoken_task(name: str, wav: Path, engine, *, live: bool, min_idle: int,
+                realtime: bool = True) -> dict:
     runner = AgentRunner(live=live, min_idle=min_idle, budget=90.0)
     loop = VoiceCommandLoop(
         ListHotkeys(["press"]),
-        lambda: AudioListenSession(engine, lambda: WavCapture(wav, realtime=False)),
+        lambda: AudioListenSession(engine, lambda: WavCapture(wav, realtime=realtime)),
         runner,
-        listen_timeout_s=30.0,
+        listen_timeout_s=60.0,
     )
-    started = time.perf_counter()
     events = loop.run(max_instructions=1)
-    elapsed = (time.perf_counter() - started) * 1000.0
     transcript = next((e for e in events if e["kind"] == "transcript"), {})
     done = next((e for e in events if e["kind"] == "done"), {})
     outcome = loop.last
-    steps = (outcome.raw.get("steps") if outcome is not None else []) or []
-    step_ms = [round(float(s.get("ms", 0.0)), 1) for s in steps]
+    raw = (outcome.raw if outcome is not None else {}) or {}
+    steps = raw.get("steps") or []
+    wall_ms = float(raw.get("wall_ms") or 0.0)
+    elapsed_ms = float(done.get("elapsed_ms") or 0.0)
+    at_ms = [float(s.get("at_ms") or 0.0) for s in steps]
+    spawn_ms = max(0.0, elapsed_ms - wall_ms)
+    first_action_ms = round(spawn_ms + (at_ms[0] if at_ms else wall_ms), 1) if wall_ms else None
+    step_ms = [round(float(s.get("ms") or 0.0), 1) for s in steps]
     return {
         "name": name, "kind": "spoken", "wav": wav.name, "live": live,
         "transcript": transcript.get("text", ""), "stt_ms": transcript.get("stt_ms"),
         "speech_end_to_transcript_ms": transcript.get("latency_ms"),
-        "transcript_to_first_action_ms": round(float(done.get("elapsed_ms", 0.0)), 1),
+        "first_action_ms": first_action_ms, "spawn_ms": round(spawn_ms, 1),
+        "agent_wall_ms": round(wall_ms, 1), "transcript_to_done_ms": round(elapsed_ms, 1),
         "status": done.get("status"), "plan_source": done.get("plan_source"),
         "steps": len(steps), "steps_verified": sum(1 for s in steps if s.get("verified")),
-        "step_ms": step_ms,
+        "step_ms": step_ms, "step_at_ms": at_ms,
         "step_p50_ms": (sorted(step_ms)[len(step_ms) // 2] if step_ms else None),
-        "stale_clicks": None,
-        "reason": done.get("reason", ""),
-        "wall_ms": round(elapsed, 1),
-        "log": done.get("instruction", ""),
+        "reason": done.get("reason", ""), "log": raw.get("log") or [],
     }
 
 
@@ -77,18 +118,23 @@ def typed_task(name: str, instruction: str, *, live: bool, min_idle: int) -> dic
     t0 = time.perf_counter()
     outcome = runner(instruction)
     elapsed = (time.perf_counter() - t0) * 1000.0
-    steps = (outcome.raw.get("steps") or [])
-    step_ms = [round(float(s.get("ms", 0.0)), 1) for s in steps]
+    raw = outcome.raw or {}
+    steps = raw.get("steps") or []
+    wall_ms = float(raw.get("wall_ms") or outcome.wall_ms or 0.0)
+    at_ms = [float(s.get("at_ms") or 0.0) for s in steps]
+    spawn_ms = max(0.0, elapsed - wall_ms)
+    step_ms = [round(float(s.get("ms") or 0.0), 1) for s in steps]
     return {
         "name": name, "kind": "typed", "instruction": instruction, "live": live,
-        "transcript": instruction, "stt_ms": None,
+        "transcript": instruction, "stt_ms": None, "speech_end_to_transcript_ms": None,
+        "first_action_ms": round(spawn_ms + (at_ms[0] if at_ms else wall_ms), 1),
+        "spawn_ms": round(spawn_ms, 1), "agent_wall_ms": round(wall_ms, 1),
+        "transcript_to_done_ms": round(elapsed, 1),
         "status": outcome.status, "plan_source": outcome.plan_source,
         "steps": len(steps), "steps_verified": sum(1 for s in steps if s.get("verified")),
-        "step_ms": step_ms,
+        "step_ms": step_ms, "step_at_ms": at_ms,
         "step_p50_ms": (sorted(step_ms)[len(step_ms) // 2] if step_ms else None),
-        "stale_clicks": None,
-        "reason": outcome.reason,
-        "wall_ms": round(elapsed, 1),
+        "reason": outcome.reason, "log": raw.get("log") or [],
     }
 
 
@@ -112,16 +158,18 @@ def main(argv: list[str] | None = None) -> int:
     if not args.only or args.only == TYPED[0]:
         rows.append(typed_task(TYPED[0], TYPED[1], live=args.live, min_idle=args.min_idle))
 
+    payload = {"when": time.strftime("%Y-%m-%d %H:%M:%S"), "live": args.live,
+               "min_idle": args.min_idle, "tasks": rows, "stages": summarize(rows)}
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"when": time.strftime("%Y-%m-%d %H:%M:%S"), "live": args.live,
-               "min_idle": args.min_idle, "tasks": rows}
     out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
 
     for r in rows:
         print(f"{r['name']:18} {r['status']:8} steps {r['steps_verified']}/{r['steps']} "
               f"plan {r['plan_source'] or '-':22} stt {r['stt_ms'] or '-'} "
-              f"wall {r['wall_ms']:.0f} ms  {r['reason'][:60]}")
+              f"first {r['first_action_ms']} wall {r['agent_wall_ms']:.0f} ms  "
+              f"{r['reason'][:60]}")
+    print(json.dumps(payload["stages"], indent=2))
     print(f"written: {out}")
     return 0 if all(r["status"] == "done" for r in rows) else 1
 

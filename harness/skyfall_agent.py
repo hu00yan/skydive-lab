@@ -1386,7 +1386,9 @@ class SkyfallAgent:
         self._last_element = None
         while index < len(plan.steps):
             step = plan.steps[index]
+            step_started = round((time.perf_counter() - started) * 1000.0, 1)
             outcome = self._run_step(step, replay=reused)
+            outcome.setdefault("at_ms", step_started)
             calls += int(outcome.get("calls") or 0)
             if outcome["verified"]:
                 outcome["index"] = len(steps_out)

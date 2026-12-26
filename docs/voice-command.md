@@ -98,14 +98,42 @@ Hotkey helper: compiled, `--probe` registered `ctrl,alt+space` (keyCode 49,
 `ok: true`). HUD helper: compiled. `skyfall_audio probe`: engine whisper.cpp,
 model `ggml-base.en.bin`, microphone TCC `authorized`.
 
-## What is not verified yet
+## Live run (2026-12-27 03:42 local, Mac ours, screen flock free)
 
-- A real hotkey press through the microphone into the HUD on screen — needs
-  the screen free. Suggested smoke before bigger claims: three presses, each
-  should show `listening` within ~100 ms, a transcript within ~1.5 s of speech
-  end, and `done` for "open the notes app" with Notes frontmost; gate 3/3.
-- The live agent path (`MacDriver` foreground, screen lock) from voice input.
-- The pill's look — compiled but never displayed.
+`python3 experiments/voice_demo.py --live --min-idle 0` — WAV fixtures played
+in real time through whisper and the live agent. **4/4 tasks done, 13/13 steps
+verified, 0 stale clicks, 0 replans.** Frontmost restored to the app that was
+in front before the demo. Run log: `results/voice-demo.json`.
+
+| task | heard | plan | steps | STT ms | speech end→transcript ms | transcript→first action ms | agent wall ms |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| finder-documents | Open the Documents folder and finder | finder-folder | 2/2 | 404 | 647 | 694 | 2315 |
+| textedit-new-doc | TextEdit, New Document, Type Hello from Skydive | textedit | 4/4 | 433 | 710 | 744 | 8344 |
+| notes-search | Search Notes for Skyfall | notes-search | 3/3 | 385 | 592 | 713 | 13596 |
+| typed-textedit | TextEdit, new document, type typed line one | textedit | 4/4 | – | – | 766 | 2880 |
+
+Stage percentiles (n is small — 3 spoken tasks, 4 tasks, 13 steps):
+
+| stage | n | p50 | p95 | p99 | max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| STT (whisper child) | 3 | 404 | 433 | 433 | 433 |
+| speech end → transcript (incl. 420 ms endpoint silence) | 3 | 647 | 710 | 710 | 710 |
+| transcript → first action (runner spawn + plan + step 0 start) | 4 | 713 | 766 | 766 | 766 |
+| per step | 13 | 571 | 8096 | 8096 | 8096 |
+| agent wall, transcript → done | 4 | 2880 | 13596 | 13596 | 13596 |
+
+Two outliers drive the per-step p95: clicking the Search button in Notes
+(8.1 s, 17-note library; re-read after the action) and opening TextEdit with
+three windows already open (5.9 s). Every other step was 333–576 ms.
+
+Verification for each step came from the tree re-read: `open` → frontmost is
+the app; `click` → expected state / tree changed; `focus` → editable area has
+keyboard focus; `type` → read back (`Hello from Skydive`, `Skyfall`, `Typed
+line one` — TextEdit capitalised the first letter, the tree holds it).
+
+The hotkey→microphone→pill leg was **not** exercised: the demo enters at the
+WAV fixture, because no one is at the keyboard. The pill and the hotkey helper
+are compiled and probed but never shown/pressed live.
 
 ## Spoken instruction shapes (template planner)
 

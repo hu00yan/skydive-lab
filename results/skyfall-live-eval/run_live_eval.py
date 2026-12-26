@@ -2,24 +2,33 @@
 """Wave-7 live end-to-end evaluation: one pass over the pre-registered tasks.
 
 Before the first task the runner recreates and verifies the starting state
-declared in `tasks.json` (`harness.skyfall_setup.prepare`): scratch folder
+declared in the task file (`harness.skyfall_setup.prepare`): scratch folder
 contents, one Finder window on the scratch folder in icon view, one empty
-plain-text TextEdit document, an empty flow library. A pass that cannot
-reproduce that state stops before measuring anything.
+plain-text TextEdit document, an empty flow library, and -- when the task file
+declares them -- the Preview, Safari, Notes and System Settings windows the
+20-task suite adds. A pass that cannot reproduce that state stops before
+measuring anything.
 
 Each task runs the CLI live (`--live` takes the screen lock itself; no outer
-flock). Finder/TextEdit steps are bound to the named window
-(`--window APP=TITLE`), so another window of the app in front is refused
-instead of clicked. The display is woken before the pass and before each task
-(it may sleep while the console stays unlocked), and after `caffeinate -u` the
-runner waits (bounded) until an accessibility tree read succeeds; a session
-that never becomes readable stops the pass before measuring. The previously
-frontmost app is verified restored after every task. No retries: a failed task
-is recorded as measured.
+flock). App steps are bound to the named window (`--window APP=TITLE`), so
+another window of the app in front is refused instead of clicked; a task can
+override or drop its bindings (`windows`, `bind`). The display is woken before
+the pass and before each task (it may sleep while the console stays unlocked),
+and after `caffeinate -u` the runner waits (bounded) until an accessibility
+tree read succeeds; a session that never becomes readable stops the pass
+before measuring. A task may declare a `prepare_state` the runner restores
+before it (the pre-registered start state of the 10 extra tasks). The
+previously frontmost app is verified restored after every task, and windows
+this pass created are closed at the end. No retries: a failed task is
+recorded as measured.
+
+    python3 results/skyfall-live-eval/run_live_eval.py                # tasks.json
+    python3 results/skyfall-live-eval/run_live_eval.py --tasks tasks20.json
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -95,6 +104,30 @@ def window_args(bindings: dict[str, str]) -> list[str]:
     return out
 
 
+def bindings_for(task: dict, default: dict[str, str]) -> dict[str, str]:
+    """Global window bindings, a per-task override, or none when `bind` is false."""
+    bindings = dict(default) if task.get("bind", True) else {}
+    for app, title in (task.get("windows") or {}).items():
+        bindings[app] = title
+    return bindings
+
+
+def resolve_tasks_path(raw: str) -> Path:
+    path = Path(raw)
+    if path.is_absolute():
+        return path
+    here = HERE / path
+    return here if here.exists() else (Path.cwd() / path).resolve()
+
+
+def output_paths(tasks_path: Path) -> tuple[Path, Path]:
+    stem = tasks_path.stem
+    suffix = "" if stem == "tasks" else stem.replace("tasks", "") or stem
+    if suffix:
+        return HERE / f"runs{suffix}", HERE / f"summary{suffix}.json"
+    return RUNS, HERE / "summary.json"
+
+
 def prepare_start_state(spec: dict) -> dict:
     from harness.driver_macos import MacDriver
     from harness.skyfall_agent import screen_lock
@@ -133,12 +166,62 @@ def reset_document_between_tasks(spec: dict) -> dict:
     return report
 
 
-def main() -> int:
-    spec = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
+def prepare_task_state(spec: dict, state: str) -> dict:
+    """Restore the start state a task declares; setup, never measured."""
+    from harness.driver_macos import MacDriver
+    from harness.skyfall_agent import screen_lock
+    from harness.skyfall_setup import SetupError, reset_batch, reset_settings
+
+    dispatch = {
+        "finder-batch": reset_batch,
+        "settings-appearance": reset_settings,
+    }
+    if state not in dispatch:
+        print(f"unknown prepare_state {state!r} before task (pass stopped)")
+        raise SystemExit(2)
+    driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
+    with screen_lock():
+        try:
+            report = dispatch[state](spec, driver)
+        except SetupError as exc:
+            print(f"task state {state!r} FAILED (pass stopped): {exc}")
+            raise SystemExit(2) from None
+    print(f"task state {state}: " + json.dumps(report, ensure_ascii=False))
+    return report
+
+
+def cleanup_pass(spec: dict, setup_report: dict) -> dict:
+    from harness.driver_macos import MacDriver
+    from harness.skyfall_agent import screen_lock
+    from harness.skyfall_setup import cleanup_extra_windows
+
+    driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
+    with screen_lock():
+        report = cleanup_extra_windows(spec, driver, setup_report.get("apps"))
+    print("cleanup: " + json.dumps(report, ensure_ascii=False))
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--tasks", default="tasks.json",
+                        help="task file inside results/skyfall-live-eval (default tasks.json)")
+    parser.add_argument("--runs", default=None, help="override the run directory")
+    parser.add_argument("--summary", default=None, help="override the summary file")
+    parser.add_argument("--no-cleanup", action="store_true",
+                        help="leave the windows this pass opened")
+    args = parser.parse_args(argv or [])
+    tasks_path = resolve_tasks_path(args.tasks)
+    runs_dir, summary_path = output_paths(tasks_path)
+    if args.runs:
+        runs_dir = Path(args.runs)
+    if args.summary:
+        summary_path = Path(args.summary)
+    spec = json.loads(tasks_path.read_text(encoding="utf-8"))
     tasks = spec["tasks"]
     setup = spec.get("setup") or {}
     bindings_default = setup.get("windows") or {}
-    RUNS.mkdir(exist_ok=True)
+    runs_dir.mkdir(parents=True, exist_ok=True)
     readable = wake_display()
     print(f"session readable after wake: {readable}")
     if not readable:
@@ -153,10 +236,12 @@ def main() -> int:
     for task_index, task in enumerate(tasks):
         if task_index:
             reset_document_between_tasks(setup)
-        plan_path = RUNS / f"{task['id']}.plan.json"
+        if task.get("prepare_state"):
+            prepare_task_state(setup, str(task["prepare_state"]))
+        plan_path = runs_dir / f"{task['id']}.plan.json"
         plan_path.write_text(json.dumps({"steps": task["steps"]}, ensure_ascii=False),
                              encoding="utf-8")
-        bindings = bindings_default if task.get("bind", True) else {}
+        bindings = bindings_for(task, bindings_default)
         if not wake_display():
             print("session not readable before task (pass stopped)")
             stopped = "session unreadable"
@@ -180,7 +265,7 @@ def main() -> int:
         payload["returncode"] = proc.returncode
         payload["wall_seconds"] = round(wall, 2)
         payload["window_bindings"] = bindings
-        (RUNS / f"{task['id']}.json").write_text(
+        (runs_dir / f"{task['id']}.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         steps = payload.get("steps") or []
         verified = sum(1 for s in steps if s.get("verified"))
@@ -199,6 +284,7 @@ def main() -> int:
             "flow_id": payload.get("flow_id"), "reason": payload.get("reason", ""),
             "reason_log": (payload.get("log") or [])[-4:],
             "window_bindings": bindings,
+            "prepare_state": task.get("prepare_state"),
             "wall_seconds": payload["wall_seconds"],
         }
         records.append(rec)
@@ -223,8 +309,10 @@ def main() -> int:
                       f"{(restore['attempts'][-1].get('frontmost') if restore['attempts'] else '?')!r}, "
                       f"wanted {before!r}")
 
+    cleanup = None if args.no_cleanup else cleanup_pass(setup, setup_report)
     first_pass = [r for r in records if not r["repeat_of"]]
     agg = {
+        "tasks_file": str(tasks_path),
         "tasks": len(first_pass),
         "successes": sum(1 for r in first_pass if r["success"]),
         "success_rate": round(sum(1 for r in first_pass if r["success"]) / max(1, len(first_pass)), 3),
@@ -237,10 +325,11 @@ def main() -> int:
         "replans": sum(r["replans"] or 0 for r in records),
         "stale_clicks": sum(r["stale_clicks"] for r in records),
         "setup": setup_report,
+        "cleanup": cleanup,
         "restore_failures": restore_failures,
         "stopped": stopped,
     }
-    (HERE / "summary.json").write_text(
+    summary_path.write_text(
         json.dumps({"aggregate": agg, "tasks": records}, ensure_ascii=False, indent=2),
         encoding="utf-8")
     print(json.dumps(agg, ensure_ascii=False))
@@ -248,4 +337,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

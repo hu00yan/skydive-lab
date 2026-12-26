@@ -972,6 +972,8 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
                 meta["value"] = value
             if ax.attr(node, "AXFocused"):
                 meta["focused"] = True
+            if ax.attr(node, "AXSelected"):
+                meta["selected"] = True
             out.append(Element(role, str(label), point[1], point[2], size[1], size[2],
                                "ax", 1.0, meta))
         for index, kid in enumerate(ax.children(node)):

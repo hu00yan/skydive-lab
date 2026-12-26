@@ -895,12 +895,20 @@ class DriverDevice:
     def _binding_for(self, app: str) -> str | None:
         return self.window_bindings.get((app or "").strip().lower())
 
+    DEEP_APPS = {"system settings": 10, "系统设置": 10}
+
     def observe(self) -> list[Element]:
         try:
             front = self.driver.frontmost()
         except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
             front = ""
         window = self._binding_for(front)
+        depth = self.DEEP_APPS.get((front or "").strip().lower())
+        if depth is not None:
+            kwargs = {"depth": depth, "limit": 800}
+            if window:
+                kwargs["window"] = window
+            return self.driver.elements(**kwargs)
         if window:
             return self.driver.elements(window=window)
         return self.driver.elements()
@@ -1783,7 +1791,8 @@ class SkyfallAgent:
     @staticmethod
     def _tree_key(elements: list[Element]) -> tuple:
         return tuple((e.role, e.label, e.x, e.y, e.w, e.h,
-                      (e.meta or {}).get("value"), bool((e.meta or {}).get("focused")))
+                      (e.meta or {}).get("value"), bool((e.meta or {}).get("focused")),
+                      bool((e.meta or {}).get("selected")))
                      for e in elements)
 
 

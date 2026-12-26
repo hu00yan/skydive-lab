@@ -223,7 +223,7 @@ def _key(el: Element) -> tuple:
     meta = el.meta or {}
     return (el.role, el.label, el.x, el.y, el.w, el.h,
             meta.get("value") if not isinstance(meta.get("value"), (list, dict)) else None,
-            bool(meta.get("focused")))
+            bool(meta.get("focused")), bool(meta.get("selected")))
 
 
 def tree_digest(elements: list[Element]) -> tuple:

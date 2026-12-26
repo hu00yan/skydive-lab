@@ -9,6 +9,7 @@ measuring anything.
 
 from __future__ import annotations
 
+import base64
 import shutil
 import sqlite3
 import subprocess
@@ -34,9 +35,14 @@ def ensure_files(spec: dict) -> dict:
         (folder / name).mkdir(parents=True, exist_ok=True)
     for name, content in (spec.get("files") or {}).items():
         target = folder / name
+        target.parent.mkdir(parents=True, exist_ok=True)
         if type(content) is dict and "lines" in content:
             content = "\n".join(str(x) for x in content["lines"]) + "\n"
         target.write_text(str(content), encoding="utf-8")
+    for name, encoded in (spec.get("binary_files") or {}).items():
+        target = folder / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(encoded))
     for name in spec.get("empty_files", []):
         (folder / name).write_text("", encoding="utf-8")
     removed: list[str] = []
@@ -75,6 +81,12 @@ def verify_files(spec: dict) -> list[str]:
                 content = "\n".join(str(x) for x in content["lines"]) + "\n"
             if target.read_text(encoding="utf-8") != str(content):
                 problems.append(f"scratch file changed: {name}")
+    for name, encoded in (spec.get("binary_files") or {}).items():
+        target = folder / name
+        if not target.is_file():
+            problems.append(f"scratch file missing: {name}")
+        elif target.read_bytes() != base64.b64decode(encoded):
+            problems.append(f"scratch file changed: {name}")
     for name in spec.get("empty_files", []):
         target = folder / name
         if not target.is_file():
@@ -213,11 +225,8 @@ def _set_finder_view(driver, title: str, view: str) -> None:
     time.sleep(0.4)
 
 
-def reset_finder(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
-                 timeout: float = 8.0) -> dict:
-    fw = spec["finder_window"]
-    title = str(fw["title"])
-    folder = Path(str(fw.get("path") or spec["folder"])).expanduser()
+def _open_finder_folder(driver, folder: Path, title: str, view: str, *,
+                        run=subprocess.run, wait=time.sleep, timeout: float = 8.0) -> None:
     _close_standard_windows(driver, "Finder", wait=wait)
     _close_app_panels(driver, "Finder", wait=wait)
     run(["open", "-a", "Finder", str(folder)], check=False, timeout=20, capture_output=True)
@@ -229,9 +238,18 @@ def reset_finder(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         wait(0.2)
     else:
         raise SetupError(f"Finder did not open a window titled {title!r} for {folder}")
-    _set_finder_view(driver, title, str(fw.get("view", "icon view")))
+    _set_finder_view(driver, title, view)
     _raise_window(driver, "Finder", title)
-    return {"window": title, "view": fw.get("view", "icon view"), "folder": str(folder)}
+
+
+def reset_finder(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                 timeout: float = 8.0) -> dict:
+    fw = spec["finder_window"]
+    title = str(fw["title"])
+    folder = Path(str(fw.get("path") or spec["folder"])).expanduser()
+    view = str(fw.get("view", "icon view"))
+    _open_finder_folder(driver, folder, title, view, run=run, wait=wait, timeout=timeout)
+    return {"window": title, "view": view, "folder": str(folder)}
 
 
 def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
@@ -250,6 +268,203 @@ def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
     else:
         raise SetupError(f"TextEdit did not open a window for {doc}")
     return {"document": str(doc)}
+
+
+NOTES_NEW_LABELS = ("new note", "新建备忘录", "新建笔记")
+
+
+def _standard_windows(driver, app: str) -> list[dict]:
+    return [w for w in _windows(driver, app) if w["standard"]]
+
+
+def _wait_for_window(driver, app: str, title: str, *, timeout: float = 8.0,
+                     wait=time.sleep) -> bool:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        wins = _standard_windows(driver, app)
+        if any(title.lower() in w["title"].lower() for w in wins):
+            return True
+        wait(0.2)
+    return False
+
+
+def reset_preview(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                  timeout: float = 8.0) -> dict:
+    pw = spec["preview_window"]
+    path = Path(str(pw["path"])).expanduser()
+    title = str(pw["title"])
+    existing = any(title.lower() in w["title"].lower()
+                   for w in _standard_windows(driver, "Preview"))
+    if not existing:
+        run(["open", "-a", "Preview", str(path)], check=False, timeout=20,
+            capture_output=True)
+        if not _wait_for_window(driver, "Preview", title, timeout=timeout, wait=wait):
+            raise SetupError(f"Preview did not open a window titled {title!r} for {path}")
+    _raise_window(driver, "Preview", title)
+    return {"window": title, "path": str(path), "created": not existing}
+
+
+def reset_safari(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                 timeout: float = 8.0) -> dict:
+    sw = spec["safari_window"]
+    path = Path(str(sw["path"])).expanduser()
+    title = str(sw["title"])
+    existing = any(title.lower() in w["title"].lower()
+                   for w in _standard_windows(driver, "Safari"))
+    if not existing:
+        run(["open", "-a", "Safari", str(path)], check=False, timeout=20,
+            capture_output=True)
+        if not _wait_for_window(driver, "Safari", title, timeout=timeout, wait=wait):
+            raise SetupError(f"Safari did not open a window titled {title!r} for {path}")
+    _raise_window(driver, "Safari", title)
+    return {"window": title, "path": str(path), "created": not existing}
+
+
+def _note_hits(elements: list, title: str) -> list:
+    low = (title or "").lower()
+    return [e for e in elements if low and low in (e.label or "").lower()]
+
+
+def reset_notes(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                timeout: float = 8.0) -> dict:
+    """Open Notes and make sure the one shared scratch note exists."""
+    ns = spec.get("notes_scratch") or {}
+    title = str(ns.get("title") or "").strip()
+    body = str(ns.get("body") or "").strip()
+    existing_window = bool(_standard_windows(driver, "Notes"))
+    if not existing_window:
+        run(["open", "-a", "Notes"], check=False, timeout=20, capture_output=True)
+        deadline = time.time() + timeout
+        while time.time() < deadline and not _standard_windows(driver, "Notes"):
+            wait(0.2)
+        if not _standard_windows(driver, "Notes"):
+            raise SetupError("Notes did not open a window")
+    report = {"window_created": not existing_window, "scratch": title,
+              "scratch_created": False}
+    if not title:
+        return report
+    try:
+        elements = driver.elements(app="Notes")
+    except Exception as exc:  # noqa: BLE001
+        raise SetupError(f"Notes cannot be read: {type(exc).__name__}: {exc}") from exc
+    if _note_hits(elements, title):
+        return report
+    button = next((e for e in elements
+                   if (e.role or "").lower() == "button"
+                   and any(lbl in (e.label or "").lower()
+                           for lbl in NOTES_NEW_LABELS)), None)
+    if button is None or (button.meta or {}).get("handle") is None:
+        raise SetupError(f"Notes has no scratch note {title!r} and no New Note button")
+    driver.press(button)
+    wait(0.5)
+    driver.type_text(f"{title}\n{body}" if body else title)
+    wait(0.8)
+    try:
+        elements = driver.elements(app="Notes")
+    except Exception as exc:  # noqa: BLE001
+        raise SetupError(f"Notes cannot be read after creating the note: {exc}") from exc
+    if not _note_hits(elements, title):
+        raise SetupError(f"Notes scratch note {title!r} did not appear after typing")
+    report["scratch_created"] = True
+    return report
+
+
+def reset_settings(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                   timeout: float = 8.0) -> dict:
+    sp = spec["settings_pane"]
+    url = str(sp.get("url") or "").strip()
+    existing_window = bool(_standard_windows(driver, "System Settings"))
+    if url:
+        run(["open", url], check=False, timeout=20, capture_output=True)
+    elif not existing_window:
+        run(["open", "-a", "System Settings"], check=False, timeout=20,
+            capture_output=True)
+    deadline = time.time() + timeout
+    while time.time() < deadline and not _standard_windows(driver, "System Settings"):
+        wait(0.2)
+    wins = _standard_windows(driver, "System Settings")
+    if not wins:
+        raise SetupError("System Settings did not open a window")
+    return {"window": wins[0]["title"], "created": not existing_window, "url": url}
+
+
+def reset_batch(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                timeout: float = 8.0) -> dict:
+    """Rebuild the multi-file batch folder and open a window on it."""
+    br = spec["batch_reset"]
+    folder = _folder(spec) / str(br["directory"])
+    folder.mkdir(parents=True, exist_ok=True)
+    for child in folder.iterdir():
+        if child.is_dir():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
+    for name, content in (br.get("files") or {}).items():
+        (folder / name).write_text(str(content), encoding="utf-8")
+    title = str(br.get("title") or folder.name)
+    view = str(br.get("view", "icon view"))
+    _open_finder_folder(driver, folder, title, view, run=run, wait=wait, timeout=timeout)
+    return {"window": title, "view": view, "folder": str(folder),
+            "files": sorted((br.get("files") or {}).keys())}
+
+
+def verify_extra_apps(spec: dict, driver) -> list[str]:
+    problems: list[str] = []
+    pw = spec.get("preview_window")
+    if pw:
+        title = str(pw["title"])
+        if not any(title.lower() in w["title"].lower()
+                   for w in _standard_windows(driver, "Preview")):
+            problems.append(f"Preview window {title!r} is not open")
+    sw = spec.get("safari_window")
+    if sw:
+        title = str(sw["title"])
+        if not any(title.lower() in w["title"].lower()
+                   for w in _standard_windows(driver, "Safari")):
+            problems.append(f"Safari window {title!r} is not open")
+    ns = spec.get("notes_scratch")
+    if ns:
+        if not _standard_windows(driver, "Notes"):
+            problems.append("Notes has no open window")
+        else:
+            title = str(ns.get("title") or "")
+            try:
+                elements = driver.elements(app="Notes")
+            except Exception as exc:  # noqa: BLE001
+                problems.append(f"Notes cannot be read: {exc}")
+            else:
+                if title and not _note_hits(elements, title):
+                    problems.append(f"Notes scratch note {title!r} is missing")
+    if spec.get("settings_pane") and not _standard_windows(driver, "System Settings"):
+        problems.append("System Settings has no open window")
+    return problems
+
+
+def cleanup_extra_windows(spec: dict, driver, apps: dict | None = None,
+                          *, wait=time.sleep) -> dict:
+    """Close only the windows this pass owns; deny touching anyone else's."""
+    closed: list[str] = []
+    apps = apps or {}
+    targets = [("Preview", "preview_window"), ("Safari", "safari_window")]
+    if (apps.get("notes") or {}).get("window_created"):
+        targets.append(("Notes", None))
+    if (apps.get("settings") or {}).get("created"):
+        targets.append(("System Settings", None))
+    for app, key in targets:
+        for _ in range(3):
+            wins = _standard_windows(driver, app)
+            if key:
+                title = str(spec[key]["title"]).lower()
+                wins = [w for w in wins if title in w["title"].lower()]
+            if not wins:
+                break
+            button = driver.ax.attr(wins[0]["handle"], "AXCloseButton")
+            if button is None:
+                break
+            driver.ax.perform(button, "AXPress")
+            wait(0.3)
+            closed.append(f"{app}:{wins[0]['title']}")
+    return {"closed": closed}
 
 
 def verify(spec: dict, driver) -> list[str]:
@@ -290,6 +505,7 @@ def verify(spec: dict, driver) -> list[str]:
                     f"Finder window is not in {view!r} "
                     f"(value {(radio.meta or {}).get('value')!r})")
     problems += verify_document(spec, driver)
+    problems += verify_extra_apps(spec, driver)
     return problems
 
 
@@ -364,6 +580,15 @@ def prepare(spec: dict, driver, *, clear_library: bool | None = None,
                   if spec.get("finder_window") else None)
         textedit = (reset_textedit(spec, driver, run=run, wait=wait)
                     if spec.get("textedit_document") else None)
+        apps = {}
+        if spec.get("preview_window"):
+            apps["preview"] = reset_preview(spec, driver, run=run, wait=wait)
+        if spec.get("safari_window"):
+            apps["safari"] = reset_safari(spec, driver, run=run, wait=wait)
+        if spec.get("notes_scratch"):
+            apps["notes"] = reset_notes(spec, driver, run=run, wait=wait)
+        if spec.get("settings_pane"):
+            apps["settings"] = reset_settings(spec, driver, run=run, wait=wait)
     except SetupError:
         raise
     except Exception as exc:  # noqa: BLE001 - any reset failure is a setup failure
@@ -371,4 +596,5 @@ def prepare(spec: dict, driver, *, clear_library: bool | None = None,
     problems = verify(spec, driver)
     if problems:
         raise SetupError("; ".join(problems))
-    return {"files": files, "flows": flows, "finder": finder, "textedit": textedit}
+    return {"files": files, "flows": flows, "finder": finder, "textedit": textedit,
+            "apps": apps}

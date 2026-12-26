@@ -1,0 +1,10 @@
+E11 done 3/3 calls=0 replans=0 :: open->frontmost is 'Notes'; click->tree re-read: field:'Search' is gone after the action (confidence 0.90); type->read back 'skyfall'
+E12 done 4/4 calls=0 replans=0 :: open->frontmost is 'Notes'; click->tree re-read: tree changed, cell:'skyfall-eval-scratch' still present (confidence 0.50); focus->'editable area' has keyboard focus (confidence 0.90); type->read back 'skyfall base line\nskyfall note line'
+E13 done 3/3 calls=0 replans=0 :: open->frontmost is 'Preview'; click->tree re-read: button:'Markup' is gone after the action (confidence 0.90); click->tree re-read: button:'Markup' is gone after the action (confidence 0.90)
+E14 done 3/3 calls=0 replans=0 :: open->frontmost is 'Preview'; key->tree changed after key; key->tree changed after key
+E15 done 3/3 calls=0 replans=0 :: open->frontmost is 'Safari'; click->tree re-read: link:'Open details' is gone after the action (confidence 0.90); click->tree re-read: link:'Back to home' is gone after the action (confidence 0.90)
+E16 done 3/3 calls=0 replans=0 :: open->frontmost is 'Safari'; click->tree re-read: tree changed, button:'Toggle panel' still present (confidence 0.50); click->tree re-read: tree changed, button:'Toggle panel' still present (confidence 0.50)
+E17 done 3/3 calls=0 replans=0 :: open->frontmost is 'System Settings'; click->tree re-read: tree changed, row:'General' still present (confidence 0.50); click->tree re-read: tree changed, row:'About' still present (confidence 0.50)
+E18 done 3/3 calls=0 replans=0 :: open->frontmost is 'System Settings'; click->tree re-read: tree changed, row:'Displays' still present (confidence 0.50); click->tree re-read: tree changed, row:'Appearance' still present (confidence 0.50)
+E19 done 4/4 calls=0 replans=0 :: open->frontmost is 'Finder'; click->tree re-read: cell:'one.txt' is gone after the action (confidence 0.90); key->tree changed after key; key->tree changed after key
+E20 done 4/4 calls=0 replans=0 :: open->frontmost is 'Finder'; click->tree re-read: cell:'one.txt' is gone after the action (confidence 0.90); key->tree changed after key; key->tree changed after key

@@ -1,0 +1,570 @@
+{
+  "setup": {
+    "folder": "~/Documents/skyfall-eval",
+    "files": {
+      "alpha.txt": "alpha\n",
+      "beta.txt": "beta\n",
+      "safari-lab/index.html": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Skyfall Safari Lab</title></head>\n<body>\n<h1>Skyfall Home</h1>\n<p><a href=\"details.html\">Open details</a></p>\n<button id=\"toggle\" onclick=\"document.getElementById('panel').hidden = !document.getElementById('panel').hidden\">Toggle panel</button>\n<div id=\"panel\" hidden><h2>Panel opened</h2></div>\n</body>\n</html>\n",
+      "safari-lab/details.html": "<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Skyfall Safari Lab</title></head>\n<body>\n<h1>Details Page</h1>\n<p><a href=\"index.html\">Back to home</a></p>\n</body>\n</html>\n",
+      "batch/one.txt": "one\n",
+      "batch/two.txt": "two\n",
+      "batch/three.txt": "three\n"
+    },
+    "empty_files": [
+      "scratch.txt"
+    ],
+    "directories": [
+      "archive"
+    ],
+    "remove_stale": [
+      "gamma.txt",
+      "gamma",
+      "wave4-scratch"
+    ],
+    "remove_globs": [
+      "Pasted *.fileloc"
+    ],
+    "finder_window": {
+      "path": "~/Documents/skyfall-eval",
+      "title": "skyfall-eval",
+      "view": "icon view"
+    },
+    "textedit_document": "~/Documents/skyfall-eval/scratch.txt",
+    "windows": {
+      "Finder": "skyfall-eval",
+      "TextEdit": "scratch.txt",
+      "Preview": "skyfall-preview-lab.png",
+      "Safari": "Skyfall Safari Lab"
+    },
+    "clear_flows": true,
+    "starting_state": "~/Documents/skyfall-eval holds alpha.txt, beta.txt, empty scratch.txt, archive/, safari-lab/{index,details}.html, batch/{one,two,three}.txt and the generated skyfall-preview-lab.png; one Finder window on skyfall-eval in icon view; one empty plain-text TextEdit document scratch.txt; a Preview window on skyfall-preview-lab.png; a Safari window on safari-lab/index.html (titled 'Skyfall Safari Lab'); a Notes window holding the shared scratch note 'skyfall-eval-scratch'; System Settings open on the Appearance pane; the flow library is empty; the previous frontmost app is restored after the pass and the windows this pass created are closed.",
+    "binary_files": {
+      "skyfall-preview-lab.png": "iVBORw0KGgoAAAANSUhEUgAAAPAAAACMCAIAAADN17N/AAABp0lEQVR42u3SQQ0AIAwEMOScJpQgBzm8UYIEXOyxNKmEjptQIOtSYKgmtNAILbTQCC00QgstNEILjdBCC43QQiO00EIjtNAILbTQCC00QgstNEILjdBCC43QQiO00EIjtNAILbTQCC00QgstNEILjdBCC43QQiO00EIjtNAILbTQCC00QgstNEILjWpCC43QQguN0EIjtNBCI7TQCC200AgtNEILLTRCC43QQguN0EIjtNBCI7TQCC200AgtNEILLTRCC43QQguN0EIjtNBCI7TQCC200AgtNEILLTRCC43QQrcM/U4okD0pILTQQiO00EIjtNAILbTQCC00QgstNEILjdBCC43QQiO00EIjtNAILbTQCC00QgstNEILjdBCC43QQiO00EIjtNAILbTQCC00QgstNEILjdBCC43QQiO00EIjtNAILbTQCC00QgstNEILLbRtQguN0EILjdBCI7TQQiO00AgttNAILTRCCy00QguN0EILjdBCI7TQQiO00AgttNAILTRCCy00QguN0EILjdBCI7TQQiO00AgttNAILTRCC93SB4i6VJoZjmaEAAAAAElFTkSuQmCC"
+    },
+    "batch_reset": {
+      "directory": "batch",
+      "title": "batch",
+      "view": "icon view",
+      "files": {
+        "one.txt": "one\n",
+        "two.txt": "two\n",
+        "three.txt": "three\n"
+      }
+    },
+    "preview_window": {
+      "path": "~/Documents/skyfall-eval/skyfall-preview-lab.png",
+      "title": "skyfall-preview-lab.png"
+    },
+    "safari_window": {
+      "path": "~/Documents/skyfall-eval/safari-lab/index.html",
+      "title": "Skyfall Safari Lab"
+    },
+    "notes_scratch": {
+      "title": "skyfall-eval-scratch",
+      "body": "skyfall base line"
+    },
+    "settings_pane": {
+      "url": "x-apple.systempreferences:com.apple.Appearance-Settings.extension",
+      "title": "System Settings"
+    },
+    "extra_apps_note": "Shells are never closed; Preview/Safari windows were opened by setup (title-unique) and Notes/System Settings only when setup found no window."
+  },
+  "tasks": [
+    {
+      "id": "E1",
+      "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+      "expected_success": true,
+      "expected_steps": 2,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "list view"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "column view"
+        },
+        {
+          "action": "click",
+          "target": "icon view"
+        }
+      ]
+    },
+    {
+      "id": "E2r",
+      "repeat_of": "E2",
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "expected_success": true,
+      "expected_steps": 3,
+      "expect_memory": true,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "column view"
+        },
+        {
+          "action": "click",
+          "target": "icon view"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+      "expected_success": true,
+      "expected_steps": 4,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+shift+n"
+        },
+        {
+          "action": "type",
+          "text": "wave4-scratch"
+        },
+        {
+          "action": "key",
+          "text": "Return"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+      "expected_success": true,
+      "expected_steps": 5,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+j"
+        },
+        {
+          "action": "click",
+          "target": "Show item info"
+        },
+        {
+          "action": "click",
+          "target": "Show item info"
+        },
+        {
+          "action": "key",
+          "text": "cmd+j"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {
+          "action": "open",
+          "app": "TextEdit"
+        },
+        {
+          "action": "focus",
+          "target": "editable area"
+        },
+        {
+          "action": "type",
+          "text": "wave4 line one"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {
+          "action": "open",
+          "app": "TextEdit"
+        },
+        {
+          "action": "focus",
+          "target": "editable area"
+        },
+        {
+          "action": "type",
+          "text": "测试通过"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+      "expected_success": true,
+      "expected_steps": 5,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "alpha.txt"
+        },
+        {
+          "action": "key",
+          "text": "Return"
+        },
+        {
+          "action": "type",
+          "text": "gamma"
+        },
+        {
+          "action": "key",
+          "text": "Return"
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "gamma.txt"
+        },
+        {
+          "action": "key",
+          "text": "cmd+delete"
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "instruction": "skylive E9: close the Finder window",
+      "expected_success": true,
+      "expected_steps": 2,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+w"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "instruction": "skylive E10: open a new Finder window and show the green tag",
+      "expected_success": true,
+      "expected_steps": 3,
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "key",
+          "text": "cmd+n"
+        },
+        {
+          "action": "click",
+          "target": "绿色"
+        }
+      ],
+      "bind": false,
+      "note": "opens its own new Finder window; runs unbound (no window title to bind)"
+    },
+    {
+      "id": "E11",
+      "instruction": "skylive E11: open Notes and search for skyfall",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "Notes has a main window with the shared scratch note 'skyfall-eval-scratch'; search is idle; app windows of other families are open from setup.",
+      "risk": "the Notes search field's accessibility label must match 'Search' (alternatives: Search field / Search notes).",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Notes"
+        },
+        {
+          "action": "click",
+          "target": "Search",
+          "alternatives": [
+            "Search field",
+            "Search notes",
+            "搜索"
+          ]
+        },
+        {
+          "action": "type",
+          "text": "skyfall"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "instruction": "skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it",
+      "expected_success": true,
+      "expected_steps": 4,
+      "start_state": "Notes window showing the note list (the previous search for 'skyfall' may still filter it); the scratch note 'skyfall-eval-scratch' is listed and its editor is unfocused.",
+      "risk": "the title can appear in both the note list and the editor, which the pruner must disambiguate or refuse; typing appends to the shared scratch note by design.",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Notes"
+        },
+        {
+          "action": "click",
+          "target": "skyfall-eval-scratch",
+          "alternatives": [
+            "skyfall-eval-scratch, skyfall base line"
+          ]
+        },
+        {
+          "action": "focus",
+          "target": "editable area"
+        },
+        {
+          "action": "type",
+          "text": "skyfall note line"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "instruction": "skylive E13: open Preview and show then hide the markup toolbar",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "Preview has a standard window on skyfall-preview-lab.png; markup toolbar is hidden; the image file was generated by setup.",
+      "risk": "the Markup toolbar toggle label/state; alternatives cover Show/Hide Markup Toolbar and 标记.",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Preview"
+        },
+        {
+          "action": "click",
+          "target": "Markup",
+          "alternatives": [
+            "Show Markup Toolbar",
+            "标记"
+          ]
+        },
+        {
+          "action": "click",
+          "target": "Markup",
+          "alternatives": [
+            "Hide Markup Toolbar",
+            "标记"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "instruction": "skylive E14: open Preview, open the inspector, then close it",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "Preview has a standard window on skyfall-preview-lab.png; no inspector panel is open.",
+      "risk": "cmd+i must open and close the inspector panel (a panel window counts as a tree change while the bound image window stays).",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Preview"
+        },
+        {
+          "action": "key",
+          "text": "cmd+i"
+        },
+        {
+          "action": "key",
+          "text": "cmd+i"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "instruction": "skylive E15: open Safari, open the details link on the local page, then go back",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "Safari has a window titled 'Skyfall Safari Lab' showing safari-lab/index.html (the local fixture; no network); both fixture pages carry the same title so the window binding survives navigation.",
+      "risk": "web links are clicked by coordinates at the centre of the AXLink element; Safari must accept the click on its local file page.",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Safari"
+        },
+        {
+          "action": "click",
+          "target": "Open details"
+        },
+        {
+          "action": "click",
+          "target": "Back to home"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "instruction": "skylive E16: open Safari and toggle the panel on the local page twice",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "Safari has a window titled 'Skyfall Safari Lab' showing safari-lab/index.html with the panel hidden; the previous navigation task returned to index.html.",
+      "risk": "the button label 'Toggle panel' must resolve to the single button; each click must change the web area tree.",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Safari"
+        },
+        {
+          "action": "click",
+          "target": "Toggle panel"
+        },
+        {
+          "action": "click",
+          "target": "Toggle panel"
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "instruction": "skylive E17: open System Settings, show the General pane, then show About",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "System Settings is open on the Appearance pane (restored by the runner before this task); read-only navigation only, nothing is changed.",
+      "risk": "System Settings sidebar labels and its deep AX tree (read at the driver's default depth/limit).",
+      "bind": false,
+      "prepare_state": "settings-appearance",
+      "steps": [
+        {
+          "action": "open",
+          "app": "System Settings"
+        },
+        {
+          "action": "click",
+          "target": "General"
+        },
+        {
+          "action": "click",
+          "target": "About"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "instruction": "skylive E18: open System Settings, show the Displays pane, then return to Appearance",
+      "expected_success": true,
+      "expected_steps": 3,
+      "start_state": "System Settings is open on the Appearance pane (restored by the runner before this task); read-only navigation only, nothing is changed.",
+      "risk": "System Settings sidebar labels; the last click returns the pane to the task's start state.",
+      "bind": false,
+      "prepare_state": "settings-appearance",
+      "steps": [
+        {
+          "action": "open",
+          "app": "System Settings"
+        },
+        {
+          "action": "click",
+          "target": "Displays"
+        },
+        {
+          "action": "click",
+          "target": "Appearance"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "instruction": "skylive E19: in the batch Finder window, select all three files and move them to the Trash",
+      "expected_success": true,
+      "expected_steps": 4,
+      "start_state": "One Finder window titled 'batch' on ~/Documents/skyfall-eval/batch in icon view holding one.txt, two.txt, three.txt (restored by the runner before this task).",
+      "risk": "cmd+a must be visible as a selection change in the AX tree (AXSelected now rides in the tree key); cmd+delete then drops the items.",
+      "windows": {
+        "Finder": "batch"
+      },
+      "prepare_state": "finder-batch",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "one.txt"
+        },
+        {
+          "action": "key",
+          "text": "cmd+a"
+        },
+        {
+          "action": "key",
+          "text": "cmd+delete"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "instruction": "skylive E20: in the batch Finder window, select all three files and duplicate them",
+      "expected_success": true,
+      "expected_steps": 4,
+      "start_state": "One Finder window titled 'batch' on ~/Documents/skyfall-eval/batch in icon view holding one.txt, two.txt, three.txt (restored by the runner before this task).",
+      "risk": "same cmd+a selection visibility as E19; cmd+d must create the copies and change the tree.",
+      "windows": {
+        "Finder": "batch"
+      },
+      "prepare_state": "finder-batch",
+      "steps": [
+        {
+          "action": "open",
+          "app": "Finder"
+        },
+        {
+          "action": "click",
+          "target": "one.txt"
+        },
+        {
+          "action": "key",
+          "text": "cmd+a"
+        },
+        {
+          "action": "key",
+          "text": "cmd+d"
+        }
+      ]
+    }
+  ]
+}

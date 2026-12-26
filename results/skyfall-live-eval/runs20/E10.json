@@ -1,0 +1,115 @@
+{
+  "instruction": "skylive E10: open a new Finder window and show the green tag",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+n"
+      },
+      {
+        "action": "click",
+        "target": "绿色"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window_opened": true
+      },
+      "ms": 520.27,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+n",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+n",
+        "key": "cmd+n",
+        "keycode": 45,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1272.82,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, text:'绿色' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "绿色",
+      "target": {
+        "role": "text",
+        "label": "绿色",
+        "x": 370,
+        "y": 835,
+        "w": 130,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 544.167,
+      "decide_ms": 4.63,
+      "act_ms": 190.757,
+      "verify_ms": 532.327,
+      "react_ms": 548.95,
+      "ms": 1272.21,
+      "expect": "",
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e10: open a new finder window and show the green tag",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1141 chars",
+    "plan (script): open Finder; key cmd+n; click 绿色",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key",
+    "step 2 click verified: tree re-read: tree changed, text:'绿色' still present (confidence 0.50)"
+  ],
+  "wall_ms": 3068.19,
+  "reads": 4,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261226T023204-02ab48",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T023157-833c07] task: skylive E9: close the Finder window / outcome: failed via script; steps 1/1; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none (none) / note: step 1…\n- [run-20261226T023149-9b88f3] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:skyli…\n- [run-20261226T023141-a05ead] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfal…\n## Pins\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 849,388 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view'",
+  "task_id": "E10",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.78,
+  "window_bindings": {}
+}

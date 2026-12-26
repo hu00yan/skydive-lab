@@ -1,0 +1,131 @@
+{
+  "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "TextEdit"
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "wave4 line one"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'TextEdit'",
+      "by": "direct",
+      "calls": 0,
+      "app": "TextEdit",
+      "receipt": {
+        "app": "TextEdit",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "scratch.txt"
+      },
+      "ms": 590.36,
+      "index": 0
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'editable area' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "editable area",
+        "x": 221,
+        "y": 105,
+        "w": 656,
+        "h": 384
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 527.5,
+      "decide_ms": 4.215,
+      "act_ms": 155.434,
+      "verify_ms": 65.343,
+      "react_ms": 531.943,
+      "ms": 763.33,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'",
+      "by": "direct",
+      "calls": 0,
+      "text": "wave4 line one",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'editable area'@549,297 (656x384, ax)",
+        "text": "wave4 line one",
+        "typed": "wave4 line one",
+        "characters": 14,
+        "unicode_fallback": 2,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 512.53,
+      "outcome": "verified",
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e5: type wave4 line one into the textedit scratch document",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1175 chars",
+    "plan (script): open TextEdit; focus editable area; type wave4 line one",
+    "step 0 open verified: frontmost is 'TextEdit'",
+    "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+    "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
+  ],
+  "wall_ms": 1871.8,
+  "reads": 4,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T023126-5192ac",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T023121-63a24f] task: skylive E4: toggle Show item info on and off in the Finder view options, then close the panel / outcome: done via script; steps 5/5; reads 8; replans 0; calls 0 / memory: pi…\n- [run-20261226T023111-374247] task: skylive E3: create a folder named wave4-scratch in the current Finder folder / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins reused 0, lear…\n- [run-20261226T023102-813d52] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via memory; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 2, learned…\n## Pins\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 849,388 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n## Flows\n- 'skyfall:skylive e2: switch the finder window to column view and back to icon view' (Finder): pre app:Finder; s0 > s1 > s2 > s3\n- 'skyfall:skylive e4: toggle show item info on and off",
+  "task_id": "E5",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 2.5,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

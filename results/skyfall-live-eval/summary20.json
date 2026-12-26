@@ -1,0 +1,810 @@
+{
+  "aggregate": {
+    "tasks_file": "~/mycode/skydive-lab/results/skyfall-live-eval/tasks20.json",
+    "tasks": 20,
+    "successes": 15,
+    "success_rate": 0.75,
+    "steps_verified": 60,
+    "steps_planned": 69,
+    "verification_pass_rate": 0.87,
+    "p50_step_ms": 1096.1,
+    "model_calls": 0,
+    "replans": 0,
+    "stale_clicks": 0,
+    "setup": {
+      "verified": true,
+      "note": "setup ran at pass start before E1; its report was lost when the first tool call was cut by a 120s command timeout"
+    },
+    "cleanup": {
+      "closed": [
+        "Preview:skyfall-preview-lab.png",
+        "Safari:Skyfall Safari Lab"
+      ]
+    },
+    "restore_failures": [],
+    "stopped": null,
+    "resume_note": "E1-E11 measured in the first segment (2026-12-26 10:30-10:32 CST); E12-E20 measured after resuming at main bf2f486 (E9 key-close fix)."
+  },
+  "tasks": [
+    {
+      "id": "E1",
+      "repeat_of": null,
+      "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+      "status": "done",
+      "success": true,
+      "steps_verified": 2,
+      "steps_expected": 2,
+      "p50_step_ms": 1832.4,
+      "step_ms": [
+        772.58,
+        1832.43
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
+      "reason": "",
+      "reason_log": [
+        "memory prefix injected: 1 lines, 16 chars",
+        "plan (script): open Finder; click list view",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 3.41
+    },
+    {
+      "id": "E2",
+      "repeat_of": null,
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 1430.1,
+      "step_ms": [
+        745.8,
+        1916.76,
+        1430.11
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Finder; click column view; click icon view",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+        "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 4.82
+    },
+    {
+      "id": "E2r",
+      "repeat_of": "E2",
+      "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 840.1,
+      "step_ms": [
+        722.64,
+        1837.21,
+        840.15
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "memory",
+      "reused": true,
+      "recorded": false,
+      "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+      "reason": "",
+      "reason_log": [
+        "plan (memory): open Finder; click column view; click icon view",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90); pinned element",
+        "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90); pinned element"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 4.11
+    },
+    {
+      "id": "E3",
+      "repeat_of": null,
+      "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+      "status": "done",
+      "success": true,
+      "steps_verified": 4,
+      "steps_expected": 4,
+      "p50_step_ms": 1384.2,
+      "step_ms": [
+        705.91,
+        1997.27,
+        1020.37,
+        1384.23
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e3: create a folder named wave4-scratch in the current finder folder",
+      "reason": "",
+      "reason_log": [
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key verified: tree changed after key",
+        "step 2 type verified: read back 'wave4-scratch'",
+        "step 3 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 5.81
+    },
+    {
+      "id": "E4",
+      "repeat_of": null,
+      "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+      "status": "done",
+      "success": true,
+      "steps_verified": 5,
+      "steps_expected": 5,
+      "p50_step_ms": 1302.3,
+      "step_ms": [
+        705.45,
+        1944.23,
+        1244.59,
+        1302.31,
+        1316.03
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e4: toggle show item info on and off in the finder view options, then close the panel",
+      "reason": "",
+      "reason_log": [
+        "step 1 key verified: tree changed after key",
+        "step 2 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+        "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
+        "step 4 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 7.23
+    },
+    {
+      "id": "E5",
+      "repeat_of": null,
+      "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 590.4,
+      "step_ms": [
+        590.36,
+        763.33,
+        512.53
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e5: type wave4 line one into the textedit scratch document",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open TextEdit; focus editable area; type wave4 line one",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 2.5
+    },
+    {
+      "id": "E6",
+      "repeat_of": null,
+      "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 566.7,
+      "step_ms": [
+        566.68,
+        736.01,
+        311.08
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e6: type chinese text into the textedit scratch document",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open TextEdit; focus editable area; type 测试通过",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 2 type verified: read back '测试通过'"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 2.26
+    },
+    {
+      "id": "E7",
+      "repeat_of": null,
+      "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+      "status": "done",
+      "success": true,
+      "steps_verified": 5,
+      "steps_expected": 5,
+      "p50_step_ms": 1363.5,
+      "step_ms": [
+        734.26,
+        1902.17,
+        1363.54,
+        830.68,
+        1369.28
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e7: rename alpha.txt to gamma in the finder window",
+      "reason": "",
+      "reason_log": [
+        "step 1 click verified: tree re-read: image:'alpha.txt' is gone after the action (confidence 0.90)",
+        "step 2 key verified: tree changed after key",
+        "step 3 type verified: read back 'gamma.txt'",
+        "step 4 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 6.92
+    },
+    {
+      "id": "E8",
+      "repeat_of": null,
+      "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 1444.7,
+      "step_ms": [
+        755.88,
+        1929.52,
+        1444.67
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Finder; click gamma.txt; key cmd+delete",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
+        "step 2 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 4.83
+    },
+    {
+      "id": "E9",
+      "repeat_of": null,
+      "instruction": "skylive E9: close the Finder window",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 2,
+      "p50_step_ms": 716.1,
+      "step_ms": [
+        716.08
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.5,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 key failed: key: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['']",
+      "reason_log": [
+        "memory prefix injected: 14 lines, 1158 chars",
+        "plan (script): open Finder; key cmd+w",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key failed: key: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['']"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 5.88
+    },
+    {
+      "id": "E10",
+      "repeat_of": null,
+      "instruction": "skylive E10: open a new Finder window and show the green tag",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 1272.2,
+      "step_ms": [
+        520.27,
+        1272.82,
+        1272.21
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e10: open a new finder window and show the green tag",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Finder; key cmd+n; click 绿色",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 key verified: tree changed after key",
+        "step 2 click verified: tree re-read: tree changed, text:'绿色' still present (confidence 0.50)"
+      ],
+      "window_bindings": {},
+      "prepare_state": null,
+      "wall_seconds": 3.78
+    },
+    {
+      "id": "E11",
+      "repeat_of": null,
+      "instruction": "skylive E11: open Notes and search for skyfall",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 4341.1,
+      "step_ms": [
+        513.82,
+        6840.83,
+        4341.14
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e11: open notes and search for skyfall",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Notes; click Search; type skyfall",
+        "step 0 open verified: frontmost is 'Notes'",
+        "step 1 click verified: tree re-read: button:'Search' is gone after the action (confidence 0.90)",
+        "step 2 type verified: read back 'skyfall'"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 12.45
+    },
+    {
+      "id": "E12",
+      "repeat_of": null,
+      "instruction": "skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it",
+      "status": "done",
+      "success": true,
+      "steps_verified": 4,
+      "steps_expected": 4,
+      "p50_step_ms": 4824.7,
+      "step_ms": [
+        534.64,
+        6897.54,
+        4824.66,
+        2815.78
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e12: open notes, open the skyfall-eval-scratch note, and type a line into it",
+      "reason": "",
+      "reason_log": [
+        "step 0 open verified: frontmost is 'Notes'",
+        "step 1 click verified: tree re-read: tree changed, text:'skyfall-eval-scratch' still present (confidence 0.50)",
+        "step 2 focus verified: 'skyfall-eval-scratch\\nSky fall base line' has keyboard focus (confidence 0.90)",
+        "step 3 type verified: read back 'skyfall-eval-scratch\\nSky fall base lineskyfall note line'"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 15.85
+    },
+    {
+      "id": "E13",
+      "repeat_of": null,
+      "instruction": "skylive E13: open Preview and show then hide the markup toolbar",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 3,
+      "p50_step_ms": 1733.5,
+      "step_ms": [
+        1733.46
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.333,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 click failed: Markup: deterministic declined: no element matches 'markup'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']; Show Markup Toolbar: deterministic declined: no element matches 'markup toolbar'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']; 标记: deterministic declined: no element matches '标记'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']",
+      "reason_log": [
+        "memory prefix injected: 14 lines, 1130 chars",
+        "plan (script): open Preview; click Markup; click Markup",
+        "step 0 open verified: frontmost is 'Preview'",
+        "step 1 click failed: Markup: deterministic declined: no element matches 'markup'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']; Show Markup Toolbar: deterministic declined: no element matches 'markup toolbar'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']; 标记: deterministic declined: no element matches '标记'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 3.33
+    },
+    {
+      "id": "E14",
+      "repeat_of": null,
+      "instruction": "skylive E14: open Preview, open the inspector, then close it",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 685.3,
+      "step_ms": [
+        685.28,
+        1096.07,
+        420.42
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e14: open preview, open the inspector, then close it",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Preview; key cmd+i; key cmd+i",
+        "step 0 open verified: frontmost is 'Preview'",
+        "step 1 key verified: tree changed after key",
+        "step 2 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 2.92
+    },
+    {
+      "id": "E15",
+      "repeat_of": null,
+      "instruction": "skylive E15: open Safari, open the details link on the local page, then go back",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 3,
+      "p50_step_ms": 841.0,
+      "step_ms": [
+        840.96
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.333,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 click failed: Open details: deterministic declined: no element matches 'details'; the pool has ['Make Safari your default browser? ', 'Safari brings faster performance, increased privacy protection, and longer battery life.', 'Make Safari Default', 'Close the \"make Safari your default browser\" banner', 'show sidebar', 'Tab Group picker']",
+      "reason_log": [
+        "memory prefix injected: 14 lines, 1131 chars",
+        "plan (script): open Safari; click Open details; click Back to home",
+        "step 0 open verified: frontmost is 'Safari'",
+        "step 1 click failed: Open details: deterministic declined: no element matches 'details'; the pool has ['Make Safari your default browser? ', 'Safari brings faster performance, increased privacy protection, and longer battery life.', 'Make Safari Default', 'Close the \"make Safari your default browser\" banner', 'show sidebar', 'Tab Group picker']"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 2.02
+    },
+    {
+      "id": "E16",
+      "repeat_of": null,
+      "instruction": "skylive E16: open Safari and toggle the panel on the local page twice",
+      "status": "done",
+      "success": true,
+      "steps_verified": 3,
+      "steps_expected": 3,
+      "p50_step_ms": 660.0,
+      "step_ms": [
+        685.08,
+        660.05,
+        348.58
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e16: open safari and toggle the panel on the local page twice",
+      "reason": "",
+      "reason_log": [
+        "plan (script): open Safari; click Toggle panel; click Toggle panel",
+        "step 0 open verified: frontmost is 'Safari'",
+        "step 1 click verified: tree re-read: tree changed, button:'Toggle panel' still present (confidence 0.50)",
+        "step 2 click verified: tree re-read: tree changed, button:'Toggle panel' still present (confidence 0.50)"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": null,
+      "wall_seconds": 2.39
+    },
+    {
+      "id": "E17",
+      "repeat_of": null,
+      "instruction": "skylive E17: open System Settings, show the General pane, then show About",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 3,
+      "p50_step_ms": 409.3,
+      "step_ms": [
+        409.33
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.333,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 click failed: General: observe: OverflowError('cannot convert float infinity to integer')",
+      "reason_log": [
+        "memory prefix injected: 14 lines, 1133 chars",
+        "plan (script): open System Settings; click General; click About",
+        "step 0 open verified: frontmost is 'System Settings'",
+        "step 1 click failed: General: observe: OverflowError('cannot convert float infinity to integer')"
+      ],
+      "window_bindings": {},
+      "prepare_state": "settings-appearance",
+      "wall_seconds": 2.31
+    },
+    {
+      "id": "E18",
+      "repeat_of": null,
+      "instruction": "skylive E18: open System Settings, show the Displays pane, then return to Appearance",
+      "status": "failed",
+      "success": false,
+      "steps_verified": 1,
+      "steps_expected": 3,
+      "p50_step_ms": 418.4,
+      "step_ms": [
+        418.43
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 0.333,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": false,
+      "flow_id": null,
+      "reason": "step 1 click failed: Displays: observe: OverflowError('cannot convert float infinity to integer')",
+      "reason_log": [
+        "memory prefix injected: 14 lines, 1141 chars",
+        "plan (script): open System Settings; click Displays; click Appearance",
+        "step 0 open verified: frontmost is 'System Settings'",
+        "step 1 click failed: Displays: observe: OverflowError('cannot convert float infinity to integer')"
+      ],
+      "window_bindings": {},
+      "prepare_state": "settings-appearance",
+      "wall_seconds": 2.13
+    },
+    {
+      "id": "E19",
+      "repeat_of": null,
+      "instruction": "skylive E19: in the batch Finder window, select all three files and move them to the Trash",
+      "status": "done",
+      "success": true,
+      "steps_verified": 4,
+      "steps_expected": 4,
+      "p50_step_ms": 1532.9,
+      "step_ms": [
+        590.68,
+        1868.84,
+        1532.91,
+        1381.44
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e19: in the batch finder window, select all three files and move them to the trash",
+      "reason": "",
+      "reason_log": [
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
+        "step 2 key verified: tree changed after key",
+        "step 3 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "batch",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": "finder-batch",
+      "wall_seconds": 6.0
+    },
+    {
+      "id": "E20",
+      "repeat_of": null,
+      "instruction": "skylive E20: in the batch Finder window, select all three files and duplicate them",
+      "status": "done",
+      "success": true,
+      "steps_verified": 4,
+      "steps_expected": 4,
+      "p50_step_ms": 1364.8,
+      "step_ms": [
+        607.31,
+        1735.0,
+        1364.78,
+        1316.87
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive e20: in the batch finder window, select all three files and duplicate them",
+      "reason": "",
+      "reason_log": [
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
+        "step 2 key verified: tree changed after key",
+        "step 3 key verified: tree changed after key"
+      ],
+      "window_bindings": {
+        "Finder": "batch",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": "finder-batch",
+      "wall_seconds": 5.67
+    }
+  ]
+}

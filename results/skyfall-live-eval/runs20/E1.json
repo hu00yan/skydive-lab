@@ -1,0 +1,93 @@
+{
+  "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "list view"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 772.58,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: radio:'list view' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "list view",
+      "target": {
+        "role": "radio",
+        "label": "list view",
+        "x": 890,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 938.3,
+      "decide_ms": 4.542,
+      "act_ms": 214.532,
+      "verify_ms": 674.701,
+      "react_ms": 942.99,
+      "ms": 1832.43,
+      "expect": "",
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 1 lines, 16 chars",
+    "plan (script): open Finder; click list view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 2608.49,
+  "reads": 2,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261226T023048-e8433a",
+  "memory_prefix": "# Skydive memory",
+  "task_id": "E1",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 2,
+  "returncode": 0,
+  "wall_seconds": 3.41,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

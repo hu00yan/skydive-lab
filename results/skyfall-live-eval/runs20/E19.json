@@ -1,0 +1,147 @@
+{
+  "instruction": "skylive E19: in the batch Finder window, select all three files and move them to the Trash",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "one.txt"
+      },
+      {
+        "action": "key",
+        "text": "cmd+a"
+      },
+      {
+        "action": "key",
+        "text": "cmd+delete"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "batch"
+      },
+      "ms": 590.68,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "one.txt",
+      "target": {
+        "role": "image",
+        "label": "one.txt",
+        "x": 522,
+        "y": 205,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 1017.763,
+      "decide_ms": 6.294,
+      "act_ms": 211.65,
+      "verify_ms": 632.791,
+      "react_ms": 1024.208,
+      "ms": 1868.84,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+a",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+a",
+        "key": "cmd+a",
+        "keycode": 0,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1532.91,
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+delete",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+delete",
+        "key": "cmd+delete",
+        "keycode": 51,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1381.44,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e19: in the batch finder window, select all three files and move them to the trash",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 15 lines, 1150 chars",
+    "plan (script): open Finder; click one.txt; key cmd+a; key cmd+delete",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
+    "step 2 key verified: tree changed after key",
+    "step 3 key verified: tree changed after key"
+  ],
+  "wall_ms": 5377.29,
+  "reads": 6,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261226T030005-fec017",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T025954-39fa2d] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: failed via script; steps 1/1; reads 2; replans 0; calls 0 / memory: pins reus…\n- [run-20261226T025949-84fe8f] task: skylive E17: open System Settings, show the General pane, then show About / outcome: failed via script; steps 1/1; reads 2; replans 0; calls 0 / memory: pins reused 0, learn…\n- [run-20261226T025944-1c0bbc] task: skylive E16: open Safari and toggle the panel on the local page twice / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 2;…\n## Pins\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,289 83x19\n- Notes/* editor 'skyfall-eval-scratch Sky fall base line' at 685,199 571x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1039,155 29x36\n- Finder/* text '绿色' at 370,835 130x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n## Flows",
+  "task_id": "E19",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 6.0,
+  "window_bindings": {
+    "Finder": "batch",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

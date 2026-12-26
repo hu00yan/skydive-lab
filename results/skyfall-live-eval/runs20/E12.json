@@ -1,0 +1,164 @@
+{
+  "instruction": "skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "skyfall-eval-scratch",
+        "alternatives": [
+          "skyfall-eval-scratch, skyfall base line"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "skyfall note line"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 534.64,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, text:'skyfall-eval-scratch' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "skyfall-eval-scratch",
+      "target": {
+        "role": "text",
+        "label": "skyfall-eval-scratch",
+        "x": 518,
+        "y": 256,
+        "w": 135,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 4214.015,
+      "decide_ms": 4.852,
+      "act_ms": 211.075,
+      "verify_ms": 2467.044,
+      "react_ms": 4218.999,
+      "ms": 6897.54,
+      "expect": "",
+      "index": 1
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'skyfall-eval-scratch\\nSky fall base line' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "skyfall-eval-scratch\nSky fall base line",
+        "x": 685,
+        "y": 199,
+        "w": 571,
+        "h": 602
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 2325.143,
+      "decide_ms": 1.187,
+      "act_ms": 181.797,
+      "verify_ms": 2305.831,
+      "react_ms": 2326.407,
+      "ms": 4824.66,
+      "expect": "",
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'skyfall-eval-scratch\\nSky fall base lineskyfall note line'",
+      "by": "direct",
+      "calls": 0,
+      "text": "skyfall note line",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'skyfall-eval-scratch\\nSky fall base line'@970,500 (571x602, ax)",
+        "text": "skyfall note line",
+        "typed": "skyfall note line",
+        "characters": 17,
+        "unicode_fallback": 2,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 2815.78,
+      "outcome": "verified",
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e12: open notes, open the skyfall-eval-scratch note, and type a line into it",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1125 chars",
+    "plan (script): open Notes; click skyfall-eval-scratch; focus editable area; type skyfall note line",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click verified: tree re-read: tree changed, text:'skyfall-eval-scratch' still present (confidence 0.50)",
+    "step 2 focus verified: 'skyfall-eval-scratch\\nSky fall base line' has keyboard focus (confidence 0.90)",
+    "step 3 type verified: read back 'skyfall-eval-scratch\\nSky fall base lineskyfall note line'"
+  ],
+  "wall_ms": 15080.0,
+  "reads": 5,
+  "pins_reused": 0,
+  "pins_learned": 3,
+  "summary_id": "run-20261226T025922-cceb3d",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T023219-cf6d0c] task: skylive E11: open Notes and search for skyfall / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfall:skylive e1…\n- [run-20261226T023204-02ab48] task: skylive E10: open a new Finder window and show the green tag / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n- [run-20261226T023157-833c07] task: skylive E9: close the Finder window / outcome: failed via script; steps 1/1; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none (none) / note: step 1…\n## Pins\n- Notes/* button 'Search' at 1039,155 29x36\n- Finder/* text '绿色' at 370,835 130x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 849,388 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36",
+  "task_id": "E12",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 15.85,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

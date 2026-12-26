@@ -1,0 +1,65 @@
+{
+  "instruction": "skylive E17: open System Settings, show the General pane, then show About",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "System Settings"
+      },
+      {
+        "action": "click",
+        "target": "General"
+      },
+      {
+        "action": "click",
+        "target": "About"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'System Settings'",
+      "by": "direct",
+      "calls": 0,
+      "app": "System Settings",
+      "receipt": {
+        "app": "System Settings",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 409.33,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: General: observe: OverflowError('cannot convert float infinity to integer')",
+  "log": [
+    "memory prefix injected: 14 lines, 1133 chars",
+    "plan (script): open System Settings; click General; click About",
+    "step 0 open verified: frontmost is 'System Settings'",
+    "step 1 click failed: General: observe: OverflowError('cannot convert float infinity to integer')"
+  ],
+  "wall_ms": 1619.5,
+  "reads": 2,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261226T025949-84fe8f",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T025944-1c0bbc] task: skylive E16: open Safari and toggle the panel on the local page twice / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 2;…\n- [run-20261226T025938-2c3593] task: skylive E15: open Safari, open the details link on the local page, then go back / outcome: failed via script; steps 1/1; reads 2; replans 0; calls 0 / memory: pins reused 0,…\n- [run-20261226T025934-442ed1] task: skylive E14: open Preview, open the inspector, then close it / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 0; flow skyf…\n## Pins\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,289 83x19\n- Notes/* editor 'skyfall-eval-scratch Sky fall base line' at 685,199 571x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1039,155 29x36\n- Finder/* text '绿色' at 370,835 130x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105",
+  "task_id": "E17",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 2.31,
+  "window_bindings": {}
+}

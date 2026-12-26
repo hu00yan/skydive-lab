@@ -1,0 +1,417 @@
+{
+  "cost_ms": 0.339,
+  "parity": true,
+  "finder_nodes_full": 148,
+  "full": {
+    "elements": 77,
+    "calls": 1193,
+    "nodes_read": 148,
+    "nodes_kept": 0,
+    "fresh_roots": 0,
+    "patched": 0,
+    "mode": "cold",
+    "ms": 698.85,
+    "stats_ms": 698.85
+  },
+  "leaf": {
+    "elements": 77,
+    "calls": 12,
+    "nodes_read": 1,
+    "nodes_kept": 147,
+    "fresh_roots": 0,
+    "patched": 1,
+    "mode": "incremental",
+    "ms": 10.1,
+    "stats_ms": 10.09
+  },
+  "branch": {
+    "elements": 77,
+    "calls": 81,
+    "nodes_read": 10,
+    "nodes_kept": 138,
+    "fresh_roots": 0,
+    "patched": 1,
+    "mode": "incremental",
+    "ms": 56.68,
+    "stats_ms": 56.67
+  },
+  "branch_size": 10,
+  "leaf_title": "Hybrid Folder",
+  "leaf_value_seen": true,
+  "both_full": {
+    "elements": 99,
+    "calls": 1434,
+    "nodes_read": 176,
+    "nodes_kept": 0,
+    "fresh_roots": 0,
+    "patched": 0,
+    "mode": "cold",
+    "ms": 868.24,
+    "stats_ms": 868.24
+  },
+  "window_only_te": {
+    "elements": 99,
+    "calls": 245,
+    "nodes_read": 28,
+    "nodes_kept": 148,
+    "fresh_roots": 0,
+    "patched": 1,
+    "mode": "window",
+    "ms": 149.69,
+    "stats_ms": 149.69
+  },
+  "both_second_full": {
+    "elements": 99,
+    "calls": 1434,
+    "nodes_read": 176,
+    "nodes_kept": 0,
+    "fresh_roots": 0,
+    "patched": 0,
+    "mode": "full",
+    "ms": 881.43,
+    "stats_ms": 881.43
+  },
+  "ratio_finder_branch": 0.0811,
+  "ratio_textedit_window": 0.1724,
+  "wave15": {
+    "n_steps": 33,
+    "p50_now_ms": 891.0,
+    "p50_predicted_ms": 338.4,
+    "steps_below_500": 20,
+    "open_steps_unchanged": 11,
+    "rows": [
+      {
+        "task": "E1",
+        "action": "open",
+        "ms": 698.61,
+        "predicted_ms": 698.6,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E1",
+        "action": "click",
+        "ms": 1682.31,
+        "predicted_ms": 338.4,
+        "observe": 862.7,
+        "verify": 594.6,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E2",
+        "action": "open",
+        "ms": 687.81,
+        "predicted_ms": 687.8,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E2",
+        "action": "click",
+        "ms": 1749.1,
+        "predicted_ms": 326.2,
+        "observe": 960.8,
+        "verify": 575.4,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E2",
+        "action": "click",
+        "ms": 1286.44,
+        "predicted_ms": 306.3,
+        "observe": 537.5,
+        "verify": 556.1,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E2r",
+        "action": "open",
+        "ms": 651.1,
+        "predicted_ms": 651.1,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E2r",
+        "action": "click",
+        "ms": 1667.94,
+        "predicted_ms": 329.3,
+        "observe": 883.0,
+        "verify": 569.0,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E2r",
+        "action": "click",
+        "ms": 1233.21,
+        "predicted_ms": 304.6,
+        "observe": 501.0,
+        "verify": 541.0,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E3",
+        "action": "open",
+        "ms": 710.17,
+        "predicted_ms": 710.2,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E3",
+        "action": "key",
+        "ms": 1778.95,
+        "predicted_ms": 817.4,
+        "baseline_read": 537.5,
+        "full_reads_ms": 1074.9,
+        "new_read": 56.7
+      },
+      {
+        "task": "E3",
+        "action": "type",
+        "ms": 891.01,
+        "predicted_ms": 410.2,
+        "baseline_read": 537.5,
+        "full_reads_ms": 537.5,
+        "new_read": 56.7
+      },
+      {
+        "task": "E3",
+        "action": "key",
+        "ms": 1308.75,
+        "predicted_ms": 347.2,
+        "baseline_read": 537.5,
+        "full_reads_ms": 1074.9,
+        "new_read": 56.7
+      },
+      {
+        "task": "E4",
+        "action": "open",
+        "ms": 692.14,
+        "predicted_ms": 692.1,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E4",
+        "action": "key",
+        "ms": 1655.16,
+        "predicted_ms": 693.6,
+        "baseline_read": 537.5,
+        "full_reads_ms": 1074.9,
+        "new_read": 56.7
+      },
+      {
+        "task": "E4",
+        "action": "click",
+        "ms": 1127.52,
+        "predicted_ms": 312.3,
+        "observe": 444.7,
+        "verify": 483.8,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E4",
+        "action": "click",
+        "ms": 1163.4,
+        "predicted_ms": 307.3,
+        "observe": 445.8,
+        "verify": 523.7,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E4",
+        "action": "key",
+        "ms": 1103.85,
+        "predicted_ms": 263.4,
+        "baseline_read": 537.5,
+        "full_reads_ms": 953.8,
+        "new_read": 56.7
+      },
+      {
+        "task": "E5",
+        "action": "open",
+        "ms": 564.58,
+        "predicted_ms": 564.6,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E5",
+        "action": "focus",
+        "ms": 620.55,
+        "predicted_ms": 281.2,
+        "observe": 376.7,
+        "verify": 76.0,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E5",
+        "action": "type",
+        "ms": 498.41,
+        "predicted_ms": 160.1,
+        "baseline_read": 378.9,
+        "full_reads_ms": 348.4,
+        "new_read": 10.1
+      },
+      {
+        "task": "E6",
+        "action": "open",
+        "ms": 558.17,
+        "predicted_ms": 558.2,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E6",
+        "action": "focus",
+        "ms": 626.79,
+        "predicted_ms": 285.3,
+        "observe": 381.1,
+        "verify": 73.8,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E6",
+        "action": "type",
+        "ms": 312.93,
+        "predicted_ms": 160.1,
+        "baseline_read": 378.9,
+        "full_reads_ms": 162.9,
+        "new_read": 10.1
+      },
+      {
+        "task": "E7",
+        "action": "open",
+        "ms": 698.03,
+        "predicted_ms": 698.0,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E7",
+        "action": "click",
+        "ms": 1625.85,
+        "predicted_ms": 336.6,
+        "observe": 845.2,
+        "verify": 557.4,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      },
+      {
+        "task": "E7",
+        "action": "key",
+        "ms": 1216.97,
+        "predicted_ms": 263.4,
+        "baseline_read": 537.5,
+        "full_reads_ms": 1067.0,
+        "new_read": 56.7
+      },
+      {
+        "task": "E7",
+        "action": "type",
+        "ms": 748.61,
+        "predicted_ms": 267.8,
+        "baseline_read": 537.5,
+        "full_reads_ms": 537.5,
+        "new_read": 56.7
+      },
+      {
+        "task": "E7",
+        "action": "key",
+        "ms": 1322.71,
+        "predicted_ms": 361.2,
+        "baseline_read": 537.5,
+        "full_reads_ms": 1074.9,
+        "new_read": 56.7
+      },
+      {
+        "task": "E8",
+        "action": "open",
+        "ms": 697.03,
+        "predicted_ms": 697.0,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E9",
+        "action": "open",
+        "ms": 707.24,
+        "predicted_ms": 707.2,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E10",
+        "action": "open",
+        "ms": 544.45,
+        "predicted_ms": 544.5,
+        "observe": 0.0,
+        "verify": 0.0
+      },
+      {
+        "task": "E10",
+        "action": "key",
+        "ms": 1199.68,
+        "predicted_ms": 263.4,
+        "baseline_read": 537.5,
+        "full_reads_ms": 1049.7,
+        "new_read": 56.7
+      },
+      {
+        "task": "E10",
+        "action": "click",
+        "ms": 1232.16,
+        "predicted_ms": 308.9,
+        "observe": 487.1,
+        "verify": 549.5,
+        "new_observe": 56.7,
+        "new_verify": 56.7
+      }
+    ],
+    "sorted_predicted": [
+      160.1,
+      160.1,
+      263.4,
+      263.4,
+      263.4,
+      267.8,
+      281.2,
+      285.3,
+      304.6,
+      306.3,
+      307.3,
+      308.9,
+      312.3,
+      326.2,
+      329.3,
+      336.6,
+      338.4,
+      347.2,
+      361.2,
+      410.2,
+      544.5,
+      558.2,
+      564.6,
+      651.1,
+      687.8,
+      692.1,
+      693.6,
+      697.0,
+      698.0,
+      698.6,
+      707.2,
+      710.2,
+      817.4
+    ]
+  }
+}

@@ -1,0 +1,1180 @@
+{
+ "prereg": "results/skyfall-mtg-prereg.md",
+ "app": "Solo Arcanum",
+ "deck": "Vintage — Mono-White Initiative",
+ "steps": [
+  {
+   "i": 0,
+   "phase": "lobby",
+   "turn": null,
+   "ours": null,
+   "step": null,
+   "hand": [],
+   "stack": "",
+   "model": null,
+   "action": "observe",
+   "target": "lobby",
+   "via": "ax",
+   "ok": true,
+   "ms": 0.0,
+   "note": "23 elements, 23 labelled; card-like labels=1"
+  },
+  {
+   "i": 1,
+   "phase": "navigate",
+   "turn": null,
+   "ours": null,
+   "step": null,
+   "hand": [],
+   "stack": "",
+   "model": null,
+   "action": "press",
+   "target": "人机对战",
+   "via": "axpress",
+   "ok": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "i": 2,
+   "phase": "navigate",
+   "turn": null,
+   "ours": null,
+   "step": null,
+   "hand": [],
+   "stack": "",
+   "model": null,
+   "action": "click",
+   "target": "最近玩过 row",
+   "via": "pointer",
+   "ok": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "i": 3,
+   "phase": "navigate",
+   "turn": null,
+   "ours": null,
+   "step": null,
+   "hand": [],
+   "stack": "",
+   "model": null,
+   "action": "click",
+   "target": "Vintage — Mono-White Initiative",
+   "via": "pointer",
+   "ok": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "i": 4,
+   "phase": "navigate",
+   "turn": null,
+   "ours": null,
+   "step": null,
+   "hand": [],
+   "stack": "",
+   "model": null,
+   "action": "press",
+   "target": "开始对局",
+   "via": "axpress",
+   "ok": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "i": 5,
+   "phase": "navigate",
+   "turn": 1,
+   "ours": true,
+   "step": "重置",
+   "hand": [],
+   "stack": "",
+   "model": null,
+   "action": "press",
+   "target": "保留这副手牌",
+   "via": "axpress",
+   "ok": true,
+   "ms": 0.0,
+   "note": ""
+  },
+  {
+   "i": 6,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "重置",
+   "hand": [
+    "古墓 · 地",
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "黑玉玛珂 · 神器",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "confirm",
+   "target": "确定 确认选择",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1315,
+   "note": ""
+  },
+  {
+   "i": 7,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "古墓 · 地",
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "黑玉玛珂 · 神器",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "古墓 · 地",
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "黑玉玛珂 · 神器",
+     "五彩玛珂 · 神器",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使",
+     "进入开战步骤"
+    ],
+    "pick": "进入开战步骤",
+    "p": 0.998,
+    "margin": 20.23,
+    "ms": 2200
+   },
+   "action": "play_land",
+   "target": "古墓 · 地",
+   "via": "pointer",
+   "ok": true,
+   "ms": 5797,
+   "note": ""
+  },
+  {
+   "i": 8,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "黑玉玛珂 · 神器",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "黑玉玛珂 · 神器",
+     "五彩玛珂 · 神器",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使",
+     "进入开战步骤"
+    ],
+    "pick": "进入开战步骤",
+    "p": 1.0,
+    "margin": 20.23,
+    "ms": 261
+   },
+   "action": "cast_artifact",
+   "target": "黑玉玛珂 · 神器",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1573,
+   "note": ""
+  },
+  {
+   "i": 9,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "五彩玛珂 · 神器",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使"
+    ],
+    "pick": "卡拉卡斯 · 传奇地",
+    "p": 0.953,
+    "margin": 3.14,
+    "ms": 247
+   },
+   "action": "resolve",
+   "target": "结算",
+   "via": "vision",
+   "ok": true,
+   "ms": 3710,
+   "note": ""
+  },
+  {
+   "i": 10,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "五彩玛珂 · 神器",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使",
+     "进入开战步骤"
+    ],
+    "pick": "进入开战步骤",
+    "p": 1.0,
+    "margin": 20.32,
+    "ms": 239
+   },
+   "action": "cast_artifact",
+   "target": "五彩玛珂 · 神器",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1542,
+   "note": ""
+  },
+  {
+   "i": 11,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使"
+    ],
+    "pick": null,
+    "p": 0.907,
+    "margin": 0,
+    "ms": 207
+   },
+   "action": "resolve",
+   "target": "结算",
+   "via": "vision",
+   "ok": false,
+   "ms": 4782,
+   "note": "vision point missed; fell back to AX centre"
+  },
+  {
+   "i": 12,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使"
+    ],
+    "pick": null,
+    "p": 0.907,
+    "margin": 0,
+    "ms": 177
+   },
+   "action": "resolve",
+   "target": "结算",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1478,
+   "note": ""
+  },
+  {
+   "i": 13,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使"
+    ],
+    "pick": null,
+    "p": 0.907,
+    "margin": 0,
+    "ms": 164
+   },
+   "action": "confirm",
+   "target": "是",
+   "via": "pointer",
+   "ok": false,
+   "ms": 1460,
+   "note": ""
+  },
+  {
+   "i": 14,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 1,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使"
+    ],
+    "pick": null,
+    "p": 0.987,
+    "margin": 0,
+    "ms": 213
+   },
+   "action": "confirm",
+   "target": "确定 确认选择",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1524,
+   "note": ""
+  },
+  {
+   "i": 15,
+   "phase": "play",
+   "turn": 1,
+   "ours": true,
+   "step": "再行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "advance",
+   "target": "进入结束步骤",
+   "via": "vision",
+   "ok": true,
+   "ms": 3376,
+   "note": ""
+  },
+  {
+   "i": 16,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": null,
+   "action": "resolve",
+   "target": "结算",
+   "via": "pointer",
+   "ok": false,
+   "ms": 1294,
+   "note": ""
+  },
+  {
+   "i": 17,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": null,
+   "action": "resolve",
+   "target": "结算",
+   "via": "pointer",
+   "ok": false,
+   "ms": 1284,
+   "note": ""
+  },
+  {
+   "i": 18,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": null,
+   "action": "resolve",
+   "target": "结算",
+   "via": "pointer",
+   "ok": false,
+   "ms": 1293,
+   "note": ""
+  },
+  {
+   "i": 19,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": null,
+   "action": "resolve",
+   "target": "结算",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1315,
+   "note": ""
+  },
+  {
+   "i": 20,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "宣告攻击者",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 42,
+   "note": ""
+  },
+  {
+   "i": 21,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "宣告攻击者",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 42,
+   "note": ""
+  },
+  {
+   "i": 22,
+   "phase": "play",
+   "turn": 1,
+   "ours": false,
+   "step": "结束",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 56,
+   "note": ""
+  },
+  {
+   "i": 23,
+   "phase": "play",
+   "turn": 2,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 2,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "卡拉卡斯 · 传奇地",
+     "灵魂洞窟 · 地",
+     "虚空魔镜 · 神器",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使",
+     "进入开战步骤"
+    ],
+    "pick": "进入开战步骤",
+    "p": 0.999,
+    "margin": 23.0,
+    "ms": 302
+   },
+   "action": "play_land",
+   "target": "卡拉卡斯 · 传奇地",
+   "via": "pointer",
+   "ok": true,
+   "ms": 3945,
+   "note": ""
+  },
+  {
+   "i": 24,
+   "phase": "play",
+   "turn": 2,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 2,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "灵魂洞窟 · 地",
+     "虚空魔镜 · 神器",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使",
+     "进入开战步骤"
+    ],
+    "pick": "进入开战步骤",
+    "p": 0.928,
+    "margin": 19.24,
+    "ms": 241
+   },
+   "action": "advance",
+   "target": "进入开战步骤",
+   "via": "vision",
+   "ok": true,
+   "ms": 4809,
+   "note": "vision point missed; fell back to AX centre"
+  },
+  {
+   "i": 25,
+   "phase": "play",
+   "turn": 2,
+   "ours": true,
+   "step": "再行动",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "advance",
+   "target": "进入结束步骤",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1312,
+   "note": ""
+  },
+  {
+   "i": 26,
+   "phase": "play",
+   "turn": 2,
+   "ours": false,
+   "step": "行动",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "resolve",
+   "model": null,
+   "action": "resolve",
+   "target": "结算",
+   "via": "pointer",
+   "ok": true,
+   "ms": 1366,
+   "note": ""
+  },
+  {
+   "i": 27,
+   "phase": "play",
+   "turn": 2,
+   "ours": false,
+   "step": "宣告攻击者",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 44,
+   "note": ""
+  },
+  {
+   "i": 28,
+   "phase": "play",
+   "turn": 2,
+   "ours": false,
+   "step": "宣告攻击者",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 45,
+   "note": ""
+  },
+  {
+   "i": 29,
+   "phase": "play",
+   "turn": 2,
+   "ours": false,
+   "step": "宣告阻挡者",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 49,
+   "note": ""
+  },
+  {
+   "i": 30,
+   "phase": "play",
+   "turn": 2,
+   "ours": false,
+   "step": "结束",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": null,
+   "action": "wait",
+   "target": "",
+   "via": "",
+   "ok": null,
+   "ms": 52,
+   "note": ""
+  },
+  {
+   "i": 31,
+   "phase": "play",
+   "turn": 3,
+   "ours": true,
+   "step": "行动",
+   "hand": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "咆号威龙 · 生物～龙",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "stack": "",
+   "model": {
+    "turn": 3,
+    "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+    "seen": [
+     "灵魂洞窟 · 地",
+     "虚空魔镜 · 神器",
+     "咆号威龙 · 生物～龙",
+     "干练地城专家 · 生物～人类／战士",
+     "别馆督长 · 生物～非瑞人／天使",
+     "进入开战步骤"
+    ],
+    "pick": "进入开战步骤",
+    "p": 0.997,
+    "margin": 22.46,
+    "ms": 313
+   },
+   "action": "play_land",
+   "target": "灵魂洞窟 · 地",
+   "via": "pointer",
+   "ok": true,
+   "ms": 4042,
+   "note": ""
+  }
+ ],
+ "protocol": "results/skyfall-mtg-prereg.md",
+ "vision": [],
+ "ocr": [
+  {
+   "names": [
+    "古墓",
+    "卡拉卡斯",
+    "灵魂洞窟",
+    "黑玉玛珂",
+    "五彩玛珂",
+    "干练地城专家",
+    "别馆督长"
+   ],
+   "ocr_words": 51,
+   "hits": {
+    "古墓": false,
+    "卡拉卡斯": false,
+    "灵魂洞窟": false,
+    "黑玉玛珂": false,
+    "五彩玛珂": false,
+    "干练地城专家": false,
+    "别馆督长": false
+   },
+   "recovered": 0,
+   "of": 7,
+   "turn": 1
+  },
+  {
+   "names": [
+    "卡拉卡斯",
+    "灵魂洞窟",
+    "虚空魔镜",
+    "干练地城专家",
+    "别馆督长"
+   ],
+   "ocr_words": 44,
+   "hits": {
+    "卡拉卡斯": false,
+    "灵魂洞窟": false,
+    "虚空魔镜": false,
+    "干练地城专家": false,
+    "别馆督长": false
+   },
+   "recovered": 0,
+   "of": 5,
+   "turn": 2
+  },
+  {
+   "names": [
+    "灵魂洞窟",
+    "虚空魔镜",
+    "咆号威龙",
+    "干练地城专家",
+    "别馆督长"
+   ],
+   "ocr_words": 53,
+   "hits": {
+    "灵魂洞窟": false,
+    "虚空魔镜": false,
+    "咆号威龙": false,
+    "干练地城专家": false,
+    "别馆督长": false
+   },
+   "recovered": 0,
+   "of": 5,
+   "turn": 3
+  }
+ ],
+ "ground": [
+  {
+   "action": "resolve",
+   "target": "结算",
+   "grid": [
+    938,
+    915
+   ],
+   "point": [
+    1383,
+    866
+   ],
+   "box": [
+    1326,
+    828,
+    174,
+    41
+   ],
+   "inside": true,
+   "call_ms": 1700
+  },
+  {
+   "action": "resolve",
+   "target": "结算",
+   "grid": [
+    894,
+    885
+   ],
+   "point": [
+    1338,
+    827
+   ],
+   "box": [
+    1326,
+    828,
+    174,
+    41
+   ],
+   "inside": false,
+   "call_ms": 1560
+  },
+  {
+   "action": "advance",
+   "target": "进入结束步骤",
+   "grid": [
+    874,
+    882
+   ],
+   "point": [
+    1334,
+    809
+   ],
+   "box": [
+    1326,
+    863,
+    174,
+    41
+   ],
+   "inside": false,
+   "call_ms": 1629
+  },
+  {
+   "action": "advance",
+   "target": "进入开战步骤",
+   "grid": [
+    912,
+    882
+   ],
+   "point": [
+    1334,
+    843
+   ],
+   "box": [
+    1326,
+    858,
+    174,
+    47
+   ],
+   "inside": false,
+   "call_ms": 1575
+  }
+ ],
+ "decide": [
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "古墓 · 地",
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "黑玉玛珂 · 神器",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使",
+    "进入开战步骤"
+   ],
+   "pick": "进入开战步骤",
+   "p": 0.998,
+   "margin": 20.23,
+   "ms": 2200
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "黑玉玛珂 · 神器",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使",
+    "进入开战步骤"
+   ],
+   "pick": "进入开战步骤",
+   "p": 1.0,
+   "margin": 20.23,
+   "ms": 261
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "pick": "卡拉卡斯 · 传奇地",
+   "p": 0.953,
+   "margin": 3.14,
+   "ms": 247
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "五彩玛珂 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使",
+    "进入开战步骤"
+   ],
+   "pick": "进入开战步骤",
+   "p": 1.0,
+   "margin": 20.32,
+   "ms": 239
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "pick": null,
+   "p": 0.907,
+   "margin": 0,
+   "ms": 207
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "pick": null,
+   "p": 0.907,
+   "margin": 0,
+   "ms": 177
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "pick": null,
+   "p": 0.907,
+   "margin": 0,
+   "ms": 164
+  },
+  {
+   "turn": 1,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使"
+   ],
+   "pick": null,
+   "p": 0.987,
+   "margin": 0,
+   "ms": 213
+  },
+  {
+   "turn": 2,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "卡拉卡斯 · 传奇地",
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使",
+    "进入开战步骤"
+   ],
+   "pick": "进入开战步骤",
+   "p": 0.999,
+   "margin": 23.0,
+   "ms": 302
+  },
+  {
+   "turn": 2,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使",
+    "进入开战步骤"
+   ],
+   "pick": "进入开战步骤",
+   "p": 0.928,
+   "margin": 19.24,
+   "ms": 241
+  },
+  {
+   "turn": 3,
+   "intent": "在你的行动阶段：打出一张牌（先出地，再出神器），或者进入开战步骤",
+   "seen": [
+    "灵魂洞窟 · 地",
+    "虚空魔镜 · 神器",
+    "咆号威龙 · 生物～龙",
+    "干练地城专家 · 生物～人类／战士",
+    "别馆督长 · 生物～非瑞人／天使",
+    "进入开战步骤"
+   ],
+   "pick": "进入开战步骤",
+   "p": 0.997,
+   "margin": 22.46,
+   "ms": 313
+  }
+ ],
+ "turns_acted": {
+  "1": [
+   "confirm",
+   "play_land",
+   "cast_artifact",
+   "resolve",
+   "cast_artifact",
+   "resolve",
+   "confirm",
+   "advance",
+   "resolve"
+  ],
+  "2": [
+   "play_land",
+   "advance",
+   "advance",
+   "resolve"
+  ],
+  "3": [
+   "play_land"
+  ]
+ },
+ "reached_turn3": true,
+ "elapsed_s": 83.6,
+ "final": {
+  "turn": 3,
+  "ours": true,
+  "step": "行动",
+  "paused": false,
+  "mulligan": false,
+  "hand": [
+   "虚空魔镜 · 神器",
+   "咆号威龙 · 生物～龙",
+   "干练地城专家 · 生物～人类／战士",
+   "别馆督长 · 生物～非瑞人／天使"
+  ],
+  "resolve": false,
+  "land_played": true
+ },
+ "app_alive": true
+}

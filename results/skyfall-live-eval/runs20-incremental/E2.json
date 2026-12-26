@@ -1,0 +1,127 @@
+{
+  "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "column view"
+      },
+      {
+        "action": "click",
+        "target": "icon view"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 731.43,
+      "at_ms": 3.6,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "column view",
+      "target": {
+        "role": "radio",
+        "label": "column view",
+        "x": 931,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 1071.273,
+      "decide_ms": 4.487,
+      "act_ms": 243.463,
+      "verify_ms": 656.445,
+      "react_ms": 1075.866,
+      "ms": 1975.97,
+      "expect": "",
+      "at_ms": 737.3,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: radio:'icon view' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "icon view",
+      "target": {
+        "role": "radio",
+        "label": "icon view",
+        "x": 850,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 345.794,
+      "decide_ms": 2.281,
+      "act_ms": 519.01,
+      "verify_ms": 630.267,
+      "react_ms": 348.243,
+      "ms": 1497.7,
+      "expect": "",
+      "at_ms": 2716.1,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1130 chars",
+    "plan (script): open Finder; click column view; click icon view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: radio:'column view' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: radio:'icon view' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 4217.5,
+  "reads": 4,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T215638-8f66b4",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062422-a15d42] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via memory; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 2, learned…\n- [run-20261226T062410-0c74a2] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261226T062757-fbdb69] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins…\n## Pins\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,173 89x19\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Finder/batch image 'one.txt' at 522,205 64x64\n- System Settings/* button 'Appearance' at 459,258 102x24\n- System Settings/* button 'Displays' at 459,322 80x24\n- System Settings/* button 'About' at 694,433 468x48",
+  "task_id": "E2",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 4.91,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

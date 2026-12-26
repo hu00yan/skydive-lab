@@ -1,0 +1,183 @@
+{
+  "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+j"
+      },
+      {
+        "action": "click",
+        "target": "Show item info"
+      },
+      {
+        "action": "click",
+        "target": "Show item info"
+      },
+      {
+        "action": "key",
+        "text": "cmd+j"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 712.37,
+      "at_ms": 4.1,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (full re-read)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+j",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+j",
+        "key": "cmd+j",
+        "keycode": 38,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1804.22,
+      "at_ms": 718.1,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Show item info",
+      "target": {
+        "role": "checkbox",
+        "label": "Show item info",
+        "x": 755,
+        "y": 377,
+        "w": 97,
+        "h": 16
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 33.679,
+      "decide_ms": 4.559,
+      "act_ms": 222.229,
+      "verify_ms": 77.003,
+      "react_ms": 38.332,
+      "ms": 337.64,
+      "expect": "",
+      "at_ms": 2524.0,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Show item info",
+      "target": {
+        "role": "checkbox",
+        "label": "Show item info",
+        "x": 755,
+        "y": 377,
+        "w": 97,
+        "h": 16
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 37.392,
+      "decide_ms": 0.853,
+      "act_ms": 229.731,
+      "verify_ms": 74.594,
+      "react_ms": 38.306,
+      "ms": 342.7,
+      "expect": "",
+      "at_ms": 2863.9,
+      "index": 3
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+j",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+j",
+        "key": "cmd+j",
+        "keycode": 38,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 803.41,
+      "at_ms": 3209.2,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e4: toggle show item info on and off in the finder view options, then close the panel",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1152 chars",
+    "plan (script): open Finder; key cmd+j; click Show item info; click Show item info; key cmd+j",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key (full re-read)",
+    "step 2 click verified: checkbox 'Show item info' value changed 0.0 -> 1.0 (confidence 0.95)",
+    "step 3 click verified: checkbox 'Show item info' value changed 1.0 -> 0.0 (confidence 0.95)",
+    "step 4 key verified: tree changed after key"
+  ],
+  "wall_ms": 4015.86,
+  "reads": 9,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T215701-071b63",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062453-584b04] task: skylive E4: toggle Show item info on and off in the Finder view options, then close the panel / outcome: done via script; steps 5/5; reads 9; replans 0; calls 0 / memory: pi…\n- [run-20261226T215632-a9da07] task: skylive E1: show the skyfall-eval Finder window in list view / outcome: done via script; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n- [run-20261226T062716-181825] task: skylive E16: open Safari and toggle the panel on the local page twice / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 2;…\n## Pins\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,209 83x19\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15\n- Finder/batch image 'one.txt' at 522,205 64x64\n- System Settings/* button 'Appearance' at 459,258 102x24",
+  "task_id": "E4",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 0,
+  "wall_seconds": 4.72,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

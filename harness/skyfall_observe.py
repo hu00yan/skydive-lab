@@ -301,8 +301,8 @@ class IncrementalObserver:
         element, _pid = driver._app_element(None)
         name = str(ax.attr(element, "AXTitle") or "")
         if window:
-            roots = driver._window_roots(element, window) or [element]
-            roots = driver._bound_roots(roots, window, name)
+            roots = driver._window_roots(element, window, _pid) or [element]
+            roots = driver._bound_roots(roots, window, name, _pid)
             return list(roots), name
         windows = ax.attr(element, "AXWindows")
         roots = list(windows) if isinstance(windows, list) and windows else [element]

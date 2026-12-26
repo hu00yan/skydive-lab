@@ -158,13 +158,13 @@ class FakeDriver:
     def _app_element(self, app=None):
         return self.ax.app_root, 1
 
-    def _window_roots(self, element, window: str):
+    def _window_roots(self, element, window: str, pid=None):
         return list(element.windows)
 
     def _window_title(self, root) -> str:
         return str(root.title or "")
 
-    def _bound_roots(self, roots, window: str, app_name: str):
+    def _bound_roots(self, roots, window: str, app_name: str, pid=None):
         from harness.driver_macos import WindowMismatch
         wanted = window.strip().lower()
         matched = [r for r in roots if wanted in str(r.title or "").lower()]

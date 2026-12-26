@@ -941,6 +941,66 @@ class WindowBindingTests(unittest.TestCase):
         self.assertIn("back", labels)
         self.assertGreaterEqual(len(reads), 2)
 
+    def test_bound_window_rereads_when_the_window_list_is_transiently_empty(self):
+        skyfall, _recents, _panel = self._windows()
+        ax = FakeAX(name="Finder", windows=[skyfall])
+        real_windows = ax.attr
+        reads = []
+
+        def attr(element, name):
+            if name == "AXWindows" and element.get("role") == "AXApplication":
+                reads.append(name)
+                if len(reads) == 1:
+                    return []
+            return real_windows(element, name)
+
+        ax.attr = attr
+        d = mac_driver(ax=ax)
+        with mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            labels = {e.label for e in d.elements(app="Finder", window="skyfall-eval")}
+        self.assertIn("back", labels)
+        self.assertGreaterEqual(len(reads), 2)
+
+    def test_desktop_only_window_list_is_treated_as_an_incomplete_read(self):
+        skyfall, _recents, _panel = self._windows()
+        desktop = {"role": "AXScrollArea", "title": None, "desc": "desktop", "value": None,
+                   "pos": (0, 0), "size": (1512, 982), "children": [], "actions": []}
+        ax = FakeAX(name="Finder", windows=[desktop])
+        real_windows = ax.attr
+        reads = []
+
+        def attr(element, name):
+            if name == "AXWindows" and element.get("role") == "AXApplication":
+                reads.append(name)
+                if len(reads) == 1:
+                    return [desktop]
+                return [skyfall]
+            return real_windows(element, name)
+
+        ax.attr = attr
+        d = mac_driver(ax=ax)
+        with mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            labels = {e.label for e in d.elements(app="Finder", window="skyfall-eval")}
+        self.assertIn("back", labels)
+        self.assertGreaterEqual(len(reads), 2)
+
+    def test_bound_window_is_identified_by_window_server_title_when_ax_title_is_blank(self):
+        skyfall, recents, _panel = self._windows()
+        skyfall["title"] = None
+        ax = FakeAX(name="Finder", windows=[skyfall, recents])
+        ax.window_list = lambda: [
+            {"layer": 0, "pid": ax.pid, "title": "skyfall-eval"},
+            {"layer": 0, "pid": ax.pid, "title": "Recents"},
+            {"layer": 3, "pid": ax.pid, "title": "other layer"}]
+        d = mac_driver(ax=ax)
+        with mock.patch("harness.driver_macos.time.sleep"), \
+                mock.patch("harness.driver_macos.time.time", side_effect=tick_clock()):
+            labels = {e.label for e in d.elements(app="Finder", window="skyfall-eval")}
+        self.assertIn("back", labels)
+        self.assertNotIn("1 item", labels)
+
     def test_unreadable_bound_title_still_refuses_after_the_wait(self):
         skyfall, _recents, _panel = self._windows()
         skyfall["title"] = None

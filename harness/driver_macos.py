@@ -1093,30 +1093,31 @@ class MacDriver(ForegroundGate, Driver):
         name = self.ax.attr(element, "AXTitle") or (app or "")
         self.last_app = str(name)
         if window:
-            roots = self._window_roots(element, window) or [element]
-            roots = self._bound_roots(roots, window, str(name or app or ""))
+            roots = self._window_roots(element, window, _pid) or [element]
+            roots = self._bound_roots(roots, window, str(name or app or ""), _pid)
         else:
             windows = self.ax.attr(element, "AXWindows")
             roots = windows if isinstance(windows, list) and windows else [element]
         return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit)
 
-    def _window_roots(self, element, window: str) -> list:
+    def _window_roots(self, element, window: str, pid: int | None = None) -> list:
         """AXWindows, re-read briefly while the bound window's title is unreadable.
 
-        An accessibility read can answer None for AXTitle for a moment after
-        a window is raised or closed; an empty title list is then an
-        incomplete read, not proof that the bound window is gone.
+        An accessibility read can answer None for AXTitle, or omit the
+        standard windows entirely (only the desktop root), for a moment after
+        a window is raised, created or closed; an incomplete read is not
+        proof that the bound window is gone. A blank AXTitle is also resolved
+        through the window server's title for the same window.
         """
-        wanted = window.strip().lower()
-        deadline = time.time() + 0.8
+        deadline = time.time() + 1.5
         while True:
             windows = self.ax.attr(element, "AXWindows")
             roots = list(windows) if isinstance(windows, list) else []
-            titles = [(standard, self._window_title(r)) for r in roots
-                      for standard in (self._is_standard(r),)]
-            if any(standard and wanted in title.lower() for standard, title in titles):
+            standards = [r for r in roots if self._is_standard(r)]
+            if self._matched_bound(roots, window, pid) is not None:
                 return roots
-            unreadable = any(standard and not title for standard, title in titles)
+            unreadable = (not standards
+                          or any(not self._window_title(r) for r in standards))
             if not unreadable or time.time() >= deadline:
                 return roots
             time.sleep(0.1)
@@ -1130,28 +1131,64 @@ class MacDriver(ForegroundGate, Driver):
             return self.ax.attr(root, "AXRole") in (None, "AXWindow")
         return subrole == "AXStandardWindow"
 
-    def _bound_roots(self, roots, window: str, app_name: str) -> list:
+    def _window_server_titles(self, pid: int | None) -> list[str] | None:
+        """The app's ordinary windows' titles from the window server, front to back.
+
+        The window server keeps the title even when a freshly raised Finder
+        window answers AXTitle with None. Both lists run front to back, so a
+        title can be paired with its accessibility window by position.
+        """
+        if pid is None:
+            return None
+        lister = getattr(self.ax, "window_list", None)
+        if not callable(lister):
+            return None
+        try:
+            wins = lister()
+        except Exception:  # noqa: BLE001 - no window server answer is no fallback
+            return None
+        if not isinstance(wins, list):
+            return None
+        return [str(w.get("title") or "") for w in wins
+                if isinstance(w, dict) and w.get("layer") == 0 and w.get("pid") == pid]
+
+    def _matched_bound(self, roots, window: str, pid: int | None = None):
+        """The bound standard window, by AXTitle or, when blank, window-server title."""
+        wanted = window.strip().lower()
+        standards = [r for r in roots if self._is_standard(r)]
+        match = next((r for r in standards
+                      if wanted in self._window_title(r).lower()), None)
+        if match is not None:
+            return match
+        titles = self._window_server_titles(pid)
+        if not titles or len(titles) != len(standards):
+            return None
+        for root, title in zip(standards, titles):
+            if not self._window_title(root) and wanted in title.lower():
+                return root
+        return None
+
+    def _bound_roots(self, roots, window: str, app_name: str,
+                     pid: int | None = None) -> list:
         """Roots belonging to the bound window, refusing a different front window.
 
         Panels and dialogs (anything that is not a standard window) stay in the
         tree: the View Options panel belongs to the bound window's task even
         while it is the frontmost window of the app.
         """
-        wanted = window.strip().lower()
-        matched = [r for r in roots
-                   if self._is_standard(r) and wanted in self._window_title(r).lower()]
-        if not matched:
+        match = self._matched_bound(roots, window, pid)
+        if match is None:
             titles = [self._window_title(r) for r in roots]
             raise WindowMismatch(
                 f"bound window {window!r} is not open in {app_name!r}; "
                 f"open windows are {titles}")
         standards = [r for r in roots if self._is_standard(r)]
         front = standards[0] if standards else None
-        if front is not None and front not in matched:
+        if front is not None and front is not match:
             raise WindowMismatch(
                 f"bound window {window!r} is not the front window of {app_name!r}; "
                 f"the front window is {self._window_title(front)!r}")
-        return [r for r in roots if r in matched or not self._is_standard(r)]
+        return [r for r in roots if r is match or not self._is_standard(r)]
 
     def _app_windows(self, app: str):
         pid = self.ax.pid_named(app)
@@ -1163,11 +1200,10 @@ class MacDriver(ForegroundGate, Driver):
 
     def _raise_bound_window(self, app: str, window: str) -> None:
         element, windows = self._app_windows(app)
+        pid = self.ax.pid_named(app) if element is not None else None
         if element is not None:
-            windows = self._window_roots(element, window)
-        wanted = window.strip().lower()
-        match = next((w for w in windows
-                      if self._is_standard(w) and wanted in self._window_title(w).lower()), None)
+            windows = self._window_roots(element, window, pid)
+        match = self._matched_bound(windows, window, pid)
         if match is None:
             titles = [self._window_title(w) for w in windows]
             raise WindowMismatch(

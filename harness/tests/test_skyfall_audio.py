@@ -23,7 +23,8 @@ from harness.elements import Element
 from harness.policy import Choice
 from harness.skyfall_audio import (AUDIO_SOURCE, KIND_FINAL, KIND_PARTIAL, KIND_SPEECH_START,
                                    AudioDaemon, AudioError, EnergySegmenter, EngineResult,
-                                   MicCapture, STTUnavailable, StubEngine, WhisperCppEngine,
+                                   MicCapture, MlxWhisperEngine, STTUnavailable, StubEngine,
+                                   WhisperCppEngine,
                                    WavCapture, _clean_whisper_text, bench, discover_engine,
                                    ensure_helper, find_whisper_model, frame_rms, pcm_to_wav_bytes,
                                    probe, read_pcm_wav, suggest_threshold, word_error_rate)
@@ -438,6 +439,53 @@ class EngineTests(unittest.TestCase):
         with self.assertRaises(STTUnavailable) as ctx:
             engine.transcribe(pcm_tone(100))
         self.assertIn("model load failed", str(ctx.exception))
+
+    def test_mlx_engine_decodes_pcm_and_calls_transcribe_in_process(self):
+        from unittest import mock
+        seen = {}
+
+        class FakeArray(list):
+            def astype(self, _dtype):
+                return FakeArray(float(v) for v in self)
+
+            def __truediv__(self, k):
+                return FakeArray(v / k for v in self)
+
+        class FakeNumpy:
+            @staticmethod
+            def frombuffer(pcm, dtype):
+                a = array.array("h")
+                a.frombytes(pcm)
+                return FakeArray(a)
+
+        def fake_transcribe(audio, **kwargs):
+            seen["audio"] = audio
+            seen["kwargs"] = kwargs
+            return {"text": "\n Open the Notes app and create a new note.\n"}
+
+        pcm = pcm_tone(100)
+        engine = MlxWhisperEngine(transcribe=fake_transcribe)
+        with mock.patch.dict(sys.modules, {"numpy": FakeNumpy}):
+            res = engine.transcribe(pcm)
+        self.assertEqual(res.text, "Open the Notes app and create a new note.")
+        self.assertEqual(res.engine, "mlx-whisper")
+        self.assertEqual(len(seen["audio"]), len(pcm) // 2)
+        self.assertAlmostEqual(max(seen["audio"]), 4000 / 32768.0, places=3)
+        self.assertEqual(seen["kwargs"]["path_or_hf_repo"], MlxWhisperEngine.DEFAULT_MODEL)
+        self.assertGreater(res.stt_ms, 0.0)
+        self.assertEqual(engine.calls, 1)
+
+    def test_mlx_engine_unavailable_without_the_package(self):
+        from unittest import mock
+        with mock.patch.dict(sys.modules, {"mlx_whisper": None}):
+            engine = MlxWhisperEngine()
+            ok, why = engine.available()
+            self.assertFalse(ok)
+            self.assertIn("mlx_whisper", why)
+            with self.assertRaises(STTUnavailable):
+                engine.transcribe(pcm_tone(100))
+            with mock.patch.dict(os.environ, {"SKYFALL_STT": "mlx"}):
+                self.assertIsInstance(discover_engine(), StubEngine)
 
     def test_whisper_engine_without_model_is_unavailable(self):
         engine = WhisperCppEngine(model="/nonexistent/ggml-none.bin", cli="/bin/true")

@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""skydive — one entry point for the local prototype.
+
+    tools/skydive                     voice loop: press ctrl+alt+space, speak, done
+    tools/skydive talk [flags]        same (flags go to harness.voice_command listen)
+    tools/skydive do "instruction"    typed instruction, live on the real screen
+    tools/skydive once WAV [--live]   replay a WAV as if spoken
+    tools/skydive probe               STT engine, model, hotkey helper
+
+Both the typed and the spoken path go through the same `skyfall_agent`
+(plan -> verified steps), which takes the shared screen lock and refuses
+foreground input until the Mac has been idle for `--min-idle` seconds
+(default 300 here; pass 0 when the Mac is ours).
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from harness import skyfall_agent, voice_command  # noqa: E402
+
+USAGE = __doc__
+
+
+def main(argv: list[str]) -> int:
+    if not argv:
+        return voice_command.main(["listen"])
+    cmd, rest = argv[0], argv[1:]
+    if cmd in ("-h", "--help", "help"):
+        print(USAGE)
+        return 0
+    if cmd == "talk":
+        return voice_command.main(["listen", *rest])
+    if cmd == "probe":
+        return voice_command.main(["probe"])
+    if cmd == "once":
+        return voice_command.main(["once", *rest])
+    if cmd == "do":
+        if not rest:
+            print("skydive do needs an instruction", file=sys.stderr)
+            return 2
+        instruction, flags = rest[0], rest[1:]
+        offline = "--offline" in flags
+        flags = [f for f in flags if f != "--offline"]
+        args = [instruction, *flags]
+        if not offline:
+            args.append("--live")
+            if "--min-idle" not in flags:
+                args += ["--min-idle", "300"]
+        return skyfall_agent.main(args)
+    # anything else is a typed instruction: `skydive "open the notes app"`
+    return main(["do", *argv])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

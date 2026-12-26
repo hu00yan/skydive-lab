@@ -122,11 +122,11 @@ per line: `{"ts": epoch, "text": "..."}` (optional `speaker`, `final`).
 
 ## One hotkey, one spoken instruction
 
-`python3 -m harness.voice_command listen --min-idle 300` registers a global
-shortcut (ctrl+alt+space), captures one utterance, transcribes it locally and
-runs it through `skyfall_agent`; a non-activating pill shows listening,
-transcript and result. `once --wav FILE` runs the same chain offline from a
-WAV. See `docs/voice-command.md`.
+`tools/skydive` registers a global shortcut (ctrl+alt+space), captures one
+utterance, transcribes it locally and runs it through `skyfall_agent`; a
+non-activating pill shows listening, transcript and result.
+`tools/skydive "instruction"` is the typed path and `tools/skydive once
+FILE.wav` replays a WAV as if spoken. See `docs/voice-command.md`.
 
 ## What is not here
 

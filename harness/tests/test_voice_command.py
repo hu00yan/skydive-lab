@@ -305,6 +305,12 @@ class CleanTranscriptTests(unittest.TestCase):
     def test_only_punctuation_is_empty(self):
         self.assertEqual(clean_transcript(" . "), "")
 
+    def test_spoken_app_name_variants(self):
+        self.assertEqual(clean_transcript("Open text edit and write hello"),
+                         "Open TextEdit and write hello")
+        self.assertEqual(clean_transcript("TextEdit, new document, type hi"),
+                         "TextEdit, new document, type hi")
+
     def test_loop_cleans_before_planning(self):
         session = FakeSession(final=Transcript("Open the Notes app."))
         runner = FakeRunner()
@@ -313,6 +319,23 @@ class CleanTranscriptTests(unittest.TestCase):
         self.assertEqual(runner.calls, ["Open the Notes app"])
         transcript = [e for e in events if e["kind"] == "transcript"][0]
         self.assertEqual(transcript["text"], "Open the Notes app")
+
+
+class SpokenTemplateTests(unittest.TestCase):
+    def test_notes_search_plan(self):
+        from harness.skyfall_agent import TemplatePlanner
+
+        plan = TemplatePlanner().plan("Search notes for skyfall")
+        self.assertIsNotNone(plan)
+        self.assertEqual(plan.source, "template:notes-search")
+        self.assertEqual([s.action for s in plan.steps], ["open", "click", "type"])
+        self.assertEqual(plan.steps[0].app, "Notes")
+        self.assertEqual(plan.steps[2].text, "skyfall")
+
+    def test_notes_search_needs_the_notes_word(self):
+        from harness.skyfall_agent import TemplatePlanner
+
+        self.assertIsNone(TemplatePlanner().plan("search the web for cats"))
 
 
 class StdinHotkeyTests(unittest.TestCase):

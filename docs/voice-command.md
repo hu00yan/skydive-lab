@@ -28,15 +28,21 @@ Both Swift helpers are compiled on first use into `~/.capy/work/skydive-voice/bi
 
 ## Run
 
-Live. The agent inside takes the shared screen lock and goes through
-`MacDriver`'s foreground gate; `--min-idle 300` means it refuses to act if
-the owner touched the Mac in the last 5 minutes, so a stray press cannot steal
-the screen:
+One entry point, `tools/skydive`:
 
 ```bash
-python3 -m harness.voice_command listen --min-idle 300
-# press ctrl+alt+space, say "open the notes app", pause
+tools/skydive                      # voice loop: press ctrl+alt+space, speak, done
+tools/skydive "open the notes app" # typed instruction, live on the real screen
+tools/skydive once FILE.wav        # replay a WAV as if spoken (--live to act)
+tools/skydive probe                # engine, model, hotkey helper
 ```
+
+Live, the agent takes the shared screen lock and goes through `MacDriver`'s
+foreground gate; `--min-idle 300` (the default here, and in `skyfall_agent`'s
+own CLI only when `skydive` passes it) refuses to act if the Mac was touched
+in the last 5 minutes, so a stray press cannot steal the screen. Pass
+`--min-idle 0` when the Mac is ours. The lower-level form is
+`python3 -m harness.voice_command listen --min-idle 300`.
 
 Options: `--key space --mods ctrl,alt` changes the shortcut; `--offline` uses
 the synthetic demo device instead of the screen; `--stdin-hotkeys` (a press
@@ -101,14 +107,35 @@ model `ggml-base.en.bin`, microphone TCC `authorized`.
 - The live agent path (`MacDriver` foreground, screen lock) from voice input.
 - The pill's look — compiled but never displayed.
 
+## Spoken instruction shapes (template planner)
+
+| Say | Plan |
+| --- | --- |
+| "open the notes app" | `open-app`: open the app |
+| "open the downloads folder in Finder" | `finder-folder`: open Finder, click Downloads (also Documents/Desktop/Applications) |
+| "TextEdit, new document, type hello from skydive" | `textedit`: open TextEdit, New Document, focus, type |
+| "search notes for skyfall" | `notes-search`: open Notes, click Search, type the query |
+
+Whisper writes app names the way they sound ("text edit") — `clean_transcript`
+maps that back to `TextEdit` before planning. Other utterances are
+*unplanned* (u2–u4).
+
+## Demo run
+
+`python3 experiments/voice_demo.py --live --min-idle 0` (the Mac is ours)
+runs four spoken fixtures through the real screen — Finder Downloads, Finder
+Documents, TextEdit new document + type, Notes search — plus one typed
+instruction, and writes `results/voice-demo.json` with transcript, STT ms,
+transcript→first action, each step's ms and verification. Fixtures are TTS
+WAVs in `~/.capy/work/skydive-voice/fixtures/` (say + afconvert, 16 kHz mono).
+
 ## Known gaps
 
-- **Templates only.** The agent CLI's planner handles three shapes: `open
-  <app>`, `open the downloads folder in finder`, `type <text> into textedit`.
-  u2–u4 are *unplanned*. Free-form speech needs the plan-level `ModelPlanner`
+- **Templates only.** The templates above are the whole vocabulary; anything
+  else is *unplanned*. Free-form speech needs the plan-level `ModelPlanner`
   wired into `skyfall_agent`'s CLI (via the local Magpie gateway, ~1–5 s per
-  plan on a free model), or a wider template set. That is the next piece of
-  work, not a tweak to this loop.
+  plan on a free model). That is the next piece of work, not a tweak to this
+  loop.
 - No spoken confirmation (TTS) and no sound cue; the pill is the only feedback.
 - Whisper's trailing period is stripped everywhere, including the body of a
   `type` instruction.

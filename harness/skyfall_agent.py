@@ -441,6 +441,10 @@ TYPE_BODY = re.compile(
     r"(?:输入|键入|写入|写|type|write)\s*(?:下面的?)?(?:文字|内容|文本|text)?\s*[:：]?\s*"
     r"[\"'“”「」『』]?(?P<body>.+?)[\"'“”「」『』]?\s*$", re.I)
 NEW_DOC_HINT = re.compile(r"新建|新文档|新的?文档|new\s*(?:document|doc|file)", re.I)
+NOTES_HINT = re.compile(r"\bnotes?\b|备忘录", re.I)
+NOTES_SEARCH_ASK = re.compile(
+    r"(?:search\s+(?:the\s+)?notes\s+for|搜索备忘录(?:里的|中的)?|在备忘录里?(?:搜索|找))"
+    r"\s*(?P<query>.+?)\s*$", re.I)
 OPEN_APP = re.compile(
     r"^(?:请|please)?\s*(?:(?:打开|启动)\s*|(?:open|launch|start)\s+)"
     r"(?:应用(?:程序)?\s*|the\s+app\s+|app\s+)?"
@@ -485,6 +489,22 @@ def _textedit_steps(instruction: str) -> Plan | None:
     return Plan(steps, source="template:textedit")
 
 
+def _notes_search_steps(instruction: str) -> Plan | None:
+    if not NOTES_HINT.search(instruction):
+        return None
+    match = NOTES_SEARCH_ASK.search(instruction)
+    if not match:
+        return None
+    query = match.group("query").strip().strip("\"'“”「」『』")
+    if not query:
+        return None
+    return Plan([PlanStep("open", app="Notes"),
+                 PlanStep("click", target="Search", alternatives=["Search field", "Search notes", "搜索"],
+                          app="Notes"),
+                 PlanStep("type", text=query, expect=query)],
+                source="template:notes-search")
+
+
 def _open_app_steps(instruction: str) -> Plan | None:
     match = OPEN_APP.match(instruction.strip())
     if not match:
@@ -503,6 +523,7 @@ def _open_app_steps(instruction: str) -> Plan | None:
 
 
 TEMPLATES: tuple[tuple[str, Callable[[str], Plan | None]], ...] = (
+    ("notes-search", _notes_search_steps),
     ("finder-folder", _folder_steps),
     ("textedit", _textedit_steps),
     ("open-app", _open_app_steps),

@@ -214,15 +214,21 @@ def _ensure_binary(src: Path, binary: Path, frameworks: Iterable[str], rebuild: 
 
 
 _TRAILING_PUNCT = " .。,，!！?？;；:：\"'”’"
+_SPOKEN_ALIASES = ((re.compile(r"\btext\s*edit\b", re.I), "TextEdit"),)
 
 
 def clean_transcript(text: str) -> str:
     """Spoken text -> instruction: collapse spaces, drop sentence-final punctuation.
 
     Whisper ends every utterance with a period, and the planner's app name
-    would otherwise be "the Notes app.".
+    would otherwise be "the Notes app.". It also writes app names the way they
+    sound ("text edit"), which neither the TextEdit hint nor the open-app
+    template recognises.
     """
-    return re.sub(r"\s+", " ", (text or "").strip()).strip(_TRAILING_PUNCT)
+    out = re.sub(r"\s+", " ", (text or "").strip()).strip(_TRAILING_PUNCT)
+    for pattern, replacement in _SPOKEN_ALIASES:
+        out = pattern.sub(replacement, out)
+    return out
 
 
 def ensure_hotkey_binary(rebuild: bool = False, binary: str | Path = HOTKEY_BIN) -> Path:

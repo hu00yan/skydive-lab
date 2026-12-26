@@ -10,10 +10,14 @@ measuring anything.
 from __future__ import annotations
 
 import base64
+import os
 import shutil
+import signal
 import sqlite3
 import subprocess
+import sys
 import time
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -311,6 +315,18 @@ def reset_safari(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
     title = str(sw["title"])
     existing = any(title.lower() in w["title"].lower()
                    for w in _standard_windows(driver, "Safari"))
+    if spec.get("safari_reset") == "reopen":
+        for _ in range(10):
+            wins = [w for w in _standard_windows(driver, "Safari")
+                    if title.lower() in w["title"].lower()]
+            if not wins:
+                break
+            button = driver.ax.attr(wins[0]["handle"], "AXCloseButton")
+            if button is None:
+                break
+            driver.ax.perform(button, "AXPress")
+            wait(0.4)
+        existing = False
     if not existing:
         run(["open", "-a", "Safari", str(path)], check=False, timeout=20,
             capture_output=True)
@@ -318,6 +334,110 @@ def reset_safari(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
             raise SetupError(f"Safari did not open a window titled {title!r} for {path}")
     _raise_window(driver, "Safari", title)
     return {"window": title, "path": str(path), "created": not existing}
+
+
+LAB_SERVER_PID = Path.home() / ".capy/work/skyfall-eval/labserver.pid"
+
+
+def stop_lab_server() -> dict:
+    """Stop the local HTTP origin that the permission-card task asks from."""
+    path = LAB_SERVER_PID
+    if not path.exists():
+        return {"stopped": None}
+    try:
+        pid = int(path.read_text().strip())
+    except Exception:  # noqa: BLE001 - a malformed pid file is not a process
+        path.unlink(missing_ok=True)
+        return {"stopped": None}
+    try:
+        os.kill(pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    path.unlink(missing_ok=True)
+    return {"stopped": pid}
+
+
+def start_lab_server(spec: dict, *, wait=time.sleep) -> dict:
+    """Serve the Safari lab over a fresh loopback origin for the permission card."""
+    cfg = spec.get("lab_server") or {}
+    if not cfg:
+        return {}
+    stop_lab_server()
+    port = int(cfg.get("port") or 8791)
+    directory = Path(str(cfg.get("directory") or (_folder(spec) / "safari-lab"))).expanduser()
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1",
+         "--directory", str(directory)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    LAB_SERVER_PID.parent.mkdir(parents=True, exist_ok=True)
+    LAB_SERVER_PID.write_text(str(proc.pid))
+    url = f"http://127.0.0.1:{port}/notify.html"
+    deadline = time.time() + 8.0
+    while time.time() < deadline:
+        try:
+            with urllib.request.urlopen(url, timeout=1.0) as response:
+                if response.status == 200:
+                    return {"port": port, "pid": proc.pid, "url": url}
+        except Exception:  # noqa: BLE001 - not listening yet
+            wait(0.2)
+    stop_lab_server()
+    raise SetupError(f"lab server on port {port} did not answer {url}")
+
+
+def reset_finder_eval(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                      timeout: float = 8.0) -> dict:
+    """Rebuild all eval fixtures and put Finder back on the icon-view scratch window."""
+    ensure_files(spec)
+    return reset_finder(spec, driver, run=run, wait=wait, timeout=timeout)
+
+
+def reset_finder_list(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                      timeout: float = 8.0) -> dict:
+    """Rebuild all eval fixtures and open the scratch folder in list view."""
+    fw = spec["finder_window"]
+    title = str(fw["title"])
+    folder = Path(str(fw.get("path") or spec["folder"])).expanduser()
+    ensure_files(spec)
+    _open_finder_folder(driver, folder, title, "list view", run=run, wait=wait,
+                        timeout=timeout)
+    return {"window": title, "view": "list view", "folder": str(folder)}
+
+
+def _set_finder_bounds(title: str, bounds: list[int], *, run=subprocess.run,
+                       wait=time.sleep) -> None:
+    x1, y1, x2, y2 = [int(v) for v in bounds]
+    script = ('tell application "Finder" to set bounds of window "' + str(title)
+              + f'" to {{{x1}, {y1}, {x2}, {y2}}}')
+    run(["osascript", "-e", script], check=False, timeout=20, capture_output=True)
+    wait(0.4)
+
+
+def reset_scroll_lab(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
+                     timeout: float = 8.0) -> dict:
+    """Rebuild the 41-file scroll lab and open it in a resized list-view window."""
+    sl = spec["scroll_lab"]
+    title = str(sl.get("title") or sl.get("directory") or "scroll-lab")
+    folder = _folder(spec) / str(sl.get("directory") or "scroll-lab")
+    ensure_files(spec)
+    _close_standard_windows(driver, "Finder", wait=wait)
+    _close_app_panels(driver, "Finder", wait=wait)
+    run(["open", "-a", "Finder", str(folder)], check=False, timeout=20,
+        capture_output=True)
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        wins = [w for w in _windows(driver, "Finder") if w["standard"]]
+        if any(title.lower() in w["title"].lower() for w in wins):
+            break
+        wait(0.2)
+    else:
+        raise SetupError(f"Finder did not open a window titled {title!r} for {folder}")
+    _set_finder_bounds(title, sl.get("wide_bounds") or [150, 150, 1100, 660],
+                       run=run, wait=wait)
+    _set_finder_view(driver, title, str(sl.get("view") or "list view"))
+    _raise_window(driver, "Finder", title)
+    _set_finder_bounds(title, sl["bounds"], run=run, wait=wait)
+    return {"window": title, "view": str(sl.get("view") or "list view"),
+            "bounds": sl["bounds"], "folder": str(folder)}
 
 
 def _note_hits(elements: list, title: str) -> list:
@@ -576,6 +696,7 @@ def prepare(spec: dict, driver, *, clear_library: bool | None = None,
     if want_clear:
         flows = clear_flows(spec.get("memory_db"), backup_dir=backup_dir)
     try:
+        server = start_lab_server(spec) if spec.get("lab_server") else None
         finder = (reset_finder(spec, driver, run=run, wait=wait)
                   if spec.get("finder_window") else None)
         textedit = (reset_textedit(spec, driver, run=run, wait=wait)
@@ -597,4 +718,4 @@ def prepare(spec: dict, driver, *, clear_library: bool | None = None,
     if problems:
         raise SetupError("; ".join(problems))
     return {"files": files, "flows": flows, "finder": finder, "textedit": textedit,
-            "apps": apps}
+            "apps": apps, "server": server if spec.get("lab_server") else None}

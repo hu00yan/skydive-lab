@@ -85,6 +85,41 @@ unit-tested headless, the COM client is deliberately unwritten, and nothing
 from that driver may be reported until it has run on a Windows host. See
 `docs/drivers.md`.
 
+## MCP server: other apps call Skydive directly
+
+`python3 -m harness.skyfall_mcp` is a local **MCP server** over stdio
+(newline-delimited JSON-RPC 2.0, no SDK dependency). An MCP client — Claude
+Code, Cursor, Codex, any app that speaks MCP — gets the same
+observe -> decide -> act -> verify spine instead of its own screenshot loop:
+
+| Tool | What it does |
+| --- | --- |
+| `status` | mode, Accessibility / Screen Recording / input permissions (with the System Settings pane to enable when missing), screen lock, idle seconds, frontmost app |
+| `observe` | the accessibility tree as elements with short-lived refs (`e0`, `e1`, ...); optional `app`, `window`, `limit`, `query` |
+| `act` | one `click` / `press` / `focus` / `type` / `key` / `scroll` by `ref`, `query` or `x`/`y`, verified by re-reading the tree (typing verifies by read-back) |
+| `task` | a whole instruction through `skyfall_agent` (plan -> verified steps -> result) |
+| `listen` | recent audio transcripts from lane B's JSONL store; honest `available: false` until that file exists |
+
+```json
+{
+  "mcpServers": {
+    "skydive": {
+      "command": "python3",
+      "args": ["-m", "harness.skyfall_mcp", "--live", "--min-idle", "0"],
+      "cwd": "/Users/you/mycode/skydive-lab"
+    }
+  }
+}
+```
+
+Without `--live` the server runs a synthetic Finder/TextEdit screen (`--demo`),
+which is what the tests drive with a fake client over real pipes. With
+`--live` every call takes the shared `~/.capy/locks/screen.lock` flock and
+goes through `MacDriver`'s foreground gate (unlocked screen, idle/budget,
+frontmost app restored on exit). Point `listen` at lane B's store with
+`--transcripts PATH` or `SKYDIVE_TRANSCRIPTS`; the format is one JSON object
+per line: `{"ts": epoch, "text": "..."}` (optional `speaker`, `final`).
+
 ## What is not here
 
 Transport, multi-display composition, and model quality. `--source screen` is

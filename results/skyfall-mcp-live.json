@@ -1,0 +1,494 @@
+{
+  "started": 1798264158.9594471,
+  "wall_s": 8.9,
+  "before": {
+    "frontmost": "Solo Arcanum",
+    "calculator_was_running": false
+  },
+  "calls": [
+    {
+      "name": "initialize",
+      "reply": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "serverInfo": {
+            "name": "skydive-mcp",
+            "version": "0.1.0"
+          },
+          "instructions": "Observe before acting. `status` first when a permission may be missing. `act` and `task` move the real mouse/keyboard in live mode; every action is verified by re-reading the tree."
+        }
+      }
+    },
+    {
+      "name": "status",
+      "arguments": {},
+      "rpc_id": 2,
+      "wall_ms": 659.5,
+      "is_error": false,
+      "error": null,
+      "body": {
+        "mode": "live",
+        "permissions": {
+          "accessibility": true,
+          "screen_recording": true,
+          "input": true,
+          "screen_locked": false,
+          "idle_seconds": 373,
+          "min_idle": 0,
+          "foreground_ready": true,
+          "missing": [],
+          "reason": "foreground input also needs 0s of HID idle and an unlocked screen at the moment it starts, and restores the previous app afterwards",
+          "help": []
+        },
+        "frontmost": "Solo Arcanum",
+        "scale": 2.0,
+        "notes": [],
+        "ok": true,
+        "server": {
+          "name": "skydive-mcp",
+          "version": "0.1.0",
+          "protocol": "2025-06-18"
+        },
+        "observe_count": 0,
+        "task_count": 0,
+        "uptime_s": 0.7,
+        "ms": 659.2
+      }
+    },
+    {
+      "name": "task",
+      "arguments": {
+        "instruction": "open Calculator"
+      },
+      "rpc_id": 3,
+      "wall_ms": 6108.9,
+      "is_error": false,
+      "error": null,
+      "body": {
+        "instruction": "open Calculator",
+        "status": "done",
+        "plan_source": "template:open-app",
+        "plan": {
+          "source": "template:open-app",
+          "note": "",
+          "steps": [
+            {
+              "action": "open",
+              "app": "Calculator"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "action": "open",
+            "verified": true,
+            "reason": "frontmost is 'Calculator'",
+            "by": "direct",
+            "calls": 0,
+            "app": "Calculator",
+            "receipt": {
+              "app": "Calculator",
+              "frontmost": true,
+              "via": "name",
+              "window_opened": true
+            },
+            "ms": 5224.4,
+            "index": 0
+          }
+        ],
+        "replans": 0,
+        "calls": 0,
+        "reused": false,
+        "flow_id": null,
+        "recorded": false,
+        "reason": "",
+        "log": [
+          "plan (template:open-app): open Calculator",
+          "step 0 open verified: frontmost is 'Calculator'"
+        ],
+        "wall_ms": 5224.72,
+        "reads": 0,
+        "pins_reused": 0,
+        "pins_learned": 0,
+        "summary_id": "",
+        "memory_prefix": "",
+        "ok": true,
+        "mode": "live",
+        "ms": 6108.5
+      }
+    },
+    {
+      "name": "observe",
+      "arguments": {
+        "app": "Calculator",
+        "limit": 100,
+        "query": "7"
+      },
+      "rpc_id": 4,
+      "wall_ms": 129.1,
+      "is_error": false,
+      "error": null,
+      "body": {
+        "ok": true,
+        "frontmost": "Solo Arcanum",
+        "count": 25,
+        "returned": 25,
+        "truncated": false,
+        "elements": [
+          {
+            "ref": "e0",
+            "role": "window",
+            "label": "Calculator",
+            "x": 306,
+            "y": 456,
+            "w": 230,
+            "h": 408,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e1",
+            "role": "text",
+            "label": "Last Expression",
+            "x": 488,
+            "y": 515,
+            "w": 38,
+            "h": 26,
+            "value": "7 + 8",
+            "window": "Calculator"
+          },
+          {
+            "ref": "e2",
+            "role": "text",
+            "label": "Edit field",
+            "x": 493,
+            "y": 545,
+            "w": 32,
+            "h": 36,
+            "value": "15",
+            "window": "Calculator"
+          },
+          {
+            "ref": "e3",
+            "role": "button",
+            "label": "Delete",
+            "x": 316,
+            "y": 589,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e4",
+            "role": "button",
+            "label": "All Clear",
+            "x": 370,
+            "y": 589,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e5",
+            "role": "button",
+            "label": "Percent",
+            "x": 424,
+            "y": 589,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e6",
+            "role": "button",
+            "label": "Divide",
+            "x": 478,
+            "y": 589,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e7",
+            "role": "button",
+            "label": "7",
+            "x": 316,
+            "y": 643,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e8",
+            "role": "button",
+            "label": "8",
+            "x": 370,
+            "y": 643,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e9",
+            "role": "button",
+            "label": "9",
+            "x": 424,
+            "y": 643,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e10",
+            "role": "button",
+            "label": "Multiply",
+            "x": 478,
+            "y": 643,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e11",
+            "role": "button",
+            "label": "4",
+            "x": 316,
+            "y": 697,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e12",
+            "role": "button",
+            "label": "5",
+            "x": 370,
+            "y": 697,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e13",
+            "role": "button",
+            "label": "6",
+            "x": 424,
+            "y": 697,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e14",
+            "role": "button",
+            "label": "Subtract",
+            "x": 478,
+            "y": 697,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e15",
+            "role": "button",
+            "label": "1",
+            "x": 316,
+            "y": 751,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e16",
+            "role": "button",
+            "label": "2",
+            "x": 370,
+            "y": 751,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e17",
+            "role": "button",
+            "label": "3",
+            "x": 424,
+            "y": 751,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e18",
+            "role": "button",
+            "label": "Add",
+            "x": 478,
+            "y": 751,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e19",
+            "role": "button",
+            "label": "Change Sign",
+            "x": 316,
+            "y": 805,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e20",
+            "role": "button",
+            "label": "0",
+            "x": 370,
+            "y": 805,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e21",
+            "role": "button",
+            "label": "Point",
+            "x": 424,
+            "y": 805,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e22",
+            "role": "button",
+            "label": "Equals",
+            "x": 478,
+            "y": 805,
+            "w": 48,
+            "h": 48,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e23",
+            "role": "button",
+            "label": "Show Sidebar",
+            "x": 398,
+            "y": 456,
+            "w": 44,
+            "h": 52,
+            "window": "Calculator"
+          },
+          {
+            "ref": "e24",
+            "role": "button",
+            "label": "Mode",
+            "x": 492,
+            "y": 456,
+            "w": 40,
+            "h": 52,
+            "window": "Calculator"
+          }
+        ],
+        "ms": 123.4,
+        "query": "7",
+        "by": "pruner",
+        "detail": "the only candidate whose label is named in the instruction (7)",
+        "chosen_ref": "e7"
+      }
+    },
+    {
+      "name": "act",
+      "arguments": {
+        "action": "click",
+        "query": "7",
+        "app": "Calculator"
+      },
+      "rpc_id": 5,
+      "wall_ms": 1428.2,
+      "is_error": true,
+      "error": null,
+      "body": {
+        "ok": false,
+        "action": "click",
+        "mode": "live",
+        "target": {
+          "role": "button",
+          "label": "7",
+          "x": 316,
+          "y": 643,
+          "w": 48,
+          "h": 48
+        },
+        "by": "pruner",
+        "detail": "the only candidate whose label is named in the instruction (7)",
+        "receipt": {
+          "activate": {
+            "app": "Calculator",
+            "frontmost": true,
+            "via": "bundle"
+          },
+          "act": {
+            "did": "executed",
+            "action": "click",
+            "driver": "macos",
+            "target": "button:'7'@340,667 (48x48, ax)",
+            "text": "",
+            "x": 340,
+            "y": 667,
+            "button": "left",
+            "double": false
+          }
+        },
+        "verified": {
+          "ok": false,
+          "reason": "tree re-read unchanged; button:'7' still present",
+          "confidence": 0.8
+        },
+        "tree_changed": false,
+        "count_after": 25,
+        "ms": 1427.9
+      }
+    },
+    {
+      "name": "listen",
+      "arguments": {},
+      "rpc_id": 6,
+      "wall_ms": 0.2,
+      "is_error": false,
+      "error": null,
+      "body": {
+        "ok": true,
+        "available": false,
+        "path": "~/.capy/work/skydive-audio/transcripts.jsonl",
+        "count": 0,
+        "entries": [],
+        "reason": "no audio transcript store yet; lane B writes one JSON object per line {\"ts\": epoch, \"text\": str, \"speaker\": str?, \"final\": bool?} and `listen` reads it"
+      }
+    }
+  ],
+  "cleanup": {
+    "exit_code": 0,
+    "calculator_quit": true,
+    "restore": {
+      "app": "Solo Arcanum",
+      "bundle_id": "dev.arcanetable.desktop",
+      "via": "bundle",
+      "frontmost": true,
+      "attempts": [
+        {
+          "via": "bundle",
+          "confirmed": true,
+          "frontmost": "Solo Arcanum",
+          "returncode": 0,
+          "stderr": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "read_cost_s": 0.15,
+  "fresh": {
+    "arm": "fresh",
+    "status": "done",
+    "plan_source": "script",
+    "verified_steps": 3,
+    "steps": 3,
+    "planner_calls": 1,
+    "reads": 4,
+    "device_observes": 6,
+    "pins_reused": 0,
+    "pins_learned": 2,
+    "step_by": [
+      "direct",
+      "pruner",
+      "pruner"
+    ],
+    "wall_ms": 989.7,
+    "reused": false,
+    "recorded": true,
+    "flow_id": "skyfall:skylive memory-measure: finder column view then icon view"
+  },
+  "replay": {
+    "arm": "replay",
+    "status": "done",
+    "plan_source": "memory",
+    "verified_steps": 3,
+    "steps": 3,
+    "planner_calls": 0,
+    "reads": 3,
+    "device_observes": 5,
+    "pins_reused": 2,
+    "pins_learned": 2,
+    "step_by": [
+      "direct",
+      "pin",
+      "pin"
+    ],
+    "wall_ms": 804.8,
+    "reused": true,
+    "recorded": false,
+    "flow_id": "skyfall:skylive memory-measure: finder column view then icon view"
+  },
+  "store_after": {
+    "summaries": 2,
+    "pins": 2,
+    "flows": 1
+  },
+  "cross_session": {
+    "process1": {
+      "status": "done",
+      "reused": false,
+      "recorded": true,
+      "reads": 2,
+      "summary_id": "run-20261226T004908-b785ca"
+    },
+    "process2": {
+      "status": "done",
+      "reused": true,
+      "plan_source": "memory",
+      "reads": 2,
+      "pins_reused": 1,
+      "summary_id": "run-20261226T004908-d8a12c",
+      "prefix_lines": [
+        "# Skydive memory",
+        "## Recent sessions",
+        "- [run-20261226T004908-b785ca] task: 打开 Finder 的下载文件夹 / outcome: done via template:finder-folder; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:打开 finder 的下载文件夹 (record…",
+        "## Pins",
+        "- Finder/* row '下载' at 10,124 160x24",
+        "## Flows",
+        "- 'skyfall:打开 finder 的下载文件夹' (Finder): pre app:Finder; s0 > s1 > s2"
+      ],
+      "prefix_has_recent_sessions": true,
+      "prefix_has_task": true
+    },
+    "store": {
+      "counts": {
+        "summaries": 2,
+        "pins": 1,
+        "flows": 1
+      },
+      "summary_line_counts": [
+        4,
+        4
+      ]
+    }
+  }
+}

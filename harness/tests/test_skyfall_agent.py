@@ -664,6 +664,114 @@ class SkyfallMemoryTests(unittest.TestCase):
                 else:
                     os.environ["SKYDIVE_MEMORY_DB"] = previous
 
+    def test_replay_reuses_pins_and_reads_one_tree_less(self):
+        plan = Plan([PlanStep("open", app="Finder"),
+                     PlanStep("click", target="下载"),
+                     PlanStep("click", target="文稿")], source="script")
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            library = SkyfallMemoryLibrary(memory)
+            fresh = SkyfallAgent(DemoDevice(), planner=ScriptPlanner(plan),
+                                 library=library).run("memory two clicks")
+            self.assertEqual(fresh.status, "done")
+            self.assertEqual(fresh.reads, 4)
+            self.assertEqual([s.get("by") for s in fresh.steps], ["direct", "pruner", "pruner"])
+            self.assertEqual(fresh.pins_learned, 2)
+
+            class ExplodingPlanner:
+                def plan(self, instruction, prefix=""):
+                    raise AssertionError("the planner must not be called on a flow hit")
+
+            replay = SkyfallAgent(DemoDevice(), planner=ExplodingPlanner(),
+                                  library=library).run("memory two clicks")
+            self.assertEqual(replay.status, "done")
+            self.assertTrue(replay.reused)
+            self.assertEqual(replay.plan_source, "memory")
+            self.assertEqual(replay.reads, 3)
+            self.assertEqual(replay.pins_reused, 2)
+            self.assertEqual([s.get("by") for s in replay.steps], ["direct", "pin", "pin"])
+            self.assertTrue(all(s.get("verified") for s in replay.steps))
+
+    def test_stale_pin_falls_back_to_the_loop_and_still_completes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            library = SkyfallMemoryLibrary(memory)
+            first = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(first.status, "done")
+            memory.remember_pin("Finder", "*", role="button", label="下载",
+                                rect=(0, 0, 1, 1), ts=9_999_999_999.0)
+            second = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            self.assertEqual(second.status, "done")
+            self.assertTrue(second.reused)
+            self.assertEqual(second.pins_reused, 0)
+            self.assertEqual([s.get("by") for s in second.steps], ["direct", "pruner"])
+            self.assertGreaterEqual(second.reads, 3)
+
+    def test_session_summary_is_written_and_prefix_returned_next_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            library = SkyfallMemoryLibrary(memory)
+            first = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            second = SkyfallAgent(DemoDevice(), library=library).run("打开 Finder 的下载文件夹")
+            summaries = memory.recall_summary(limit=5)
+            self.assertEqual(len(summaries), 2)
+            self.assertTrue(all(3 <= len(s.lines) <= 5 for s in summaries))
+            self.assertEqual(first.summary_id, summaries[-1].session_id)
+            self.assertEqual(second.summary_id, summaries[0].session_id)
+            self.assertIn("## Recent sessions", second.memory_prefix)
+            self.assertIn(first.summary_id, second.memory_prefix)
+            self.assertIn("打开 Finder 的下载文件夹", second.memory_prefix)
+            self.assertLessEqual(len(second.memory_prefix.encode()), 4096)
+
+    def test_memory_prefix_reaches_the_model_prompt(self):
+        prompts = []
+        reply = json.dumps({"steps": [{"action": "open", "app": "Finder"}]})
+
+        def complete(prompt):
+            prompts.append(prompt)
+            return reply
+
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = self._memory(tmp)
+            memory.remember_summary("sess-0", ["task: earlier task", "outcome: done"])
+            agent = SkyfallAgent(DemoDevice(), planner=ModelPlanner(complete),
+                                 library=SkyfallMemoryLibrary(memory))
+            result = agent.run("open Finder")
+        self.assertEqual(result.status, "done")
+        self.assertIn("task: earlier task", prompts[0])
+        self.assertIn("# Skydive memory", result.memory_prefix)
+
+    def test_ambiguous_pin_is_not_clicked(self):
+        tree = [Element("row", "下载", 10, 10, 40, 20, "code"),
+                Element("row", "下载", 90, 90, 40, 20, "code")]
+        pin = {"role": "row", "label": "下载", "path": (), "rect": (500, 500, 1, 1)}
+        self.assertIsNone(SkyfallAgent._match_pin(pin, tree))
+        pinned = {**pin, "rect": (90, 90, 40, 20)}
+        self.assertEqual(SkyfallAgent._match_pin(pinned, tree).x, 90)
+
+    def test_cross_session_new_process_sees_previous_summary(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {**os.environ, "SKYDIVE_MEMORY_DB": str(Path(tmp) / "memory.sqlite3")}
+            instr = "打开 Finder 的下载文件夹"
+            runs = []
+            for _ in range(2):
+                proc = subprocess.run(
+                    [sys.executable, "-m", "harness.skyfall_agent", instr, "--json"],
+                    cwd=ROOT, capture_output=True, text=True, timeout=120, env=env)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                runs.append(json.loads(proc.stdout))
+            self.assertFalse(runs[0]["reused"])
+            self.assertTrue(runs[0]["recorded"])
+            self.assertTrue(runs[1]["reused"])
+            self.assertEqual(runs[1]["plan_source"], "memory")
+            self.assertEqual(runs[1]["reads"], 2)
+            self.assertEqual(runs[1]["pins_reused"], 1)
+            self.assertIn("## Recent sessions", runs[1]["memory_prefix"])
+            self.assertIn(runs[0]["summary_id"], runs[1]["memory_prefix"])
+            self.assertIn(instr, runs[1]["memory_prefix"])
+            self.assertNotEqual(runs[0]["summary_id"], runs[1]["summary_id"])
+
 
 # ------------------------------------------------------------------ policy
 

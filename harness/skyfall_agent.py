@@ -512,7 +512,7 @@ TEMPLATES: tuple[tuple[str, Callable[[str], Plan | None]], ...] = (
 class TemplatePlanner:
     """Plans the common shapes without a model; anything else is unplanned."""
 
-    def plan(self, instruction: str) -> Plan | None:
+    def plan(self, instruction: str, prefix: str = "") -> Plan | None:
         for _name, builder in TEMPLATES:
             plan = builder(instruction)
             if plan is not None and plan.steps:
@@ -538,7 +538,7 @@ class ScriptPlanner:
     def __init__(self, plan: Plan):
         self.frozen = plan
 
-    def plan(self, instruction: str) -> Plan | None:
+    def plan(self, instruction: str, prefix: str = "") -> Plan | None:
         return self.frozen
 
     def replan(self, instruction: str, plan: Plan, index: int, failure: dict) -> Plan | None:
@@ -554,7 +554,7 @@ never include coordinates. Use Chinese or English labels as they appear on scree
 Examples:
 - "打开 Finder 的下载文件夹" -> {{"steps": [{{"action": "open", "app": "Finder"}}, {{"action": "click", "target": "下载", "alternatives": ["Downloads"]}}]}}
 - "在 TextEdit 新建文稿并输入 hello" -> {{"steps": [{{"action": "open", "app": "TextEdit"}}, {{"action": "click", "target": "新建文稿", "alternatives": ["New Document"]}}, {{"action": "focus", "target": "editable area"}}, {{"action": "type", "text": "hello"}}]}}
-Task: {instruction}
+{memory}Task: {instruction}
 """
 
 REPLAN_PROMPT = """A GUI step failed while running this task: {instruction}
@@ -592,8 +592,9 @@ class ModelPlanner:
         self.max_steps = max_steps
         self.errors: list[str] = []
 
-    def plan(self, instruction: str) -> Plan | None:
-        prompt = PLAN_PROMPT.format(instruction=instruction)
+    def plan(self, instruction: str, prefix: str = "") -> Plan | None:
+        memory = f"{prefix.rstrip()}\n\n" if prefix and prefix.strip() else ""
+        prompt = PLAN_PROMPT.format(instruction=instruction, memory=memory)
         try:
             steps = _parse_plan_json(self.complete(prompt))
             plan = plan_from_dicts(steps[:self.max_steps], source="model")
@@ -622,9 +623,12 @@ class CompositePlanner:
     def __init__(self, *planners):
         self.planners = [p for p in planners if p is not None]
 
-    def plan(self, instruction: str) -> Plan | None:
+    def plan(self, instruction: str, prefix: str = "") -> Plan | None:
         for planner in self.planners:
-            plan = planner.plan(instruction)
+            try:
+                plan = planner.plan(instruction, prefix=prefix)
+            except TypeError:
+                plan = planner.plan(instruction)
             if plan is not None and plan.steps:
                 return plan
         return None
@@ -804,6 +808,50 @@ class SkyfallMemoryLibrary:
             states=state_names, transitions=transitions,
             preconditions=[f"app:{app}"])
         return {**flow, "id": saved.name}
+
+    def prefix(self, app: str | None = None, *, max_tokens: int = 320) -> str:
+        fn = getattr(self.memory, "memory_prefix", None)
+        if not callable(fn):
+            return ""
+        try:
+            return str(fn(app, max_tokens=max_tokens) or "")
+        except Exception:  # noqa: BLE001 - a memory read must not break the run
+            return ""
+
+    def pins(self, app: str | None = None, *, window: str | None = None,
+             limit: int = 64) -> list[dict]:
+        fn = getattr(self.memory, "pins", None)
+        if not callable(fn):
+            return []
+        try:
+            rows = fn(app, window=window, limit=limit)
+        except Exception:  # noqa: BLE001
+            return []
+        return [
+            {"app": r.app, "window": r.window, "role": r.role, "label": r.label,
+             "path": list(r.path), "rect": list(r.rect)}
+            for r in rows or []
+        ]
+
+    def remember_pin(self, app: str, window: str, *, role: str, label: str = "",
+                     path: Iterable[int] = (), rect: Iterable[int] = (0, 0, 0, 0)) -> None:
+        fn = getattr(self.memory, "remember_pin", None)
+        if not callable(fn):
+            return
+        try:
+            fn(app, window, role=role, label=label, path=tuple(path), rect=tuple(rect))
+        except Exception:  # noqa: BLE001
+            pass
+
+    def record_summary(self, session_id: str, lines: Iterable[str]) -> bool:
+        fn = getattr(self.memory, "remember_summary", None)
+        if not callable(fn):
+            return False
+        try:
+            fn(session_id, list(lines))
+            return True
+        except Exception:  # noqa: BLE001
+            return False
 
 
 def open_library(path: str | Path | None = None) -> FlowLibrary:
@@ -1000,6 +1048,11 @@ class AgentResult:
     log: list[str] = field(default_factory=list)
     wall_ms: float = 0.0
     plan: dict | None = None
+    reads: int = 0
+    pins_reused: int = 0
+    pins_learned: int = 0
+    summary_id: str = ""
+    memory_prefix: str = ""
 
     def as_dict(self) -> dict:
         return {
@@ -1008,6 +1061,9 @@ class AgentResult:
             "steps": self.steps, "replans": self.replans, "calls": self.calls,
             "reused": self.reused, "flow_id": self.flow_id, "recorded": self.recorded,
             "reason": self.reason, "log": self.log, "wall_ms": round(self.wall_ms, 2),
+            "reads": self.reads, "pins_reused": self.pins_reused,
+            "pins_learned": self.pins_learned, "summary_id": self.summary_id,
+            "memory_prefix": self.memory_prefix,
         }
 
 
@@ -1035,16 +1091,217 @@ class SkyfallAgent:
         self.source_factory = source_factory or (
             lambda trigger: ListSource([trigger], clock=self.clock))
         self._last_element: Element | None = None
+        self._reads = 0
+        self._replaying = False
+        self._prefix = ""
+        self._front_app = ""
+        self._carry_tree: list[Element] | None = None
+        self._carry_at = 0.0
+        self._pins_reused = 0
+        self._pins_learned = 0
+
+    def _memory_call(self, name: str, default: Any = None) -> Any:
+        fn = getattr(self.library, name, None) if self.library is not None else None
+        return fn if callable(fn) else default
+
+    def _memory_prefix(self) -> str:
+        fn = self._memory_call("prefix")
+        if fn is None:
+            return ""
+        try:
+            return str(fn(None) or "")
+        except Exception:  # noqa: BLE001 - a memory read must not break the run
+            return ""
+
+    def _plan(self, instruction: str) -> Plan | None:
+        try:
+            return self.planner.plan(instruction, prefix=self._prefix)
+        except TypeError:
+            return self.planner.plan(instruction)
+
+    def _observe(self) -> list[Element]:
+        self._reads += 1
+        return self.device.observe()
+
+    def _context(self) -> tuple[str, str]:
+        app = self._front_app
+        if not app:
+            try:
+                app = str(self.device.frontmost() or "")
+            except Exception:  # noqa: BLE001
+                app = ""
+        window = ""
+        binding = getattr(self.device, "_binding_for", None)
+        if callable(binding):
+            try:
+                window = str(binding(app) or "")
+            except Exception:  # noqa: BLE001
+                window = ""
+        return app or "unknown", window or "*"
+
+    def _learn_pin(self, element: Element) -> None:
+        fn = self._memory_call("remember_pin")
+        if fn is None:
+            return
+        app, window = self._context()
+        path = (element.meta or {}).get("path") or ()
+        try:
+            fn(app, window, role=element.role, label=element.label or "",
+               path=tuple(path) if isinstance(path, (list, tuple)) else (),
+               rect=(element.x, element.y, element.w, element.h))
+            self._pins_learned += 1
+        except Exception:  # noqa: BLE001 - a memory write must not break the run
+            pass
+
+    def _pin_for_step(self, step: PlanStep) -> dict | None:
+        fn = self._memory_call("pins")
+        if fn is None:
+            return None
+        app, window = self._context()
+        try:
+            rows = fn(app, window=None if window == "*" else window, limit=64)
+        except Exception:  # noqa: BLE001
+            return None
+        queries = [q.strip().lower() for q in step.queries() if q.strip()]
+        best: tuple[float, dict] | None = None
+        for pin in rows or []:
+            label = str(pin.get("label") or "").strip().lower()
+            if not label:
+                continue
+            for query in queries:
+                if label == query:
+                    score = 3.0
+                elif label.startswith(query) or query.startswith(label):
+                    score = 2.0
+                elif query in label:
+                    score = 1.0
+                else:
+                    continue
+                if str(pin.get("role") or "").lower() in CLICKABLE_ROLES:
+                    score += 0.5
+                if best is None or score > best[0]:
+                    best = (score, pin)
+        return best[1] if best is not None else None
+
+    @staticmethod
+    def _match_pin(pin: dict, tree: list[Element]) -> Element | None:
+        role = str(pin.get("role") or "").lower()
+        label = str(pin.get("label") or "")
+        path = tuple(pin.get("path") or ())
+        rect = tuple(pin.get("rect") or ())
+        candidates = [el for el in tree
+                      if (el.role or "").lower() == role and (el.label or "") == label]
+        if not candidates:
+            return None
+        if len(candidates) == 1:
+            return candidates[0]
+        def score(el: Element) -> int:
+            value = 0
+            el_path = tuple((el.meta or {}).get("path") or ())
+            if path and el_path and el_path == path:
+                value += 4
+            if len(rect) == 4 and (el.x, el.y, el.w, el.h) == rect:
+                value += 3
+            return value
+        best = max(candidates, key=score)
+        return best if score(best) > 0 else None
+
+    def _run_pinned(self, step: PlanStep, pin: dict) -> dict | None:
+        """Act on a pinned element from an observed tree, without the policy.
+
+        The carry-over tree is the verify re-read of the previous pinned step
+        and is used only if it is under 2.0 s old; otherwise a fresh read is
+        taken. A pin that cannot be matched in the tree returns None so the
+        caller falls back to the normal loop (which reads again).
+        """
+        queries = step.queries()
+        query = queries[0] if queries else ""
+        started = time.perf_counter()
+        carried = self._carry_tree
+        self._carry_tree = None
+        before: list[Element] | None = None
+        if carried is not None and (time.perf_counter() - self._carry_at) < 2.0:
+            if self._match_pin(pin, carried) is not None:
+                before = carried
+        observe_ms = 0.0
+        t0 = time.perf_counter()
+        if before is None:
+            try:
+                before = self._observe()
+            except Exception as exc:  # noqa: BLE001
+                return _step_outcome(step.action, False,
+                                     f"observe: {type(exc).__name__}: {exc}",
+                                     query=query, outcome="error")
+            observe_ms = (time.perf_counter() - t0) * 1000.0
+        element = self._match_pin(pin, before)
+        if element is None:
+            return None
+        target = {"role": element.role, "label": element.label,
+                  "x": element.x, "y": element.y, "w": element.w, "h": element.h}
+        t1 = time.perf_counter()
+        try:
+            receipt = self.device.act(step.action, element, step.text)
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome(step.action, False,
+                                 f"act: {type(exc).__name__}: {exc}", query=query,
+                                 by="pin", outcome="error", target=target)
+        act_ms = (time.perf_counter() - t1) * 1000.0
+        t2 = time.perf_counter()
+        try:
+            after = self._observe()
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome(step.action, False,
+                                 f"verify observe: {type(exc).__name__}: {exc}",
+                                 query=query, by="pin", outcome="error", target=target)
+        verify_ms = (time.perf_counter() - t2) * 1000.0
+        choice = AgentChoice(element=element, by="pin", ms=0.0)
+        try:
+            verdict = self._verify_for(step)(before, after, choice)
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome(step.action, False,
+                                 f"verify: {type(exc).__name__}: {exc}",
+                                 query=query, by="pin", outcome="error", target=target)
+        ok = bool(verdict.changed)
+        ms = (time.perf_counter() - started) * 1000.0
+        if ok:
+            self._carry_tree = after
+            self._carry_at = time.perf_counter()
+            self._pins_reused += 1
+        return _step_outcome(
+            step.action, ok,
+            f"{verdict.reason} (confidence {verdict.confidence:.2f}); pinned element",
+            query=query, by="pin", calls=0, target=target,
+            outcome="verified" if ok else "unverified",
+            observe_ms=round(observe_ms, 3), decide_ms=0.0,
+            act_ms=round(act_ms, 3), verify_ms=round(verify_ms, 3),
+            react_ms=round(ms, 3), ms=round(ms, 2), expect=step.expect or "",
+            receipt=receipt, _element=element)
 
     # ------------------------------------------------------------- the run
 
     def run(self, instruction: str) -> AgentResult:
+        result = self._run(instruction)
+        result.summary_id = self._record_summary(result)
+        return result
+
+    def _run(self, instruction: str) -> AgentResult:
         started = time.perf_counter()
         log: list[str] = []
         calls = 0
         reused = False
         stored_flow: dict | None = None
         plan: Plan | None = None
+        self._reads = 0
+        self._pins_reused = 0
+        self._pins_learned = 0
+        self._replaying = False
+        self._front_app = ""
+        self._carry_tree = None
+        self._carry_at = 0.0
+        self._prefix = self._memory_prefix()
+        if self._prefix:
+            log.append(f"memory prefix injected: {len(self._prefix.splitlines())} lines, "
+                       f"{len(self._prefix)} chars")
 
         if self.library is not None:
             stored_flow = self.library.lookup(instruction)
@@ -1053,13 +1310,14 @@ class SkyfallAgent:
                     plan = plan_from_dicts(list(stored_flow.get("plan") or []),
                                            source="memory")
                     reused = True
+                    self._replaying = True
                     log.append(f"flow library hit: {stored_flow.get('id', '?')}")
                 except ValueError as exc:
                     log.append(f"stored flow unusable ({exc}); planning fresh")
                     plan = None
                     reused = False
         if plan is None:
-            plan = self.planner.plan(instruction)
+            plan = self._plan(instruction)
         if plan is None or not plan.steps:
             return self._finish(instruction, "unplanned", started, log,
                                 reason="no template or model produced a plan")
@@ -1072,13 +1330,14 @@ class SkyfallAgent:
         self._last_element = None
         while index < len(plan.steps):
             step = plan.steps[index]
-            outcome = self._run_step(step)
+            outcome = self._run_step(step, replay=reused)
             calls += int(outcome.get("calls") or 0)
             if outcome["verified"]:
                 outcome["index"] = len(steps_out)
                 steps_out.append(outcome)
                 if outcome.get("_element") is not None:
                     self._last_element = outcome["_element"]
+                    self._learn_pin(outcome["_element"])
                 log.append(f"step {index} {step.action} verified: {outcome['reason']}")
                 index += 1
                 continue
@@ -1105,10 +1364,12 @@ class SkyfallAgent:
                                            f"left: {reason}", plan=plan)
 
             if reused:
-                fresh = self.planner.plan(instruction)
+                fresh = self._plan(instruction)
                 if fresh is not None and fresh.steps:
                     plan = fresh
                     reused = False
+                    self._replaying = False
+                    self._carry_tree = None
                     stored_flow = None
                     steps_out = []
                     index = 0
@@ -1156,7 +1417,33 @@ class SkyfallAgent:
             steps=clean, replans=replans, calls=calls, reused=reused,
             flow_id=flow_id, recorded=recorded, reason=reason, log=list(log),
             wall_ms=(time.perf_counter() - started) * 1000.0,
-            plan=plan.as_dict() if plan is not None else None)
+            plan=plan.as_dict() if plan is not None else None,
+            reads=self._reads, pins_reused=self._pins_reused,
+            pins_learned=self._pins_learned, memory_prefix=self._prefix)
+
+    def _record_summary(self, result: AgentResult) -> str:
+        fn = self._memory_call("record_summary")
+        if fn is None:
+            return ""
+        session_id = ("run-" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
+                      + "-" + uuid.uuid4().hex[:6])
+        verified = sum(1 for s in result.steps if s.get("verified"))
+        outcome = "reused" if result.reused else "recorded" if result.recorded else "none"
+        lines = [
+            f"task: {result.instruction[:160]}",
+            f"outcome: {result.status} via {result.plan_source or 'none'}; "
+            f"steps {verified}/{len(result.steps)}; reads {result.reads}; "
+            f"replans {result.replans}; calls {result.calls}",
+            f"memory: pins reused {result.pins_reused}, learned {result.pins_learned}; "
+            f"flow {result.flow_id or 'none'} ({outcome})",
+            (f"note: {result.reason[:160]}" if result.reason else
+             f"next: flow '{result.flow_id or flow_name(result.instruction)}' "
+             f"replays without planning"),
+        ]
+        try:
+            return session_id if fn(session_id, lines) else ""
+        except Exception:  # noqa: BLE001 - a summary write must not break the run
+            return ""
 
     def _flow(self, instruction: str, plan: Plan, steps_out: list[dict],
               replans: int, calls: int) -> dict:
@@ -1175,6 +1462,7 @@ class SkyfallAgent:
                 "pruner": sum(1 for s in clean if s.get("by") == "pruner"),
                 "model": sum(1 for s in clean if s.get("by") == "model"),
                 "direct": sum(1 for s in clean if s.get("by") == "direct"),
+                "pin": sum(1 for s in clean if s.get("by") == "pin"),
             },
             "model_calls": calls,
             "replans": replans,
@@ -1189,21 +1477,32 @@ class SkyfallAgent:
         if step.action not in ("click", "press", "focus", "type", "key", "scroll"):
             return False
         try:
-            tree = self.device.observe()
+            tree = self._observe()
         except Exception:  # noqa: BLE001
             return False
         if not _stray_panel(tree):
             return False
         try:
             self.device.act("key", None, "escape")
-            after = self.device.observe()
+            after = self._observe()
         except Exception:  # noqa: BLE001
             return False
         return self._tree_key(tree) != self._tree_key(after) or not _stray_panel(after)
 
-    def _run_step(self, step: PlanStep) -> dict:
+    def _run_step(self, step: PlanStep, *, replay: bool = False) -> dict:
         if step.action in TARGET_VERBS:
+            if replay:
+                pin = self._pin_for_step(step)
+                if pin is not None:
+                    pinned = self._run_pinned(step, pin)
+                    if pinned is not None:
+                        if pinned.get("verified"):
+                            return pinned
+                        self._carry_tree = None
+            else:
+                self._carry_tree = None
             return self._run_targeted(step)
+        self._carry_tree = None
         if step.action == "type":
             return self._run_type(step)
         if step.action == "open":
@@ -1233,7 +1532,7 @@ class SkyfallAgent:
         trigger = Change(self.clock.now(), "agent", f"step:{step.action}")
         source = self.source_factory(trigger)
         loop = SkyfallLoop(
-            query, source=source, observe=self.device.observe, policy=self.policy,
+            query, source=source, observe=self._observe, policy=self.policy,
             act=lambda action: self._act_target(step, action.element),
             verify=self._verify_for(step), clock=self.clock,
             max_attempts=self.max_attempts)
@@ -1314,6 +1613,8 @@ class SkyfallAgent:
 
         names = [app] + [zh for zh, en in APP_ALIASES.items() if en.lower() == app.lower()]
         ok = any(same_app(name, front) for name in names)
+        if ok:
+            self._front_app = app
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome(
             "open", ok,
@@ -1326,7 +1627,7 @@ class SkyfallAgent:
         calls = 0
         element = None
         try:
-            before = self.device.observe()
+            before = self._observe()
         except Exception:  # noqa: BLE001 - a failed pre-read only removes one witness
             before = []
         if step.target:
@@ -1380,7 +1681,7 @@ class SkyfallAgent:
             except Exception as exc:  # noqa: BLE001
                 why = f"read-back failed: {type(exc).__name__}: {exc}"
         try:
-            after = self.device.observe()
+            after = self._observe()
         except Exception as exc:  # noqa: BLE001
             return False, f"{why}; tree re-read failed: {type(exc).__name__}: {exc}"
         was, now = _text_hits(before, expected), _text_hits(after, expected)
@@ -1408,14 +1709,14 @@ class SkyfallAgent:
         if not text:
             return None
         try:
-            before = self.device.observe()
+            before = self._observe()
             receipt = self.device.act("key", None, key_step.text)
             was = _label_hits(before, text)
-            after = self.device.observe()
+            after = self._observe()
             deadline = time.perf_counter() + 1.2
             while _label_hits(after, text) <= was and time.perf_counter() < deadline:
                 time.sleep(0.15)
-                after = self.device.observe()
+                after = self._observe()
         except Exception:  # noqa: BLE001
             return None
         now = _label_hits(after, text)
@@ -1434,7 +1735,7 @@ class SkyfallAgent:
 
     def _pick(self, queries: list[str]) -> dict:
         try:
-            tree = self.device.observe()
+            tree = self._observe()
         except Exception as exc:  # noqa: BLE001
             return {"element": None, "calls": 0,
                     "reason": f"observe: {type(exc).__name__}: {exc}"}
@@ -1451,9 +1752,9 @@ class SkyfallAgent:
     def _run_key(self, step: PlanStep) -> dict:
         started = time.perf_counter()
         try:
-            before = self.device.observe()
+            before = self._observe()
             receipt = self.device.act("key", None, step.text)
-            after = self.device.observe()
+            after = self._observe()
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
@@ -1467,9 +1768,9 @@ class SkyfallAgent:
     def _run_scroll(self, step: PlanStep) -> dict:
         started = time.perf_counter()
         try:
-            before = self.device.observe()
+            before = self._observe()
             receipt = self.device.act("scroll", None, step.text)
-            after = self.device.observe()
+            after = self._observe()
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("scroll", False, f"scroll: {type(exc).__name__}: {exc}",
                                  text=step.text)
@@ -1595,6 +1896,7 @@ def _print_result(result: AgentResult, as_json: bool) -> None:
     print(f"instruction: {result.instruction}")
     print(f"status: {result.status}  plan: {result.plan_source}  "
           f"steps: {sum(1 for s in result.steps if s.get('verified'))}/{len(result.steps)}  "
+          f"reads: {result.reads}  pins: {result.pins_reused} reused/{result.pins_learned} learned  "
           f"calls: {result.calls}  replans: {result.replans}  wall: {result.wall_ms:.1f} ms")
     for line in result.log:
         print(f"  {line}")

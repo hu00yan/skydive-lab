@@ -1,0 +1,134 @@
+{
+  "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "TextEdit"
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "wave4 line one"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'TextEdit'",
+      "by": "direct",
+      "calls": 0,
+      "app": "TextEdit",
+      "receipt": {
+        "app": "TextEdit",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "scratch.txt"
+      },
+      "ms": 545.8,
+      "at_ms": 4.3,
+      "index": 0
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'editable area' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "editable area",
+        "x": 221,
+        "y": 105,
+        "w": 656,
+        "h": 384
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 407.775,
+      "decide_ms": 4.106,
+      "act_ms": 152.024,
+      "verify_ms": 59.036,
+      "react_ms": 411.977,
+      "ms": 631.95,
+      "expect": "",
+      "at_ms": 552.1,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'",
+      "by": "direct",
+      "calls": 0,
+      "text": "wave4 line one",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'editable area'@549,297 (656x384, ax)",
+        "text": "wave4 line one",
+        "typed": "wave4 line one",
+        "characters": 14,
+        "unicode_fallback": 2,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 510.49,
+      "outcome": "verified",
+      "at_ms": 1187.1,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e5: type wave4 line one into the textedit scratch document",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1162 chars",
+    "plan (script): open TextEdit; focus editable area; type wave4 line one",
+    "step 0 open verified: frontmost is 'TextEdit'",
+    "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+    "step 2 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Wave4 line one'"
+  ],
+  "wall_ms": 1702.11,
+  "reads": 4,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T221254-5931cf",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T215709-31ac4a] task: skylive E5: type wave4 line one into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 2; flo…\n- [run-20261226T215714-7b77a8] task: skylive E6: type Chinese text into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261226T215757-1d3b16] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins reused…\n## Pins\n- Notes/* editor 'Skyfall note lineskyfall-eval-scratch Sky fall…' at 685,199 571x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 571x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base line' at 685,199 571x602\n- Finder/batch image 'one.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16",
+  "task_id": "E5",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 2.29,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

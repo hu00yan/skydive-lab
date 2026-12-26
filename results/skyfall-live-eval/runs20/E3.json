@@ -38,7 +38,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 705.91,
+      "ms": 744.63,
       "index": 0
     },
     {
@@ -60,7 +60,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1997.27,
+      "ms": 1962.88,
       "index": 1
     },
     {
@@ -92,7 +92,7 @@
           "status": 0
         }
       },
-      "ms": 1020.37,
+      "ms": 987.25,
       "outcome": "verified",
       "index": 2
     },
@@ -115,7 +115,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1384.23,
+      "ms": 1460.94,
       "index": 3
     }
   ],
@@ -126,25 +126,25 @@
   "recorded": true,
   "reason": "",
   "log": [
-    "memory prefix injected: 12 lines, 1103 chars",
+    "memory prefix injected: 15 lines, 1146 chars",
     "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 key verified: tree changed after key",
     "step 2 type verified: read back 'wave4-scratch'",
     "step 3 key verified: tree changed after key"
   ],
-  "wall_ms": 5113.39,
+  "wall_ms": 5159.75,
   "reads": 5,
   "pins_reused": 0,
   "pins_learned": 1,
-  "summary_id": "run-20261226T023111-374247",
-  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T023102-813d52] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via memory; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 2, learned…\n- [run-20261226T023055-6264b1] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261226T023048-e8433a] task: skylive E1: show the skyfall-eval Finder window in list view / outcome: done via script; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n## Pins\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n## Flows\n- 'skyfall:skylive e2: switch the finder window to column view and back to icon view' (Finder): pre app:Finder; s0 > s1 > s2 > s3\n- 'skyfall:skylive e1: show the skyfall-eval finder window in list view' (Finder): pre app:Finder; s0 > s1 > s2",
+  "summary_id": "run-20261226T062436-92c132",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062422-a15d42] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via memory; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 2, learned…\n- [run-20261226T062410-0c74a2] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261226T062356-8abbdb] task: skylive E1: show the skyfall-eval Finder window in list view / outcome: done via script; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n## Pins\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- System Settings/* button 'About' at 694,433 468x48\n- System Settings/* button 'General' at 459,194 76x24\n- System Settings/* button 'Appearance' at 459,258 102x24\n- System Settings/* button 'Displays' at 459,322 80x24\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,173 89x19\n## Flows",
   "task_id": "E3",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 4,
   "returncode": 0,
-  "wall_seconds": 5.81,
+  "wall_seconds": 5.88,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt",

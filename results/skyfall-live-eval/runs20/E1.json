@@ -30,7 +30,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 772.58,
+      "ms": 744.73,
       "index": 0
     },
     {
@@ -50,12 +50,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 938.3,
-      "decide_ms": 4.542,
-      "act_ms": 214.532,
-      "verify_ms": 674.701,
-      "react_ms": 942.99,
-      "ms": 1832.43,
+      "observe_ms": 997.327,
+      "decide_ms": 4.409,
+      "act_ms": 212.481,
+      "verify_ms": 660.48,
+      "react_ms": 1001.87,
+      "ms": 1875.26,
       "expect": "",
       "index": 1
     }
@@ -67,23 +67,23 @@
   "recorded": true,
   "reason": "",
   "log": [
-    "memory prefix injected: 1 lines, 16 chars",
+    "memory prefix injected: 14 lines, 1144 chars",
     "plan (script): open Finder; click list view",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 click verified: tree re-read: radio:'list view' is gone after the action (confidence 0.90)"
   ],
-  "wall_ms": 2608.49,
+  "wall_ms": 2623.81,
   "reads": 2,
   "pins_reused": 0,
   "pins_learned": 1,
-  "summary_id": "run-20261226T023048-e8433a",
-  "memory_prefix": "# Skydive memory",
+  "summary_id": "run-20261226T062356-8abbdb",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T050846-ea2eb8] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: done via memory; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 0; flow s…\n- [run-20261226T050821-29fa10] task: skylive E17: open System Settings, show the General pane, then show About / outcome: done via script; steps 3/3; reads 5; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261226T042834-3256c8] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused…\n## Pins\n- System Settings/* button 'About' at 694,433 468x48\n- System Settings/* button 'General' at 459,194 76x24\n- System Settings/* button 'Appearance' at 459,258 102x24\n- System Settings/* button 'Displays' at 459,322 80x24\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,173 89x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,173 81x19\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,289 83x19",
   "task_id": "E1",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 2,
   "returncode": 0,
-  "wall_seconds": 3.41,
+  "wall_seconds": 3.35,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt",

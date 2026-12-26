@@ -34,7 +34,7 @@
         "via": "bundle",
         "window": "skyfall-eval"
       },
-      "ms": 755.88,
+      "ms": 733.72,
       "index": 0
     },
     {
@@ -54,12 +54,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 1026.367,
-      "decide_ms": 4.828,
-      "act_ms": 207.97,
-      "verify_ms": 690.018,
-      "react_ms": 1031.356,
-      "ms": 1929.52,
+      "observe_ms": 1038.182,
+      "decide_ms": 5.045,
+      "act_ms": 210.705,
+      "verify_ms": 623.712,
+      "react_ms": 1043.398,
+      "ms": 1878.24,
       "expect": "",
       "index": 1
     },
@@ -82,7 +82,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1444.67,
+      "ms": 1464.39,
       "index": 2
     }
   ],
@@ -93,24 +93,24 @@
   "recorded": true,
   "reason": "",
   "log": [
-    "memory prefix injected: 15 lines, 1182 chars",
+    "memory prefix injected: 15 lines, 1163 chars",
     "plan (script): open Finder; click gamma.txt; key cmd+delete",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 click verified: tree re-read: tree changed, image:'gamma.txt' still present (confidence 0.50)",
     "step 2 key verified: tree changed after key"
   ],
-  "wall_ms": 4134.04,
+  "wall_ms": 4080.05,
   "reads": 4,
   "pins_reused": 0,
   "pins_learned": 1,
-  "summary_id": "run-20261226T023149-9b88f3",
-  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T023141-a05ead] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfal…\n- [run-20261226T023131-82757b] task: skylive E6: type Chinese text into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261226T023126-5192ac] task: skylive E5: type wave4 line one into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 2; flo…\n## Pins\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 849,388 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n## Flows\n- 'skyfall:skylive e2: switch the finder window to column view and back",
+  "summary_id": "run-20261226T062543-efe297",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062530-bea6ad] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfal…\n- [run-20261226T062514-fac4bd] task: skylive E6: type Chinese text into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261226T062504-284919] task: skylive E5: type wave4 line one into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 2; flo…\n## Pins\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 849,388 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- System Settings/* button 'About' at 694,433 468x48\n## Flows",
   "task_id": "E8",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 4.83,
+  "wall_seconds": 4.84,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt",

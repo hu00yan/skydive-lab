@@ -34,7 +34,7 @@
         "via": "bundle",
         "window": "skyfall-preview-lab.png"
       },
-      "ms": 685.28,
+      "ms": 741.28,
       "index": 0
     },
     {
@@ -56,7 +56,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1096.07,
+      "ms": 1122.61,
       "index": 1
     },
     {
@@ -78,7 +78,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 420.42,
+      "ms": 389.79,
       "index": 2
     }
   ],
@@ -89,24 +89,24 @@
   "recorded": true,
   "reason": "",
   "log": [
-    "memory prefix injected: 14 lines, 1134 chars",
+    "memory prefix injected: 14 lines, 1138 chars",
     "plan (script): open Preview; key cmd+i; key cmd+i",
     "step 0 open verified: frontmost is 'Preview'",
     "step 1 key verified: tree changed after key",
     "step 2 key verified: tree changed after key"
   ],
-  "wall_ms": 2204.09,
+  "wall_ms": 2256.55,
   "reads": 4,
   "pins_reused": 0,
   "pins_learned": 0,
-  "summary_id": "run-20261226T025934-442ed1",
-  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T025928-56eedf] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: failed via script; steps 1/1; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 0; flow…\n- [run-20261226T025922-cceb3d] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins reused…\n- [run-20261226T023219-cf6d0c] task: skylive E11: open Notes and search for skyfall / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfall:skylive e1…\n## Pins\n- Notes/* editor 'skyfall-eval-scratch Sky fall base line' at 685,199 571x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1039,155 29x36\n- Finder/* text '绿色' at 370,835 130x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377",
+  "summary_id": "run-20261226T062655-416d77",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062643-55bf06] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 0; flow s…\n- [run-20261226T062632-80fb3a] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins reused…\n- [run-20261226T062621-830618] task: skylive E11: open Notes and search for skyfall / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfall:skylive e1…\n## Pins\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 571x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1011,155 29x36\n- Finder/* text '绿色' at 370,835 130x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755",
   "task_id": "E14",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 3,
   "returncode": 0,
-  "wall_seconds": 2.92,
+  "wall_seconds": 2.98,
   "window_bindings": {
     "Finder": "skyfall-eval",
     "TextEdit": "scratch.txt",

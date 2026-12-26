@@ -38,7 +38,7 @@
         "via": "bundle",
         "window": "batch"
       },
-      "ms": 607.31,
+      "ms": 586.87,
       "index": 0
     },
     {
@@ -58,12 +58,12 @@
       },
       "outcome": "verified",
       "cancelled": 0,
-      "observe_ms": 951.422,
-      "decide_ms": 4.581,
-      "act_ms": 209.269,
-      "verify_ms": 569.387,
-      "react_ms": 956.118,
-      "ms": 1735.0,
+      "observe_ms": 963.275,
+      "decide_ms": 4.38,
+      "act_ms": 208.921,
+      "verify_ms": 549.727,
+      "react_ms": 967.792,
+      "ms": 1726.68,
       "expect": "",
       "index": 1
     },
@@ -86,7 +86,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1364.78,
+      "ms": 1319.55,
       "index": 2
     },
     {
@@ -108,7 +108,7 @@
         "modifiers_before": 0,
         "modifiers_after": 0
       },
-      "ms": 1316.87,
+      "ms": 1346.19,
       "index": 3
     }
   ],
@@ -119,25 +119,25 @@
   "recorded": true,
   "reason": "",
   "log": [
-    "memory prefix injected: 15 lines, 1133 chars",
+    "memory prefix injected: 16 lines, 1203 chars",
     "plan (script): open Finder; click one.txt; key cmd+a; key cmd+d",
     "step 0 open verified: frontmost is 'Finder'",
     "step 1 click verified: tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
     "step 2 key verified: tree changed after key",
     "step 3 key verified: tree changed after key"
   ],
-  "wall_ms": 5028.45,
+  "wall_ms": 4983.9,
   "reads": 6,
   "pins_reused": 0,
   "pins_learned": 1,
-  "summary_id": "run-20261226T030014-34852a",
-  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T030005-fec017] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins…\n- [run-20261226T025954-39fa2d] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: failed via script; steps 1/1; reads 2; replans 0; calls 0 / memory: pins reus…\n- [run-20261226T025949-84fe8f] task: skylive E17: open System Settings, show the General pane, then show About / outcome: failed via script; steps 1/1; reads 2; replans 0; calls 0 / memory: pins reused 0, learn…\n## Pins\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,289 83x19\n- Notes/* editor 'skyfall-eval-scratch Sky fall base line' at 685,199 571x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1039,155 29x36\n- Finder/* text '绿色' at 370,835 130x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n## Flows",
+  "summary_id": "run-20261226T062812-c97edd",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062757-fbdb69] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins…\n- [run-20261226T062742-6a5751] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused…\n- [run-20261226T062729-19ff96] task: skylive E17: open System Settings, show the General pane, then show About / outcome: done via script; steps 3/3; reads 5; replans 0; calls 0 / memory: pins reused 0, learned…\n## Pins\n- Finder/batch image 'one.txt' at 522,205 64x64\n- System Settings/* button 'Appearance' at 459,258 102x24\n- System Settings/* button 'Displays' at 459,322 80x24\n- System Settings/* button 'About' at 694,433 468x48\n- System Settings/* button 'General' at 459,194 76x24\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,209 83x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,173 89x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,173 81x19\n## Flows\n- 'skyfall:skylive e2: switch the finder window to",
   "task_id": "E20",
   "repeat_of": null,
   "expected_success": true,
   "expected_steps": 4,
   "returncode": 0,
-  "wall_seconds": 5.67,
+  "wall_seconds": 5.64,
   "window_bindings": {
     "Finder": "batch",
     "TextEdit": "scratch.txt",

@@ -159,17 +159,20 @@ class HotkeyProcess:
 
     def _read(self) -> None:
         assert self.proc is not None and self.proc.stdout is not None
-        for line in self.proc.stdout:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                msg = json.loads(line)
-            except ValueError:
-                continue
-            if msg.get("type") == "press":
-                self.presses += 1
-                self._queue.put("press")
+        try:
+            for line in self.proc.stdout:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    msg = json.loads(line)
+                except ValueError:
+                    continue
+                if msg.get("type") == "press":
+                    self.presses += 1
+                    self._queue.put("press")
+        except ValueError:      # pipe closed under the reader on shutdown
+            return
 
     def poll(self) -> list[str]:
         out: list[str] = []

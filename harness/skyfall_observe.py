@@ -95,6 +95,7 @@ class _Node:
     size: Any = None
     actions: list[str] = field(default_factory=list)
     focused: bool = False
+    selected: bool = False
     children: list["_Node"] = field(default_factory=list)
     parent: "_Node | None" = None
     emittable: bool = False
@@ -184,6 +185,7 @@ def _read_node(ax, handle, level: int, depth: int, state: dict, stats: ObserveSt
         state["emitted"] += 1
         node.actions = ax.actions(handle)
         node.focused = bool(ax.attr(handle, "AXFocused"))
+        node.selected = bool(ax.attr(handle, "AXSelected"))
     if level < depth and state["emitted"] < state["limit"]:
         for kid in ax.children(handle):
             child = _read_node(ax, kid, level + 1, depth, state, stats)
@@ -204,6 +206,7 @@ def _copy_into(dst: _Node, src: _Node) -> None:
     dst.size = src.size
     dst.actions = src.actions
     dst.focused = src.focused
+    dst.selected = src.selected
     dst.emittable = src.emittable
     dst.children = src.children
     for child in dst.children:
@@ -258,10 +261,12 @@ class IncrementalObserver:
     exactly as in `MacDriver.elements`).
     """
 
-    def __init__(self, driver, *, depth: int = 8, limit: int = 400):
+    def __init__(self, driver, *, depth: int = 8, limit: int = 400,
+                 branch_share: float = 0.34):
         self.driver = driver
         self.depth = int(depth)
         self.limit = int(limit)
+        self.branch_share = float(branch_share)
         self._roots: list[_Root] = []
         self._app_name = ""
         self.stats = ObserveStats()
@@ -292,8 +297,33 @@ class IncrementalObserver:
         else:
             stats.mode = "incremental"
             self._align_roots(ax, roots, stats)
+            targets: list[_Node] = []
+            windows: list[_Node] = []
+            fallback = False
             for hint in hint_list:
-                self._apply(ax, hint, stats)
+                kind, nodes = self._resolve_hint(ax, hint)
+                if kind == "fallback":
+                    fallback = True
+                    break
+                if kind == "window":
+                    windows.extend(nodes)
+                elif kind == "branch":
+                    targets.extend(nodes)
+            if not fallback:
+                targets = self._prune_targets(targets)
+                total = self._count_nodes()
+                cost = sum(self._subtree_size(node) for node in targets)
+                if total and cost > max(8, int(total * self.branch_share)):
+                    # Re-reading so much of the tree is not worth patching it.
+                    fallback = True
+            if fallback:
+                self._fallback(ax, stats, roots)
+            else:
+                for node in windows:
+                    self._reread(ax, node, stats)
+                    stats.mode = "window"
+                for node in targets:
+                    self._reread(ax, node, stats)
 
         out = self._materialize()
         total = self._count_nodes()
@@ -347,48 +377,61 @@ class IncrementalObserver:
             return True
         return ax.equal(a, b)
 
-    def _apply(self, ax, hint: ChangeHint, stats: ObserveStats) -> None:
+    def _resolve_hint(self, ax, hint: ChangeHint) -> tuple[str, list[_Node]]:
+        """What one hint asks to re-read: ("branch"|"window"|"none"|"fallback", nodes)."""
         name = hint.name or ""
         if name in WINDOW_LIST_ONLY:
-            return
+            return "none", []
         handle = hint.element
         if name == "AXWindowCreated" and handle is None:
             # `_align_roots` already read any root that was not cached.
-            return
+            return "none", []
         if handle is None and hint.window:
             wanted = hint.window.strip().lower()
             for root in self._roots:
                 if wanted and wanted in (root.title or "").lower():
-                    self._reread(ax, root.node, stats)
-                    stats.mode = "window"
-                    return
-            self._fallback(ax, stats)
-            return
+                    return "window", [root.node]
+            return "fallback", []
         if handle is None:
-            self._fallback(ax, stats)
-            return
-
+            return "fallback", []
         node = self._find(ax, handle)
         if node is None:
             node = self._climb(ax, handle)
         if node is None:
-            self._fallback(ax, stats)
-            return
-
+            return "fallback", []
         if name == DESTROYED:
             if node.parent is not None:
-                self._reread(ax, node.parent, stats)
-                return
+                return "branch", [node.parent]
             # A destroyed root is already gone from the resolved root list.
-            return
+            return "none", []
+        return "branch", [node]
 
-        if name in WINDOW_BODY and node is not None and node.level == 1:
-            self._reread(ax, node, stats)
-            return
-        if name.upper().startswith("AXWINDOW") and node.level == 1:
-            self._reread(ax, node, stats)
-            return
-        self._reread(ax, node, stats)
+    def _prune_targets(self, nodes: list[_Node]) -> list[_Node]:
+        """Drop duplicate targets and any target below another target."""
+        unique: list[_Node] = []
+        seen: set[int] = set()
+        for node in nodes:
+            if id(node) in seen:
+                continue
+            seen.add(id(node))
+            unique.append(node)
+        ids = {id(node) for node in unique}
+        out: list[_Node] = []
+        for node in unique:
+            parent = node.parent
+            covered = False
+            while parent is not None:
+                if id(parent) in ids:
+                    covered = True
+                    break
+                parent = parent.parent
+            if not covered:
+                out.append(node)
+        return out
+
+    @staticmethod
+    def _subtree_size(node: _Node) -> int:
+        return 1 + sum(IncrementalObserver._subtree_size(child) for child in node.children)
 
     def _reread(self, ax, node: _Node, stats: ObserveStats) -> None:
         state = {"emitted": 0, "limit": self.limit}
@@ -403,9 +446,12 @@ class IncrementalObserver:
                     root.title = str(ax.attr(root.handle, "AXTitle") or root.title)
                     break
 
-    def _fallback(self, ax, stats: ObserveStats) -> None:
+    def _fallback(self, ax, stats: ObserveStats, handles: list | None = None) -> None:
         stats.mode = "fallback"
-        self._roots = [self._read_root(ax, root.handle, stats) for root in self._roots]
+        if handles:
+            self._roots = [self._read_root(ax, handle, stats) for handle in handles]
+        else:
+            self._roots = [self._read_root(ax, root.handle, stats) for root in self._roots]
 
     # ------------------------------------------------------------ lookup
 
@@ -464,6 +510,8 @@ class IncrementalObserver:
                 meta["value"] = node.value
             if node.focused:
                 meta["focused"] = True
+            if node.selected:
+                meta["selected"] = True
             out.append(Element(node.role, node.label, point[1], point[2],
                                size[1], size[2], "ax", 1.0, meta))
         for index, child in enumerate(node.children):

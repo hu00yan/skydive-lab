@@ -121,7 +121,7 @@ class NotificationStream:
 
     def __init__(self, pid: int, *, ax=None, notifications=DEFAULT_NOTIFICATIONS,
                  targets=("app", "windows"), cap: int = 256, quiet_ms: float = 6.0,
-                 on_change=None):
+                 on_change=None, retain: bool = False):
         self.pid = int(pid)
         self.ax = ax
         self.notifications = tuple(notifications)
@@ -129,6 +129,8 @@ class NotificationStream:
         self.cap = max(int(cap), 0)
         self.quiet_ms = float(quiet_ms)
         self.on_change = on_change
+        self.retain = bool(retain)
+        self._retained: list[int] = []
         self.events: deque[NotifyEvent] = deque()
         self.changes: list[Change] = []
         self.added: list[str] = []
@@ -223,6 +225,21 @@ class NotificationStream:
             self._observer = None
             self._source = None
             self._loop = None
+            self.release_retained()
+
+    def release_retained(self) -> None:
+        """Release the callback elements kept alive for post-callback matching."""
+        if not self._retained:
+            return
+        cf = _libs()["cf"]
+        cf.CFRelease.argtypes = [c_void_p]
+        cf.CFRelease.restype = None
+        ptrs, self._retained = self._retained, []
+        for ptr in ptrs:
+            try:
+                cf.CFRelease(c_void_p(ptr))
+            except Exception:
+                pass
 
     # -------------------------------------------------------------- ingest
 
@@ -256,6 +273,15 @@ class NotificationStream:
         event = NotifyEvent(seq=self._seq, at=at, wall=time.time(),
                             since=at - self._t0, name=name,
                             target=self._label_of(element), element=int(element or 0))
+        if self.retain and event.element:
+            try:
+                cf = _libs()["cf"]
+                cf.CFRetain.restype = c_void_p
+                cf.CFRetain.argtypes = [c_void_p]
+                cf.CFRetain(c_void_p(event.element))
+                self._retained.append(event.element)
+            except Exception:
+                pass
         if self.cap <= 0:
             self.dropped += 1
         else:

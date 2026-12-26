@@ -49,6 +49,7 @@ import argparse
 import contextlib
 import fcntl
 import json
+import os
 import re
 import sys
 import time
@@ -534,6 +535,10 @@ class TemplatePlanner:
     """Plans the common shapes without a model; anything else is unplanned."""
 
     def plan(self, instruction: str, prefix: str = "") -> Plan | None:
+        from . import instant
+        quick = instant.plan(instruction)
+        if quick is not None:
+            return quick
         for _name, builder in TEMPLATES:
             plan = builder(instruction)
             if plan is not None and plan.steps:
@@ -928,6 +933,35 @@ class Device(Protocol):
     def verify_typed(self, element: Element, expected: str) -> dict: ...
 
 
+def incremental_default() -> bool:
+    """The live CLI keeps incremental observation off unless SKYFALL_INCREMENTAL=1.
+
+    The 2026-12-27 live pass (results/skyfall-live-eval/summary20-incremental.json)
+    missed its pre-registered gate: p50 712.4 ms (gate <= 600) and 19/20 tasks
+    (the E9 gate-fallback bug is fixed here). Off by default until a pass passes.
+    """
+    raw = os.environ.get("SKYFALL_INCREMENTAL", "0").strip().lower()
+    return raw in ("1", "true", "on", "yes")
+
+
+def _match_element(element: Element, tree: list[Element]) -> Element | None:
+    """The same target in a fresh tree: role+label, then rect or path."""
+    meta = element.meta or {}
+    rect = (element.x, element.y, element.w, element.h)
+    path = tuple(meta.get("path") or ())
+    hits = [el for el in tree
+            if el.role == element.role and el.label == element.label]
+    if not hits:
+        return None
+    if len(hits) == 1:
+        return hits[0]
+    exact = [el for el in hits if (el.x, el.y, el.w, el.h) == rect]
+    if exact:
+        return exact[0]
+    by_path = [el for el in hits if tuple((el.meta or {}).get("path") or ()) == path]
+    return by_path[0] if by_path else None
+
+
 class DriverDevice:
     """A `harness.driver` Driver as the agent's device.
 
@@ -936,34 +970,334 @@ class DriverDevice:
     window and refuse when another window of the app is in front, and
     activating the app raises the bound window instead of whatever the app
     opens at.
+
+    With `incremental=True` observations go through `IncrementalObserver`:
+    the first read of an app/window is full, later reads re-read only what the
+    app's AX notification stream said changed, and a read with no new event
+    reuses the cached tree. `last_exact` says whether the last tree came from a
+    full read (True) or from the notification-informed incremental path
+    (False); the agent turns a failed verification on a False tree into a full
+    re-read and re-verify.
     """
 
-    def __init__(self, driver, *, window_bindings: dict[str, str] | None = None):
+    def __init__(self, driver, *, window_bindings: dict[str, str] | None = None,
+                 incremental: bool = False, hint_pump_s: float = 0.002,
+                 settle_idle_ms: float = 8.0, settle_timeout_s: float = 0.12,
+                 carry_ttl_s: float = 4.0):
         self.driver = driver
         self.window_bindings = {k.strip().lower(): v.strip()
                                 for k, v in (window_bindings or {}).items()
                                 if k and str(v or "").strip()}
+        self.incremental = bool(incremental)
+        self.hint_pump_s = max(0.0, float(hint_pump_s))
+        self.settle_idle_s = max(0.0, float(settle_idle_ms) / 1000.0)
+        self.settle_timeout_s = max(0.0, float(settle_timeout_s))
+        self.carry_ttl_s = max(0.0, float(carry_ttl_s))
+        self._inc = None
+        self._inc_ctx = None
+        self._inc_elements: list[Element] = []
+        self._inc_at = 0.0
+        self._stream = None
+        self._stream_pid: int | None = None
+        self._stream_seq = 0
+        self._stream_dropped = 0
+        self.last_mode = "full"
+        self.last_exact = True
+        self.mode_counts: dict[str, int] = {}
+        self._observe_log = os.environ.get("SKYFALL_OBSERVE_LOG", "")
+        self.cold_reason = ""
+        self.stream_reason = ""
 
     def _binding_for(self, app: str) -> str | None:
         return self.window_bindings.get((app or "").strip().lower())
 
     DEEP_APPS = {"system settings": 10, "系统设置": 10, "safari": 10}
 
-    def observe(self) -> list[Element]:
-        try:
-            front = self.driver.frontmost()
-        except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
-            front = ""
+    def _observe_spec(self, front: str) -> tuple[dict, str | None]:
         window = self._binding_for(front)
         depth = self.DEEP_APPS.get((front or "").strip().lower())
         if depth is not None:
             kwargs = {"depth": depth, "limit": 800}
             if window:
                 kwargs["window"] = window
-            return self.driver.elements(**kwargs)
+            return kwargs, window
         if window:
-            return self.driver.elements(window=window)
-        return self.driver.elements()
+            return {"window": window}, window
+        return {}, None
+
+    def observe(self, *, fresh: bool = False) -> list[Element]:
+        if not self.incremental:
+            return self._direct_observe()
+        try:
+            return self._incremental_observe(force_full=fresh)
+        except Exception as exc:  # noqa: BLE001 - see below
+            if type(exc).__name__ == "WindowMismatch":
+                raise
+            self._drop_incremental()
+        elements = self._direct_observe()
+        self._set_mode("full-error", exact=True)
+        return elements
+
+    def _direct_observe(self) -> list[Element]:
+        try:
+            front = self.driver.frontmost()
+        except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
+            front = ""
+        kwargs, _window = self._observe_spec(front)
+        return self.driver.elements(**kwargs)
+
+    # -------------------------------------------------------- incremental path
+
+    def _set_mode(self, mode: str, *, exact: bool, stats=None) -> None:
+        self.last_mode = mode
+        self.last_exact = bool(exact)
+        self.mode_counts[mode] = self.mode_counts.get(mode, 0) + 1
+        if not self._observe_log:
+            return
+        row = {"t": round(time.time(), 3), "mode": mode, "exact": bool(exact)}
+        if stats is not None:
+            row.update(calls=int(getattr(stats, "calls", 0)),
+                       nodes_read=int(getattr(stats, "nodes_read", 0)),
+                       nodes_kept=int(getattr(stats, "nodes_kept", 0)),
+                       ms=round(float(getattr(stats, "ms", 0.0)), 2))
+            inc = self._inc
+            if inc is not None:
+                try:
+                    row["roots"] = [
+                        [r.title, inc._subtree_size(r.node)] for r in inc._roots]
+                except Exception:  # noqa: BLE001
+                    pass
+            row["why"] = self.cold_reason
+            row["stream_reason"] = self.stream_reason
+        try:
+            with open(self._observe_log, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row) + "\n")
+        except OSError:
+            pass
+
+    def _drop_incremental(self) -> None:
+        self._inc = None
+        self._inc_ctx = None
+        self._inc_elements = []
+        self._stop_stream()
+
+    def _stop_stream(self) -> None:
+        stream, self._stream = self._stream, None
+        self._stream_pid = None
+        self._stream_seq = 0
+        self._stream_dropped = 0
+        if stream is not None:
+            try:
+                stream.stop()
+            except Exception:  # noqa: BLE001 - a dead stream only costs a full read
+                pass
+
+    def _start_stream(self, pid: int | None) -> None:
+        self._stop_stream()
+        if pid is None:
+            return
+        try:
+            from .skyfall_notify import NotificationStream
+            stream = NotificationStream(int(pid), ax=self.driver.ax,
+                                        cap=2048, retain=True).start()
+        except Exception:  # noqa: BLE001 - no stream means no hints, full reads
+            return
+        self._stream = stream
+        self._stream_pid = int(pid)
+        self._stream_seq = 0
+        self._stream_dropped = 0
+
+    def _mark_stream_seen(self) -> None:
+        stream = self._stream
+        if stream is None:
+            return
+        try:
+            seqs = [int(e.seq) for e in stream.events]
+        except Exception:  # noqa: BLE001
+            seqs = []
+        if seqs:
+            self._stream_seq = max(seqs)
+        self._stream_dropped = int(getattr(stream, "dropped", 0))
+
+    def _drain_events(self, *, settle: bool = True):
+        """Events since the last observation, or None when the stream cannot vouch."""
+        stream = self._stream
+        if stream is None:
+            self.stream_reason = "no-stream"
+            return None
+        if int(getattr(stream, "dropped", 0)) != self._stream_dropped:
+            self.stream_reason = "dropped"
+            return None
+        try:
+            stream.pump(self.hint_pump_s)
+        except Exception as exc:  # noqa: BLE001
+            self.stream_reason = f"pump:{type(exc).__name__}"
+            return None
+        if settle:
+            fresh = [e for e in stream.events if int(e.seq) > self._stream_seq]
+            if fresh:
+                last_raw = stream.raw
+                deadline = time.perf_counter() + self.settle_timeout_s
+                quiet_at = time.perf_counter() + self.settle_idle_s
+                while time.perf_counter() < deadline:
+                    left = max(0.0, deadline - time.perf_counter())
+                    try:
+                        stream.pump(min(0.004, left))
+                    except Exception:  # noqa: BLE001
+                        return None
+                    if stream.raw != last_raw:
+                        last_raw = stream.raw
+                        quiet_at = time.perf_counter() + self.settle_idle_s
+                    if time.perf_counter() >= quiet_at:
+                        break
+        if int(getattr(stream, "dropped", 0)) != self._stream_dropped:
+            self.stream_reason = "dropped2"
+            return None
+        events = [e for e in list(stream.events) if int(e.seq) > self._stream_seq]
+        if events:
+            first = min(int(e.seq) for e in events)
+            if first > self._stream_seq + 1:
+                self.stream_reason = f"gap:{self._stream_seq}->{first}"
+                return None  # a deliverable event was lost between reads
+            self._stream_seq = max(int(e.seq) for e in events)
+        self.stream_reason = ""
+        return events
+
+    def _incremental_observe(self, *, force_full: bool = False) -> list[Element]:
+        from .driver_macos import Unsupported
+        from .skyfall_observe import ChangeHint, IncrementalObserver
+
+        caps = self.driver.capabilities()
+        if not caps.tree:
+            raise Unsupported(caps.reason or "accessibility tree is unavailable")
+        try:
+            front = self.driver.frontmost()
+        except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
+            front = ""
+        kwargs, window = self._observe_spec(front)
+        depth = int(kwargs.get("depth", 8))
+        limit = int(kwargs.get("limit", 400))
+        pid = None
+        ax = getattr(self.driver, "ax", None)
+        if ax is not None:
+            try:
+                pid = ax.front_pid()
+            except Exception:  # noqa: BLE001
+                pid = None
+        ctx = ((front or "").strip().lower(), kwargs.get("window") or "",
+               depth, limit, pid)
+        now = time.perf_counter()
+        if force_full or self._inc is None or ctx != self._inc_ctx \
+                or (now - self._inc_at) > self.carry_ttl_s:
+            self.cold_reason = ("force" if force_full else "no-cache" if self._inc is None
+                                else "ctx" if ctx != self._inc_ctx else "ttl")
+            return self._cold_observe(window, depth, limit, ctx, pid, now)
+
+        events = self._drain_events()
+        if events is None:
+            self.cold_reason = "stream"
+            return self._cold_observe(window, depth, limit, ctx, pid, now)
+        if not events:
+            self._set_mode("carry", exact=False)
+            return list(self._inc_elements)
+
+        hints: list[ChangeHint] = []
+        seen: set[tuple] = set()
+        for event in events:
+            name = str(getattr(event, "name", "") or "")
+            element = getattr(event, "element", None) or None
+            try:
+                el_key = int(element) if element else 0
+            except (TypeError, ValueError):
+                el_key = id(element)
+            key = (name, el_key)
+            if key in seen:
+                continue
+            seen.add(key)
+            hints.append(ChangeHint(name=name, element=element))
+        try:
+            elements = list(self._inc.observe(hints, window=window))
+        finally:
+            if self._stream is not None:
+                try:
+                    self._stream.release_retained()
+                except Exception:  # noqa: BLE001
+                    pass
+        stats = self._inc.stats
+        mode = stats.mode or "incremental"
+        exact = mode in ("cold", "full", "fallback")
+        self._inc_elements = elements
+        self._inc_at = time.perf_counter()
+        self._set_mode(mode, exact=exact, stats=stats)
+        return list(elements)
+
+    def _cold_observe(self, window, depth, limit, ctx, pid, now) -> list[Element]:
+        from .skyfall_observe import IncrementalObserver
+
+        self._start_stream(None)
+        observer = IncrementalObserver(self.driver, depth=depth, limit=limit)
+        elements = list(observer.observe(None, window=window))
+        self._start_stream(pid)
+        self._inc = observer
+        self._inc_ctx = ctx
+        self._inc_elements = elements
+        self._inc_at = time.perf_counter()
+        stats = observer.stats
+        mode = stats.mode or "cold"
+        self._mark_stream_seen()
+        self._set_mode(mode, exact=True, stats=stats)
+        return list(elements)
+
+    def _refresh_target(self, element: Element, action: str) -> Element | None:
+        """Gate before acting: drop or relocate a target the screen moved under.
+
+        Applies any notification the stream collected since the last observation
+        (incremental, so only the hinted branch is re-read), then probes the
+        target handle's role/geometry (~3 IPC) and full-re-reads when the target
+        is dead or moved. A target that no longer exists returns None and is not
+        clicked.
+        """
+        if not self.incremental or element is None:
+            return element
+        meta = element.meta or {}
+        if action not in ("click", "press", "focus") or meta.get("menu"):
+            return element
+        try:
+            tree = self._incremental_observe(force_full=False)
+        except Exception:  # noqa: BLE001 - keep the last observation on a failed refresh
+            return element
+        if self.last_mode != "carry":
+            matched = _match_element(element, tree)
+            if matched is None:
+                try:
+                    tree = self.observe(fresh=True)
+                except Exception:  # noqa: BLE001
+                    return None
+                matched = _match_element(element, tree)
+                if matched is None:
+                    return None
+            element = matched
+        handle = (element.meta or {}).get("handle")
+        if handle is None:
+            return element
+        try:
+            from .driver_macos import normalise_role
+            ax = self.driver.ax
+            role = normalise_role(ax.attr(handle, "AXRole"))
+            pos = ax.attr(handle, "AXPosition")
+            size = ax.attr(handle, "AXSize")
+        except Exception:  # noqa: BLE001 - an unreadable target is re-read fresh
+            role, pos, size = None, None, None
+        moved = (isinstance(pos, tuple) and isinstance(size, tuple)
+                 and (abs(pos[1] - element.x) > 1 or abs(pos[2] - element.y) > 1
+                      or abs(size[1] - element.w) > 1 or abs(size[2] - element.h) > 1))
+        if role != element.role or moved or pos is None or size is None:
+            try:
+                tree = self.observe(fresh=True)
+            except Exception:  # noqa: BLE001 - a failed refresh falls back to the old target
+                return element
+            return _match_element(element, tree)
+        return element
 
     def menu_elements(self) -> list[Element]:
         """The front app's menu-bar items, for a click the window tree cannot answer."""
@@ -978,6 +1312,11 @@ class DriverDevice:
     def act(self, action: str, element: Element | None = None, text: str = "") -> dict:
         if action == "click" and element is not None and (element.meta or {}).get("menu"):
             return self.driver.act("press", element, text)
+        if element is not None and action in ("click", "press", "focus"):
+            fresh = self._refresh_target(element, action)
+            if fresh is None:
+                return {"did": "missed", "stale": True, "target": element.label}
+            element = fresh
         return self.driver.act(action, element, text)
 
     def activate(self, app: str) -> dict:
@@ -1121,7 +1460,7 @@ class DemoDevice:
 @dataclass
 class AgentResult:
     instruction: str
-    status: str                       # done | failed | unplanned
+    status: str                       # done | failed | unplanned | cancelled
     plan_source: str = ""
     steps: list[dict] = field(default_factory=list)
     replans: int = 0
@@ -1165,7 +1504,8 @@ class SkyfallAgent:
     def __init__(self, device: Device, *, policy: ElementPolicy | None = None,
                  planner: Any = None, library: Any = None, clock=None,
                  max_replans: int = 2, max_attempts: int = 64,
-                 source_factory: Callable[[Change], Any] | None = None):
+                 source_factory: Callable[[Change], Any] | None = None,
+                 abort: Callable[[], bool] | None = None):
         self.device = device
         self.policy = policy if policy is not None else ElementPolicy()
         self.planner = planner if planner is not None else TemplatePlanner()
@@ -1175,6 +1515,7 @@ class SkyfallAgent:
         self.max_attempts = max(1, int(max_attempts))
         self.source_factory = source_factory or (
             lambda trigger: ListSource([trigger], clock=self.clock))
+        self.abort = abort
         self._last_element: Element | None = None
         self._reads = 0
         self._replaying = False
@@ -1220,9 +1561,18 @@ class SkyfallAgent:
         except TypeError:
             return self.planner.plan(instruction)
 
-    def _observe(self) -> list[Element]:
+    def _observe(self, *, fresh: bool = False) -> list[Element]:
         self._reads += 1
+        if fresh:
+            try:
+                return self.device.observe(fresh=True)
+            except TypeError:
+                pass
         return self.device.observe()
+
+    def _inexact(self) -> bool:
+        """True when the last observation was not a full read (incremental path)."""
+        return not bool(getattr(self.device, "last_exact", True))
 
     def _context(self) -> tuple[str, str]:
         app = self._front_app
@@ -1440,6 +1790,13 @@ class SkyfallAgent:
                     reused = False
         if plan is None:
             plan = self._plan(instruction)
+        if plan is not None and plan.source == "instant:stop":
+            log.append("instant: stop word; nothing was done")
+            return self._finish(instruction, "done", started, log, reason="interrupted",
+                                plan=plan)
+        if plan is not None and plan.source == "instant:scroll-x":
+            from . import instant
+            return instant.run_scroll_x(self, instruction, plan, started, log)
         if plan is None or not plan.steps:
             return self._finish(instruction, "unplanned", started, log,
                                 reason="no template or model produced a plan")
@@ -1452,6 +1809,10 @@ class SkyfallAgent:
         replans = 0
         self._last_element = None
         while index < len(plan.steps):
+            if self.abort is not None and self.abort():
+                return self._finish(instruction, "cancelled", started, log, steps_out,
+                                    replans=replans, calls=calls, reused=reused,
+                                    reason="barge-in stop", plan=plan)
             step = plan.steps[index]
             step_started = round((time.perf_counter() - started) * 1000.0, 1)
             outcome = self._run_step(step, replay=reused)
@@ -1730,7 +2091,7 @@ class SkyfallAgent:
     def _verify_for(self, step: PlanStep) -> Callable:
         needles = [s for s in [step.expect, *step.expect_any] if s]
 
-        def check(before: list[Element], after: list[Element], choice) -> Verdict:
+        def judge(before: list[Element], after: list[Element], choice) -> Verdict:
             if step.action == "focus":
                 try:
                     focus = self.device.verify_focus(choice.element)
@@ -1750,6 +2111,21 @@ class SkyfallAgent:
                     label = step.expect if needle == step.expect else needle
                     return Verdict(True, f"expected state present: {label!r}", 0.9)
             return tree_verify(before, after, choice)
+
+        def check(before: list[Element], after: list[Element], choice) -> Verdict:
+            verdict = judge(before, after, choice)
+            if not verdict.changed and self._inexact():
+                # A tree reused from the incremental cache (or a branch re-read)
+                # can have missed an unannounced change: re-read the whole tree
+                # before calling the step failed.
+                try:
+                    full = self._observe(fresh=True)
+                except Exception:  # noqa: BLE001
+                    if self._bound_window_closed():
+                        return Verdict(True, "bound window closed after the action", 0.9)
+                    return verdict
+                return judge(before, full, choice)
+            return verdict
         return check
 
     def _run_open(self, step: PlanStep) -> dict:
@@ -1845,6 +2221,14 @@ class SkyfallAgent:
         if now > was:
             return True, (f"typed text present in tree text ({was} -> {now} "
                           f"occurrences); {why}")
+        if self._inexact():
+            try:
+                full = self._observe(fresh=True)
+            except Exception:  # noqa: BLE001
+                full = None
+            if full is not None and _text_hits(full, expected) > was:
+                return True, (f"typed text present in tree text after full re-read "
+                              f"({was} -> {_text_hits(full, expected)} occurrences); {why}")
         return False, f"{why}; typed text {expected!r} not in the tree text"
 
     def _confirm_typed_with_return(self, plan: Plan, index: int,
@@ -1946,8 +2330,20 @@ class SkyfallAgent:
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
         changed = self._tree_key(before) != self._tree_key(after)
-        ok = changed
         why = "tree changed after key" if changed else "tree unchanged after key"
+        if not changed and self._inexact():
+            try:
+                full = self._observe(fresh=True)
+            except Exception:  # noqa: BLE001
+                if self._bound_window_closed():
+                    ms = (time.perf_counter() - started) * 1000.0
+                    return _step_outcome("key", True, "bound window closed after key",
+                                         text=step.text, receipt=receipt, ms=round(ms, 2))
+                full = None
+            if full is not None and self._tree_key(before) != self._tree_key(full):
+                changed = True
+                why = "tree changed after key (full re-read)"
+        ok = changed
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
                              ms=round(ms, 2))
@@ -1962,6 +2358,13 @@ class SkyfallAgent:
             return _step_outcome("scroll", False, f"scroll: {type(exc).__name__}: {exc}",
                                  text=step.text)
         changed = self._tree_key(before) != self._tree_key(after)
+        if not changed and self._inexact():
+            try:
+                full = self._observe(fresh=True)
+            except Exception:  # noqa: BLE001
+                full = None
+            if full is not None:
+                changed = self._tree_key(before) != self._tree_key(full)
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("scroll", changed,
                              "tree changed after scroll" if changed else "tree unchanged",
@@ -2142,8 +2545,9 @@ def main(argv: list[str] | None = None) -> int:
                 _print_result(result, args.json)
                 return 3
             with driver.foreground(budget=args.budget):
-                agent = SkyfallAgent(DriverDevice(driver, window_bindings=bindings),
-                                     planner=planner, **agent_kwargs)
+                device = DriverDevice(driver, window_bindings=bindings,
+                                      incremental=incremental_default())
+                agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
                 result = agent.run(args.instruction)
     except TimeoutError as exc:
         result = AgentResult(args.instruction, "failed", reason=str(exc))

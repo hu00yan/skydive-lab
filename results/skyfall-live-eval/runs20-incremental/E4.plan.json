@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Finder"}, {"action": "key", "text": "cmd+j"}, {"action": "click", "target": "Show item info"}, {"action": "click", "target": "Show item info"}, {"action": "key", "text": "cmd+j"}]}

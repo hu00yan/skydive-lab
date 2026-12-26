@@ -1042,6 +1042,106 @@ class FakeBoundDriver:
         return {"did": "executed", "action": action}
 
 
+class MenuPreviewDevice(DemoDevice):
+    """A Preview whose window tree has no markup control; only the View menu does."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Preview"
+        self.markup = False
+
+    def observe(self):
+        out = [Element("window", "skyfall-preview-lab.png", 0, 0, 400, 30, "code"),
+               Element("menubutton", "View", 10, 5, 40, 20, "code")]
+        if self.markup:
+            out.append(Element("button", "Sign", 60, 5, 30, 20, "code"))
+        return out
+
+    def menu_elements(self):
+        return [Element("menuitem", "Show Markup Toolbar", 0, 0, 0, 0, "ax", 1.0,
+                        {"menu": True})]
+
+    def act(self, action, element=None, text=""):
+        if action in ("click", "press") and element is not None \
+                and element.label == "Show Markup Toolbar":
+            self.markup = not self.markup
+            self.actions.append({"action": action, "target": element.label, "text": text})
+            return {"did": "executed", "action": action}
+        return super().act(action, element, text)
+
+
+class MenuFallbackTests(unittest.TestCase):
+    def test_a_click_the_window_tree_cannot_answer_falls_back_to_the_menu_bar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = MenuPreviewDevice()
+            plan = Plan([PlanStep("click", "Markup",
+                                  alternatives=["Show Markup Toolbar", "标记"])],
+                        source="script")
+            agent = SkyfallAgent(device, planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("show the markup toolbar")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(result.steps[0]["target"]["role"], "menuitem")
+            self.assertTrue(device.markup)
+            self.assertEqual(device.actions[-1]["target"], "Show Markup Toolbar")
+
+    def test_driver_device_routes_a_menu_click_to_axpress(self):
+        class MenuBoundDriver(FakeBoundDriver):
+            def act(self, action, element=None, text=""):
+                self.calls.append(("act", action,
+                                   None if element is None else element.label))
+                return {"did": "executed", "action": action}
+
+        driver = MenuBoundDriver()
+        device = DriverDevice(driver)
+        menu_item = Element("menuitem", "Show Markup Toolbar", 0, 0, 0, 0, "ax", 1.0,
+                            {"menu": True})
+        device.act("click", menu_item)
+        self.assertEqual(driver.calls[-1], ("act", "press", "Show Markup Toolbar"))
+        device.act("click", Element("button", "View", 1, 1, 10, 10, "ax"))
+        self.assertEqual(driver.calls[-1], ("act", "click", "View"))
+
+
+class ClippedRowDevice(DemoDevice):
+    """A sidebar row whose pointer click misses; AXPress reaches it."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "System Settings"
+        self.pane = "Appearance"
+
+    def observe(self):
+        out = [Element("window", "System Settings", 0, 0, 400, 30, "code"),
+               Element("button", "General", 10, 5, 60, 20, "ax", 1.0,
+                       {"actions": ["AXPress"]})]
+        if self.pane == "General":
+            out.append(Element("button", "About", 10, 40, 60, 20, "ax", 1.0,
+                               {"actions": ["AXPress"]}))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if action == "press" and element is not None and element.label == "General":
+            self.pane = "General"
+            self.actions.append({"action": action, "target": element.label})
+            return {"did": "executed", "action": action}
+        return super().act(action, element, text)
+
+
+class PressFallbackTests(unittest.TestCase):
+    def test_a_pointer_click_that_changes_nothing_falls_back_to_axpress(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = ClippedRowDevice()
+            plan = Plan([PlanStep("click", "General")], source="script")
+            agent = SkyfallAgent(device, planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("show General")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertTrue(result.steps[0]["verified"])
+            self.assertIn("AXPress", result.steps[0]["reason"])
+            self.assertEqual(device.pane, "General")
+            self.assertEqual(device.actions[-1]["action"], "press")
+
+
 class WindowBindingTests(unittest.TestCase):
     def test_observe_reads_the_bound_window_of_the_front_app(self):
         driver = FakeBoundDriver()

@@ -63,6 +63,7 @@ class FakeAX:
                  window_id=61671, windows=None):
         self.windows = list(windows) if windows is not None else [root or CALCULATOR]
         self.root = self.windows[0]
+        self.menubar = None
         self.trusted_flag = trusted
         self.pid = pid
         self.name = name
@@ -77,7 +78,7 @@ class FakeAX:
     def app(self, pid):
         return {"role": "AXApplication", "title": self.name, "desc": None, "value": None,
                 "pos": (0, 0), "size": (0, 0), "children": list(self.windows), "actions": [],
-                "windows": list(self.windows)}
+                "windows": list(self.windows), "menubar": self.menubar}
 
     def front_pid(self):
         return self.pid
@@ -106,6 +107,10 @@ class FakeAX:
             return element.get("close")
         if name == "AXWindows":
             return element.get("windows") or []
+        if name == "AXMenuBar":
+            return element.get("menubar")
+        if name == "AXEnabled":
+            return True
         if name == "AXFocused":
             return element is self.focus_handle
         if name == "AXFocusedUIElement":
@@ -273,6 +278,45 @@ class FlattenTests(unittest.TestCase):
     def test_roles_are_normalised(self):
         els = flatten(FakeAX(), [CALCULATOR])
         self.assertEqual({e.role for e in els} - {"text"}, {"window", "button"})
+
+    def test_geometry_pairs_with_non_finite_values_are_refused(self):
+        from harness.driver_macos import _geometry
+        self.assertIsNone(_geometry("point", float("inf"), 10.0))
+        self.assertIsNone(_geometry("size", 10.0, float("-inf")))
+        self.assertIsNone(_geometry("size", float("nan"), 10.0))
+        self.assertEqual(_geometry("point", 2.7, 3.2), ("point", 2, 3))
+
+    def test_a_node_with_non_finite_geometry_is_skipped_but_its_siblings_survive(self):
+        tree = node("AXWindow", title="System Settings", size=(800, 600), children=[
+            node("AXGroup", desc="ghost", pos=(float("inf"), float("-inf")), size=(1, 1)),
+            node("AXGroup", desc="endless", pos=(10, 10), size=(float("inf"), 20)),
+            node("AXButton", title="General", pos=(20, 20), size=(80, 24)),
+        ])
+        els = flatten(FakeAX(tree), [tree])
+        labels = [e.label for e in els]
+        self.assertIn("General", labels)
+        self.assertNotIn("ghost", labels)
+        self.assertNotIn("endless", labels)
+
+
+class MenuElementTests(unittest.TestCase):
+    def test_menu_items_are_read_from_the_menu_bar_with_a_menu_flag(self):
+        ax = FakeAX()
+        ax.menubar = node("AXMenuBar", children=[
+            node("AXMenuBarItem", title="View", children=[
+                node("AXMenu", children=[
+                    node("AXMenuItem", title="Show Markup Toolbar", size=(0, 0),
+                         actions=("AXPress", "AXPick")),
+                    node("AXMenuItem", title="Hide Toolbar", size=(0, 0),
+                         actions=("AXCancel",)),
+                ]),
+            ]),
+        ])
+        items = mac_driver(ax=ax).menu_elements(app="Fake")
+        self.assertEqual([e.label for e in items], ["Show Markup Toolbar"])
+        self.assertEqual(items[0].role, "menuitem")
+        self.assertTrue(items[0].meta["menu"])
+        self.assertEqual(list(items[0].meta["actions"]), ["AXPress", "AXPick"])
 
 
 class MacDriverTests(unittest.TestCase):

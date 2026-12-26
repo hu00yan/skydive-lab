@@ -432,10 +432,33 @@ class SkyfallLoop:
                               react_ms, act_ms, verify_ms, target, "error", by=by, calls=calls,
                               reason=f"verify: {exc!r}"), []
         outcome = "verified" if verdict.changed else "unverified"
+        verified = bool(verdict.changed)
+        reason = f"{verdict.reason} (confidence {verdict.confidence:.2f})"
+        if (not verdict.changed and action.kind == "click" and element is not None
+                and "AXPress" in ((element.meta or {}).get("actions") or [])):
+            # The pointer click landed somewhere else (a clipped row, an
+            # overlay) and nothing changed: the same element exposes AXPress,
+            # so press it through accessibility instead of blaming the query.
+            press_started = self.clock.now()
+            try:
+                self.act(Action("press", element, query))
+            except Exception:  # noqa: BLE001 - a refused press leaves the click verdict
+                pass
+            else:
+                act_ms += (self.clock.now() - press_started) * 1000.0
+                try:
+                    after_press = list(self.observe() or [])
+                    pressed = self.verify(elements, after_press, choice)
+                except Exception:  # noqa: BLE001
+                    pressed = None
+                if pressed is not None and pressed.changed:
+                    outcome = "verified"
+                    verified = True
+                    reason = (f"pointer click unchanged; AXPress verified: "
+                              f"{pressed.reason} (confidence {pressed.confidence:.2f})")
         return self._make(pending, trigger_at, n_events, seen_at, observe_ms, decide_ms,
                           react_ms, act_ms, verify_ms, target, outcome, by=by, calls=calls,
-                          verified=bool(verdict.changed),
-                          reason=f"{verdict.reason} (confidence {verdict.confidence:.2f})"), []
+                          verified=verified, reason=reason), []
 
     def _make(self, pending, trigger_at, n_events, seen_at, observe_ms, decide_ms,
               react_ms, act_ms, verify_ms, target, outcome, *, by="none", calls=0,

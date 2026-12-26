@@ -60,6 +60,23 @@ class ColdReadTests(unittest.TestCase):
         self.assertEqual(obs.stats.mode, "cold")
         self.assertTrue(obs.warm)
 
+    def test_non_finite_geometry_is_skipped_without_stopping_the_read(self):
+        root = FakeNode("AXWindow", title="System Settings", x=0, y=0, w=800, h=600)
+        root.add(FakeNode("AXGroup", title="ghost", x=float("inf"), y=0.0, w=10, h=10))
+        root.add(FakeNode("AXGroup", title="endless", x=0.0, y=0.0,
+                          w=float("inf"), h=10))
+        root.add(FakeNode("AXButton", title="General", x=20, y=20, w=80, h=24,
+                          actions=["AXPress"]))
+        ax = FakeAX(windows=[root])
+        obs = IncrementalObserver(FakeDriver(ax))
+        got = obs.observe()
+        want = flatten(ax, [root], app_name="Finder")
+        labels = [e.label for e in got]
+        self.assertIn("General", labels)
+        self.assertNotIn("ghost", labels)
+        self.assertNotIn("endless", labels)
+        self.assertEqual(key_of(got), key_of(want))
+
     def test_frozen_snapshot_tree_has_parity(self):
         surfaces = load_surfaces()
         payload = json.loads((ROOT / "results/policy-trees.json").read_text())

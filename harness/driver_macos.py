@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import contextlib
 import ctypes
+import math
 import shutil
 import subprocess
 import tempfile
@@ -61,6 +62,27 @@ class CGSize(Structure):
 
 class CGRect(Structure):
     _fields_ = [("origin", CGPoint), ("size", CGSize)]
+
+
+def _geometry(kind: str, a: float, b: float):
+    """A point/size tuple, or None when the OS reports a non-finite value.
+
+    Some windows (System Settings' deep panes) answer AXPosition/AXSize with
+    +/-inf; `int()` on that raises OverflowError and would otherwise abort a
+    whole tree read. The node is skipped like an unlabelled one instead.
+    """
+    if not (math.isfinite(a) and math.isfinite(b)):
+        return None
+    return (kind, int(a), int(b))
+
+
+def _finite_geometry(point, size) -> bool:
+    """Both AX geometry tuples carry four finite numbers."""
+    try:
+        return all(math.isfinite(float(v)) for v in (point[1], point[2],
+                                                     size[1], size[2]))
+    except (TypeError, ValueError, IndexError):
+        return False
 
 
 _LIBS: dict[str, ctypes.CDLL] = {}
@@ -324,12 +346,12 @@ class CtypesAX:
             if kind == kAXValueCGPointType:
                 p = CGPoint()
                 if asx.AXValueGetValue(value, kind, byref(p)):
-                    return ("point", int(p.x), int(p.y))
+                    return _geometry("point", p.x, p.y)
                 return None
             if kind == kAXValueCGSizeType:
                 s = CGSize()
                 if asx.AXValueGetValue(value, kind, byref(s)):
-                    return ("size", int(s.width), int(s.height))
+                    return _geometry("size", s.width, s.height)
                 return None
             return None
         if tid == asx.AXUIElementGetTypeID():
@@ -964,6 +986,7 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
         size = ax.attr(node, "AXSize")
         if (isinstance(point, tuple) and point[0] == "point"
                 and isinstance(size, tuple) and size[0] == "size"
+                and _finite_geometry(point, size)
                 and label and size[1] > 0 and size[2] > 0):
             meta = {"handle": node, "app": app_name, "actions": ax.actions(node),
                     "window": window_title, "window_index": window_index,
@@ -1099,6 +1122,41 @@ class MacDriver(ForegroundGate, Driver):
             windows = self.ax.attr(element, "AXWindows")
             roots = windows if isinstance(windows, list) and windows else [element]
         return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit)
+
+    def menu_elements(self, app: str | None = None) -> list[Element]:
+        """The app's menu-bar items as Elements that AXPress can invoke.
+
+        Menu items are outside a window-bound read, and while their menu is
+        closed they report zero size so `flatten` drops them. They are read
+        only as a fallback when no window element answers a query.
+        """
+        element, _pid = self._app_element(app)
+        name = str(self.ax.attr(element, "AXTitle") or (app or ""))
+        bar = self.ax.attr(element, "AXMenuBar")
+        if bar is None:
+            bar = next((kid for kid in self.ax.children(element)
+                        if self.ax.attr(kid, "AXRole") == "AXMenuBar"), None)
+        if bar is None:
+            return []
+        out: list[Element] = []
+
+        def visit(node, level: int, path: tuple) -> None:
+            if level > 8 or len(out) >= 600:
+                return
+            role = self.ax.attr(node, "AXRole")
+            title = self.ax.attr(node, "AXTitle")
+            if role == "AXMenuItem" and isinstance(title, str) and title.strip():
+                actions = self.ax.actions(node) or []
+                if "AXPress" in actions:
+                    out.append(Element(
+                        "menuitem", title.strip(), 0, 0, 0, 0, "ax", 1.0,
+                        {"handle": node, "app": name, "actions": actions,
+                         "menu": True, "path": path}))
+            for index, kid in enumerate(self.ax.children(node)):
+                visit(kid, level + 1, path + (index,))
+
+        visit(bar, 0, ())
+        return out
 
     def _window_roots(self, element, window: str, pid: int | None = None) -> list:
         """AXWindows, re-read briefly while the bound window's title is unreadable.

@@ -27,6 +27,7 @@ read it replaces return the same Elements.
 
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass, field
 from typing import Any, Iterable
@@ -152,9 +153,15 @@ class _CountingAX:
 
 def _emittable(node: _Node) -> bool:
     point, size = node.point, node.size
+    try:
+        finite = all(math.isfinite(float(v)) for v in
+                     (point[1], point[2], size[1], size[2]))
+    except (TypeError, ValueError, IndexError):
+        finite = False
     return bool(
         isinstance(point, tuple) and point[0] == "point"
         and isinstance(size, tuple) and size[0] == "size"
+        and finite
         and node.label and size[1] > 0 and size[2] > 0)
 
 

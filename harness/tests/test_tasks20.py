@@ -283,6 +283,24 @@ class DeepObserveTests(unittest.TestCase):
         DriverDevice(driver).observe()
         self.assertEqual(driver.calls[-1], {"depth": 10, "limit": 800})
 
+    def test_safari_web_area_is_read_at_depth_ten(self):
+        from harness.skyfall_agent import DriverDevice
+
+        class SafariDriver:
+            def __init__(self):
+                self.calls = []
+
+            def frontmost(self):
+                return "Safari"
+
+            def elements(self, **kwargs):
+                self.calls.append(kwargs)
+                return []
+
+        driver = SafariDriver()
+        DriverDevice(driver).observe()
+        self.assertEqual(driver.calls[-1], {"depth": 10, "limit": 800})
+
 
 class Tasks20DryRunTests(unittest.TestCase):
     def test_each_extra_task_runs_verified_offline(self):

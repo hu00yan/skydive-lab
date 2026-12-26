@@ -895,7 +895,7 @@ class DriverDevice:
     def _binding_for(self, app: str) -> str | None:
         return self.window_bindings.get((app or "").strip().lower())
 
-    DEEP_APPS = {"system settings": 10, "系统设置": 10}
+    DEEP_APPS = {"system settings": 10, "系统设置": 10, "safari": 10}
 
     def observe(self) -> list[Element]:
         try:
@@ -913,7 +913,19 @@ class DriverDevice:
             return self.driver.elements(window=window)
         return self.driver.elements()
 
+    def menu_elements(self) -> list[Element]:
+        """The front app's menu-bar items, for a click the window tree cannot answer."""
+        fn = getattr(self.driver, "menu_elements", None)
+        if not callable(fn):
+            return []
+        try:
+            return list(fn() or [])
+        except Exception:  # noqa: BLE001 - no menu source is simply no fallback
+            return []
+
     def act(self, action: str, element: Element | None = None, text: str = "") -> dict:
+        if action == "click" and element is not None and (element.meta or {}).get("menu"):
+            return self.driver.act("press", element, text)
         return self.driver.act(action, element, text)
 
     def activate(self, app: str) -> dict:
@@ -1163,6 +1175,8 @@ class SkyfallAgent:
     def _learn_pin(self, element: Element) -> None:
         fn = self._memory_call("remember_pin")
         if fn is None:
+            return
+        if (element.meta or {}).get("menu"):
             return
         app, window = self._context()
         path = (element.meta or {}).get("path") or ()
@@ -1543,18 +1557,36 @@ class SkyfallAgent:
             outcome = self._run_targeted_query(step, query)
             if outcome["verified"]:
                 return outcome
+            if (outcome.get("outcome") == "idle" and step.action in ("click", "press")
+                    and callable(getattr(self.device, "menu_elements", None))):
+                fallback = self._run_targeted_query(step, query, menu=True)
+                if fallback["verified"]:
+                    return fallback
+                if fallback.get("outcome") != "idle":
+                    outcome = fallback
             attempts.append(outcome)
         real = next((o for o in attempts if o.get("outcome") != "idle"), None)
         chosen = real or attempts[-1]
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
 
-    def _run_targeted_query(self, step: PlanStep, query: str) -> dict:
+    def _run_targeted_query(self, step: PlanStep, query: str, *,
+                            menu: bool = False) -> dict:
         trigger = Change(self.clock.now(), "agent", f"step:{step.action}")
         source = self.source_factory(trigger)
+
+        menu_source = getattr(self.device, "menu_elements", None) if menu else None
+
+        def observe() -> list[Element]:
+            elements = list(self._observe() or [])
+            if callable(menu_source) and step.action in ("click", "press"):
+                elements += menu_source()
+            return elements
+
         loop = SkyfallLoop(
-            query, source=source, observe=self._observe, policy=self.policy,
-            act=lambda action: self._act_target(step, action.element),
+            query, source=source, observe=observe, policy=self.policy,
+            act=lambda action: self._act_target(step, action.element,
+                                                getattr(action, "kind", "")),
             verify=self._verify_for(step), clock=self.clock,
             max_attempts=self.max_attempts)
         started = time.perf_counter()
@@ -1586,8 +1618,10 @@ class SkyfallAgent:
             cancelled=cancelled, by=final.by, observe_ms=final.observe_ms,
             decide_ms=final.decide_ms, ms=round(ms, 2), expect=step.expect or "")
 
-    def _act_target(self, step: PlanStep, element: Element | None) -> dict:
-        return self.device.act(step.action, element, step.text)
+    def _act_target(self, step: PlanStep, element: Element | None,
+                    kind: str = "") -> dict:
+        verb = "press" if kind == "press" else step.action
+        return self.device.act(verb, element, step.text)
 
     EXPECT_ROLES = frozenset({"window", "heading", "title"})
 

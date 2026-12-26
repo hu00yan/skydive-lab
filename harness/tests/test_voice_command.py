@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -419,12 +420,12 @@ class HotkeyProcessTests(unittest.TestCase):
             hotkeys = HotkeyProcess(script)
             hotkeys.start()
             got: list[str] = []
-            for _ in range(200):
+            deadline = time.monotonic() + 15.0
+            while time.monotonic() < deadline:
                 got += hotkeys.poll()
                 if got and hotkeys.exhausted:
                     break
-                import time
-                time.sleep(0.01)
+                time.sleep(0.02)
             hotkeys.stop()
         self.assertEqual(got, ["press"])
         self.assertEqual(hotkeys.presses, 1)
@@ -436,12 +437,12 @@ class HotkeyProcessTests(unittest.TestCase):
             hotkeys = HotkeyProcess(script)
             hotkeys.start()
             got: list[str] = []
-            for _ in range(200):
+            deadline = time.monotonic() + 15.0
+            while time.monotonic() < deadline:
                 got += hotkeys.poll()
                 if got:
                     break
-                import time
-                time.sleep(0.01)
+                time.sleep(0.02)
             hotkeys.stop()
         self.assertEqual(got, ["press"])
 

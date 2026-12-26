@@ -928,6 +928,19 @@ class DriverDevice:
     def frontmost(self) -> str:
         return self.driver.frontmost()
 
+    def bound_window_open(self, app: str) -> bool | None:
+        """Whether the bound window for `app` is still open (None when unbound)."""
+        window = self._binding_for(app)
+        if not window:
+            return None
+        check = getattr(self.driver, "bound_window_open", None)
+        if not callable(check):
+            return None
+        try:
+            return check(app, window)
+        except Exception:  # noqa: BLE001 - an unreadable answer is not "closed"
+            return None
+
     def verify_focus(self, element: Element) -> dict:
         return self.driver.verify_focus(element)
 
@@ -1757,13 +1770,43 @@ class SkyfallAgent:
             reasons.append(f"{query!r}: {choice.detail}")
         return {"element": None, "calls": calls, "reason": "; ".join(reasons)}
 
+    def _bound_window_closed(self) -> bool:
+        """A post-key observation refusal counts only when the bound window is gone.
+
+        A key that closes the bound window (cmd+w) leaves nothing bound to
+        read; the app's remaining window list, not the refusal alone, proves
+        the close happened.
+        """
+        check = getattr(self.device, "bound_window_open", None)
+        if not callable(check):
+            return False
+        app, window = self._context()
+        if not window or window == "*":
+            return False
+        try:
+            return check(app) is False
+        except Exception:  # noqa: BLE001 - an unreadable window list is not proof
+            return False
+
     def _run_key(self, step: PlanStep) -> dict:
         started = time.perf_counter()
         try:
             before = self._observe()
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
+                                 text=step.text)
+        try:
             receipt = self.device.act("key", None, step.text)
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
+                                 text=step.text)
+        try:
             after = self._observe()
         except Exception as exc:  # noqa: BLE001
+            if self._bound_window_closed():
+                ms = (time.perf_counter() - started) * 1000.0
+                return _step_outcome("key", True, "bound window closed after key",
+                                     text=step.text, receipt=receipt, ms=round(ms, 2))
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
         changed = self._tree_key(before) != self._tree_key(after)

@@ -1168,6 +1168,14 @@ class MacDriver(ForegroundGate, Driver):
                 return root
         return None
 
+    def bound_window_open(self, app: str, window: str) -> bool | None:
+        """True while the app still lists a standard window bearing the bound title."""
+        element, windows = self._app_windows(app)
+        if element is None:
+            return None
+        pid = self.ax.pid_named(app)
+        return self._matched_bound(list(windows), window, pid) is not None
+
     def _bound_roots(self, roots, window: str, app_name: str,
                      pid: int | None = None) -> list:
         """Roots belonging to the bound window, refusing a different front window.

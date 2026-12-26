@@ -124,6 +124,34 @@ class SilentEditor(DemoDevice):
         raise Unsupported("'editable area' exposes no readable AXValue")
 
 
+class BoundWindowCloser(DemoDevice):
+    """Finder whose bound window closes on cmd+w; observing it then refuses."""
+
+    def __init__(self, still_open: bool = False):
+        super().__init__()
+        self.closed = False
+        self.still_open = still_open
+
+    def _binding_for(self, app):
+        return "skyfall-eval"
+
+    def observe(self):
+        if self.closed:
+            from harness.driver_macos import WindowMismatch
+            raise WindowMismatch(
+                "bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['']")
+        return super().observe()
+
+    def act(self, action, element=None, text=""):
+        receipt = super().act(action, element, text)
+        if action == "key" and text == "cmd+w":
+            self.closed = True
+        return receipt
+
+    def bound_window_open(self, app):
+        return True if self.still_open else not self.closed
+
+
 class CheckboxPanelFinder(DemoDevice):
     """Finder with a View Options sheet holding Show item info.
 
@@ -501,6 +529,30 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual(result.status, "failed")
             self.assertIn("not in the tree text", result.reason)
             self.assertEqual(len(result.steps), 1)
+
+    def test_key_that_closes_the_bound_window_verifies_when_the_window_is_gone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = BoundWindowCloser()
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("open", app="Finder"),
+                PlanStep("key", text="cmd+w")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("close the Finder window")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertTrue(result.steps[1]["verified"])
+            self.assertIn("bound window closed after key", result.steps[1]["reason"])
+            self.assertTrue(device.closed)
+
+    def test_key_refusal_stays_failed_when_the_bound_window_is_still_open(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = BoundWindowCloser(still_open=True)
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("open", app="Finder"),
+                PlanStep("key", text="cmd+w")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("close the Finder window")
+            self.assertEqual(result.status, "failed")
+            self.assertIn("WindowMismatch", result.reason)
 
     def test_barge_in_cancels_the_first_attempt_and_still_verifies_once(self):
         clock = FakeClock(0.0)

@@ -1,0 +1,137 @@
+{
+  "when": "2026-12-26T23:47:01Z",
+  "machine": "macbook.local",
+  "idle_before_s": 2558,
+  "screen_locked": false,
+  "frontmost_before": "TextEdit",
+  "frontmost_restored": "TextEdit",
+  "scratch": "~/.capy/work/instant-demo/instant-scratch.txt",
+  "commands": [
+    {
+      "instruction": "type \"hello from instant\"",
+      "status": "failed",
+      "plan_source": "instant:type",
+      "wall_ms": 1401.1,
+      "agent_wall_ms": 1401.1,
+      "steps": [],
+      "reason": "step 0 type failed and no replans left: read-back failed: Unsupported: 'editable area' exposes no readable AXValue; typed text 'hello from instant' not in the tree text",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "scroll down",
+      "status": "failed",
+      "plan_source": "instant:scroll",
+      "wall_ms": 312.7,
+      "agent_wall_ms": 312.6,
+      "steps": [],
+      "reason": "step 0 scroll failed and no replans left: tree unchanged",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "scroll up",
+      "status": "done",
+      "plan_source": "instant:scroll",
+      "wall_ms": 257.5,
+      "agent_wall_ms": 257.5,
+      "steps": [
+        {
+          "action": "scroll",
+          "verified": true,
+          "reason": "tree changed after scroll",
+          "text": "-12",
+          "receipt": {
+            "did": "executed",
+            "action": "scroll",
+            "driver": "macos",
+            "target": null,
+            "text": "-12",
+            "dy": -12,
+            "dx": 0
+          },
+          "ms": 256.82
+        }
+      ],
+      "reason": "",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "again",
+      "status": "done",
+      "plan_source": "instant:again",
+      "wall_ms": 261.0,
+      "agent_wall_ms": 261.0,
+      "steps": [
+        {
+          "action": "scroll",
+          "verified": true,
+          "reason": "tree changed after scroll",
+          "text": "-12",
+          "receipt": {
+            "did": "executed",
+            "action": "scroll",
+            "driver": "macos",
+            "target": null,
+            "text": "-12",
+            "dy": -12,
+            "dx": 0
+          },
+          "ms": 260.17
+        }
+      ],
+      "reason": "",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "close window",
+      "status": "done",
+      "plan_source": "instant:close",
+      "wall_ms": 313.1,
+      "agent_wall_ms": 313.0,
+      "steps": [
+        {
+          "action": "key",
+          "verified": true,
+          "reason": "bound window closed after key",
+          "text": "cmd+w",
+          "receipt": {
+            "did": "executed",
+            "action": "key",
+            "driver": "macos",
+            "target": null,
+            "text": "cmd+w",
+            "key": "cmd+w",
+            "keycode": 13,
+            "flags": 1048576,
+            "modifiers_before": 0,
+            "modifiers_after": 0
+          },
+          "ms": 312.24
+        }
+      ],
+      "reason": "",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "open Calculator",
+      "status": "done",
+      "plan_source": "instant:open",
+      "wall_ms": 480.5,
+      "agent_wall_ms": 480.4,
+      "steps": [
+        {
+          "action": "open",
+          "verified": true,
+          "reason": "frontmost is 'Calculator'",
+          "receipt": {
+            "app": "Calculator",
+            "frontmost": true,
+            "via": "bundle"
+          },
+          "ms": 479.59
+        }
+      ],
+      "reason": "",
+      "frontmost": "Calculator"
+    }
+  ]
+}

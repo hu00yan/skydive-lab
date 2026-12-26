@@ -1,0 +1,41 @@
+{
+  "when": "2026-12-26T22:58:08Z",
+  "machine": "macbook.local",
+  "idle_before_s": 2475,
+  "screen_locked": false,
+  "frontmost_before": "Safari",
+  "frontmost_restored": "Safari",
+  "scratch": "~/.capy/work/instant-demo/instant-scratch.txt",
+  "commands": [
+    {
+      "instruction": "type hello from instant",
+      "status": "unplanned",
+      "plan_source": "",
+      "wall_ms": 5.6,
+      "agent_wall_ms": 5.6,
+      "steps": [],
+      "reason": "no template or model produced a plan",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "scroll down",
+      "status": "failed",
+      "plan_source": "instant:scroll",
+      "wall_ms": 793.7,
+      "agent_wall_ms": 793.6,
+      "steps": [],
+      "reason": "step 0 scroll failed and no replans left: tree unchanged",
+      "frontmost": "TextEdit"
+    },
+    {
+      "instruction": "again",
+      "status": "failed",
+      "plan_source": "instant:again",
+      "wall_ms": 305.9,
+      "agent_wall_ms": 305.9,
+      "steps": [],
+      "reason": "step 0 scroll failed and no replans left: tree unchanged",
+      "frontmost": "TextEdit"
+    }
+  ]
+}

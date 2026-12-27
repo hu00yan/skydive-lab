@@ -160,7 +160,16 @@ def run_task(task: dict, instruction: str, bindings: dict, ax, ev) -> dict:
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="E1,E5,E9",
+                    help="comma-separated task ids to run (default E1,E5,E9)")
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args(argv)
+    want = [t.strip() for t in args.only.split(",") if t.strip()]
+    out_path = Path(args.out)
     ax, ev = CtypesAX(), CtypesEvents()
     if not ax.trusted():
         print(json.dumps({"gate": "no_ax_trust"}))
@@ -176,31 +185,34 @@ def main() -> int:
     cleared = clear_doc(ax)
 
     results = []
-    # E1: show the Finder window in list view
-    r1 = run_task(by_id["E1"], by_id["E1"]["instruction"],
-                  {"Finder": "skyfall-eval"}, ax, ev)
-    win = finder_window(ax)
-    r1["effect"] = {
-        "list_view_selected": (ax.attr(find_radio(ax, win, "list view"), "AXValue")
-                               if win is not None else None),
-        "icon_view_selected": (ax.attr(find_radio(ax, win, "icon view"), "AXValue")
-                               if win is not None else None),
-    }
-    results.append(r1)
+    if "E1" in want:
+        # E1: show the Finder window in list view
+        r1 = run_task(by_id["E1"], by_id["E1"]["instruction"],
+                      {"Finder": "skyfall-eval"}, ax, ev)
+        win = finder_window(ax)
+        r1["effect"] = {
+            "list_view_selected": (ax.attr(find_radio(ax, win, "list view"), "AXValue")
+                                   if win is not None else None),
+            "icon_view_selected": (ax.attr(find_radio(ax, win, "icon view"), "AXValue")
+                                   if win is not None else None),
+        }
+        results.append(r1)
 
-    # E5: type into the TextEdit scratch document
-    r5 = run_task(by_id["E5"], by_id["E5"]["instruction"],
-                  {"TextEdit": "scratch.txt"}, ax, ev)
-    tw = textedit_window(ax)
-    area = find_text_area(ax, tw) if tw is not None else None
-    r5["effect"] = {"text": ax.attr(area, "AXValue") if area is not None else None}
-    results.append(r5)
+    if "E5" in want:
+        # E5: type into the TextEdit scratch document
+        r5 = run_task(by_id["E5"], by_id["E5"]["instruction"],
+                      {"TextEdit": "scratch.txt"}, ax, ev)
+        tw = textedit_window(ax)
+        area = find_text_area(ax, tw) if tw is not None else None
+        r5["effect"] = {"text": ax.attr(area, "AXValue") if area is not None else None}
+        results.append(r5)
 
-    # E9: close the Finder window
-    r9 = run_task(by_id["E9"], by_id["E9"]["instruction"],
-                  {"Finder": "skyfall-eval"}, ax, ev)
-    r9["effect"] = {"finder_window_gone": finder_window(ax) is None}
-    results.append(r9)
+    if "E9" in want:
+        # E9: close the Finder window
+        r9 = run_task(by_id["E9"], by_id["E9"]["instruction"],
+                      {"Finder": "skyfall-eval"}, ax, ev)
+        r9["effect"] = {"finder_window_gone": finder_window(ax) is None}
+        results.append(r9)
 
     # leave the desktop as we found it: scratch empty + closed, Finder in icon view
     clear_doc(ax)
@@ -222,7 +234,7 @@ def main() -> int:
         "results": results,
         "when": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
-    OUT.write_text(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
+    out_path.write_text(json.dumps(summary, indent=1, ensure_ascii=False, default=str))
     print(json.dumps({k: v for k, v in summary.items() if k != "results"}, indent=1,
                      ensure_ascii=False))
     for r in results:

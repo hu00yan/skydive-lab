@@ -669,11 +669,12 @@ def run_listen(*, live: bool, min_idle: int, key: str, mods: str,
     if hud:
         hud_proc = HudProcess(ensure_hud_binary())
         hud_proc.start()
+        downstream = emit
 
         def emit_both(event: dict) -> None:
             hud_proc.send(event)
-            if emit is not None:
-                emit(event)
+            if downstream is not None:
+                downstream(event)
 
         emit = emit_both
     try:

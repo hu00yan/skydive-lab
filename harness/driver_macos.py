@@ -1223,13 +1223,15 @@ class MacDriver(ForegroundGate, Driver):
                 return
             role = self.ax.attr(node, "AXRole")
             title = self.ax.attr(node, "AXTitle")
-            if role == "AXMenuItem" and isinstance(title, str) and title.strip():
+            if (role in ("AXMenuItem", "AXMenuBarItem")
+                    and isinstance(title, str) and title.strip()):
                 actions = self.ax.actions(node) or []
                 if "AXPress" in actions:
                     out.append(Element(
                         "menuitem", title.strip(), 0, 0, 0, 0, "ax", 1.0,
                         {"handle": node, "app": name, "actions": actions,
-                         "menu": True, "path": path}))
+                         "menu": True, "menubar": role == "AXMenuBarItem",
+                         "path": path}))
             for index, kid in enumerate(self.ax.children(node)):
                 visit(kid, level + 1, path + (index,))
 

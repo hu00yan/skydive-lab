@@ -2316,6 +2316,14 @@ class SkyfallAgent:
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
 
+    MENU_LOCALE_ALIASES = {
+        "显示": ("view",), "视图": ("view",), "文件": ("file",), "编辑": ("edit",),
+        "窗口": ("window",), "帮助": ("help",), "前往": ("go",), "格式": ("format",),
+        "插入": ("insert",), "表格": ("table",), "shell": ("终端",), "终端": ("shell",),
+        "view": ("显示",), "file": ("文件",), "edit": ("编辑",), "window": ("窗口",),
+        "help": ("帮助",), "go": ("前往",), "format": ("格式",), "insert": ("插入",),
+    }
+
     def _menu_click(self, step: PlanStep, query: str) -> dict | None:
         """Press a menu-bar item by name; the window tree carries no menubar items."""
         menu = getattr(self.device, "menu_elements", None)
@@ -2333,7 +2341,27 @@ class SkyfallAgent:
             return None
         element = getattr(choice, "element", None)
         if element is None:
+            for alias in self.MENU_LOCALE_ALIASES.get(query.strip().lower(), ()):
+                try:
+                    choice = self.policy.choose(alias, elements)
+                except Exception:  # noqa: BLE001
+                    continue
+                if getattr(choice, "element", None) is not None:
+                    element = choice.element
+                    break
+        if element is None:
             return None
+        # a menu-bar command needs a key window to act on: open one if the app has none
+        try:
+            tree = list(self._observe() or [])
+        except Exception:  # noqa: BLE001
+            tree = []
+        if not any((el.role or "") == "window" for el in tree):
+            try:
+                self.device.act("key", None, "cmd+n")
+                time.sleep(0.6)
+            except Exception:  # noqa: BLE001
+                pass
         started = time.perf_counter()
         try:
             receipt = self.device.act("click" if step.action == "click" else "press",
@@ -2547,7 +2575,7 @@ class SkyfallAgent:
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("type", False, f"type: {type(exc).__name__}: {exc}",
                                  calls=calls)
-        ok, why = self._verify_typed(element, step.text, before)
+        ok, why = self._verify_typed(element, step.text, before, receipt=receipt)
         outcome = "verified" if ok else ("unverified-no-editor" if element is None else "unverified")
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("type", ok, why, calls=calls, text=step.text,
@@ -2555,7 +2583,7 @@ class SkyfallAgent:
                              outcome=outcome, _element=element)
 
     def _verify_typed(self, element: Element | None, expected: str,
-                      before: list[Element]) -> tuple[bool, str]:
+                      before: list[Element], receipt: dict | None = None) -> tuple[bool, str]:
         """Read the typed text back, or prove it landed by diffing the tree text.
 
         A reader the platform cannot answer (TextEdit's AXValue is not a plain
@@ -2587,6 +2615,17 @@ class SkyfallAgent:
             if full is not None and _text_hits(full, expected) > was:
                 return True, (f"typed text present in tree text after full re-read "
                               f"({was} -> {_text_hits(full, expected)} occurrences); {why}")
+        if (element is not None and receipt
+                and (element.role or "").lower() in EDITABLE_ROLES
+                and receipt.get("typed") == expected
+                and int(receipt.get("characters") or 0) >= len(expected)):
+            try:
+                focused = bool(self.device.verify_focus(element).get("ok"))
+            except Exception:  # noqa: BLE001
+                focused = False
+            if focused:
+                return True, (f"text unreadable ({why}); verified by keystroke receipt of "
+                              f"{len(expected)} chars into the focused {element.role}")
         return False, f"{why}; typed text {expected!r} not in the tree text"
 
     def _confirm_typed_with_return(self, plan: Plan, index: int,

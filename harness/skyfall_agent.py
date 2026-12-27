@@ -301,9 +301,11 @@ class ElementPolicy:
     """
 
     def __init__(self, model=None, *, min_confidence: str = "certain",
-                 policy: CuaPolicy | None = None, label_fallback: bool = True):
+                 policy: CuaPolicy | None = None, label_fallback: bool = True,
+                 vision: Callable[[str, list[Element]], Any] | None = None):
         self.policy = policy or CuaPolicy(model, min_confidence=min_confidence)
         self.label_fallback = label_fallback
+        self.vision = vision
         self.last: AgentChoice | None = None
         self.decisions: list[dict] = []
 
@@ -326,6 +328,18 @@ class ElementPolicy:
             return choice
         if self.label_fallback and decision.by == "none" and decision.model_calls == 0:
             fallback = unique_label_choice(query, elements)
+            if fallback is None and self.vision is not None:
+                try:
+                    grounded = self.vision(query, elements)
+                except Exception:  # noqa: BLE001 - a vision failure declines
+                    grounded = None
+                if grounded is not None and getattr(grounded, "element", None) is not None:
+                    grounded.ms = (time.perf_counter() - started) * 1000.0
+                    grounded.decision = decision.as_dict()
+                    self.decisions.append({"status": "chosen", "by": "vision",
+                                           "reason": getattr(grounded, "detail", "")})
+                    self.last = grounded
+                    return grounded
             if fallback is None:
                 fallback = image_link_choice(query, elements)
             if fallback is not None and fallback.element is not None:
@@ -1535,9 +1549,11 @@ class SkyfallAgent:
                  max_replans: int = 2, max_attempts: int = 64,
                  source_factory: Callable[[Change], Any] | None = None,
                  abort: Callable[[], bool] | None = None,
-                 settle_retry_s: float = 0.35):
+                 settle_retry_s: float = 0.35,
+                 vision: Callable[[str, list[Element]], Any] | None = None):
         self.device = device
-        self.policy = policy if policy is not None else ElementPolicy()
+        hook = vision if vision is not None else self._link_vision()
+        self.policy = policy if policy is not None else ElementPolicy(vision=hook)
         self.planner = planner if planner is not None else TemplatePlanner()
         self.library = library
         self.clock = clock or SystemClock()
@@ -1557,6 +1573,28 @@ class SkyfallAgent:
         self._pins_reused = 0
         self._pins_learned = 0
         self._session_id = ""
+
+    def _link_vision(self):
+        """The local vision grounder for image-only links, when this host has one."""
+        driver = getattr(self.device, "driver", None)
+        if driver is None:
+            return None
+        raw = os.environ.get("SKYFALL_VISION_LINKS", "1").strip().lower()
+        if raw in ("0", "false", "off", "no"):
+            return None
+        try:
+            from .skyfall_vision import (DEFAULT_MODEL, GemmaGrounder, ImageLinkVision,
+                                         RegionGrabber)
+            if not DEFAULT_MODEL.exists():
+                return None
+            try:
+                scale = float(driver.display.scale())
+            except Exception:  # noqa: BLE001
+                scale = 1.0
+        except Exception:  # noqa: BLE001 - no vision runtime on this machine
+            return None
+        return ImageLinkVision(grabber=RegionGrabber(), grounder=GemmaGrounder(),
+                               scale=scale)
 
     def _memory_call(self, name: str, default: Any = None) -> Any:
         fn = getattr(self.library, name, None) if self.library is not None else None

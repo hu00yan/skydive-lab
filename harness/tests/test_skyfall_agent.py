@@ -16,8 +16,8 @@ import unittest
 from pathlib import Path
 
 from harness.elements import Element
-from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice, DriverDevice,
-                                  parse_window_bindings,
+from harness.skyfall_agent import (AgentChoice, AgentResult, CompositePlanner, DemoDevice,
+                                  DriverDevice, parse_window_bindings,
                                    ElementPolicy, JsonlFlowLibrary,
                                    MemoryLayerBridge, ModelPlanner, Plan,
                                    PlanStep, ScriptPlanner, SkyfallAgent,
@@ -1303,6 +1303,25 @@ class HardSuiteFixTests(unittest.TestCase):
         ]
         choice = ElementPolicy().choose("arrow link", els)
         self.assertIsNone(choice.element)
+
+    def test_the_vision_hook_grounds_an_image_only_link_before_the_unique_fallback(self):
+        calls = []
+
+        def vision(query, elements):
+            calls.append(query)
+            link = next(e for e in elements if (e.meta or {}).get("image_only"))
+            return AgentChoice(link, "vision", 1.0, calls=1, detail="vision: grounded")
+
+        els = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Back to home", 229, 380, 89, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+        ]
+        choice = ElementPolicy(vision=vision).choose("arrow link", els)
+        self.assertEqual(calls, ["arrow link"])
+        self.assertEqual(choice.by, "vision")
+        self.assertEqual(choice.element.label, "go.svg")
 
 
 if __name__ == "__main__":

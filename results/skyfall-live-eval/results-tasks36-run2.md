@@ -23,6 +23,16 @@ per host; `127.0.0.1` was already answered). Gates in
 **T30 (the clip target)**: step times `[549.5, 953.4, 523.2, 557.1]` ms,
 was `[4447.6, 2078.2, 4828.4, 5549.0]` ms — the 4.8 s p99 is gone.
 
+### p99 / max outliers (2 of 114 steps)
+
+| step | ms | cause |
+| --- | ---: | --- |
+| E13 step 2 (click Preview menu `Markup` → `Show Markup Toolbar`) | 29 025 | `verify_ms` 28 680 ms — one-off AX stall on the full read right after a menu click; all other Preview steps ≤ 738 ms |
+| T32 step 2 (image-only link) | 13 920 | `decide_ms` 14 160 ms in the 16 s wall — local Gemma engine load (9.5 s) + warm-up + the declined grounding call, before the unique-image-only-link rule chose `go.svg` (0 calls recorded) |
+
+Excluding these two steps the distribution is **p50 553.5 / p95 1059.4 /
+p99 1349.1 / max 2549.9 ms** (max = E9).
+
 ## Failures (6; 5 are new vs the earlier pass)
 
 | id | class | what happened | new? |

@@ -447,7 +447,12 @@ def _note_hits(elements: list, title: str) -> list:
 
 def reset_notes(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
                 timeout: float = 8.0) -> dict:
-    """Open Notes and make sure the one shared scratch note exists."""
+    """Open Notes and leave the one shared scratch note carrying only the fixture body.
+
+    A note that already exists is rewritten to `body` (not just found): earlier
+    passes type lines into it, and the accumulated text makes the note's title
+    ambiguous for the label matcher (E12/T29 both failed on two matches).
+    """
     ns = spec.get("notes_scratch") or {}
     title = str(ns.get("title") or "").strip()
     body = str(ns.get("body") or "").strip()
@@ -460,14 +465,35 @@ def reset_notes(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         if not _standard_windows(driver, "Notes"):
             raise SetupError("Notes did not open a window")
     report = {"window_created": not existing_window, "scratch": title,
-              "scratch_created": False}
+              "scratch_created": False, "scratch_reset": False}
     if not title:
         return report
     try:
         elements = driver.elements(app="Notes")
     except Exception as exc:  # noqa: BLE001
         raise SetupError(f"Notes cannot be read: {type(exc).__name__}: {exc}") from exc
-    if _note_hits(elements, title):
+    hits = _note_hits(elements, title)
+    if hits:
+        text = f"{title}\n{body}" if body else title
+        try:
+            note = hits[0]
+            driver.click(note.cx, note.cy)
+            wait(0.3)
+            refreshed = driver.elements(app="Notes")
+            editor = next((e for e in refreshed
+                           if (e.role or "").lower() in ("editor", "textarea", "text area")),
+                          None)
+            if editor is not None:
+                driver.click(editor.cx, editor.cy)
+                wait(0.2)
+            driver.key("cmd+a")
+            wait(0.1)
+            driver.type_text(text)
+            wait(0.6)
+        except Exception as exc:  # noqa: BLE001
+            report["scratch_reset_error"] = f"{type(exc).__name__}: {exc}"
+            return report
+        report["scratch_reset"] = True
         return report
     button = next((e for e in elements
                    if (e.role or "").lower() == "button"

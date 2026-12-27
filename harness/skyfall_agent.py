@@ -2417,7 +2417,7 @@ class SkyfallAgent:
         if not changed and self.settle_retry_s > 0:
             # The tree can lag a key press by a frame (a focus ring, an
             # address-bar popup): re-read for a short settle before failing.
-            deadline = time.perf_counter() + max(self.settle_retry_s, 0.3)
+            deadline = time.perf_counter() + max(self.settle_retry_s, 0.6)
             while not changed and time.perf_counter() < deadline:
                 time.sleep(0.1)
                 try:

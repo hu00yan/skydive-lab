@@ -210,6 +210,40 @@ def cleanup_pass(spec: dict, setup_report: dict) -> dict:
     return report
 
 
+NOTIFY_HOST_FILE = Path.home() / ".capy/work/skyfall-eval/notify-host.txt"
+LOOPBACK_NOTIFY = "http://127.0.0.1:8791/"
+
+
+def fresh_notify_steps(steps: list[dict]) -> tuple[list[dict], str | None]:
+    """Serve the loopback notification page from a virgin host for this pass.
+
+    Safari keeps the notification decision per host and remembers it forever:
+    once 127.0.0.1 has answered the prompt the card never appears again, so
+    the task would measure an auto-denied page instead of the permission card.
+    `<n>.localhost` resolves to loopback on macOS and the counter moves once
+    per pass, so every run asks a fresh origin. The task file is untouched.
+    """
+    if not any(LOOPBACK_NOTIFY in str(step.get("text") or "") for step in steps):
+        return steps, None
+    count = 0
+    if NOTIFY_HOST_FILE.exists():
+        try:
+            count = int(NOTIFY_HOST_FILE.read_text().strip() or 0)
+        except ValueError:
+            count = 0
+    count += 1
+    NOTIFY_HOST_FILE.parent.mkdir(parents=True, exist_ok=True)
+    NOTIFY_HOST_FILE.write_text(str(count))
+    host = f"n{count}.localhost"
+    out = []
+    for step in steps:
+        text = step.get("text") or ""
+        if LOOPBACK_NOTIFY in text:
+            step = {**step, "text": text.replace(LOOPBACK_NOTIFY, f"http://{host}:8791/")}
+        out.append(step)
+    return out, host
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--tasks", default="tasks.json",
@@ -247,7 +281,10 @@ def main(argv: list[str] | None = None) -> int:
         if task.get("prepare_state"):
             prepare_task_state(setup, str(task["prepare_state"]))
         plan_path = runs_dir / f"{task['id']}.plan.json"
-        plan_path.write_text(json.dumps({"steps": task["steps"]}, ensure_ascii=False),
+        plan_steps, notify_host = fresh_notify_steps(task["steps"])
+        if notify_host:
+            print(f"fresh notify origin for {task['id']}: {notify_host}")
+        plan_path.write_text(json.dumps({"steps": plan_steps}, ensure_ascii=False),
                              encoding="utf-8")
         bindings = bindings_for(task, bindings_default)
         if not wake_display():
@@ -293,6 +330,7 @@ def main(argv: list[str] | None = None) -> int:
             "reason_log": (payload.get("log") or [])[-4:],
             "window_bindings": bindings,
             "prepare_state": task.get("prepare_state"),
+            "notify_host": notify_host,
             "wall_seconds": payload["wall_seconds"],
         }
         records.append(rec)

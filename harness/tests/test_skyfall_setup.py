@@ -318,6 +318,72 @@ class _TwoAppDriver:
         return real.elements(depth=depth, limit=limit, app=app, window=window)
 
 
+class SafariPageTests(unittest.TestCase):
+    def _driver(self, url):
+        from harness.elements import Element
+
+        class FakeSafari:
+            def elements(self, app=None, **kw):
+                return [Element("window", "Skyfall Safari Lab", 0, 0, 900, 600, "ax"),
+                        Element("field", "smart search field", 100, 20, 400, 24, "ax",
+                                meta={"value": url})]
+
+        return FakeSafari()
+
+    def test_the_page_is_read_from_the_address_field_not_the_title(self):
+        from harness import skyfall_setup
+        from pathlib import Path
+
+        target = Path("/tmp/safari-lab/index.html")
+        self.assertTrue(skyfall_setup._safari_on_page(
+            self._driver("file:///tmp/safari-lab/index.html"), "Skyfall Safari Lab", target))
+        self.assertFalse(skyfall_setup._safari_on_page(
+            self._driver("http://n31.localhost:8791/notify.html"), "Skyfall Safari Lab", target))
+        self.assertFalse(skyfall_setup._safari_on_page(
+            self._driver(""), "Skyfall Safari Lab", target))
+
+    def test_reset_safari_reopens_a_window_left_on_another_page(self):
+        from harness import skyfall_setup
+        from harness.elements import Element
+        from pathlib import Path
+
+        reopened = []
+
+        class FakeSafariDriver:
+            def __init__(self):
+                self.pages = ["notify.html"]
+                self.ax = mock.Mock()
+                self.ax.attr.return_value = "close-button"
+                self.ax.perform.side_effect = self._close
+
+            def _close(self, _button, _action):
+                self.pages = []
+
+            def elements(self, app=None, **kw):
+                url = "" if not self.pages else f"http://n31.localhost:8791/{self.pages[0]}"
+                return [Element("field", "smart search field", 100, 20, 400, 24, "ax",
+                                meta={"value": url})]
+
+        driver = FakeSafariDriver()
+        spec = {"safari_window": {"path": "/tmp/safari-lab/index.html",
+                                  "title": "Skyfall Safari Lab"}}
+
+        def fake_run(cmd, **kw):
+            reopened.append(cmd)
+            driver.pages = ["index.html"]
+
+        with mock.patch.object(skyfall_setup, "_standard_windows",
+                               lambda d, app: [{"title": "Skyfall Safari Lab",
+                                                "standard": True, "handle": "win"}]), \
+                mock.patch.object(skyfall_setup, "_wait_for_window", lambda *a, **k: True), \
+                mock.patch.object(skyfall_setup, "_raise_window", lambda *a, **k: None):
+            report = skyfall_setup.reset_safari(spec, driver, run=fake_run,
+                                                wait=lambda s: None)
+        self.assertTrue(reopened, "a window on notify.html must be closed and reopened")
+        self.assertTrue(report["created"])
+        self.assertEqual(driver.pages, ["index.html"])
+
+
 class TextEditAlertTests(unittest.TestCase):
     def test_the_autosave_alert_is_reverted_to_the_file_on_disk(self):
         from harness import skyfall_setup

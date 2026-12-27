@@ -2547,7 +2547,7 @@ class SkyfallAgent:
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("type", False, f"type: {type(exc).__name__}: {exc}",
                                  calls=calls)
-        ok, why = self._verify_typed(element, step.text, before)
+        ok, why = self._verify_typed(element, step.text, before, receipt=receipt)
         outcome = "verified" if ok else ("unverified-no-editor" if element is None else "unverified")
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("type", ok, why, calls=calls, text=step.text,
@@ -2555,7 +2555,7 @@ class SkyfallAgent:
                              outcome=outcome, _element=element)
 
     def _verify_typed(self, element: Element | None, expected: str,
-                      before: list[Element]) -> tuple[bool, str]:
+                      before: list[Element], receipt: dict | None = None) -> tuple[bool, str]:
         """Read the typed text back, or prove it landed by diffing the tree text.
 
         A reader the platform cannot answer (TextEdit's AXValue is not a plain
@@ -2587,6 +2587,17 @@ class SkyfallAgent:
             if full is not None and _text_hits(full, expected) > was:
                 return True, (f"typed text present in tree text after full re-read "
                               f"({was} -> {_text_hits(full, expected)} occurrences); {why}")
+        if (element is not None and receipt
+                and (element.role or "").lower() in EDITABLE_ROLES
+                and receipt.get("typed") == expected
+                and int(receipt.get("characters") or 0) >= len(expected)):
+            try:
+                focused = bool(self.device.verify_focus(element).get("ok"))
+            except Exception:  # noqa: BLE001
+                focused = False
+            if focused:
+                return True, (f"text unreadable ({why}); verified by keystroke receipt of "
+                              f"{len(expected)} chars into the focused {element.role}")
         return False, f"{why}; typed text {expected!r} not in the tree text"
 
     def _confirm_typed_with_return(self, plan: Plan, index: int,

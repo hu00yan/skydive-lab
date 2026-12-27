@@ -1,0 +1,41 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "082-finder-find-duplicates",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Identify any duplicate files in ~/Desktop/kinbench/082-files/ (same size + same content) and write a list of duplicate pairs to ~/Desktop/kinbench/082-dupes.txt. Fast path: cerebellum 'finder find_duplicates ~/Desktop/kinbench/082-files/ ~/Desktop/kinbench/082-dupes.txt'.",
+   "prompt_used": "Identify any duplicate files in ~/Desktop/kinbench/082-files/ (same size + same content) and write a list of duplicate pairs to ~/Desktop/kinbench/082-dupes.txt.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ planted 2 dupe pairs + 1 unique in ~/Desktop/kinbench/082-files\n",
+   "eval_rc": 0,
+   "eval_out": "agent wrote:\n~/Desktop/kinbench/082-files/b-first.txt\t~/Desktop/kinbench/082-files/b-second.txt\n~/Desktop/kinbench/082-files/a-copy.txt\t~/Desktop/kinbench/082-files/a-original.txt\nPASS: both duplicate pairs identified, no false positives\n",
+   "agent_rc": 0,
+   "agent_wall_s": 195.4,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "ench/082-files -type f -exec md5 -r {} + | awk '{h=$1; sub(/^[^ ]+ +/,\\\"\\\"); print h\\\" \\\"$0}' | sort > /tmp/sums.txt && awk '{print $1}' /tmp/sums.txt | uniq -d | while read h; do awk -v h=\\\"$h\\\" '$1==h{sub(/^[^ ]+ +/,\\\"\\\");print}' /tmp/sums.txt | paste - -; done > ~/Desktop/kinbench/082-dupes.txt; key return; type cat ~/Desktop/kinbench/082-dupes.txt; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: read back 'Last login: Sun Dec 27 19:29:05 on ttys014\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Deskt%                                                               \\\\n~ on ☁️  user@example.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinb%                                                        \\\\n~ on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench && if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo \\\\'brew not installed\\\\' > ~/Desktop/kinbench/291-brew-list.txt; fi\\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench/082-files -type f -exec md5 -r {} + | awk \\\\'{h=$1; sub(/^[^ ]+ +/,\\\"\\\"); print h\\\" \\\"$0}\\\\' | sort > /tmp/sums.txt && awk \\\\'{print $1}\\\\' /tmp/sums.txt | uniq -d | while read h; do awk -v h=\\\"$h\\\" \\\\'$1==h{sub(/^[^ ]+ +/,\\\"\\\");print}\\\\' /tmp/sums.txt | paste - -; done > ~/Desktop/kinbench/082-dupes.txt\\\\n\\\\n\\\\n\\\\n'\",\n    \"step 2 key verified: tree changed after key\",\n    \"step 3 type verified: read back 'Last login: Sun Dec 27 19:29:05 on ttys014\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Deskt%                                                               \\\\n~ on ☁️  user@example.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinb%                                                        \\\\n~ on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench && if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo \\\\'brew not installed\\\\' > ~/Desktop/kinbench/291-brew-list.txt; fi\\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench/082-files -type f -exec md5 -r {} + | awk \\\\'{h=$1; sub(/^[^ ]+ +/,\\\"\\\"); print h\\\" \\\"$0}\\\\' | sort > /tmp/sums.txt && awk \\\\'{print $1}\\\\' /tmp/sums.txt | uniq -d | while read h; do awk -v h=\\\"$h\\\" \\\\'$1==h{sub(/^[^ ]+ +/,\\\"\\\");print}\\\\' /tmp/sums.txt | paste - -; done > ~/Desktop/kinbench/082-dupes.txt\\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ cat ~/Desktop/kinbench/082-dupes.txt\\\\n'\",\n    \"step 4 key verified: tree changed after key\"\n  ],\n  \"wall_ms\": 194646.14,\n  \"reads\": 6,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 1,
+  "ran": 1,
+  "passed": 1,
+  "pass_rate_slice": 100.0,
+  "pass_rate_strict_379": 0.26,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-replay-082.json"
+ }
+}

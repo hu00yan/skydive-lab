@@ -1,0 +1,81 @@
+{
+  "instruction": "skylive T27: in the Finder list view rename beta.txt to delta",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "beta.txt"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "type",
+        "text": "delta"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 588.68,
+      "at_ms": 6.1,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: beta.txt: tree re-read unchanged; image:'beta.txt' still present (confidence 0.80)",
+  "log": [
+    "memory prefix injected: 13 lines, 1083 chars",
+    "plan (script): open Finder; click beta.txt; key Return; type delta; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click failed: beta.txt: tree re-read unchanged; image:'beta.txt' still present (confidence 0.80)",
+    "closed a stray panel left open by the failed step (escape)"
+  ],
+  "wall_ms": 5115.98,
+  "reads": 19,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T032250-aef385",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T031727-769b05] task: skylive T27: in the Finder list view rename beta.txt to delta / outcome: done via script; steps 5/5; reads 10; replans 0; calls 0 / memory: pins reused 0, learned 2; flow sk…\n- [run-20261227T031735-588a79] task: skylive T28: in the Finder list view rename alpha.txt to 报告.txt / outcome: done via script; steps 5/5; reads 10; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261227T032014-154c23] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 11; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfa…\n## Pins\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Finder/skyfall-eval field 'beta.txt' at 534,285 53x18\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384",
+  "task_id": "T27",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 1,
+  "wall_seconds": 5.92,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

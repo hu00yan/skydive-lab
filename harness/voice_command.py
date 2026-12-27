@@ -2,7 +2,7 @@
 
 The voice-command loop sits on top of the two pieces skydive-lab already has:
 
-    hotkey (voice_hotkey.swift, Carbon RegisterEventHotKey, no TCC grant)
+    hotkey (voice_hotkey.swift, listen-only CGEventTap)
         -> microphone (skyfall_audio.MicCapture / AVAudioEngine helper)
         -> endpoint (skyfall_audio.EnergySegmenter, silence_ms)
         -> transcript (skyfall_audio.WhisperCppEngine, local ggml model)
@@ -233,7 +233,7 @@ def clean_transcript(text: str) -> str:
 
 def ensure_hotkey_binary(rebuild: bool = False, binary: str | Path = HOTKEY_BIN) -> Path:
     """Compile voice_hotkey.swift if missing or older than its source."""
-    return _ensure_binary(HOTKEY_SRC, Path(binary), ("Carbon", "Foundation"), rebuild)
+    return _ensure_binary(HOTKEY_SRC, Path(binary), ("CoreGraphics", "Foundation"), rebuild)
 
 
 def ensure_hud_binary(rebuild: bool = False, binary: str | Path = HUD_BIN) -> Path:
@@ -669,11 +669,12 @@ def run_listen(*, live: bool, min_idle: int, key: str, mods: str,
     if hud:
         hud_proc = HudProcess(ensure_hud_binary())
         hud_proc.start()
+        downstream = emit
 
         def emit_both(event: dict) -> None:
             hud_proc.send(event)
-            if emit is not None:
-                emit(event)
+            if downstream is not None:
+                downstream(event)
 
         emit = emit_both
     try:

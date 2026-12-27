@@ -27,10 +27,10 @@ from harness.verify import same_frame
 
 
 def node(role, title=None, desc=None, value=None, pos=(0, 0), size=(10, 10),
-         children=(), actions=("AXPress",)):
+         children=(), actions=("AXPress",), url=None):
     return {"role": role, "title": title, "desc": desc, "value": value,
             "pos": pos, "size": size, "children": list(children),
-            "actions": list(actions)}
+            "actions": list(actions), "url": url}
 
 
 def tick_clock(step: float = 0.1):
@@ -95,6 +95,8 @@ class FakeAX:
             return element["desc"]
         if name == "AXValue":
             return element["value"]
+        if name == "AXURL":
+            return element.get("url")
         if name == "AXPosition":
             return ("point", *element["pos"])
         if name == "AXSize":
@@ -142,6 +144,12 @@ class FakeAX:
     def focus(self, element):
         self.focused.append(element.get("desc") or element.get("title"))
         self.focus_handle = element
+        return 0
+
+    def set_value(self, element, value):
+        self.set_values = getattr(self, "set_values", [])
+        self.set_values.append(value)
+        element["value"] = value
         return 0
 
     def window_list(self):
@@ -275,6 +283,44 @@ class FlattenTests(unittest.TestCase):
         self.assertEqual(box.meta["window_index"], 0)
         self.assertEqual(box.meta["window"], "View Options")
 
+    def test_an_unnamed_image_link_is_named_from_its_image_src(self):
+        tree = node("AXWindow", title="Skyfall Safari Lab", pos=(100, 100), size=(700, 400),
+                    children=[
+                        node("AXLink", pos=(229, 267), size=(80, 40), children=[
+                            node("AXImage", url="file:///Users/x/lab/go.svg",
+                                 pos=(229, 267), size=(80, 40)),
+                        ]),
+                        node("AXLink", title="Plain details link", pos=(229, 330), size=(100, 19)),
+                    ])
+        els = flatten(FakeAX(tree), [tree])
+        link = next(e for e in els if e.role == "link" and e.meta.get("image_only"))
+        self.assertEqual(link.label, "go.svg")
+        self.assertEqual(link.meta["image_src"], "file:///Users/x/lab/go.svg")
+
+    def test_an_image_link_prefers_its_alt_text_over_the_file_name(self):
+        tree = node("AXWindow", title="Lab", pos=(0, 0), size=(700, 400), children=[
+            node("AXLink", pos=(10, 10), size=(40, 40), children=[
+                node("AXImage", title="arrow", url="file:///x/go.svg",
+                     pos=(10, 10), size=(40, 40)),
+            ]),
+        ])
+        els = flatten(FakeAX(tree), [tree])
+        link = next(e for e in els if e.role == "link")
+        self.assertEqual(link.label, "arrow")
+
+    def test_screen_clip_skips_rows_below_a_short_window(self):
+        rows = [node("AXStaticText", value=f"row-{i:02d}", pos=(20, 120 + 20 * i),
+                     size=(200, 18), actions=()) for i in range(40)]
+        tree = node("AXWindow", title="scroll-lab", pos=(100, 100), size=(748, 300),
+                    children=rows)
+        full = flatten(FakeAX(tree), [tree], limit=400)
+        clipped = flatten(FakeAX(tree), [tree], limit=400, screen=(1440, 900))
+        self.assertIn("row-39", [e.label for e in full])
+        labels = [e.label for e in clipped]
+        self.assertIn("row-00", labels)
+        self.assertNotIn("row-39", labels)
+        self.assertLess(len(clipped), len(full))
+
     def test_roles_are_normalised(self):
         els = flatten(FakeAX(), [CALCULATOR])
         self.assertEqual({e.role for e in els} - {"text"}, {"window", "button"})
@@ -388,6 +434,22 @@ class MacDriverTests(unittest.TestCase):
         d.act("focus", editor)
         self.assertEqual(len(ax.focused), 1)
         self.assertEqual(events.calls, [])
+
+    def test_set_value_writes_axvalue_without_any_event(self):
+        ax, events = FakeAX(), FakeEvents()
+        d = mac_driver(ax=ax, events=events)
+        editor = Element("editor", "editable area", 10, 40, 380, 250, "ax",
+                         meta={"handle": node("AXTextArea"), "actions": []})
+        receipt = d.set_value(editor, "后台输入")
+        self.assertEqual(receipt["via"], "AXValue")
+        self.assertEqual(d.read_text(editor), "后台输入")
+        self.assertEqual(events.calls, [])
+
+    def test_set_value_refuses_without_an_ax_handle(self):
+        d = mac_driver(ax=FakeAX(), events=FakeEvents())
+        editor = Element("editor", "editable area", 10, 40, 380, 250, "ax", meta={})
+        with self.assertRaises(Unsupported):
+            d.set_value(editor, "x")
 
     def test_focus_is_verified_by_reading_it_back(self):
         ax = FakeAX()

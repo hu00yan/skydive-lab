@@ -1,0 +1,116 @@
+{
+  "aggregate": {
+    "tasks_file": "~/.capy/worktrees/jam_01MATH8YT6G4Y7PKF34M890ACC/results/skyfall-live-eval/tasks-t25b.json",
+    "tasks": 1,
+    "successes": 1,
+    "success_rate": 1.0,
+    "steps_verified": 6,
+    "steps_planned": 6,
+    "verification_pass_rate": 1.0,
+    "p50_step_ms": 719.4,
+    "model_calls": 0,
+    "replans": 0,
+    "stale_clicks": 0,
+    "setup": {
+      "files": {
+        "folder": "~/Documents/skyfall-eval",
+        "removed": []
+      },
+      "flows": {
+        "removed": 0,
+        "backup": "~/.capy/work/skyfall-eval/memory.sqlite3.20261227-095712.bak",
+        "db": "~/Library/Application Support/skydive/memory.sqlite3"
+      },
+      "finder": {
+        "window": "skyfall-eval",
+        "view": "icon view",
+        "folder": "~/Documents/skyfall-eval"
+      },
+      "textedit": {
+        "document": "~/Documents/skyfall-eval/scratch.txt"
+      },
+      "apps": {
+        "preview": {
+          "window": "skyfall-preview-lab.png",
+          "path": "~/Documents/skyfall-eval/skyfall-preview-lab.png",
+          "created": true
+        },
+        "safari": {
+          "window": "Skyfall Safari Lab",
+          "path": "~/Documents/skyfall-eval/safari-lab/index.html",
+          "created": true
+        },
+        "notes": {
+          "window_created": true,
+          "scratch": "skyfall-eval-scratch",
+          "scratch_created": false
+        },
+        "settings": {
+          "window": "Appearance",
+          "created": false,
+          "url": "x-apple.systempreferences:com.apple.Appearance-Settings.extension"
+        }
+      },
+      "server": {
+        "port": 8794,
+        "pid": 66026,
+        "url": "http://127.0.0.1:8794/notify.html"
+      }
+    },
+    "cleanup": {
+      "closed": [
+        "Preview:skyfall-preview-lab.png",
+        "Safari:Skyfall Safari Lab",
+        "Notes:Search – Found 1 notes"
+      ],
+      "lab_server": {
+        "stopped": 66026
+      }
+    },
+    "restore_failures": [],
+    "stopped": null
+  },
+  "tasks": [
+    {
+      "id": "T25",
+      "repeat_of": null,
+      "instruction": "skylive T25: in Safari open the local notification lab page and decline its notification permission card",
+      "status": "done",
+      "success": true,
+      "steps_verified": 6,
+      "steps_expected": 6,
+      "p50_step_ms": 719.4,
+      "step_ms": [
+        583.52,
+        753.71,
+        719.35,
+        354.36,
+        530.93,
+        1412.36
+      ],
+      "model_calls": 0,
+      "replans": 0,
+      "stale_clicks": 0,
+      "verified_ratio": 1.0,
+      "plan_source": "script",
+      "reused": false,
+      "recorded": true,
+      "flow_id": "skyfall:skylive t25: in safari open the local notification lab page and decline its notification permission card",
+      "reason": "",
+      "reason_log": [
+        "step 2 type verified: read back 'http://localhost:8794/notify.html'",
+        "step 3 key verified: tree changed after key",
+        "step 4 click verified: tree re-read: tree changed, button:'Ask notifications' still present (confidence 0.50)",
+        "step 5 click verified: tree re-read: button:'Don’t Allow' is gone after the action (confidence 0.90); click retried after a 351 ms settle wait"
+      ],
+      "window_bindings": {
+        "Finder": "skyfall-eval",
+        "TextEdit": "scratch.txt",
+        "Preview": "skyfall-preview-lab.png",
+        "Safari": "Skyfall Safari Lab"
+      },
+      "prepare_state": "safari-index",
+      "wall_seconds": 5.12
+    }
+  ]
+}

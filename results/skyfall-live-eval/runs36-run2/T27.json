@@ -1,0 +1,190 @@
+{
+  "instruction": "skylive T27: in the Finder list view rename beta.txt to delta",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "beta.txt"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "type",
+        "text": "delta"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 545.35,
+      "at_ms": 6.0,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: field:'beta.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "beta.txt",
+      "target": {
+        "role": "field",
+        "label": "beta.txt",
+        "x": 534,
+        "y": 285,
+        "w": 53,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 562.447,
+      "decide_ms": 4.566,
+      "act_ms": 207.198,
+      "verify_ms": 187.432,
+      "react_ms": 567.127,
+      "ms": 962.02,
+      "expect": "",
+      "at_ms": 553.4,
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 547.24,
+      "at_ms": 1519.4,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'delta.txt'",
+      "by": "direct",
+      "calls": 0,
+      "text": "delta",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'beta.txt'@560,294 (53x18, ax)",
+        "text": "delta",
+        "typed": "delta",
+        "characters": 5,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 449.67,
+      "outcome": "verified",
+      "at_ms": 2068.6,
+      "index": 3
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 518.19,
+      "at_ms": 2521.8,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t27: in the finder list view rename beta.txt to delta",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1084 chars",
+    "plan (script): open Finder; click beta.txt; key Return; type delta; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: field:'beta.txt' is gone after the action (confidence 0.90)",
+    "step 2 key verified: tree changed after key",
+    "step 3 type verified: read back 'delta.txt'",
+    "step 4 key verified: tree changed after key"
+  ],
+  "wall_ms": 3043.24,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T021150-caec6c",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221531-97c6c9] task: skylive T27: in the Finder list view rename beta.txt to delta / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow sky…\n- [run-20261226T221543-1dab68] task: skylive T28: in the Finder list view rename alpha.txt to 报告.txt / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow s…\n- [run-20261227T020907-e25574] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfal…\n## Pins\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Finder/skyfall-eval field 'beta.txt' at 534,285 53x18\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36",
+  "task_id": "T27",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 0,
+  "wall_seconds": 3.76,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

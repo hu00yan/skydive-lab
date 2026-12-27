@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Safari"}, {"action": "key", "text": "cmd+l"}, {"action": "type", "text": "http://localhost:8791/notify.html"}, {"action": "key", "text": "Return"}, {"action": "click", "target": "Ask notifications"}, {"action": "click", "target": "Don’t Allow"}]}

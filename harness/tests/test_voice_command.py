@@ -461,6 +461,44 @@ class HotkeyProcessTests(unittest.TestCase):
         self.assertTrue(HUD_SRC.exists())
 
 
+class HudRunListenTests(unittest.TestCase):
+    def test_listen_with_hud_emits_to_both_without_recursion(self):
+        import harness.voice_command as vc
+
+        sent: list[dict] = []
+
+        class FakeHud:
+            def __init__(self, *a, **k):
+                pass
+
+            def start(self):
+                return None
+
+            def send(self, event):
+                line = vc.hud_line(event)
+                if line is not None:
+                    sent.append(line)
+
+            def stop(self):
+                return None
+
+        original = (vc.HudProcess, vc.ensure_hud_binary)
+        vc.HudProcess, vc.ensure_hud_binary = FakeHud, (lambda *a, **k: Path("voice-hud"))
+        try:
+            events: list[dict] = []
+            session = FakeSession(final=Transcript("open the notes app"))
+            vc.run_listen(live=False, min_idle=0, key="space", mods="ctrl,alt",
+                          engine=FakeEngine(), runner=FakeRunner(), emit=events.append,
+                          hud=True, hotkeys=ListHotkeys(["press"]),
+                          make_session=lambda: session)
+        finally:
+            vc.HudProcess, vc.ensure_hud_binary = original
+        kinds = [e["kind"] for e in events]
+        self.assertIn("done", kinds)
+        self.assertIn({"state": "heard", "text": "open the notes app"}, sent)
+        self.assertIn({"state": "listening"}, sent)
+
+
 class HudTests(unittest.TestCase):
     def test_hud_line_mapping(self):
         self.assertIsNone(hud_line({"kind": "ready"}))

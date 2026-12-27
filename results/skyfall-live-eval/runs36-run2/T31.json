@@ -1,0 +1,185 @@
+{
+  "instruction": "skylive T31: open System Settings, visit Displays, then Appearance, then General and then About",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "System Settings"
+      },
+      {
+        "action": "click",
+        "target": "Displays"
+      },
+      {
+        "action": "click",
+        "target": "Appearance"
+      },
+      {
+        "action": "click",
+        "target": "General"
+      },
+      {
+        "action": "click",
+        "target": "About"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'System Settings'",
+      "by": "direct",
+      "calls": 0,
+      "app": "System Settings",
+      "receipt": {
+        "app": "System Settings",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 360.27,
+      "at_ms": 6.2,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Displays' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Displays",
+      "target": {
+        "role": "button",
+        "label": "Displays",
+        "x": 459,
+        "y": 323,
+        "w": 80,
+        "h": 24
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 625.265,
+      "decide_ms": 4.611,
+      "act_ms": 202.345,
+      "verify_ms": 258.039,
+      "react_ms": 630.001,
+      "ms": 1090.56,
+      "expect": "",
+      "at_ms": 368.5,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'Appearance' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Appearance",
+      "target": {
+        "role": "button",
+        "label": "Appearance",
+        "x": 459,
+        "y": 259,
+        "w": 102,
+        "h": 24
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 122.827,
+      "decide_ms": 0.65,
+      "act_ms": 190.826,
+      "verify_ms": 188.182,
+      "react_ms": 123.558,
+      "ms": 502.69,
+      "expect": "",
+      "at_ms": 1462.4,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'General' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "General",
+      "target": {
+        "role": "button",
+        "label": "General",
+        "x": 453,
+        "y": 596,
+        "w": 75,
+        "h": 28
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 200.65,
+      "decide_ms": 0.771,
+      "act_ms": 191.382,
+      "verify_ms": 295.559,
+      "react_ms": 201.486,
+      "ms": 688.56,
+      "expect": "",
+      "at_ms": 1967.9,
+      "index": 3
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'About' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "About",
+      "target": {
+        "role": "button",
+        "label": "About",
+        "x": 694,
+        "y": 433,
+        "w": 468,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 215.491,
+      "decide_ms": 0.725,
+      "act_ms": 190.22,
+      "verify_ms": 275.702,
+      "react_ms": 216.326,
+      "ms": 683.08,
+      "expect": "",
+      "at_ms": 2662.9,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t31: open system settings, visit displays, then appearance, then general and then about",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1126 chars",
+    "plan (script): open System Settings; click Displays; click Appearance; click General; click About",
+    "step 0 open verified: frontmost is 'System Settings'",
+    "step 1 click verified: tree re-read: button:'Displays' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: tree changed, button:'Appearance' still present (confidence 0.50)",
+    "step 3 click verified: tree re-read: button:'General' is gone after the action (confidence 0.90)",
+    "step 4 click verified: tree re-read: button:'About' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 3352.33,
+  "reads": 8,
+  "pins_reused": 0,
+  "pins_learned": 4,
+  "summary_id": "run-20261227T021222-2c6b30",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221624-8b1b3e] task: skylive T31: open System Settings, visit Displays, then Appearance, then General and then About / outcome: done via script; steps 5/5; reads 8; replans 0; calls 0 / memory:…\n- [run-20261227T021044-a2839d] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused…\n- [run-20261227T021038-6593b1] task: skylive E17: open System Settings, show the General pane, then show About / outcome: done via script; steps 3/3; reads 5; replans 0; calls 0 / memory: pins reused 0, learned…\n## Pins\n- System Settings/* button 'Appearance' at 459,259 102x24\n- System Settings/* button 'Displays' at 459,323 80x24\n- System Settings/* button 'About' at 694,433 468x48\n- System Settings/* button 'General' at 459,195 76x24\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- System Settings/* button 'General' at 453,596 75x28\n- System Settings/* button 'Displays' at 459,323 80x24\n- System Settings/* button 'General' at 459,195 76x24",
+  "task_id": "T31",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 0,
+  "wall_seconds": 4.14,
+  "window_bindings": {}
+}

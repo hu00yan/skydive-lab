@@ -212,21 +212,34 @@ def _raise_window(driver, app: str, title: str) -> None:
     raise SetupError(f"{app} window titled {title!r} is not open")
 
 
-def _set_finder_view(driver, title: str, view: str) -> None:
-    elements = driver.elements(app="Finder", window=title)
-    radio = next((e for e in elements
-                  if (e.role or "").lower() == "radio"
-                  and view.strip().lower() in (e.label or "").lower()), None)
-    if radio is None:
-        raise SetupError(f"Finder view control {view!r} not found in {title!r}")
-    value = (radio.meta or {}).get("value")
-    if value in (1, 1.0, True):
-        return
-    handle = (radio.meta or {}).get("handle")
-    if handle is None:
-        raise SetupError(f"Finder view control {view!r} carries no handle")
-    driver.ax.perform(handle, "AXPress")
-    time.sleep(0.4)
+def _set_finder_view(driver, title: str, view: str, *,
+                     wait=time.sleep, timeout: float = 4.0) -> None:
+    """Press the view radio until it reads selected; never assume it took.
+
+    The press is asynchronous: a 0.4 s sleep was not always enough (T27 saw
+    the icon-view tree and clicked an icon). Read the radio's AXValue back
+    and press again until it is 1, up to `timeout`.
+    """
+    want = view.strip().lower()
+    deadline = time.time() + timeout
+    while True:
+        elements = driver.elements(app="Finder", window=title)
+        radio = next((e for e in elements
+                      if (e.role or "").lower() == "radio"
+                      and want in (e.label or "").lower()), None)
+        if radio is None:
+            raise SetupError(f"Finder view control {view!r} not found in {title!r}")
+        value = (radio.meta or {}).get("value")
+        if value in (1, 1.0, True):
+            return
+        if time.time() >= deadline:
+            raise SetupError(f"Finder stayed out of {view!r} view in {title!r} "
+                             f"(radio value {value!r})")
+        handle = (radio.meta or {}).get("handle")
+        if handle is None:
+            raise SetupError(f"Finder view control {view!r} carries no handle")
+        driver.ax.perform(handle, "AXPress")
+        wait(0.25)
 
 
 def _open_finder_folder(driver, folder: Path, title: str, view: str, *,
@@ -242,7 +255,7 @@ def _open_finder_folder(driver, folder: Path, title: str, view: str, *,
         wait(0.2)
     else:
         raise SetupError(f"Finder did not open a window titled {title!r} for {folder}")
-    _set_finder_view(driver, title, view)
+    _set_finder_view(driver, title, view, wait=wait)
     _raise_window(driver, "Finder", title)
 
 
@@ -256,9 +269,33 @@ def reset_finder(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
     return {"window": title, "view": view, "folder": str(folder)}
 
 
+def _revert_textedit_alert(driver, wait) -> bool:
+    """Press Revert on TextEdit's "could not be autosaved" alert, if it is up.
+
+    The file on disk is the fixture; the in-memory text is the leftover. Revert
+    reloads the (empty) file and clears the alert.
+    """
+    try:
+        elements = driver.elements(app="TextEdit")
+    except Exception:  # noqa: BLE001
+        return False
+    button = next((e for e in elements
+                   if (e.role or "").lower() == "button"
+                   and "revert" in (e.label or "").lower()), None)
+    if button is None:
+        return False
+    try:
+        driver.press(button)
+        wait(0.4)
+    except Exception:  # noqa: BLE001
+        return False
+    return True
+
+
 def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
                    timeout: float = 8.0) -> dict:
     doc = Path(str(spec["textedit_document"])).expanduser()
+    _revert_textedit_alert(driver, wait)
     _close_standard_windows(driver, "TextEdit", wait=wait)
     _dismiss_unsaved_prompt(driver, "TextEdit", wait=wait)
     _close_standard_windows(driver, "TextEdit", wait=wait)
@@ -271,7 +308,43 @@ def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         wait(0.2)
     else:
         raise SetupError(f"TextEdit did not open a window for {doc}")
-    return {"document": str(doc)}
+    _revert_textedit_alert(driver, wait)
+    cleared = _empty_textedit_editor(driver, wait)
+    if not cleared:
+        raise SetupError(f"TextEdit document {doc.name!r} still shows leftover text "
+                         f"after the reset")
+    return {"document": str(doc), "cleared": True}
+
+
+def _empty_textedit_editor(driver, wait) -> bool:
+    """Empty the open TextEdit editor when a leftover buffer survived the reopen.
+
+    A window closed with unsaved text can come back with the old buffer even
+    though the file on disk is empty; selecting all and deleting is what makes
+    the document really empty for the pass.
+    """
+    try:
+        elements = driver.elements(app="TextEdit")
+    except Exception:  # noqa: BLE001
+        return True
+    editors = [e for e in elements if (e.role or "").lower() == "editor"]
+    if not editors:
+        return True
+    if not str((editors[0].meta or {}).get("value") or "").strip():
+        return True
+    editor = editors[0]
+    try:
+        driver.click(editor.cx, editor.cy)
+        wait(0.2)
+        driver.key("cmd+a")
+        wait(0.1)
+        driver.key("delete")
+        wait(0.3)
+        after = driver.elements(app="TextEdit")
+    except Exception:  # noqa: BLE001
+        return False
+    now = [e for e in after if (e.role or "").lower() == "editor"]
+    return not now or not str((now[0].meta or {}).get("value") or "").strip()
 
 
 NOTES_NEW_LABELS = ("new note", "新建备忘录", "新建笔记")
@@ -433,7 +506,7 @@ def reset_scroll_lab(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         raise SetupError(f"Finder did not open a window titled {title!r} for {folder}")
     _set_finder_bounds(title, sl.get("wide_bounds") or [150, 150, 1100, 660],
                        run=run, wait=wait)
-    _set_finder_view(driver, title, str(sl.get("view") or "list view"))
+    _set_finder_view(driver, title, str(sl.get("view") or "list view"), wait=wait)
     _raise_window(driver, "Finder", title)
     _set_finder_bounds(title, sl["bounds"], run=run, wait=wait)
     return {"window": title, "view": str(sl.get("view") or "list view"),
@@ -447,7 +520,12 @@ def _note_hits(elements: list, title: str) -> list:
 
 def reset_notes(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
                 timeout: float = 8.0) -> dict:
-    """Open Notes and make sure the one shared scratch note exists."""
+    """Open Notes and leave the one shared scratch note carrying only the fixture body.
+
+    A note that already exists is rewritten to `body` (not just found): earlier
+    passes type lines into it, and the accumulated text makes the note's title
+    ambiguous for the label matcher (E12/T29 both failed on two matches).
+    """
     ns = spec.get("notes_scratch") or {}
     title = str(ns.get("title") or "").strip()
     body = str(ns.get("body") or "").strip()
@@ -460,14 +538,35 @@ def reset_notes(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         if not _standard_windows(driver, "Notes"):
             raise SetupError("Notes did not open a window")
     report = {"window_created": not existing_window, "scratch": title,
-              "scratch_created": False}
+              "scratch_created": False, "scratch_reset": False}
     if not title:
         return report
     try:
         elements = driver.elements(app="Notes")
     except Exception as exc:  # noqa: BLE001
         raise SetupError(f"Notes cannot be read: {type(exc).__name__}: {exc}") from exc
-    if _note_hits(elements, title):
+    hits = _note_hits(elements, title)
+    if hits:
+        text = f"{title}\n{body}" if body else title
+        try:
+            note = hits[0]
+            driver.click(note.cx, note.cy)
+            wait(0.3)
+            refreshed = driver.elements(app="Notes")
+            editor = next((e for e in refreshed
+                           if (e.role or "").lower() in ("editor", "textarea", "text area")),
+                          None)
+            if editor is not None:
+                driver.click(editor.cx, editor.cy)
+                wait(0.2)
+            driver.key("cmd+a")
+            wait(0.1)
+            driver.type_text(text)
+            wait(0.6)
+        except Exception as exc:  # noqa: BLE001
+            report["scratch_reset_error"] = f"{type(exc).__name__}: {exc}"
+            return report
+        report["scratch_reset"] = True
         return report
     button = next((e for e in elements
                    if (e.role or "").lower() == "button"

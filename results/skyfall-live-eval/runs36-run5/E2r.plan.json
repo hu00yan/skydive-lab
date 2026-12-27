@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Finder"}, {"action": "click", "target": "column view"}, {"action": "click", "target": "icon view"}]}

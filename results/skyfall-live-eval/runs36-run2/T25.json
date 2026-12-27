@@ -1,0 +1,84 @@
+{
+  "instruction": "skylive T25: in Safari open the local notification lab page and decline its notification permission card",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "key",
+        "text": "cmd+l"
+      },
+      {
+        "action": "type",
+        "text": "http://localhost:8791/notify.html"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "click",
+        "target": "Ask notifications"
+      },
+      {
+        "action": "click",
+        "target": "Don’t Allow"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 553.54,
+      "at_ms": 6.0,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 key failed: tree unchanged after key",
+  "log": [
+    "memory prefix injected: 14 lines, 1201 chars",
+    "plan (script): open Safari; key cmd+l; type http://localhost:8791/notify.html; key Return; click Ask notifications; click Don’t Allow",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 key failed: tree unchanged after key"
+  ],
+  "wall_ms": 1707.64,
+  "reads": 5,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T021135-1092ec",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T015721-eafc0d] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: done via script; steps 6/6; reads 12; replans 0; calls 0…\n- [run-20261227T015652-0920b0] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: failed via script; steps 5/5; reads 10; replans 0; calls…\n- [run-20261227T015405-0903a2] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: failed via script; steps 1/1; reads 3; replans 0; calls 0…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Safari/Skyfall Safari Lab button 'Close' at 975,516 43x19\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,193 72x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,225 57x19\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,329 83x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Safari/Skyfall Safari Lab button 'Don’t Allow' at 706,510 112x30\n- Safari/Skyfall Safari Lab button 'Ask notifications' at 229,193 103x19",
+  "task_id": "T25",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 6,
+  "returncode": 1,
+  "wall_seconds": 2.43,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

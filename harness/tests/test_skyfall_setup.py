@@ -318,5 +318,66 @@ class _TwoAppDriver:
         return real.elements(depth=depth, limit=limit, app=app, window=window)
 
 
+class TextEditAlertTests(unittest.TestCase):
+    def test_the_autosave_alert_is_reverted_to_the_file_on_disk(self):
+        from harness import skyfall_setup
+        from harness.elements import Element
+
+        class FakeTextEdit:
+            def __init__(self):
+                self.pressed = []
+
+            def elements(self, app=None, **kw):
+                return [Element("button", "Revert", 570, 358, 93, 30, "ax"),
+                        Element("button", "Save Anyway", 669, 358, 134, 30, "ax")]
+
+            def press(self, element):
+                self.pressed.append(element.label)
+                return {"pressed": element.label}
+
+        driver = FakeTextEdit()
+        self.assertTrue(skyfall_setup._revert_textedit_alert(driver, lambda s: None))
+        self.assertEqual(driver.pressed, ["Revert"])
+
+
+class NotesResetTests(unittest.TestCase):
+    def test_an_existing_note_is_rewritten_to_the_fixture_body(self):
+        from harness import skyfall_setup
+        from harness.elements import Element
+
+        class FakeNotes:
+            def __init__(self):
+                self.body = "skyfall-eval-scratch\nskyfall base line\nextra typed last pass"
+                self.typed, self.keys, self.clicks = [], [], []
+
+            def elements(self, app=None, **kw):
+                return [Element("text", self.body, 10, 10, 200, 20, "ax"),
+                        Element("editor", self.body, 10, 60, 400, 300, "ax")]
+
+            def click(self, x, y, **kw):
+                self.clicks.append((x, y))
+                return {}
+
+            def key(self, combo):
+                self.keys.append(combo)
+                return {}
+
+            def type_text(self, text):
+                self.typed.append(text)
+                self.body = text
+                return {}
+
+        driver = FakeNotes()
+        spec = {"notes_scratch": {"title": "skyfall-eval-scratch",
+                                  "body": "skyfall base line"}}
+        with mock.patch.object(skyfall_setup, "_standard_windows",
+                               lambda d, app: [{"title": "Notes", "standard": True}]):
+            report = skyfall_setup.reset_notes(spec, driver, wait=lambda s: None)
+        self.assertTrue(report["scratch_reset"])
+        self.assertEqual(driver.keys, ["cmd+a"])
+        self.assertEqual(driver.typed, ["skyfall-eval-scratch\nskyfall base line"])
+        self.assertNotIn("extra typed last pass", driver.body)
+
+
 if __name__ == "__main__":
     unittest.main()

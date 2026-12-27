@@ -1,0 +1,101 @@
+{
+  "when": "2026-12-27 12:28:02",
+  "combo": "ctrl+alt+space",
+  "press": {
+    "key": "ctrl+alt+space",
+    "keycode": 49,
+    "flags": 786432,
+    "modifiers_before": 0,
+    "modifiers_after": 0
+  },
+  "text": "TextEdit, New Document, Type Hello from Skydive.",
+  "startup_ms": 2508.0,
+  "press_to_heard_ms": 8478.5,
+  "press_to_done_ms": 13419.7,
+  "heard": "heard: TextEdit, new document, type hello from skydive  (stt 979 ms)",
+  "done": "done: TextEdit, new document, type hello from skydive (4/4 steps, plan template:textedit, 4035 ms)",
+  "screenshot": "~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/results/voice-hotkey-shots/pill-20261227-122800.png",
+  "lines": [
+    {
+      "at_ms": 10550.0,
+      "line": ""
+    },
+    {
+      "at_ms": 10552.8,
+      "line": "Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]"
+    },
+    {
+      "at_ms": 10552.8,
+      "line": "Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1635.53it/s]"
+    },
+    {
+      "at_ms": 10986.5,
+      "line": "heard: TextEdit, new document, type hello from skydive  (stt 979 ms)"
+    },
+    {
+      "at_ms": 15927.7,
+      "line": "done: TextEdit, new document, type hello from skydive (4/4 steps, plan template:textedit, 4035 ms)"
+    },
+    {
+      "at_ms": 16929.6,
+      "line": "Traceback (most recent call last):"
+    },
+    {
+      "at_ms": 16929.6,
+      "line": "  File \"<frozen runpy>\", line 198, in _run_module_as_main"
+    },
+    {
+      "at_ms": 16929.6,
+      "line": "  File \"<frozen runpy>\", line 88, in _run_code"
+    },
+    {
+      "at_ms": 16929.6,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 759, in <module>"
+    },
+    {
+      "at_ms": 16931.5,
+      "line": "    sys.exit(main())"
+    },
+    {
+      "at_ms": 16931.5,
+      "line": "             ^^^^^^"
+    },
+    {
+      "at_ms": 16931.5,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 742, in main"
+    },
+    {
+      "at_ms": 16931.9,
+      "line": "    events = run_listen(live=not args.offline, min_idle=args.min_idle,"
+    },
+    {
+      "at_ms": 16931.9,
+      "line": "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "at_ms": 16931.9,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 683, in run_listen"
+    },
+    {
+      "at_ms": 16932.0,
+      "line": "    return loop.run()"
+    },
+    {
+      "at_ms": 16932.0,
+      "line": "           ^^^^^^^^^^"
+    },
+    {
+      "at_ms": 16932.0,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 636, in run"
+    },
+    {
+      "at_ms": 16932.2,
+      "line": "    self.sleep(self.poll_s)"
+    },
+    {
+      "at_ms": 16932.2,
+      "line": "KeyboardInterrupt"
+    }
+  ],
+  "ok": true
+}

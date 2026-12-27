@@ -1,0 +1,182 @@
+{
+ "nav_status": "done",
+ "links": [
+  {
+   "role": "link",
+   "label": "go.svg",
+   "rect": [
+    229,
+    190,
+    80,
+    46
+   ],
+   "image_only": true,
+   "image_src": "file://~/Documents/skyfall-eval/safari-lab/go.svg"
+  },
+  {
+   "role": "link",
+   "label": "Plain details link",
+   "rect": [
+    229,
+    251,
+    108,
+    19
+   ],
+   "image_only": false,
+   "image_src": ""
+  },
+  {
+   "role": "link",
+   "label": "Back to home",
+   "rect": [
+    229,
+    285,
+    89,
+    19
+   ],
+   "image_only": false,
+   "image_src": ""
+  }
+ ],
+ "query": "arrow link",
+ "repeats": 5,
+ "picks": [
+  {
+   "chosen": null,
+   "by": "none",
+   "calls": 0,
+   "detail": "vision link declined: 'go.svg': no usable point in the reply; raw=\"I'm sorry, but I cannot see an arrow link in the image you p\""
+  },
+  {
+   "chosen": null,
+   "by": "none",
+   "calls": 0,
+   "detail": "vision link declined: 'go.svg': no usable point in the reply; raw=\"I'm sorry, but I cannot see an arrow link in the image you p\""
+  },
+  {
+   "chosen": null,
+   "by": "none",
+   "calls": 0,
+   "detail": "vision link declined: 'go.svg': no usable point in the reply; raw=\"I'm sorry, but I cannot see an arrow link in the image you p\""
+  },
+  {
+   "chosen": null,
+   "by": "none",
+   "calls": 0,
+   "detail": "vision link declined: 'go.svg': no usable point in the reply; raw=\"I'm sorry, but I cannot see an arrow link in the image you p\""
+  },
+  {
+   "chosen": null,
+   "by": "none",
+   "calls": 0,
+   "detail": "vision link declined: 'go.svg': no usable point in the reply; raw=\"I'm sorry, but I cannot see an arrow link in the image you p\""
+  }
+ ],
+ "summary": {
+  "attempts": 5,
+  "landed": 0,
+  "hit_rate": 0.0,
+  "no_point": 5,
+  "errors": 0,
+  "capture_p50_ms": 157.86,
+  "call_p50_ms": null,
+  "total_p50_ms": 2273.27
+ },
+ "steps": [
+  {
+   "query": "arrow link",
+   "label": "go.svg",
+   "frame": [
+    229,
+    190,
+    80,
+    46
+   ],
+   "outcome": "no-point",
+   "capture_ms": 132.58,
+   "call_ms": 2857.57,
+   "total_ms": 6065.68,
+   "grid": null,
+   "point": null,
+   "raw": "I'm sorry, but I cannot see an arrow link in the image you provided. The image contains the text \"GO\" in white on a gree",
+   "error": "no usable point in the reply",
+   "shot": "~/.capy/work/skyfall-vision/link-vision-1.png"
+  },
+  {
+   "query": "arrow link",
+   "label": "go.svg",
+   "frame": [
+    229,
+    190,
+    80,
+    46
+   ],
+   "outcome": "no-point",
+   "capture_ms": 184.99,
+   "call_ms": 2178.31,
+   "total_ms": 2363.78,
+   "grid": null,
+   "point": null,
+   "raw": "I'm sorry, but I cannot see an arrow link in the image you provided. The image contains the text \"GO\" in white on a gree",
+   "error": "no usable point in the reply",
+   "shot": "~/.capy/work/skyfall-vision/link-vision-2.png"
+  },
+  {
+   "query": "arrow link",
+   "label": "go.svg",
+   "frame": [
+    229,
+    190,
+    80,
+    46
+   ],
+   "outcome": "no-point",
+   "capture_ms": 166.65,
+   "call_ms": 1994.51,
+   "total_ms": 2161.56,
+   "grid": null,
+   "point": null,
+   "raw": "I'm sorry, but I cannot see an arrow link in the image you provided. The image contains the text \"GO\" in white on a gree",
+   "error": "no usable point in the reply",
+   "shot": "~/.capy/work/skyfall-vision/link-vision-3.png"
+  },
+  {
+   "query": "arrow link",
+   "label": "go.svg",
+   "frame": [
+    229,
+    190,
+    80,
+    46
+   ],
+   "outcome": "no-point",
+   "capture_ms": 153.99,
+   "call_ms": 2118.92,
+   "total_ms": 2273.27,
+   "grid": null,
+   "point": null,
+   "raw": "I'm sorry, but I cannot see an arrow link in the image you provided. The image contains the text \"GO\" in white on a gree",
+   "error": "no usable point in the reply",
+   "shot": "~/.capy/work/skyfall-vision/link-vision-4.png"
+  },
+  {
+   "query": "arrow link",
+   "label": "go.svg",
+   "frame": [
+    229,
+    190,
+    80,
+    46
+   ],
+   "outcome": "no-point",
+   "capture_ms": 157.86,
+   "call_ms": 1959.97,
+   "total_ms": 2118.27,
+   "grid": null,
+   "point": null,
+   "raw": "I'm sorry, but I cannot see an arrow link in the image you provided. The image contains the text \"GO\" in white on a gree",
+   "error": "no usable point in the reply",
+   "shot": "~/.capy/work/skyfall-vision/link-vision-5.png"
+  }
+ ]
+}

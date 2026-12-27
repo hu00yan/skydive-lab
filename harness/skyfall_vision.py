@@ -207,6 +207,45 @@ class WindowGrabber:
                     capture_ms=capture_ms)
 
 
+class RegionGrabber:
+    """`screencapture -R x,y,w,h`: one display rect as a PNG, checked against its frame.
+
+    The rect is in display points (AX coordinates), so the image is the crop
+    of the screen the element occupies; the same size check as WindowGrabber
+    refuses a broken capture.
+    """
+
+    def __init__(self, out_dir: Path | None = None, *, tolerance: float = 0.02,
+                 timeout: float = 20.0,
+                 runner: Callable[[list[str]], None] | None = None):
+        self.out_dir = Path(out_dir) if out_dir else SHOT_DIR
+        self.tolerance = tolerance
+        self.timeout = timeout
+        self.runner = runner or self._run
+
+    def _run(self, args: list[str]) -> None:
+        subprocess.run(args, check=True, timeout=self.timeout, capture_output=True)
+
+    def grab(self, target: WindowTarget, name: str = "shot") -> Shot:
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        path = self.out_dir / f"{name}.png"
+        fx, fy, fw, fh = target.frame
+        args = ["screencapture", "-x", "-t", "png", "-R",
+                f"{int(fx)},{int(fy)},{int(fw)},{int(fh)}", str(path)]
+        started = time.perf_counter()
+        try:
+            self.runner(args)
+        except subprocess.CalledProcessError as exc:
+            raise VisionError(f"screencapture failed: {exc}") from exc
+        capture_ms = (time.perf_counter() - started) * 1000.0
+        if not path.exists():
+            raise VisionError(f"screencapture wrote nothing to {path}")
+        width, height = png_size(path)
+        _check_frame(target, width, height, self.tolerance)
+        return Shot(path=path, target=target, width=width, height=height,
+                    capture_ms=capture_ms)
+
+
 def _check_frame(target: WindowTarget, width: int, height: int, tolerance: float) -> None:
     """Refuse an image whose size is not the window frame at the expected scale."""
     fx, fy, fw, fh = target.frame
@@ -438,6 +477,124 @@ class VisionFallback:
         return {
             "attempts": len(self.steps),
             "landed": len(landed),
+            "no_point": sum(1 for s in self.steps if s.outcome == "no-point"),
+            "errors": sum(1 for s in self.steps if s.outcome == "error"),
+            "capture_p50_ms": _pct([s.capture_ms for s in self.steps], 0.5),
+            "call_p50_ms": _pct([s.call_ms for s in landed], 0.5),
+            "total_p50_ms": _pct([s.total_ms for s in self.steps], 0.5),
+        }
+
+
+@dataclass
+class LinkVisionStep:
+    """One grounding attempt on an image-only link's own crop."""
+
+    query: str
+    label: str
+    frame: tuple[int, int, int, int]
+    outcome: str                 # "landed" | "no-point" | "error"
+    capture_ms: float = 0.0
+    call_ms: float = 0.0
+    total_ms: float = 0.0
+    grid: tuple[int, int] | None = None
+    point: tuple[int, int] | None = None
+    raw: str = ""
+    error: str = ""
+    shot: str = ""
+
+    def as_dict(self) -> dict:
+        return {"query": self.query, "label": self.label, "frame": list(self.frame),
+                "outcome": self.outcome, "capture_ms": round(self.capture_ms, 2),
+                "call_ms": round(self.call_ms, 2), "total_ms": round(self.total_ms, 2),
+                "grid": list(self.grid) if self.grid else None,
+                "point": list(self.point) if self.point else None,
+                "raw": self.raw[:120], "error": self.error, "shot": self.shot}
+
+
+class ImageLinkVision:
+    """Vision grounding for an image-only link the tree cannot name.
+
+    The accessibility tree carries the rect of a link whose content is an
+    image with no alt/aria text: the tree policies have no label to match and
+    decline. This fallback captures only that element's frame from the display
+    (`RegionGrabber`), asks the local Gemma grounder where the query is in the
+    crop, and accepts a parsed grid point inside the frame. It runs only after
+    the tree policies declined, and only on elements marked `image_only`.
+    """
+
+    def __init__(self, *, grabber: Grabber, grounder: Grounder, scale: float = 1.0,
+                 out_name: str = "link-vision", max_links: int = 4):
+        self.grabber = grabber
+        self.grounder = grounder
+        self.scale = float(scale or 1.0)
+        self.out_name = out_name
+        self.max_links = int(max_links)
+        self.steps: list[LinkVisionStep] = []
+        self._n = 0
+
+    def __call__(self, query: str, elements: list[Element]):
+        from .policy import Choice
+
+        links = [el for el in elements
+                 if (el.role or "").lower() == "link"
+                 and (el.meta or {}).get("image_only")]
+        if not links:
+            return None
+        started = time.perf_counter()
+        reasons: list[str] = []
+        for el in links[: self.max_links]:
+            self._n += 1
+            frame = (int(el.x), int(el.y), int(el.w), int(el.h))
+            step = LinkVisionStep(query=query, label=el.label, frame=frame, outcome="error")
+            target = WindowTarget(window_id=0, frame=frame, scale=self.scale)
+            try:
+                shot = self.grabber.grab(target, name=f"{self.out_name}-{self._n}")
+                step.shot = str(shot.path)
+                step.capture_ms = shot.capture_ms
+            except Exception as exc:  # noqa: BLE001 - a capture failure declines
+                step.error = f"capture: {type(exc).__name__}: {exc}"
+                step.total_ms = (time.perf_counter() - started) * 1000.0
+                self.steps.append(step)
+                reasons.append(f"{el.label!r}: {step.error}")
+                continue
+            try:
+                result = self.grounder.ground(shot, query)
+            except Exception as exc:  # noqa: BLE001
+                step.error = f"grounder: {type(exc).__name__}: {exc}"
+                step.total_ms = (time.perf_counter() - started) * 1000.0
+                self.steps.append(step)
+                reasons.append(f"{el.label!r}: {step.error}")
+                continue
+            step.grid = result.grid
+            step.point = result.point
+            step.raw = result.raw
+            step.call_ms = result.call_ms
+            step.total_ms = (time.perf_counter() - started) * 1000.0
+            if result.point is None:
+                step.outcome = "no-point"
+                step.error = result.error or "no usable point"
+                self.steps.append(step)
+                reasons.append(f"{el.label!r}: {step.error}; raw={result.raw[:60]!r}")
+                continue
+            step.outcome = "landed"
+            self.steps.append(step)
+            return Choice(
+                el, "vision", round(step.total_ms, 2), calls=1,
+                detail=(f"vision link: crop {frame} of image-only link "
+                        f"{el.role}:{el.label!r}; grid {result.grid} -> point "
+                        f"{result.point}; capture {shot.capture_ms:.1f} ms, "
+                        f"call {result.call_ms:.1f} ms"))
+        return Choice(None, "none",
+                      round((time.perf_counter() - started) * 1000.0, 2),
+                      detail="vision link declined: "
+                             + "; ".join(reasons or ["no image-only link"]))
+
+    def summary(self) -> dict:
+        landed = [s for s in self.steps if s.outcome == "landed"]
+        return {
+            "attempts": len(self.steps),
+            "landed": len(landed),
+            "hit_rate": round(len(landed) / len(self.steps), 3) if self.steps else None,
             "no_point": sum(1 for s in self.steps if s.outcome == "no-point"),
             "errors": sum(1 for s in self.steps if s.outcome == "error"),
             "capture_p50_ms": _pct([s.capture_ms for s in self.steps], 0.5),

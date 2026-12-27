@@ -1,0 +1,41 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "291-terminal-brew-list",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "In Terminal, run 'brew list' and write the output to ~/Desktop/kinbench/291-brew-list.txt. If brew is not installed, write 'brew not installed' to that file. Fast path: cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && (command -v brew >/dev/null 2>&1 && brew list || echo brew not installed) > ~/Desktop/kinbench/291-brew-list.txt\"'.",
+   "prompt_used": "In Terminal, run 'brew list' and write the output to ~/Desktop/kinbench/291-brew-list.txt. If brew is not installed, write 'brew not installed' to that file.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "",
+   "eval_rc": 0,
+   "eval_out": "PASS: ~/Desktop/kinbench/291-brew-list.txt populated (1470 bytes)\n",
+   "agent_rc": 0,
+   "agent_wall_s": 27.4,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "nbench/291-brew-list.txt; fi\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@599,327 (580x353, ax)\",\n        \"text\": \"mkdir -p ~/Desktop/kinbench && if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi\",\n        \"typed\": \"mkdir -p ~/Desktop/kinbench && if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi\",\n        \"characters\": 195,\n        \"unicode_fallback\": 22,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 4353.45,\n      \"outcome\": \"verified\",\n      \"at_ms\": 21952.1,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Enter\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Enter\",\n        \"key\": \"Enter\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 319.0,\n      \"at_ms\": 26305.7,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; focus terminal window; type mkdir -p ~/Desktop/kinbench && if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi; key Enter\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 focus verified: 'shell' has keyboard focus (confidence 0.90)\",\n    \"step 2 type verified: read back \\\"Last login: Sun Dec 27 19:29:05 on ttys014\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Deskt%                                                               \\\\n~ on ☁️  user@example.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinb%                                                        \\\\n~ on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench && if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\"\",\n    \"step 3 key verified: tree changed after key\"\n  ],\n  \"wall_ms\": 26624.84,\n  \"reads\": 10,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 1,
+  "ran": 1,
+  "passed": 1,
+  "pass_rate_slice": 100.0,
+  "pass_rate_strict_379": 0.26,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-replay-291.json"
+ }
+}

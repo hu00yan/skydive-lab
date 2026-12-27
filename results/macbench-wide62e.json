@@ -1,0 +1,197 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "087-finder-folder-size-report",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Compute the total size of each top-level folder in ~/Desktop/kinbench/087-tree/ and write a report (one line per folder, format 'NAME SIZE_BYTES') to ~/Desktop/kinbench/087-sizes.txt. Fast path: cerebellum 'finder folder_size ~/Desktop/kinbench/087-tree/ ~/Desktop/kinbench/087-sizes.txt'.",
+   "prompt_used": "Compute the total size of each top-level folder in ~/Desktop/kinbench/087-tree/ and write a report (one line per folder, format 'NAME SIZE_BYTES') to ~/Desktop/kinbench/087-sizes.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ 3 folders planted (sizes: 100B, 10KB, 100KB)\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/087-sizes.txt not written\n",
+   "agent_rc": 124,
+   "agent_wall_s": 300.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 300s\n"
+  },
+  {
+   "id": "088-finder-find-by-content",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Find all .txt files in ~/Desktop/kinbench/088-corpus/ that contain the word 'kinbench' and write their full paths (one per line) to ~/Desktop/kinbench/088-matches.txt. Fast path: cerebellum 'finder find_by_content ~/Desktop/kinbench/088-corpus/ kinbench ~/Desktop/kinbench/088-matches.txt'.",
+   "prompt_used": "Find all .txt files in ~/Desktop/kinbench/088-corpus/ that contain the word 'kinbench' and write their full paths (one per line) to ~/Desktop/kinbench/088-matches.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ 3 content matches + 2 distractors planted\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/088-matches.txt not written\n",
+   "agent_rc": 1,
+   "agent_wall_s": 192.7,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "        \"role\": \"editor\",\n        \"label\": \"shell\",\n        \"x\": 222,\n        \"y\": -1335,\n        \"w\": 580,\n        \"h\": 1753\n      },\n      \"at_ms\": 101734.7,\n      \"index\": 1\n    },\n    {\n      \"action\": \"focus\",\n      \"verified\": true,\n      \"reason\": \"window target cannot take focus; focused its editable 'shell'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"editor\",\n        \"label\": \"shell\",\n        \"x\": 222,\n        \"y\": -1349,\n        \"w\": 580,\n        \"h\": 1767\n      },\n      \"at_ms\": 190507.9,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 881.28,\n      \"at_ms\": 190764.7,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 4 key failed and no replans left: key: ValueError: unknown key 'grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt' in combo 'grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt'\",\n  \"log\": [\n    \"plan (model): open Terminal; type grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type failed: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text 'grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt' not in the tree text\",\n    \"replan 1: model:replan -> focus the shell window; type the command line in the shell window; key the shell window\",\n    \"step 1 focus verified: window target cannot take focus; focused its editable 'shell'\",\n    \"step 2 type failed: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text 'grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt' not in the tree text\",\n    \"replan 2: model:replan -> focus the shell window; key the shell window; key the shell window; key the shell window; key the shell window\",\n    \"step 2 focus verified: window target cannot take focus; focused its editable 'shell'\",\n    \"step 3 key verified: tree changed after key (settle poll)\",\n    \"step 4 key failed: key: ValueError: unknown key 'grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt' in combo 'grep -lw kinbench ~/Desktop/kinbench/088-corpus/*.txt > ~/Desktop/kinbench/088-matches.txt'\"\n  ],\n  \"wall_ms\": 191736.22,\n  \"reads\": 21,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "089-finder-zip-with-password",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Create a password-protected zip archive of ~/Desktop/kinbench/089-secret/ at ~/Desktop/kinbench/089-secret.zip (password: 'kinbench'). Fast path: cerebellum 'finder zip_with_password ~/Desktop/kinbench/089-secret.zip kinbench ~/Desktop/kinbench/089-secret/'.",
+   "prompt_used": "Create a password-protected zip archive of ~/Desktop/kinbench/089-secret/ at ~/Desktop/kinbench/089-secret.zip (password: 'kinbench').",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ planted secret-doc.txt\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/089-secret.zip missing\n",
+   "agent_rc": 1,
+   "agent_wall_s": 117.0,
+   "agent_status": "failed",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ]
+   ],
+   "agent_reason": "step 1 type failed and no replans left: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text \"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\" not in the tree text",
+   "agent_out": "{\n  \"instruction\": \"Create a password-protected zip archive of ~/Desktop/kinbench/089-secret/ at ~/Desktop/kinbench/089-secret.zip (password: 'kinbench').\",\n  \"status\": \"failed\",\n  \"plan_source\": \"model\",\n  \"plan\": {\n    \"source\": \"model\",\n    \"note\": \"\",\n    \"steps\": [\n      {\n        \"action\": \"open\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"type\",\n        \"target\": \"shell window\",\n        \"text\": \"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\",\n        \"app\": \"shell\"\n      },\n      {\n        \"action\": \"key\",\n        \"target\": \"shell window\",\n        \"text\": \"return\",\n        \"app\": \"shell\"\n      },\n      {\n        \"action\": \"key\",\n        \"target\": \"shell window\",\n        \"text\": \"return\",\n        \"app\": \"shell\"\n      },\n      {\n        \"action\": \"key\",\n        \"target\": \"shell window\",\n        \"text\": \"return\",\n        \"app\": \"shell\"\n      },\n      {\n        \"action\": \"key\",\n        \"text\": \"return\"\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Terminal'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 324.9,\n      \"at_ms\": 19217.4,\n      \"index\": 0\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 1 type failed and no replans left: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text \\\"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\\\" not in the tree text\",\n  \"log\": [\n    \"plan (model): open Terminal; type cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type failed: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text \\\"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\\\" not in the tree text\",\n    \"replan 1: model:replan -> key shell window; key shell window\",\n    \"step 1 key failed: key: ValueError: unknown key \\\"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\\\" in combo \\\"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\\\"\",\n    \"replan 2: model:replan -> type shell window; key shell window; key shell window\",\n    \"step 1 type failed: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text \\\"cd ~/Desktop/kinbench && zip -r -P 'kinbench' 089-secret.zip 089-secret\\\" not in the tree text\"\n  ],\n  \"wall_ms\": 116160.88,\n  \"reads\": 9,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "090-finder-flatten-folder",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Flatten the nested folder structure in ~/Desktop/kinbench/090-tree/: move all files (recursive) into ~/Desktop/kinbench/090-flat/ (preserving filenames; on conflict suffix _1, _2). Fast path: cerebellum 'finder flatten_folder ~/Desktop/kinbench/090-tree/ ~/Desktop/kinbench/090-flat/'.",
+   "prompt_used": "Flatten the nested folder structure in ~/Desktop/kinbench/090-tree/: move all files (recursive) into ~/Desktop/kinbench/090-flat/ (preserving filenames; on conflict suffix _1, _2).",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ 4 files at varying depths in ~/Desktop/kinbench/090-tree\n",
+   "eval_rc": 1,
+   "eval_out": "files in ~/Desktop/kinbench/090-flat (top level): 0\nFAIL: expected 4 files, got 0\n",
+   "agent_rc": 1,
+   "agent_wall_s": 283.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "rified\": true,\n      \"reason\": \"'shell' has keyboard focus (confidence 0.90)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Terminal window text area\",\n      \"target\": {\n        \"role\": \"editor\",\n        \"label\": \"shell\",\n        \"x\": 222,\n        \"y\": -1545,\n        \"w\": 580,\n        \"h\": 1963\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 54.556,\n      \"decide_ms\": 0.414,\n      \"act_ms\": 151.314,\n      \"verify_ms\": 1305.398,\n      \"react_ms\": 55.226,\n      \"ms\": 1511.99,\n      \"expect\": \"\",\n      \"at_ms\": 280585.6,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 3 type failed and no replans left: type: ForegroundBusy: foreground budget spent; restore the machine and stop\",\n  \"log\": [\n    \"plan (model): open Terminal; type mkdir -p ~/Desktop/kinbench/090-flat; find ~/Desktop/kinbench/090-tree -type f -exec sh -c 'for f in \\\"$@\\\"; do b=$(basename \\\"$f\\\"); d=\\\"$HOME/Desktop/kinbench/090-flat/$b\\\"; n=1; while [ -e \\\"$d\\\" ]; do case \\\"$b\\\" in ?*.*) s=\\\"${b%.*}\\\"; e=\\\".${b##*.}\\\";; *) s=\\\"$b\\\"; e=\\\"\\\";; esac; d=\\\"$HOME/Desktop/kinbench/090-flat/${s}_${n}${e}\\\"; n=$((n+1)); done; mv \\\"$f\\\" \\\"$d\\\"; done' _ {} +; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type failed: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text 'mkdir -p ~/Desktop/kinbench/090-flat; find ~/Desktop/kinbench/090-tree -type f -exec sh -c \\\\'for f in \\\"$@\\\"; do b=$(basename \\\"$f\\\"); d=\\\"$HOME/Desktop/kinbench/090-flat/$b\\\"; n=1; while [ -e \\\"$d\\\" ]; do case \\\"$b\\\" in ?*.*) s=\\\"${b%.*}\\\"; e=\\\".${b##*.}\\\";; *) s=\\\"$b\\\"; e=\\\"\\\";; esac; d=\\\"$HOME/Desktop/kinbench/090-flat/${s}_${n}${e}\\\"; n=$((n+1)); done; mv \\\"$f\\\" \\\"$d\\\"; done\\\\' _ {} +' not in the tree text\",\n    \"replan 1: model:replan -> focus Terminal window; type Terminal window text area; key Terminal window\",\n    \"step 1 focus verified: window target cannot take focus; focused its editable 'shell'\",\n    \"step 2 type failed: read-back failed: Unsupported: 'shell' exposes no readable AXValue; typed text 'mkdir -p ~/Desktop/kinbench/090-flat; find ~/Desktop/kinbench/090-tree -type f -exec sh -c \\\\'for f in \\\"$@\\\"; do b=$(basename \\\"$f\\\"); d=\\\"$HOME/Desktop/kinbench/090-flat/$b\\\"; n=1; while [ -e \\\"$d\\\" ]; do case \\\"$b\\\" in ?*.*) s=\\\"${b%.*}\\\"; e=\\\".${b##*.}\\\";; *) s=\\\"$b\\\"; e=\\\"\\\";; esac; d=\\\"$HOME/Desktop/kinbench/090-flat/${s}_${n}${e}\\\"; n=$((n+1)); done; mv \\\"$f\\\" \\\"$d\\\"; done\\\\' _ {} +' not in the tree text\",\n    \"replan 2: model:replan -> focus Terminal window text area; type Terminal window; key Terminal window; key Terminal window\",\n    \"step 2 focus verified: 'shell' has keyboard focus (confidence 0.90)\",\n    \"step 3 type failed: type: ForegroundBusy: foreground budget spent; restore the machine and stop\"\n  ],\n  \"wall_ms\": 282234.95,\n  \"reads\": 27,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "283-terminal-open-new-window",
+   "category": "terminal",
+   "difficulty": "T1",
+   "prompt": "Open a new Terminal window (Cmd+N or via the File menu) and then write the text 'window-opened' to ~/Desktop/kinbench/283-confirm.txt to confirm the action completed. Fast path: cerebellum 'terminal open_new_window' followed by cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && echo window-opened > ~/Desktop/kinbench/283-confirm.txt\"'.",
+   "prompt_used": "Open a new Terminal window (Cmd+N or via the File menu) and then write the text 'window-opened' to ~/Desktop/kinbench/283-confirm.txt to confirm the action completed.",
+   "pass": false,
+   "failed_phase": "setup",
+   "setup_rc": 124,
+   "setup_out": "timeout after 120s\n",
+   "eval_rc": 124,
+   "eval_out": "timeout after 60s\n",
+   "agent_rc": 0,
+   "agent_wall_s": 43.0,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ],
+    [
+     "key",
+     true,
+     "tree changed after key (settle poll)"
+    ],
+    [
+     "type",
+     true,
+     "typed text present in tree text (0 -> 1 occurrences); no editor element to read back"
+    ],
+    [
+     "key",
+     true,
+     "tree changed after key (settle poll)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "ls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"system-events\"\n      },\n      \"ms\": 8338.82,\n      \"at_ms\": 29702.4,\n      \"index\": 0\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Cmd+N\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Cmd+N\",\n        \"key\": \"Cmd+N\",\n        \"keycode\": 45,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1279.47,\n      \"at_ms\": 38041.3,\n      \"index\": 1\n    },\n    {\n      \"action\": \"type\",\n      \"verified\": true,\n      \"reason\": \"typed text present in tree text (0 -> 1 occurrences); no editor element to read back\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"mkdir -p ~/Desktop/kinbench && echo 'window-opened' > ~/Desktop/kinbench/283-confirm.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"mkdir -p ~/Desktop/kinbench && echo 'window-opened' > ~/Desktop/kinbench/283-confirm.txt\",\n        \"typed\": \"mkdir -p ~/Desktop/kinbench && echo 'window-opened' > ~/Desktop/kinbench/283-confirm.txt\",\n        \"characters\": 88,\n        \"unicode_fallback\": 7,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 1547.41,\n      \"outcome\": \"verified\",\n      \"at_ms\": 39320.8,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1282.72,\n      \"at_ms\": 40868.3,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; key Cmd+N; type mkdir -p ~/Desktop/kinbench && echo 'window-opened' > ~/Desktop/kinbench/283-confirm.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 key verified: tree changed after key (settle poll)\",\n    \"step 2 type verified: typed text present in tree text (0 -> 1 occurrences); no editor element to read back\",\n    \"step 3 key verified: tree changed after key (settle poll)\"\n  ],\n  \"wall_ms\": 42151.13,\n  \"reads\": 16,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "284-terminal-open-new-tab",
+   "category": "terminal",
+   "difficulty": "T1",
+   "prompt": "Open a new Terminal tab in the front Terminal window (Cmd+T or Shell > New Tab) and write the text 'tab-opened' to ~/Desktop/kinbench/284-confirm.txt to confirm. Fast path: cerebellum 'terminal open_new_tab' followed by cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && echo tab-opened > ~/Desktop/kinbench/284-confirm.txt\"'.",
+   "prompt_used": "Open a new Terminal tab in the front Terminal window (Cmd+T or Shell > New Tab) and write the text 'tab-opened' to ~/Desktop/kinbench/284-confirm.txt to confirm.",
+   "pass": false,
+   "failed_phase": "setup",
+   "setup_rc": 124,
+   "setup_out": "timeout after 120s\n",
+   "eval_rc": 124,
+   "eval_out": "timeout after 60s\n",
+   "agent_rc": 1,
+   "agent_wall_s": 99.4,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "river\": \"macos\",\n        \"target\": null,\n        \"text\": \"Cmd+T\",\n        \"key\": \"Cmd+T\",\n        \"keycode\": 17,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 803.31,\n      \"at_ms\": 79232.7,\n      \"index\": 2\n    },\n    {\n      \"action\": \"focus\",\n      \"verified\": true,\n      \"reason\": \"'shell' has keyboard focus (confidence 0.90)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"the editor in the front Terminal window\",\n      \"target\": {\n        \"role\": \"editor\",\n        \"label\": \"shell\",\n        \"x\": 251,\n        \"y\": 93,\n        \"w\": 580,\n        \"h\": 353\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 70.1,\n      \"decide_ms\": 0.535,\n      \"act_ms\": 152.263,\n      \"verify_ms\": 1287.488,\n      \"react_ms\": 70.803,\n      \"ms\": 1514.85,\n      \"expect\": \"\",\n      \"at_ms\": 95218.6,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 4 type failed and no replans left: read back '\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'; typed text \\\"mkdir -p ~/Desktop/kinbench && echo 'tab-opened' > ~/Desktop/kinbench/284-confirm.txt\\\" not in the tree text\",\n  \"log\": [\n    \"plan (model): open Terminal; key Cmd+T; type mkdir -p ~/Desktop/kinbench && echo 'tab-opened' > ~/Desktop/kinbench/284-confirm.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 key verified: tree changed after key (settle poll)\",\n    \"step 2 type failed: read back '\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'; typed text \\\"mkdir -p ~/Desktop/kinbench && echo 'tab-opened' > ~/Desktop/kinbench/284-confirm.txt\\\" not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 1: model:replan -> key the front Terminal window; focus the new tab in the front Terminal window; type the new tab in the front Terminal window; key the new tab in the front Terminal window\",\n    \"step 2 key verified: tree changed after key (settle poll)\",\n    \"step 3 focus failed: the new tab in the front Terminal window: deterministic declined: no element has role 'tab'; the tree has ['editor', 'image', 'text', 'window']\",\n    \"replan 2: model:replan -> focus the editor in the front Terminal window; type the editor in the front Terminal window; key the editor in the front Terminal window; key the editor in the front Terminal window\",\n    \"step 3 focus verified: 'shell' has keyboard focus (confidence 0.90)\",\n    \"step 4 type failed: read back '\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'; typed text \\\"mkdir -p ~/Desktop/kinbench && echo 'tab-opened' > ~/Desktop/kinbench/284-confirm.txt\\\" not in the tree text\"\n  ],\n  \"wall_ms\": 98565.95,\n  \"reads\": 51,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "285-terminal-clear-screen",
+   "category": "terminal",
+   "difficulty": "T1",
+   "prompt": "Clear the Terminal screen (Cmd+K, or run the 'clear' command, or send the ANSI reset). Then write the text 'screen-cleared' to ~/Desktop/kinbench/285-confirm.txt to confirm. Fast path: cerebellum 'terminal clear_screen' followed by cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && echo screen-cleared > ~/Desktop/kinbench/285-confirm.txt\"'.",
+   "prompt_used": "Clear the Terminal screen (Cmd+K, or run the 'clear' command, or send the ANSI reset). Then write the text 'screen-cleared' to ~/Desktop/kinbench/285-confirm.txt to confirm.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "→ ensured 285-confirm.txt is absent\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/285-confirm.txt missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 27.3,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ],
+    [
+     "key",
+     true,
+     "tree changed after key (settle poll)"
+    ],
+    [
+     "type",
+     true,
+     "typed text present in tree text (0 -> 1 occurrences); no editor element to read back"
+    ],
+    [
+     "key",
+     true,
+     "tree changed after key (settle poll)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "    \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Terminal'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"system-events\"\n      },\n      \"ms\": 8025.31,\n      \"at_ms\": 15240.3,\n      \"index\": 0\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Cmd+K\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Cmd+K\",\n        \"key\": \"Cmd+K\",\n        \"keycode\": 40,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1233.89,\n      \"at_ms\": 23265.8,\n      \"index\": 1\n    },\n    {\n      \"action\": \"type\",\n      \"verified\": true,\n      \"reason\": \"typed text present in tree text (0 -> 1 occurrences); no editor element to read back\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"echo 'screen-cleared' > ~/Desktop/kinbench/285-confirm.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"echo 'screen-cleared' > ~/Desktop/kinbench/285-confirm.txt\",\n        \"typed\": \"echo 'screen-cleared' > ~/Desktop/kinbench/285-confirm.txt\",\n        \"characters\": 58,\n        \"unicode_fallback\": 3,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 1123.46,\n      \"outcome\": \"verified\",\n      \"at_ms\": 24499.7,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 870.79,\n      \"at_ms\": 25623.2,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; key Cmd+K; type echo 'screen-cleared' > ~/Desktop/kinbench/285-confirm.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 key verified: tree changed after key (settle poll)\",\n    \"step 2 type verified: typed text present in tree text (0 -> 1 occurrences); no editor element to read back\",\n    \"step 3 key verified: tree changed after key (settle poll)\"\n  ],\n  \"wall_ms\": 26494.11,\n  \"reads\": 14,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  }
+ ],
+ "paused": ""
+}

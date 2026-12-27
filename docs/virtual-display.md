@@ -137,6 +137,39 @@ Every step records cursor position and frontmost app before and after; the
 pass/fail gate is "AX action + state change verified + cursor unchanged +
 frontmost app unchanged".
 
+## The bg_ax path in `skyfall_agent`
+
+`python -m harness.skyfall_agent "<instruction>" --live --background --json --plan <plan>`
+runs the same planner/verifier with `DriverDevice(background=True)`:
+
+| step | background behaviour |
+| --- | --- |
+| `open` | `open -g -a <app>` via `MacDriver.open_app`, then reads the app's tree by name; the frontmost app is never consulted or raised (`frontmost_untouched: true`) |
+| `click` / `press` | AXPress on the resolved element when it exposes `AXPress` (buttons, radio buttons, menu items); otherwise `BackgroundRefused` — never a pointer click |
+| `focus` | resolves the target element and hands it on; the background app is not key, so AXFocused is not set — not needed because the next step writes AXValue to that element |
+| `type` | `AXValue` write via `MacDriver.set_value`, verified by read-back (`driver.read_text`) |
+| `key cmd+w` | AXPress on the target app's front standard window's `AXCloseButton` |
+| `key` (other) / `scroll` | `BackgroundRefused` (falls back to virtual display / exclusive screen) |
+
+14 unit tests in `harness/tests/test_background_mode.py` cover the dispatch
+(AXPress vs pointer, AXValue vs keys, cmd+w vs other chords, focus resolution,
+pointer-only refusal, end-to-end agent runs).
+
+### Live check (2026-12-27 13:23 +0800, quiet-slot run): 3 of the bg_ax tasks
+
+Command: `python3 -m experiments.bg_livecheck` (runs `harness.skyfall_agent
+--live --background --json` for E1, E5, E9). Raw: `results/bg-livecheck.json`.
+
+| task | result | steps (ms) | effect | cursor | frontmost |
+| --- | --- | --- | --- | --- | --- |
+| E1 Finder list view | done | open 785, click 479 | list-view radio 1.0, icon 0.0 | 273,294 -> 273,294 | Finder -> Finder |
+| E5 TextEdit type | done | open 728, focus 19, type 211 | text = `wave4 line one` | 273,294 -> 273,294 | Finder -> Finder |
+| E9 Finder close window | done | open 828, key 3681 | window gone (AXCloseButton) | 273,294 -> 273,294 | Finder -> Finder |
+
+A run a minute earlier overlapped a sibling live pass that took the screen
+lease and its job raised Finder (`front Safari -> Finder` only on E9, not from
+this route); the quiet-slot rerun shows no front change on any of the three.
+
 ## Default and fallback rules
 
 1. **Background by default.** If a step resolves to a target that exposes

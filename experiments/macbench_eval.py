@@ -83,6 +83,16 @@ def release_screen() -> None:
     capyres("release", "screen", "--holder", HOLDER)
 
 
+def strip_hints(prompt: str) -> str:
+    """Remove the benchmark's `cerebellum ...` fast-path hints from a prompt."""
+    import re
+
+    text = re.sub(r"\([^()]*cerebellum[^()]*\)", "", prompt)
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    kept = [part for part in parts if "cerebellum" not in part.lower()]
+    return re.sub(r"\s+", " ", " ".join(kept)).strip()
+
+
 def load_tasks(slice_path: Path) -> list[dict]:
     raw = json.loads(slice_path.read_text(encoding="utf-8"))
     ids = raw["tasks"] if isinstance(raw, dict) else raw
@@ -96,8 +106,10 @@ def load_tasks(slice_path: Path) -> list[dict]:
 
 
 def run_agent(task: dict, *, budget: float, planner_model: str,
-              agent_timeout: float, planner_max_tokens: int = 3000) -> dict:
-    argv = [sys.executable, "-m", "harness.skyfall_agent", task["prompt"],
+              agent_timeout: float, planner_max_tokens: int = 3000,
+              prompt: str | None = None) -> dict:
+    argv = [sys.executable, "-m", "harness.skyfall_agent",
+            task["prompt"] if prompt is None else prompt,
             "--live", "--min-idle", "0", "--json", "--flows", "none",
             "--planner-model", planner_model,
             "--planner-max-tokens", str(planner_max_tokens),
@@ -123,8 +135,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--planner-model", default=PLANNER_MODEL)
     ap.add_argument("--planner-max-tokens", type=int, default=3000)
-    ap.add_argument("--task-timeout", type=float, default=150.0)
-    ap.add_argument("--budget", type=float, default=120.0)
+    ap.add_argument("--strip-hints", action="store_true",
+                    help="remove the benchmark's cerebellum fast-path hint text")
+    ap.add_argument("--task-timeout", type=float, default=480.0)
+    ap.add_argument("--budget", type=float, default=450.0)
     ap.add_argument("--owner-away", action="store_true",
                     help="the owner handed the Mac over: allow acquisition while idle")
     ap.add_argument("--wait-lease", type=float, default=180.0)
@@ -161,11 +175,13 @@ def main(argv: list[str] | None = None) -> int:
             task_dir = Path(task["_dir"])
             setup_rc, setup_out = run(["bash", "setup.sh"], timeout=120, cwd=task_dir)
             renew_screen()
+            prompt_used = strip_hints(task["prompt"]) if args.strip_hints else task["prompt"]
             agent = run_agent(task, budget=args.budget, planner_model=args.planner_model,
                               agent_timeout=args.task_timeout,
-                              planner_max_tokens=args.planner_max_tokens)
+                              planner_max_tokens=args.planner_max_tokens,
+                              prompt=prompt_used)
             renew_screen()
-            eval_rc, eval_out = run(["bash", "eval.sh"], timeout=60, cwd=task_dir)
+            eval_rc, eval_out = run(["bash", "eval.sh"], timeout=120, cwd=task_dir)
             teardown = task_dir / "teardown.sh"
             if teardown.exists():
                 run(["bash", "teardown.sh"], timeout=60, cwd=task_dir)
@@ -173,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
             rec = {
                 "id": task["id"], "category": task.get("category"),
                 "difficulty": task.get("difficulty"), "prompt": task["prompt"],
+                "prompt_used": prompt_used,
                 "pass": passed, "failed_phase": None if passed else
                 ("setup" if setup_rc else ("eval" if agent["rc"] != 0 else "exec")),
                 "setup_rc": setup_rc, "setup_out": setup_out[-300:],
@@ -191,8 +208,8 @@ def main(argv: list[str] | None = None) -> int:
                   f"eval_rc={eval_rc} :: {rec['agent_reason']}", flush=True)
             out_path.write_text(json.dumps({
                 "benchmark": "macbench", "slice": str(args.slice),
-                "planner_model": args.planner_model, "results": results,
-                "paused": paused,
+                "planner_model": args.planner_model, "strip_hints": args.strip_hints,
+                "results": results, "paused": paused,
             }, ensure_ascii=False, indent=1), encoding="utf-8")
         finally:
             release_screen()
@@ -207,12 +224,13 @@ def main(argv: list[str] | None = None) -> int:
         "pass_rate_strict_379": round(100.0 * passed / 379, 2),
         "paused": paused,
         "planner_model": args.planner_model,
+        "strip_hints": args.strip_hints,
         "out": str(out_path),
     }
     out_path.write_text(json.dumps({
         "benchmark": "macbench", "slice": str(args.slice),
-        "planner_model": args.planner_model, "results": results,
-        "paused": paused, "summary": summary,
+        "planner_model": args.planner_model, "strip_hints": args.strip_hints,
+        "results": results, "paused": paused, "summary": summary,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))
     return 0 if not paused else 2

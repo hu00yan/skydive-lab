@@ -148,6 +148,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     engine = discover_engine()
+    warmup_ms = None
+    if hasattr(engine, "transcribe"):
+        t0 = time.perf_counter()
+        try:
+            engine.transcribe(b"\x00\x00" * 16000, 16000)
+            warmup_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+        except Exception as exc:  # noqa: BLE001 - warmup is best effort
+            warmup_ms = f"error: {type(exc).__name__}: {exc}"
     fixtures = Path(args.fixtures)
     rows: list[dict] = []
     for name, wav_name in SPOKEN:
@@ -159,7 +167,8 @@ def main(argv: list[str] | None = None) -> int:
         rows.append(typed_task(TYPED[0], TYPED[1], live=args.live, min_idle=args.min_idle))
 
     payload = {"when": time.strftime("%Y-%m-%d %H:%M:%S"), "live": args.live,
-               "min_idle": args.min_idle, "tasks": rows, "stages": summarize(rows)}
+               "min_idle": args.min_idle, "engine": getattr(engine, "name", "?"),
+               "engine_warmup_ms": warmup_ms, "tasks": rows, "stages": summarize(rows)}
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))

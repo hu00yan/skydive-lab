@@ -2422,9 +2422,10 @@ class SkyfallAgent:
                 why = "tree changed after key (full re-read)"
         if self.settle_retry_s > 0:
             # The tree can lag a key press (a focus ring, an address-bar
-            # popup): poll until it has been quiet for ~150 ms (cap 1.2 s).
+            # popup, a page loading after Return): poll until it has been
+            # quiet for ~450 ms (cap 1.6 s).
             settled = settle_tree(self._observe, before, after, clock=self.clock,
-                                  poll_s=0.05, quiet_s=0.15, cap_s=1.2)
+                                  poll_s=0.05, quiet_s=0.45, cap_s=1.6)
             if self._tree_key(before) != self._tree_key(settled):
                 changed = True
                 why = "tree changed after key (settle poll)"

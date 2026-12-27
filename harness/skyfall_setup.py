@@ -212,21 +212,34 @@ def _raise_window(driver, app: str, title: str) -> None:
     raise SetupError(f"{app} window titled {title!r} is not open")
 
 
-def _set_finder_view(driver, title: str, view: str) -> None:
-    elements = driver.elements(app="Finder", window=title)
-    radio = next((e for e in elements
-                  if (e.role or "").lower() == "radio"
-                  and view.strip().lower() in (e.label or "").lower()), None)
-    if radio is None:
-        raise SetupError(f"Finder view control {view!r} not found in {title!r}")
-    value = (radio.meta or {}).get("value")
-    if value in (1, 1.0, True):
-        return
-    handle = (radio.meta or {}).get("handle")
-    if handle is None:
-        raise SetupError(f"Finder view control {view!r} carries no handle")
-    driver.ax.perform(handle, "AXPress")
-    time.sleep(0.4)
+def _set_finder_view(driver, title: str, view: str, *,
+                     wait=time.sleep, timeout: float = 4.0) -> None:
+    """Press the view radio until it reads selected; never assume it took.
+
+    The press is asynchronous: a 0.4 s sleep was not always enough (T27 saw
+    the icon-view tree and clicked an icon). Read the radio's AXValue back
+    and press again until it is 1, up to `timeout`.
+    """
+    want = view.strip().lower()
+    deadline = time.time() + timeout
+    while True:
+        elements = driver.elements(app="Finder", window=title)
+        radio = next((e for e in elements
+                      if (e.role or "").lower() == "radio"
+                      and want in (e.label or "").lower()), None)
+        if radio is None:
+            raise SetupError(f"Finder view control {view!r} not found in {title!r}")
+        value = (radio.meta or {}).get("value")
+        if value in (1, 1.0, True):
+            return
+        if time.time() >= deadline:
+            raise SetupError(f"Finder stayed out of {view!r} view in {title!r} "
+                             f"(radio value {value!r})")
+        handle = (radio.meta or {}).get("handle")
+        if handle is None:
+            raise SetupError(f"Finder view control {view!r} carries no handle")
+        driver.ax.perform(handle, "AXPress")
+        wait(0.25)
 
 
 def _open_finder_folder(driver, folder: Path, title: str, view: str, *,
@@ -242,7 +255,7 @@ def _open_finder_folder(driver, folder: Path, title: str, view: str, *,
         wait(0.2)
     else:
         raise SetupError(f"Finder did not open a window titled {title!r} for {folder}")
-    _set_finder_view(driver, title, view)
+    _set_finder_view(driver, title, view, wait=wait)
     _raise_window(driver, "Finder", title)
 
 
@@ -493,7 +506,7 @@ def reset_scroll_lab(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         raise SetupError(f"Finder did not open a window titled {title!r} for {folder}")
     _set_finder_bounds(title, sl.get("wide_bounds") or [150, 150, 1100, 660],
                        run=run, wait=wait)
-    _set_finder_view(driver, title, str(sl.get("view") or "list view"))
+    _set_finder_view(driver, title, str(sl.get("view") or "list view"), wait=wait)
     _raise_window(driver, "Finder", title)
     _set_finder_bounds(title, sl["bounds"], run=run, wait=wait)
     return {"window": title, "view": str(sl.get("view") or "list view"),

@@ -1,0 +1,101 @@
+{
+  "when": "2026-12-27 12:22:47",
+  "combo": "ctrl+alt+space",
+  "press": {
+    "key": "ctrl+alt+space",
+    "keycode": 49,
+    "flags": 786432,
+    "modifiers_before": 0,
+    "modifiers_after": 0
+  },
+  "text": "Open the documents folder in Finder.",
+  "startup_ms": 2503.8,
+  "press_to_heard_ms": 7183.4,
+  "press_to_done_ms": null,
+  "heard": "heard: Open the Documents folder in Finder  (stt 1060 ms)",
+  "done": null,
+  "screenshot": null,
+  "lines": [
+    {
+      "at_ms": 9175.9,
+      "line": ""
+    },
+    {
+      "at_ms": 9177.8,
+      "line": "Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]"
+    },
+    {
+      "at_ms": 9177.8,
+      "line": "Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2183.68it/s]"
+    },
+    {
+      "at_ms": 9687.1,
+      "line": "heard: Open the Documents folder in Finder  (stt 1060 ms)"
+    },
+    {
+      "at_ms": 12258.0,
+      "line": "failed: Open the Documents folder in Finder: step 1 click failed: Documents: unique-label declined: 2 exact matches for 'Documents' (Documents, Documents); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (Documents, Documents); this one is the model's call); 文稿: deterministic declined: no element matches '文稿'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
+    },
+    {
+      "at_ms": 34937.4,
+      "line": "Traceback (most recent call last):"
+    },
+    {
+      "at_ms": 34937.4,
+      "line": "  File \"<frozen runpy>\", line 198, in _run_module_as_main"
+    },
+    {
+      "at_ms": 34937.4,
+      "line": "  File \"<frozen runpy>\", line 88, in _run_code"
+    },
+    {
+      "at_ms": 34937.4,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 759, in <module>"
+    },
+    {
+      "at_ms": 34938.4,
+      "line": "    sys.exit(main())"
+    },
+    {
+      "at_ms": 34938.4,
+      "line": "             ^^^^^^"
+    },
+    {
+      "at_ms": 34938.4,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 742, in main"
+    },
+    {
+      "at_ms": 34938.6,
+      "line": "    events = run_listen(live=not args.offline, min_idle=args.min_idle,"
+    },
+    {
+      "at_ms": 34938.7,
+      "line": "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "at_ms": 34938.7,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 683, in run_listen"
+    },
+    {
+      "at_ms": 34938.8,
+      "line": "    return loop.run()"
+    },
+    {
+      "at_ms": 34938.9,
+      "line": "           ^^^^^^^^^^"
+    },
+    {
+      "at_ms": 34938.9,
+      "line": "  File \"~/.capy/worktrees/jam_01MAS8TW52Z0DWBVQP1A24NKNK/skydive-lab/harness/voice_command.py\", line 636, in run"
+    },
+    {
+      "at_ms": 34939.0,
+      "line": "    self.sleep(self.poll_s)"
+    },
+    {
+      "at_ms": 34939.0,
+      "line": "KeyboardInterrupt"
+    }
+  ],
+  "ok": false
+}

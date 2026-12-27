@@ -19,7 +19,7 @@ was left alone.
 
 | File | What it is |
 | --- | --- |
-| `harness/voice_hotkey.swift` | Carbon `RegisterEventHotKey` helper: one JSON line per press. Needs no Accessibility grant and no frontmost app. `--probe` registers, reports (`{"type":"probe","combo":"ctrl,alt+space","keyCode":49,"ok":true}`) and exits. |
+| `harness/voice_hotkey.swift` | listen-only `CGEventTap` helper: one JSON line per press, sees the key wherever focus is and also sees synthetic CGEvent presses (a Carbon `RegisterEventHotKey` does not). Needs the host's Accessibility grant. `--probe` registers, reports (`{"type":"probe","combo":"ctrl,alt+space","keyCode":49,"ok":true}`) and exits. |
 | `harness/voice_hud.swift` | Non-activating status pill: accessory app, borderless `.nonactivatingPanel`, `ignoresMouseEvents`, bottom-centre. Reads JSON lines (`listening` / `heard` / `done` / `error` / `hide`); `done` hides itself after 3 s. |
 | `harness/voice_command.py` | The loop: `HotkeyProcess`, `AudioListenSession` (reuses `skyfall_audio.AudioDaemon`), `clean_transcript`, `AgentRunner` (subprocess to `python -m harness.skyfall_agent --json`), `HudProcess`, and the CLI. |
 | `harness/tests/test_voice_command.py` | 28 tests, no microphone, no hotkey, no screen, no clock. |

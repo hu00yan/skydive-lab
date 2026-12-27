@@ -1,0 +1,189 @@
+{
+  "when": "2026-12-27 12:02:37",
+  "live": true,
+  "min_idle": 0,
+  "tasks": [
+    {
+      "name": "finder-documents",
+      "kind": "spoken",
+      "wav": "t5.wav",
+      "live": true,
+      "transcript": "Open the Documents folder and finder",
+      "stt_ms": 1194.99,
+      "speech_end_to_transcript_ms": 1435.45,
+      "first_action_ms": 783.4,
+      "spawn_ms": 771.2,
+      "agent_wall_ms": 2570.3,
+      "transcript_to_done_ms": 3341.5,
+      "status": "done",
+      "plan_source": "template:finder-folder",
+      "steps": 2,
+      "steps_verified": 2,
+      "step_ms": [
+        656.0,
+        1901.8
+      ],
+      "step_at_ms": [
+        12.2,
+        668.2
+      ],
+      "step_p50_ms": 1901.8,
+      "reason": "",
+      "log": [
+        "plan (template:finder-folder): open Finder; click Documents",
+        "step 0 open verified: frontmost is 'Finder'",
+        "step 1 click verified: expected state present: 'Documents' (confidence 0.90)"
+      ]
+    },
+    {
+      "name": "textedit-new-doc",
+      "kind": "spoken",
+      "wav": "v1.wav",
+      "live": true,
+      "transcript": "TextEdit, new document, typed hello from skydive",
+      "stt_ms": 232.61,
+      "speech_end_to_transcript_ms": 506.23,
+      "first_action_ms": 765.2,
+      "spawn_ms": 760.7,
+      "agent_wall_ms": 10660.4,
+      "transcript_to_done_ms": 11421.1,
+      "status": "done",
+      "plan_source": "template:textedit",
+      "steps": 4,
+      "steps_verified": 4,
+      "step_ms": [
+        8159.2,
+        618.0,
+        304.1,
+        581.3
+      ],
+      "step_at_ms": [
+        4.5,
+        8163.8,
+        9774.5,
+        10078.7
+      ],
+      "step_p50_ms": 618.0,
+      "reason": "",
+      "log": [
+        "plan (template:textedit): open TextEdit; click 新建文稿; focus editable area; type d hello from skydive",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 click verified: tree re-read: tree changed, menuitem:'New' still present (confidence 0.50)",
+        "step 2 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 3 type verified: read back 'd hello from skydive'"
+      ]
+    },
+    {
+      "name": "notes-search",
+      "kind": "spoken",
+      "wav": "t4.wav",
+      "live": true,
+      "transcript": "Search Notes for Skyfall",
+      "stt_ms": 247.26,
+      "speech_end_to_transcript_ms": 457.57,
+      "first_action_ms": 758.4,
+      "spawn_ms": 753.2,
+      "agent_wall_ms": 9412.9,
+      "transcript_to_done_ms": 10166.1,
+      "status": "done",
+      "plan_source": "template:notes-search",
+      "steps": 3,
+      "steps_verified": 3,
+      "step_ms": [
+        8085.7,
+        904.7,
+        417.0
+      ],
+      "step_at_ms": [
+        5.2,
+        8090.9,
+        8995.8
+      ],
+      "step_p50_ms": 904.7,
+      "reason": "",
+      "log": [
+        "plan (template:notes-search): open Notes; click Search; type Skyfall",
+        "step 0 open verified: frontmost is 'Notes'",
+        "step 1 click verified: tree re-read: tree changed, button:'Search' still present (confidence 0.50)",
+        "step 2 type verified: read back 'Skyfall'"
+      ]
+    },
+    {
+      "name": "typed-textedit",
+      "kind": "typed",
+      "instruction": "TextEdit, new document, type typed line one",
+      "live": true,
+      "transcript": "TextEdit, new document, type typed line one",
+      "stt_ms": null,
+      "speech_end_to_transcript_ms": null,
+      "first_action_ms": 17800.5,
+      "spawn_ms": 17787.5,
+      "agent_wall_ms": 4011.0,
+      "transcript_to_done_ms": 21798.5,
+      "status": "done",
+      "plan_source": "template:textedit",
+      "steps": 4,
+      "steps_verified": 4,
+      "step_ms": [
+        1404.0,
+        523.7,
+        334.6,
+        679.6
+      ],
+      "step_at_ms": [
+        13.0,
+        1417.1,
+        2996.6,
+        3331.3
+      ],
+      "step_p50_ms": 679.6,
+      "reason": "",
+      "log": [
+        "plan (template:textedit): open TextEdit; click 新建文稿; focus editable area; type typed line one",
+        "step 0 open verified: frontmost is 'TextEdit'",
+        "step 1 click verified: tree re-read: tree changed, menuitem:'New' still present (confidence 0.50)",
+        "step 2 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+        "step 3 type verified: typed text present in tree text (0 -> 1 occurrences); read back 'Typed line one'"
+      ]
+    }
+  ],
+  "stages": {
+    "stt_ms": {
+      "n": 3,
+      "p50": 247.3,
+      "p95": 1195.0,
+      "p99": 1195.0,
+      "max": 1195.0
+    },
+    "speech_end_to_transcript_ms": {
+      "n": 3,
+      "p50": 506.2,
+      "p95": 1435.5,
+      "p99": 1435.5,
+      "max": 1435.5
+    },
+    "first_action_ms": {
+      "n": 4,
+      "p50": 765.2,
+      "p95": 17800.5,
+      "p99": 17800.5,
+      "max": 17800.5
+    },
+    "step_ms": {
+      "n": 13,
+      "p50": 656.0,
+      "p95": 8159.2,
+      "p99": 8159.2,
+      "max": 8159.2
+    },
+    "agent_wall_ms": {
+      "n": 4,
+      "p50": 4011.0,
+      "p95": 10660.4,
+      "p99": 10660.4,
+      "max": 10660.4
+    },
+    "tasks": 4,
+    "tasks_done": 4
+  }
+}

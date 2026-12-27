@@ -84,6 +84,12 @@ func capture(_ filter: SCContentFilter, _ cfg: SCStreamConfiguration, _ out: Str
     exit(ok ? 0 : 3)
 }
 
+// A window filter (desktopIndependentWindow) reaches into CGS, which refuses to
+// answer before the connection is initialized; touching NSApplication does that
+// from a command-line tool without showing anything.
+let app = NSApplication.shared
+app.setActivationPolicy(.prohibited)
+
 let args = CommandLine.arguments
 guard args.count >= 2 else {
     emit(["event": "error", "message": "usage: sck_probe list|display|window"])

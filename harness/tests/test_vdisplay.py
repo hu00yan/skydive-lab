@@ -31,8 +31,9 @@ class FakeProc:
         return self.rc
 
 
-def created(display_id=2, rc=0):
-    return {"event": "created", "display_id": display_id, "apply_rc": rc,
+def created(display_id=2, applied=True):
+    return {"event": "created", "display_id": display_id, "apply_rc": 1 if applied else 0,
+            "applied": applied,
             "width": 1440, "height": 900, "hidpi": True, "name": "Skydive-VD"}
 
 
@@ -46,17 +47,18 @@ class VirtualDisplayTests(unittest.TestCase):
         vd = VirtualDisplay(popen=lambda args: proc)
         with vd as info:
             self.assertEqual(info.display_id, 2)
-            self.assertEqual(info.apply_rc, 0)
+            self.assertTrue(info.applied)
             self.assertTrue(info.online)
             self.assertEqual(info.online_count, 2)
             self.assertGreaterEqual(info.creation_ms, 0)
         self.assertTrue(proc.terminated)
 
     def test_apply_failure_is_reported_not_hidden(self):
-        proc = FakeProc([created(rc=5)])
-        vd = VirtualDisplay(popen=lambda args: proc, want_online=False)
+        proc = FakeProc([created(applied=False)])
+        vd = VirtualDisplay(popen=lambda args: proc)
         with vd as info:
-            self.assertEqual(info.apply_rc, 5)
+            self.assertEqual(info.apply_rc, 0)
+            self.assertFalse(info.applied)
             self.assertFalse(info.online)
 
     def test_error_line_raises(self):

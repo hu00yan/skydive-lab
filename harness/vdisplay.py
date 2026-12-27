@@ -103,6 +103,7 @@ class VDisplayInfo:
     height: int
     hidpi: bool
     name: str
+    applied: bool = False
     creation_ms: float = 0.0
     online_count: int | None = None
     online: bool = False
@@ -110,6 +111,7 @@ class VDisplayInfo:
 
     def as_dict(self) -> dict:
         return {"display_id": self.display_id, "apply_rc": self.apply_rc,
+                "applied": self.applied,
                 "width": self.width, "height": self.height, "hidpi": self.hidpi,
                 "name": self.name, "creation_ms": round(self.creation_ms, 1),
                 "online_count": self.online_count, "online": self.online}
@@ -142,7 +144,7 @@ class VirtualDisplay:
         try:
             line = self._proc.stdout.readline()
             self.info = self._parse_created(line, (time.perf_counter() - started) * 1000.0)
-            if self.want_online and self.info.apply_rc == 0:
+            if self.want_online and self.info.applied:
                 self._wait_online()
         except BaseException:
             self.__exit__(None, None, None)
@@ -156,6 +158,7 @@ class VirtualDisplay:
         if event.get("event") != "created":
             raise VirtualDisplayError(f"vdisplay hold failed: {event}")
         return VDisplayInfo(display_id=int(event["display_id"]), apply_rc=int(event["apply_rc"]),
+                            applied=bool(event.get("applied", event.get("apply_rc"))),
                             width=int(event["width"]), height=int(event["height"]),
                             hidpi=bool(event.get("hidpi")), name=str(event.get("name") or ""),
                             creation_ms=ms, events=[event])

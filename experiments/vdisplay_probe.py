@@ -232,8 +232,8 @@ def phase_app(ax: CtypesAX, ev: CtypesEvents, out_dir: Path) -> dict:
         if mine is None:
             res["error"] = "virtual display did not appear in CGGetOnlineDisplayList"
             return res
-        vx = float(mine.get("ns_frame", [mine.get("bounds_x", 0), mine.get("bounds_y", 0)])[0])
-        vy = float(mine.get("ns_frame", [0, mine.get("bounds_y", 0)])[1])
+        vx = float(mine.get("bounds_x", 0))
+        vy = float(mine.get("bounds_y", 0))
         res["vd_origin"] = [vx, vy]
 
         if not SCRATCH.exists():
@@ -398,18 +398,28 @@ def phase_bg(ax: CtypesAX, ev: CtypesEvents, out_dir: Path) -> dict:
             f["press_ms"] = now_ms(t0)
         f["cursor_after"] = ev.pointer()
         f["front_after"] = front_name(ax)
-        # menu item route too (View > as List)
-        menus = driver.menu_elements(app="Finder")
-        item = next((m for m in menus if m.label.strip().lower() in ("as list", "list")), None)
-        f["menu_item"] = item.label if item else None
-        if item is not None:
+        # the real view controls are AXRadioButtons described icon/list/column view
+        def view_radios():
+            out = {}
+            for r in find_by(ax, [win], role="AXRadioButton"):
+                out[str(ax.attr(r, "AXDescription") or "")] = ax.attr(r, "AXValue")
+            return out
+        f["radios_before"] = view_radios()
+        for label in ("icon view", "list view"):
+            r = next((x for x in find_by(ax, [win], role="AXRadioButton")
+                      if str(ax.attr(x, "AXDescription") or "").lower() == label), None)
+            if r is None:
+                continue
             t0 = time.perf_counter()
-            f["menu_press_rc"] = ax.perform(item.meta["handle"], "AXPress")
-            f["menu_ms"] = now_ms(t0)
-            time.sleep(0.3)
-            f["outline_after_menu"] = has_outline()
-        f["cursor_after_menu"] = ev.pointer()
-        f["front_after_menu"] = front_name(ax)
+            rc = ax.perform(r, "AXPress")
+            time.sleep(0.5)
+            key = label.split()[0]
+            f[f"{key}_press_rc"] = rc
+            f[f"{key}_ms"] = now_ms(t0)
+            f[f"radios_after_{key}"] = view_radios()
+            f[f"outline_after_{key}"] = has_outline()
+            f[f"cursor_after_{key}"] = ev.pointer()
+            f[f"front_after_{key}"] = front_name(ax)
         # close the window we opened (only if it was not there before)
         f["closed"] = close_window(ax, win)
         time.sleep(0.4)
@@ -447,11 +457,24 @@ def phase_bg(ax: CtypesAX, ev: CtypesEvents, out_dir: Path) -> dict:
             if cgwin:
                 shot = out_dir / "bg-window.png"
                 try:
+                    t0c = time.perf_counter()
                     cap = vdisplay.sck_capture_window(cgwin["id"], shot)
                     t["window_capture"] = {"px": cap.get("pixel_w"), "py": cap.get("pixel_h"),
+                                          "ms": now_ms(t0c), "bytes": shot.stat().st_size,
                                           "mean_luma": mean_luma(shot)}
                 except Exception as exc:  # noqa: BLE001
                     t["window_capture"] = {"error": str(exc)}
+                shot2 = out_dir / "bg-window-sc.png"
+                t0c = time.perf_counter()
+                proc = subprocess.run(["screencapture", "-x", "-l", str(cgwin["id"]), str(shot2)],
+                                      capture_output=True, text=True, timeout=20)
+                sc = {"rc": proc.returncode, "ms": now_ms(t0c),
+                      "stderr": proc.stderr.strip()[:200]}
+                if shot2.exists() and shot2.stat().st_size > 0:
+                    sc["png"] = list(png_size(shot2))
+                    sc["bytes"] = shot2.stat().st_size
+                    sc["mean_luma"] = mean_luma(shot2)
+                t["window_capture_screencapture"] = sc
         t["cursor_after"] = ev.pointer()
         t["front_after"] = front_name(ax)
         ax.set_value(editor, "") if win is not None and editor is not None else None
@@ -489,19 +512,24 @@ def phase_bg(ax: CtypesAX, ev: CtypesEvents, out_dir: Path) -> dict:
         n["search_field_found"] = bool(search)
         if search:
             t0 = time.perf_counter()
-            err = ax.set_value(search[0], "skyfall")
-            time.sleep(0.6)
+            err = ax.set_value(search[0], "zz-skyfall-miss-999")
+            time.sleep(0.8)
             n["set_err"] = err
+            n["miss_readback"] = ax.attr(search[0], "AXValue")
+            n["title_miss"] = ax.attr(win, "AXTitle")
+            ax.set_value(search[0], "skyfall")
+            time.sleep(0.8)
             n["ms"] = now_ms(t0)
             n["readback"] = ax.attr(search[0], "AXValue")
-            # results: any element whose title/value mentions skyfall (or scratch)
+            n["title_hit"] = ax.attr(win, "AXTitle")
+            n["title_changed"] = n.get("title_miss") != n.get("title_hit")
             hits = find_by(ax, [win], title="skyfall") + find_by(ax, [win], title="skyfall-eval")
             n["hits"] = len(hits)
             rows = find_by(ax, [win], role="AXRow")[:8]
             n["rows"] = [str(ax.attr(r, "AXTitle") or ax.attr(r, "AXDescription") or "")[:50]
                          for r in rows]
             ax.set_value(search[0], "")
-            time.sleep(0.3)
+            time.sleep(0.5)
             n["cleared"] = ax.attr(search[0], "AXValue")
         n["cursor_after"] = ev.pointer()
         n["front_after"] = front_name(ax)

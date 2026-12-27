@@ -1,0 +1,158 @@
+{
+ "idle_at_start": 58,
+ "started": "2026-12-27T09:58:21+0800",
+ "phases": {
+  "bg": {
+   "cursor_before": [
+    762,
+    525
+   ],
+   "front_before": "Finder",
+   "finder": {
+    "cursor_before": [
+     762,
+     525
+    ],
+    "front_before": "Finder",
+    "windows_before": 2,
+    "pid": 788,
+    "window_found": true,
+    "title": "skyfall-eval",
+    "outline_before": true,
+    "button_found": [],
+    "cursor_after": [
+     762,
+     525
+    ],
+    "front_after": "Finder",
+    "radios_before": {
+     "icon view": 0.0,
+     "list view": 1.0,
+     "column view": 0.0,
+     "gallery view": 0.0
+    },
+    "icon_press_rc": 0,
+    "icon_ms": 566.8,
+    "radios_after_icon": {
+     "icon view": 1.0,
+     "list view": 0.0,
+     "column view": 0.0,
+     "gallery view": 0.0
+    },
+    "outline_after_icon": true,
+    "cursor_after_icon": [
+     762,
+     525
+    ],
+    "front_after_icon": "Finder",
+    "list_press_rc": 0,
+    "list_ms": 590.1,
+    "radios_after_list": {
+     "icon view": 0.0,
+     "list view": 1.0,
+     "column view": 0.0,
+     "gallery view": 0.0
+    },
+    "outline_after_list": true,
+    "cursor_after_list": [
+     762,
+     525
+    ],
+    "front_after_list": "Finder",
+    "closed": true,
+    "window_gone": true
+   },
+   "textedit": {
+    "cursor_before": [
+     762,
+     525
+    ],
+    "front_before": "Finder",
+    "window_found": true,
+    "editor_found": true,
+    "set_err": 0,
+    "readback": "bg \u540e\u53f0\u8f93\u5165 42",
+    "ms": 306.6,
+    "window_capture": {
+     "px": 198,
+     "py": 202,
+     "ms": 332.5,
+     "bytes": 14493,
+     "mean_luma": 190.1
+    },
+    "window_capture_screencapture": {
+     "rc": 0,
+     "ms": 145.0,
+     "stderr": "",
+     "png": [
+      210,
+      224
+     ],
+     "bytes": 34056,
+     "mean_luma": 166.3
+    },
+    "cursor_after": [
+     762,
+     525
+    ],
+    "front_after": "Finder",
+    "closed": true,
+    "window_gone": true,
+    "front_end": "Finder"
+   },
+   "notes": {
+    "cursor_before": [
+     762,
+     525
+    ],
+    "front_before": "Finder",
+    "pid": 16371,
+    "window_found": true,
+    "title": "Search \u2013 Found 1 notes",
+    "fields": [
+     {
+      "title": null,
+      "value": "skyfall"
+     },
+     {
+      "title": null,
+      "value": "Quick Notes"
+     }
+    ],
+    "search_field_found": true,
+    "set_err": 0,
+    "miss_readback": "skyfall",
+    "title_miss": "Search \u2013 Found 1 notes",
+    "ms": 1609.9,
+    "readback": "skyfall",
+    "title_hit": "Search \u2013 Found 1 notes",
+    "title_changed": false,
+    "hits": 0,
+    "rows": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "cleared": "skyfall",
+    "cursor_after": [
+     762,
+     525
+    ],
+    "front_after": "Finder",
+    "closed": true,
+    "windows_left": 0,
+    "front_end": "Finder"
+   },
+   "cursor_end": [
+    762,
+    525
+   ],
+   "front_end": "Finder"
+  }
+ }
+}

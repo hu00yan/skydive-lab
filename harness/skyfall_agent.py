@@ -2227,6 +2227,8 @@ class SkyfallAgent:
         return self._tree_key(tree) != self._tree_key(after) or not _stray_panel(after)
 
     def _run_step(self, step: PlanStep, *, replay: bool = False) -> dict:
+        if step.action == "focus" and getattr(self.device, "background", False):
+            return self._run_focus_background(step)
         if step.action in TARGET_VERBS:
             if replay:
                 pin = self._pin_for_step(step)
@@ -2252,6 +2254,34 @@ class SkyfallAgent:
         if step.action == "scroll":
             return self._run_scroll(step)
         return _step_outcome(step.action, False, f"no runner for {step.action!r}")
+
+    def _run_focus_background(self, step: PlanStep) -> dict:
+        """Resolve the focus target without pressing anything.
+
+        A background app is not key, so AXFocused does not stick on its
+        window; it is also not needed: the following type step writes AXValue
+        to this same element. The step verifies that the target resolves to
+        exactly one element and hands it on as `_last_element`.
+        """
+        started = time.perf_counter()
+        queries = step.queries()
+        if not queries:
+            return _step_outcome("focus", False, "no target to resolve")
+        outcome = self._pick(queries)
+        element = outcome.get("element")
+        ms = (time.perf_counter() - started) * 1000.0
+        if element is None:
+            return _step_outcome("focus", False, outcome.get("reason") or "unresolved",
+                                 calls=outcome.get("calls", 0), ms=round(ms, 2),
+                                 outcome="idle")
+        return _step_outcome(
+            "focus", True,
+            f"background: {element.label!r} resolved; the AXValue write targets it "
+            "directly and needs no keyboard focus",
+            calls=outcome.get("calls", 0), ms=round(ms, 2),
+            target={"role": element.role, "label": element.label,
+                    "x": element.x, "y": element.y, "w": element.w, "h": element.h},
+            _element=element)
 
     def _run_targeted(self, step: PlanStep) -> dict:
         queries = step.queries()

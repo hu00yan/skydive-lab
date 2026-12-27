@@ -2429,6 +2429,17 @@ class SkyfallAgent:
             if self._tree_key(before) != self._tree_key(settled):
                 changed = True
                 why = "tree changed after key (settle poll)"
+        if not changed and self._inexact():
+            # A key that focuses an address bar posts no AX notification on
+            # some apps, so an incrementally cached tree can stay stale for
+            # the whole settle window: read the window in full once more.
+            try:
+                full = self._observe(fresh=True)
+            except Exception:  # noqa: BLE001
+                full = None
+            if full is not None and self._tree_key(before) != self._tree_key(full):
+                changed = True
+                why = "tree changed after key (full re-read)"
         ok = changed
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
@@ -2470,8 +2481,15 @@ def _element_sig(el: Element) -> tuple:
 
 def _checkbox_toggle(before: list[Element], after: list[Element],
                      target: Element | None) -> Verdict | None:
-    """A checkbox click verifies on its own AXValue flipping 0 <-> 1."""
-    if target is None or (target.role or "").lower() != "checkbox":
+    """A checkbox/radio click verifies on its own AXValue flipping 0 <-> 1.
+
+    A radio is the same contract as a checkbox: the tree can change around it
+    (a hover, a toolbar relayout) while the control itself never flipped, and
+    a click swallowed by an overlay leaves the value at 0 until the AXPress
+    fallback runs. Judge the control, not the surrounding tree.
+    """
+    role = (target.role or "").lower() if target is not None else ""
+    if role not in ("checkbox", "radio"):
         return None
     sig = _element_sig(target)
     was = next((e for e in before if _element_sig(e) == sig), None)
@@ -2483,9 +2501,9 @@ def _checkbox_toggle(before: list[Element], after: list[Element],
     if before_value is None or after_value is None:
         return None
     if before_value != after_value:
-        return Verdict(True, f"checkbox {target.label!r} value changed "
+        return Verdict(True, f"{role} {target.label!r} value changed "
                               f"{before_value!r} -> {after_value!r}", 0.95)
-    return Verdict(False, f"checkbox {target.label!r} value unchanged at "
+    return Verdict(False, f"{role} {target.label!r} value unchanged at "
                            f"{after_value!r} after the click", 0.9)
 
 

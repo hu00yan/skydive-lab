@@ -271,6 +271,7 @@ class SkyfallLoop:
                  coalesce_ms: float = 0.0,
                  accept: Callable[[Change], bool] | None = None,
                  confirm: Callable[[Any], bool] | None = None,
+                 barge: Callable[[Change], bool] | None = None,
                  max_attempts: int = 64):
         self.query = query
         self.source = source
@@ -282,9 +283,11 @@ class SkyfallLoop:
         self.coalesce = max(0.0, coalesce_ms) / 1000.0
         self.accept = accept
         self.confirm = confirm
+        self.barge = barge
         self.max_attempts = max(1, max_attempts)
         self.records: list[Record] = []
         self.stale_clicks = 0
+        self.halted = False
 
     def poll(self) -> list[Change]:
         events = list(self.source.poll() or [])
@@ -311,6 +314,9 @@ class SkyfallLoop:
 
     def run_once(self) -> list[Record]:
         """Drain what is due now and process it; an empty source does no work."""
+        if self.halted:
+            self.poll()
+            return []
         pending = self.poll()
         if not pending:
             return []
@@ -319,9 +325,25 @@ class SkyfallLoop:
             if not pending:
                 break
             pending = self._gather(pending)
+            if self.barge is not None:
+                stop = [e for e in pending if self.barge(e)]
+                if stop:
+                    last = stop[-1]
+                    detail = last.detail or {}
+                    record = self._make(
+                        pending, max(e.at for e in pending), len(pending), self.clock.now(),
+                        None, None, None, None, None, None, "cancelled",
+                        barge_in=True, reason=f"barge-in: {detail.get('keyword') or last.kind}")
+                    self.records.append(record)
+                    made.append(record)
+                    self.halted = True
+                    break
             record, newer = self._attempt(pending)
             self.records.append(record)
             made.append(record)
+            if self.halted:
+                self.poll()
+                break
             if not newer:
                 break
             pending = newer
@@ -330,7 +352,7 @@ class SkyfallLoop:
     def run(self, seconds: float | None = None, *, wait_ms: float = 10.0) -> list[Record]:
         """Poll loop for live use; returns when `seconds` elapse (or never, if None)."""
         deadline = None if seconds is None else self.clock.now() + seconds
-        while deadline is None or self.clock.now() < deadline:
+        while (not self.halted) and (deadline is None or self.clock.now() < deadline):
             made = self.run_once()
             if not made and wait_ms > 0:
                 left = None if deadline is None else deadline - self.clock.now()

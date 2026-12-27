@@ -1,0 +1,53 @@
+{
+  "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "gamma.txt"
+      },
+      {
+        "action": "key",
+        "text": "cmd+delete"
+      }
+    ]
+  },
+  "steps": [],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['untitled folder', '']",
+  "log": [
+    "memory prefix injected: 13 lines, 1097 chars",
+    "plan (script): open Finder; click gamma.txt; key cmd+delete",
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['untitled folder', '']"
+  ],
+  "wall_ms": 454.2,
+  "reads": 0,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T040907-eb7143",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T040338-8c55a3] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none (none)…\n- [run-20261227T040903-047fa6] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none…\n- [run-20261227T040448-e1ce55] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 15; replans 0; calls 0 / memory: pins…\n## Pins\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Finder/scroll-lab field 'zulu-target.txt' at 538,426 93x18\n- Finder/scroll-lab field 'item-03.txt' at 538,326 74x18\n- Finder/skyfall-eval field 'alpha.txt' at 534,225 59x18\n- Finder/skyfall-eval field 'beta.txt' at 534,285 53x18",
+  "task_id": "E8",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 1.23,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

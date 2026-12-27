@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Calculator"}, {"action": "click", "target": "All Clear"}, {"action": "click", "target": "9"}, {"action": "click", "target": "Multiply"}, {"action": "click", "target": "6"}, {"action": "click", "target": "Equals"}]}

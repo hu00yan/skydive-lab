@@ -48,3 +48,17 @@ To retry DeepSeek once the free limit resets (11:06 CST):
     python3 experiments/vision_grounder_probe.py \
         --model opencode-zen-free/deepseek-v4.1-flash-free --repeats 3 \
         --out results/vision-grounder-probe-deepseek.json
+
+
+## Retry 12:01 and 12:54 CST — still blocked
+
+- 12:01 CST: `opencode-zen-free/deepseek-v4.1-flash-free` → 429, "not asked again
+  before 12:54 UTC+8" (Retry-After 3175 s).
+- 12:54 CST (just after that reset): 429 again, message changed to "Free usage
+  limit reached … this 429 until 00:00 UTC" (Retry-After 3948 s). The free
+  allowance is exhausted for the day.
+- `workbuddy/deepseek-v4.1-flash`: `insufficient_quota`; `workbuddy-ai/*` and
+  `auto/deepseek-v4.1-flash`: 403 account restricted — unchanged at 12:54 CST.
+
+No DeepSeek measurement exists yet; the HTTP grounder is in place and the
+probe command above runs unchanged when a DeepSeek route answers.

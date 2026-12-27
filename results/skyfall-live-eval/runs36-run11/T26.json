@@ -1,0 +1,136 @@
+{
+  "instruction": "skylive T26: open Finder and go to the archive folder in the same window with Go to Folder",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+shift+g"
+      },
+      {
+        "action": "type",
+        "text": "~/Documents/skyfall-eval/archive"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 555.32,
+      "at_ms": 5.9,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+shift+g",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+shift+g",
+        "key": "cmd+shift+g",
+        "keycode": 5,
+        "flags": 1179648,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1659.38,
+      "at_ms": 562.9,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '~/Documents/skyfall-eval/archive'",
+      "by": "direct",
+      "calls": 0,
+      "text": "~/Documents/skyfall-eval/archive",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'~/Documents/skyfall-eval/archive'@723,259 (344x22, ax)",
+        "text": "~/Documents/skyfall-eval/archive",
+        "typed": "~/Documents/skyfall-eval/archive",
+        "characters": 45,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 916.0,
+      "outcome": "verified",
+      "at_ms": 2224.3,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 3 key failed: tree unchanged after key",
+  "log": [
+    "memory prefix injected: 13 lines, 1152 chars",
+    "plan (script): open Finder; key cmd+shift+g; type ~/Documents/skyfall-eval/archive; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key (settle poll)",
+    "step 2 type verified: read back '~/Documents/skyfall-eval/archive'",
+    "step 3 key failed: tree unchanged after key",
+    "closed a stray panel left open by the failed step (escape)"
+  ],
+  "wall_ms": 5906.58,
+  "reads": 19,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261227T045247-6e90c1",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T044353-f9495b] task: skylive T26: open Finder and go to the archive folder in the same window with Go to Folder / outcome: done via script; steps 4/4; reads 8; replans 0; calls 0 / memory: pins…\n- [run-20261227T044325-9c35a8] task: skylive T26: open Finder and go to the archive folder in the same window with Go to Folder / outcome: done via script; steps 4/4; reads 8; replans 0; calls 0 / memory: pins…\n- [run-20261227T044257-ef4beb] task: skylive T26: open Finder and go to the archive folder in the same window with Go to Folder / outcome: done via script; steps 4/4; reads 8; replans 0; calls 0 / memory: pins…\n## Pins\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,229 89x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,229 81x19\n- Finder/skyfall-eval field 'untitled folder 2' at 620,500 92x15\n- Finder/skyfall-eval field '~/Documents/skyfall-eval/archive' at 551,248 344x22\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'go.svg' at 229,190 80x46\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15",
+  "task_id": "T26",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 1,
+  "wall_seconds": 6.62,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

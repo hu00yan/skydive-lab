@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Finder"}, {"action": "key", "text": "cmd+shift+n"}, {"action": "type", "text": "wave4-scratch"}, {"action": "key", "text": "Return"}]}

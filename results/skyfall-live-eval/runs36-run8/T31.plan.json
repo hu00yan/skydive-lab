@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "System Settings"}, {"action": "click", "target": "Displays"}, {"action": "click", "target": "Appearance"}, {"action": "click", "target": "General"}, {"action": "click", "target": "About"}]}

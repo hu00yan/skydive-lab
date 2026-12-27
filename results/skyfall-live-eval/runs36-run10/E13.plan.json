@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Preview"}, {"action": "click", "target": "Markup", "alternatives": ["Show Markup Toolbar", "标记"]}, {"action": "click", "target": "Markup", "alternatives": ["Hide Markup Toolbar", "标记"]}]}

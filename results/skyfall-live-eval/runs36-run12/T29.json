@@ -1,0 +1,168 @@
+{
+  "instruction": "skylive T29: open Notes, open the skyfall-eval-scratch note, and type a Chinese line into it",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "skyfall-eval-scratch",
+        "alternatives": [
+          "skyfall-eval-scratch, skyfall base line"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "中文笔记一行"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 593.48,
+      "at_ms": 5.8,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, text:'skyfall-eval-scratch' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "skyfall-eval-scratch",
+      "target": {
+        "role": "text",
+        "label": "skyfall-eval-scratch",
+        "x": 518,
+        "y": 256,
+        "w": 135,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 507.097,
+      "decide_ms": 5.123,
+      "act_ms": 215.602,
+      "verify_ms": 316.02,
+      "react_ms": 512.353,
+      "ms": 1044.09,
+      "expect": "",
+      "at_ms": 601.3,
+      "index": 1
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'skyfall-eval-scratch\\nSky fall base lineskyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行skyfall note line' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "skyfall-eval-scratch\nSky fall base lineskyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行skyfall note line",
+        "x": 685,
+        "y": 199,
+        "w": 554,
+        "h": 602
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 96.947,
+      "decide_ms": 0.819,
+      "act_ms": 172.9,
+      "verify_ms": 257.833,
+      "react_ms": 97.847,
+      "ms": 540.09,
+      "expect": "",
+      "at_ms": 1649.0,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'skyfall-eval-scratch\\nSky fall base lineskyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行skyfall note line中文笔记一行'",
+      "by": "direct",
+      "calls": 0,
+      "text": "中文笔记一行",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'skyfall-eval-scratch\\nSky fall base lineskyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行skyfall note line'@962,500 (554x602, ax)",
+        "text": "中文笔记一行",
+        "typed": "中文笔记一行",
+        "characters": 6,
+        "unicode_fallback": 6,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 365.46,
+      "outcome": "verified",
+      "at_ms": 2192.3,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t29: open notes, open the skyfall-eval-scratch note, and type a chinese line into it",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 12 lines, 1195 chars",
+    "plan (script): open Notes; click skyfall-eval-scratch; focus editable area; type 中文笔记一行",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click verified: tree re-read: tree changed, text:'skyfall-eval-scratch' still present (confidence 0.50)",
+    "step 2 focus verified: 'skyfall-eval-scratch\\nSky fall base lineskyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行skyfall note line' has keyboard focus (confidence 0.90)",
+    "step 3 type verified: read back 'skyfall-eval-scratch\\nSky fall base lineskyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行skyfall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行sky fall note line中文笔记一行skyfall note line中文笔记一行'"
+  ],
+  "wall_ms": 2561.88,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 3,
+  "summary_id": "run-20261227T050042-de6482",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T045320-eb8565] task: skylive T29: open Notes, open the skyfall-eval-scratch note, and type a Chinese line into it / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pin…\n- [run-20261227T045830-a10806] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 8; replans 0; calls 0 / memory: pins reused…\n- [run-20261227T045412-50a2e1] task: skylive T34: type mixed Chinese and ASCII text into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 15; replans 0; calls 0 / memory: pins reused 0…\n## Pins\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602",
+  "task_id": "T29",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 3.42,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

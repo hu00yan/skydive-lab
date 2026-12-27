@@ -222,6 +222,44 @@ class RadioToolbarFinder(DemoDevice):
         return super().act(action, element, text)
 
 
+class DroppingReturnFinder(DemoDevice):
+    """Finder whose first Return is dropped while its sheet is still coming up."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+        self.returns = 0
+
+    def _finder_elements(self):
+        out = super()._finder_elements()
+        out.append(Element("sheet", "Go to the Folder", 200, 100, 300, 60, "code"))
+        if self.returns < 2:
+            out.append(Element("text", "Go to the Folder", 220, 130, 260, 20, "code"))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if action == "key":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            self.returns += 1
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
+class FocusedSearchFieldFinder(DemoDevice):
+    """A Safari window whose smart search field already holds the focus."""
+
+    def observe(self):
+        return [Element("window", "Skyfall Safari Lab", 0, 0, 400, 24, "code"),
+                Element("field", "smart search field", 862, 93, 426, 31, "code",
+                        meta={"value": "file:///index.html", "focused": True})]
+
+    def act(self, action, element=None, text=""):
+        self.actions.append({"action": action,
+                             "target": None if element is None else element.label,
+                             "text": text})
+        return {"did": action}
+
+
 class BurstSource:
     """Delivers one list item per poll: the trigger, then a newer event."""
 
@@ -533,6 +571,29 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual([a["action"] for a in device.actions],
                              ["click", "press", "click", "press"])
             self.assertIn("AXPress verified", result.steps[0]["reason"])
+
+    def test_a_dropped_key_is_pressed_once_more(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DroppingReturnFinder()
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("key", text="Return")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("confirm the go to folder sheet")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.returns, 2)
+            self.assertIn("key retried once", result.steps[0]["reason"])
+
+    def test_focus_shortcut_is_a_noop_when_the_field_already_has_focus(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = FocusedSearchFieldFinder()
+            device.app = "Safari"
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("key", text="cmd+l")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("focus the address bar")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertIn("already on", result.steps[0]["reason"])
+            self.assertEqual([a["text"] for a in device.actions], ["cmd+l"])
 
     def test_typing_verifies_from_tree_text_when_ax_value_is_unreadable(self):
         with tempfile.TemporaryDirectory() as tmp:

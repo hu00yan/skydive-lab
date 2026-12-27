@@ -2612,20 +2612,46 @@ class SkyfallAgent:
                                      text=step.text, receipt=receipt, ms=round(ms, 2))
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
-        changed = self._tree_key(before) != self._tree_key(after)
-        why = "tree changed after key" if changed else "tree unchanged after key"
-        if not changed and self._inexact():
+        changed, why = self._key_landed(before, after)
+        if not changed:
+            noop = _focus_already_held(before, after, step.text)
+            if noop is not None:
+                changed, why = True, noop.reason
+        if not changed and self.settle_retry_s > 0:
+            # A key pressed while a sheet is still animating in (a Go to Folder
+            # field, a rename field) can be dropped with the tree left exactly
+            # as it was: press it once more before calling the step failed.
+            try:
+                receipt = self.device.act("key", None, step.text)
+            except Exception:  # noqa: BLE001
+                pass
+            else:
+                try:
+                    retried = self._observe()
+                except Exception:  # noqa: BLE001
+                    if self._bound_window_closed():
+                        changed, why = True, "bound window closed after key"
+                    retried = None
+                if retried is not None:
+                    changed, why = self._key_landed(before, retried)
+                    if changed:
+                        why += " (key retried once the tree stayed unchanged)"
+        ok = changed
+        ms = (time.perf_counter() - started) * 1000.0
+        return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
+                             ms=round(ms, 2))
+
+    def _key_landed(self, before: list[Element], after: list[Element]) -> tuple[bool, str]:
+        """Did the key change the tree? Poll a lagging or cached read first."""
+        if self._tree_key(before) != self._tree_key(after):
+            return True, "tree changed after key"
+        if self._inexact():
             try:
                 full = self._observe(fresh=True)
             except Exception:  # noqa: BLE001
-                if self._bound_window_closed():
-                    ms = (time.perf_counter() - started) * 1000.0
-                    return _step_outcome("key", True, "bound window closed after key",
-                                         text=step.text, receipt=receipt, ms=round(ms, 2))
                 full = None
             if full is not None and self._tree_key(before) != self._tree_key(full):
-                changed = True
-                why = "tree changed after key (full re-read)"
+                return True, "tree changed after key (full re-read)"
         if self.settle_retry_s > 0:
             # The tree can lag a key press (a focus ring, an address-bar
             # popup, a page loading after Return): poll until it has been
@@ -2633,9 +2659,8 @@ class SkyfallAgent:
             settled = settle_tree(self._observe, before, after, clock=self.clock,
                                   poll_s=0.05, quiet_s=0.45, cap_s=1.6)
             if self._tree_key(before) != self._tree_key(settled):
-                changed = True
-                why = "tree changed after key (settle poll)"
-        if not changed and self._inexact():
+                return True, "tree changed after key (settle poll)"
+        if self._inexact():
             # A key that focuses an address bar posts no AX notification on
             # some apps, so an incrementally cached tree can stay stale for
             # the whole settle window: read the window in full once more.
@@ -2644,12 +2669,8 @@ class SkyfallAgent:
             except Exception:  # noqa: BLE001
                 full = None
             if full is not None and self._tree_key(before) != self._tree_key(full):
-                changed = True
-                why = "tree changed after key (full re-read)"
-        ok = changed
-        ms = (time.perf_counter() - started) * 1000.0
-        return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
-                             ms=round(ms, 2))
+                return True, "tree changed after key (full re-read)"
+        return False, "tree unchanged after key"
 
     def _run_scroll(self, step: PlanStep) -> dict:
         started = time.perf_counter()
@@ -2711,6 +2732,34 @@ def _checkbox_toggle(before: list[Element], after: list[Element],
                               f"{before_value!r} -> {after_value!r}", 0.95)
     return Verdict(False, f"{role} {target.label!r} value unchanged at "
                            f"{after_value!r} after the click", 0.9)
+
+
+FOCUS_FIELD_ROLES = ("field", "text field", "search field", "combo box", "editor")
+
+
+def _focus_already_held(before: list[Element], after: list[Element],
+                        combo: str) -> Verdict | None:
+    """A shortcut that focuses a text field is a verified no-op when it already has it.
+
+    cmd+L on a Safari window whose smart search field already holds the focus
+    changes nothing at all: the tree before and after is identical, the field
+    is still focused, and the next step types into it either way.
+    """
+    if "+" not in (combo or ""):
+        return None
+
+    def focused_field(elements: list[Element]) -> Element | None:
+        return next((e for e in elements
+                     if (e.meta or {}).get("focused")
+                     and (e.role or "").lower() in FOCUS_FIELD_ROLES), None)
+
+    was, now = focused_field(before), focused_field(after)
+    if was is None or now is None:
+        return None
+    if (was.role, was.label) != (now.role, now.label):
+        return None
+    return Verdict(True, f"focus was already on {now.role}:{now.label!r}; "
+                          f"{combo!r} changed nothing", 0.85)
 
 
 def _selection_noop(before: list[Element], after: list[Element],

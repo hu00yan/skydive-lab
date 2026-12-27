@@ -1,0 +1,22 @@
+{
+  "benchmark": "macbench",
+  "source": "https://github.com/LocalKinAI/macbench",
+  "licence": "MIT",
+  "tasks": [
+    "001-finder-rename",
+    "006-finder-create-folder",
+    "005-finder-zip",
+    "007-finder-trash-file",
+    "008-finder-move-file",
+    "062-finder-search-current-folder",
+    "075-finder-rename-extension",
+    "081-finder-find-largest-file",
+    "082-finder-find-duplicates",
+    "083-finder-organize-by-type",
+    "024-terminal-pwd",
+    "025-terminal-create-file",
+    "026-terminal-pipe-output",
+    "043-terminal-git-init",
+    "295-terminal-script-creation"
+  ]
+}

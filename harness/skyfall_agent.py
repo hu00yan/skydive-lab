@@ -2300,10 +2300,39 @@ class SkyfallAgent:
                 if fallback.get("outcome") != "idle":
                     outcome = fallback
             attempts.append(outcome)
+        if step.action == "focus":
+            fallback = self._focus_editable_fallback()
+            if fallback is not None:
+                return fallback
         real = next((o for o in attempts if o.get("outcome") != "idle"), None)
         chosen = real or attempts[-1]
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
+
+    def _focus_editable_fallback(self) -> dict | None:
+        """A window cannot take AXFocused; focus the app's single editable child."""
+        try:
+            tree = self._observe()
+        except Exception:  # noqa: BLE001
+            return None
+        editable = [el for el in tree if (el.role or "").lower() in EDITABLE_ROLES]
+        if len(editable) != 1:
+            return None
+        element = editable[0]
+        try:
+            self.device.act("focus", element)
+            ok = bool(self.device.verify_focus(element).get("ok"))
+        except Exception:  # noqa: BLE001
+            return None
+        if not ok:
+            return None
+        self._last_element = element
+        return _step_outcome("focus", True,
+                             f"window target cannot take focus; focused its editable {element.label!r}",
+                             target={"role": element.role, "label": element.label,
+                                     "x": element.x, "y": element.y,
+                                     "w": element.w, "h": element.h},
+                             _element=element)
 
     def _run_targeted_query(self, step: PlanStep, query: str, *,
                             menu: bool = False) -> dict:
@@ -2451,14 +2480,20 @@ class SkyfallAgent:
             outcome = self._pick(queries)
             calls += outcome["calls"]
             if outcome["element"] is None:
-                return _step_outcome("type", False, outcome["reason"], calls=calls,
-                                     outcome="idle", ms=round((time.perf_counter() - started) * 1000, 2))
-            element = outcome["element"]
-            try:
-                self.device.act("focus", element)
-            except Exception as exc:  # noqa: BLE001
-                return _step_outcome("type", False, f"focus: {type(exc).__name__}: {exc}",
-                                     calls=calls)
+                focused = [el for el in before
+                           if (el.role or "").lower() in EDITABLE_ROLES
+                           and (el.meta or {}).get("focused")]
+                if len(focused) != 1:
+                    return _step_outcome("type", False, outcome["reason"], calls=calls,
+                                         outcome="idle", ms=round((time.perf_counter() - started) * 1000, 2))
+                element = focused[0]
+            else:
+                element = outcome["element"]
+                try:
+                    self.device.act("focus", element)
+                except Exception as exc:  # noqa: BLE001
+                    return _step_outcome("type", False, f"focus: {type(exc).__name__}: {exc}",
+                                         calls=calls)
         else:
             element = self._last_element
         if element is None:
@@ -2852,7 +2887,7 @@ def _print_result(result: AgentResult, as_json: bool) -> None:
 
 def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
                     max_tokens: int = 3000, timeout: float = 180.0,
-                    retries: int = 3) -> Callable[[str], str]:
+                    retries: int = 5) -> Callable[[str], str]:
     """`complete(prompt) -> str` for the local Magpie gateway (no API key)."""
     import urllib.error
     import urllib.request
@@ -2874,7 +2909,7 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
                 return (data["choices"][0]["message"].get("content") or "")
             except (urllib.error.HTTPError, urllib.error.URLError, OSError) as exc:
                 last = exc
-                time.sleep(2.0 * (attempt + 1))
+                time.sleep(3.0 * (attempt + 1))
         raise RuntimeError(f"planner model {model}: {last}")
 
     return complete

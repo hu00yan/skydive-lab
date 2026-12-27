@@ -191,6 +191,37 @@ class CheckboxPanelFinder(DemoDevice):
         return super().act(action, element, text)
 
 
+class RadioToolbarFinder(DemoDevice):
+    """Finder with the four view-mode radios in its toolbar.
+
+    With `swallowed=True` the pointer click is eaten by an overlay (the radio
+    keeps its value) and only the AXPress fallback flips the view.
+    """
+
+    def __init__(self, *, swallowed: bool = False):
+        super().__init__()
+        self.app = "Finder"
+        self.swallowed = swallowed
+        self.view = "icon view"
+
+    def _finder_elements(self):
+        out = super()._finder_elements()
+        for index, name in enumerate(("icon view", "list view", "column view", "gallery view")):
+            out.append(Element("radio", name, 850 + index * 40, 148, 40, 36, "code",
+                               meta={"value": 1.0 if name == self.view else 0.0,
+                                     "actions": ["AXPress"]}))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if (element is not None and element.role == "radio"
+                and action in ("click", "press")):
+            self.actions.append({"action": action, "target": element.label, "text": text})
+            if action == "press" or not self.swallowed:
+                self.view = element.label
+            return {"did": action, "label": element.label}
+        return super().act(action, element, text)
+
+
 class BurstSource:
     """Delivers one list item per poll: the trigger, then a newer event."""
 
@@ -474,6 +505,34 @@ class AgentRunTests(unittest.TestCase):
             self.assertTrue(device.escaped)
             self.assertFalse(device.panel_open)
             self.assertTrue(any("stray panel" in line for line in result.log))
+
+    def test_radio_click_verifies_on_the_value_flip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = RadioToolbarFinder()
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("click", target="column view")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("switch to column view")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.view, "column view")
+            self.assertIn("value changed", result.steps[0]["reason"])
+            self.assertEqual([a["action"] for a in device.actions], ["click"])
+
+    def test_swallowed_radio_click_falls_back_to_axpress(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = RadioToolbarFinder(swallowed=True)
+            planner = ScriptPlanner(Plan(
+                source="script",
+                steps=[PlanStep("click", target="column view"),
+                       PlanStep("click", target="icon view")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run(
+                "switch the finder window to column view and back to icon view")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.view, "icon view")
+            self.assertEqual([a["action"] for a in device.actions],
+                             ["click", "press", "click", "press"])
+            self.assertIn("AXPress verified", result.steps[0]["reason"])
 
     def test_typing_verifies_from_tree_text_when_ax_value_is_unreadable(self):
         with tempfile.TemporaryDirectory() as tmp:

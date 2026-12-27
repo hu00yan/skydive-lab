@@ -44,7 +44,7 @@ def _volume(value: int | None = None) -> int | None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="voice_hotkey_smoke.py")
-    parser.add_argument("--text", default="Open the documents folder in Finder.")
+    parser.add_argument("--text", default="TextEdit, New Document, Type Hello from Skydive.")
     parser.add_argument("--combo", default="ctrl+alt+space")
     parser.add_argument("--out", default=str(ROOT / "results/voice-hotkey-smoke.json"))
     parser.add_argument("--volume", type=int, default=55)
@@ -93,7 +93,14 @@ def main(argv: list[str] | None = None) -> int:
         t_said = time.perf_counter()
         heard = wait_for("heard:", args.timeout)
         shot = None
-        done = wait_for("done:", args.timeout)
+        done = None
+        deadline = time.perf_counter() + args.timeout
+        while time.perf_counter() < deadline and done is None:
+            for at, line in list(lines):
+                if line.startswith(("done:", "failed:", "unplanned:", "error:")):
+                    done = (at, line)
+                    break
+            time.sleep(0.02)
         if done is not None:
             SHOTS.mkdir(parents=True, exist_ok=True)
             shot = SHOTS / f"pill-{time.strftime('%Y%m%d-%H%M%S')}.png"
@@ -123,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         "done": done[1] if done else None,
         "screenshot": str(shot) if shot else None,
         "lines": [{"at_ms": round((at - started) * 1000.0, 1), "line": line} for at, line in lines],
-        "ok": bool(heard and done and "done:" in (done[1] if done else "")),
+        "ok": bool(heard and done and done[1].startswith("done:")),
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

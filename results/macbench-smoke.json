@@ -1,0 +1,82 @@
+{
+ "benchmark": "macbench",
+ "slice": "~/mycode/skydive-lab/results/macbench.slice.json",
+ "planner_model": "opencode-zen-free/deepseek-v4.1-flash-free",
+ "results": [
+  {
+   "id": "001-finder-rename",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Rename the file at ~/Desktop/kinbench/001-input.txt to 001-output.txt (keep it in the same folder). Fast path: cerebellum 'finder rename ~/Desktop/kinbench/001-input.txt ~/Desktop/kinbench/001-output.txt'.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ wrote ~/Desktop/kinbench/001-input.txt\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/001-output.txt missing\n",
+   "agent_rc": 1,
+   "agent_wall_s": 61.1,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "9198.2,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Escape\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Escape\",\n        \"key\": \"Escape\",\n        \"keycode\": 53,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1229.29,\n      \"at_ms\": 48025.9,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1278.97,\n      \"at_ms\": 49255.2,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 4 type failed and no replans left: 'selected 001-input.txt': deterministic declined: 3 candidates and the instruction does not say which (001-input.txt, 001-input.txt, 001-input.txt); this one is the model's call\",\n  \"log\": [\n    \"plan (model): open Finder; key cmd+shift+g; type ~/Desktop/kinbench/001-input.txt\\n; key selected 001-input.txt; type 001-output\\n\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 type failed: read-back failed: Unsupported: '~/Documents/skyfall-eval/archive' exposes no readable AXValue; typed text '~/Desktop/kinbench/001-input.txt\\\\n' not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 1: model:replan -> key the file name field / any open rename field in Finder, to cancel the failed typed path; key selected 001-input.txt; type the editable name field of 001-input.txt in Finder\",\n    \"step 2 key verified: tree changed after key\",\n    \"step 3 key verified: tree changed after key\",\n    \"step 4 type failed: 'the editable name field of 001-input.txt in Finder': deterministic declined: no field matches 'editable name 001input txt finder'; the pool has ['001-input.txt', 'tag editor']\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 2: model:replan -> type selected 001-input.txt; key selected 001-input.txt\",\n    \"step 4 type failed: 'selected 001-input.txt': deterministic declined: 3 candidates and the instruction does not say which (001-input.txt, 001-input.txt, 001-input.txt); this one is the model's call\",\n    \"closed a stray panel left open by the failed step (escape)\"\n  ],\n  \"wall_ms\": 60307.79,\n  \"reads\": 18,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "006-finder-create-folder",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Create a new folder named '006-myfolder' in ~/Desktop/kinbench/. Fast path: cerebellum 'finder mkdir ~/Desktop/kinbench/006-myfolder'.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ ensured ~/Desktop/kinbench/006-myfolder is absent before run\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/006-myfolder missing or not a directory\n",
+   "agent_rc": 1,
+   "agent_wall_s": 43.2,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "t_ms\": 27986.9,\n      \"index\": 3\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1599.96,\n      \"at_ms\": 29761.5,\n      \"index\": 4\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"cmd+shift+N\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"cmd+shift+N\",\n        \"key\": \"cmd+shift+N\",\n        \"keycode\": 45,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1324.78,\n      \"at_ms\": 31361.5,\n      \"index\": 5\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 6 type failed and no replans left: read-back failed: Unsupported: 'untitled folder' exposes no readable AXValue; typed text '006-myfolder' not in the tree text\",\n  \"log\": [\n    \"plan (model): open Finder; click 桌面; click kinbench; key cmd+shift+N; type 006-myfolder\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click verified: tree re-read: tree changed, menuitem:'Desktop' still present (confidence 0.50)\",\n    \"step 2 click failed: kinbench: unique-label declined: 2 exact matches for 'kinbench' (kinbench, kinbench); ambiguous (cua_policy declined: deterministic declined: 2 candidates and the instruction does not say which (kinbench, kinbench); this one is the model's call)\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 1: model:replan -> key Finder; type Go to Folder text field; key Go to Folder dialog; key kinbench folder window; type new folder name field; key new folder name field\",\n    \"step 2 key verified: tree changed after key\",\n    \"step 3 type verified: read back '~/Desktop/kinbench/'\",\n    \"step 4 key verified: tree changed after key\",\n    \"step 5 key verified: tree changed after key\",\n    \"step 6 type failed: 'new folder name field': deterministic declined: no field matches 'new name'; the pool has ['untitled folder', 'tag editor']\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 2: model:replan -> type untitled folder; key untitled folder\",\n    \"step 6 type failed: read-back failed: Unsupported: 'untitled folder' exposes no readable AXValue; typed text '006-myfolder' not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\"\n  ],\n  \"wall_ms\": 42359.42,\n  \"reads\": 26,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "024-terminal-pwd",
+   "category": "terminal",
+   "difficulty": "T1",
+   "prompt": "Open the Terminal app and run the command 'pwd > ~/Desktop/kinbench/024-pwd.txt' so the current directory gets written to that file. Fast path: cerebellum 'terminal run_to_file \"pwd\" ~/Desktop/kinbench/024-pwd.txt'.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ ensured 024-pwd.txt is absent\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/024-pwd.txt missing\n",
+   "agent_rc": 1,
+   "agent_wall_s": 10.8,
+   "agent_status": "failed",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ]
+   ],
+   "agent_reason": "step 1 focus failed and no replans left: user — -zsh — 80×24: act: Unsupported(\"focusing 'user — -zsh — 80×24' failed with AX error -25200\")",
+   "agent_out": "{\n  \"instruction\": \"Open the Terminal app and run the command 'pwd > ~/Desktop/kinbench/024-pwd.txt' so the current directory gets written to that file. Fast path: cerebellum 'terminal run_to_file \\\"pwd\\\" ~/Desktop/kinbench/024-pwd.txt'.\",\n  \"status\": \"failed\",\n  \"plan_source\": \"model\",\n  \"plan\": {\n    \"source\": \"model\",\n    \"note\": \"\",\n    \"steps\": [\n      {\n        \"action\": \"open\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"focus\",\n        \"target\": \"user — -zsh — 80×24\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"type\",\n        \"text\": \"pwd > ~/Desktop/kinbench/024-pwd.txt\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"key\",\n        \"text\": \"Return\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"type\",\n        \"text\": \"pwd > ~/Desktop/kinbench/024-pwd.txt\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"key\",\n        \"text\": \"Return\",\n        \"app\": \"Terminal\"\n      },\n      {\n        \"action\": \"type\",\n        \"text\": \"pwd > ~/Desktop/kinbench/024-pwd.txt\"\n      },\n      {\n        \"action\": \"key\",\n        \"text\": \"Return\",\n        \"app\": \"Terminal\"\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Terminal'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"bundle\",\n        \"window_opened\": true\n      },\n      \"ms\": 1165.26,\n      \"at_ms\": 2376.3,\n      \"index\": 0\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 1 focus failed and no replans left: user — -zsh — 80×24: act: Unsupported(\\\"focusing 'user — -zsh — 80×24' failed with AX error -25200\\\")\",\n  \"log\": [\n    \"plan (model): open Terminal; focus terminal window input area; type pwd > ~/Desktop/kinbench/024-pwd.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 focus failed: terminal window input area: deterministic declined: no element matches 'terminal window input area'; the pool has ['shell', 'Split pane', 'Terminal — sed ◂ -zsh — 80×24']\",\n    \"replan 1: model:replan -> focus Terminal — sed ◂ -zsh — 80×24; type pwd > ~/Desktop/kinbench/024-pwd.txt; key Return\",\n    \"step 1 focus failed: Terminal — sed ◂ -zsh — 80×24: deterministic declined: no element matches 'terminal sed zsh'; the pool has ['shell', 'Split pane', 'user — -zsh — 80×24']\",\n    \"replan 2: model:replan -> focus user — -zsh — 80×24; type pwd > ~/Desktop/kinbench/024-pwd.txt; key Return\",\n    \"step 1 focus failed: user — -zsh — 80×24: act: Unsupported(\\\"focusing 'user — -zsh — 80×24' failed with AX error -25200\\\")\"\n  ],\n  \"wall_ms\": 10006.19,\n  \"reads\": 6,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 3,
+  "ran": 3,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "opencode-zen-free/deepseek-v4.1-flash-free",
+  "out": "results/macbench-smoke.json"
+ }
+}

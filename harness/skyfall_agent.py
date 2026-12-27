@@ -593,6 +593,38 @@ Every step names a target in words (never coordinates). Same schema as:
 """
 
 
+_ACTION_ALIASES = {"press": "key", "hotkey": "key", "shortcut": "key",
+                   "menu": "click", "double_click": "click", "doubleclick": "click",
+                   "write": "type", "input": "type", "launch": "open", "activate": "open"}
+
+
+def _coerce_step_dict(raw: dict) -> dict:
+    """Map the common LLM verb/field variants onto the plan schema."""
+    if set(raw) & set(COORD_KEYS):
+        raise ValueError("a plan names targets, never coordinates")
+    action = _ACTION_ALIASES.get(str(raw.get("action", "")).strip().lower(),
+                                 str(raw.get("action", "")).strip().lower())
+    target = raw.get("target") or raw.get("element") or raw.get("label") or raw.get("item") or ""
+    text = raw.get("text") or raw.get("value") or ""
+    app = raw.get("app") or raw.get("application") or ""
+    if action == "key":
+        text = raw.get("keys") or raw.get("key") or raw.get("combo") or text
+    if action == "open" and not app:
+        app = target or text
+    step = {"action": action}
+    if target:
+        step["target"] = str(target)
+    if text:
+        step["text"] = str(text)
+    if app:
+        step["app"] = str(app)
+    if raw.get("alternatives"):
+        step["alternatives"] = raw["alternatives"]
+    if raw.get("expect"):
+        step["expect"] = raw["expect"]
+    return step
+
+
 def _parse_plan_json(raw: str) -> list[dict]:
     text = (raw or "").strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I).strip()
@@ -603,7 +635,7 @@ def _parse_plan_json(raw: str) -> list[dict]:
     steps = obj.get("steps")
     if not isinstance(steps, list) or not steps:
         raise ValueError("JSON has no non-empty 'steps' list")
-    return steps
+    return [_coerce_step_dict(s) for s in steps if isinstance(s, dict)]
 
 
 class ModelPlanner:
@@ -962,6 +994,10 @@ def _match_element(element: Element, tree: list[Element]) -> Element | None:
     return by_path[0] if by_path else None
 
 
+class BackgroundRefused(RuntimeError):
+    """A step that needs the pointer or a key event in background (bg_ax) mode."""
+
+
 class DriverDevice:
     """A `harness.driver` Driver as the agent's device.
 
@@ -983,11 +1019,15 @@ class DriverDevice:
     def __init__(self, driver, *, window_bindings: dict[str, str] | None = None,
                  incremental: bool = False, hint_pump_s: float = 0.002,
                  settle_idle_ms: float = 8.0, settle_timeout_s: float = 0.12,
-                 carry_ttl_s: float = 4.0):
+                 carry_ttl_s: float = 4.0, background: bool = False):
         self.driver = driver
         self.window_bindings = {k.strip().lower(): v.strip()
                                 for k, v in (window_bindings or {}).items()
                                 if k and str(v or "").strip()}
+        self.background = bool(background)
+        self.target_app: str = ""
+        if self.background:
+            incremental = False
         self.incremental = bool(incremental)
         self.hint_pump_s = max(0.0, float(hint_pump_s))
         self.settle_idle_s = max(0.0, float(settle_idle_ms) / 1000.0)
@@ -1026,7 +1066,7 @@ class DriverDevice:
         return {}, None
 
     def observe(self, *, fresh: bool = False) -> list[Element]:
-        if not self.incremental:
+        if self.background or not self.incremental:
             return self._direct_observe()
         try:
             return self._incremental_observe(force_full=fresh)
@@ -1039,12 +1079,37 @@ class DriverDevice:
         return elements
 
     def _direct_observe(self) -> list[Element]:
+        if self.background:
+            return self._background_observe()
         try:
             front = self.driver.frontmost()
         except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
             front = ""
         kwargs, _window = self._observe_spec(front)
         return self.driver.elements(**kwargs)
+
+    def _background_observe(self) -> list[Element]:
+        """Read the target app by name; the frontmost app is never consulted."""
+        app = self.target_app
+        if not app:
+            try:
+                app = self.driver.frontmost() or ""
+            except Exception:  # noqa: BLE001
+                app = ""
+        if not app:
+            return []
+        window = self._binding_for(app)
+        if window:
+            try:
+                return list(self.driver.elements(app=app, window=window) or [])
+            except Exception as exc:  # noqa: BLE001 - fall back to the app-wide read
+                if type(exc).__name__ != "WindowMismatch":
+                    raise
+        try:
+            return list(self.driver.elements(app=app) or [])
+        except Exception as exc:  # noqa: BLE001 - a failed background read is an answer
+            raise BackgroundRefused(
+                f"background read of {app!r} failed: {type(exc).__name__}: {exc}") from exc
 
     # -------------------------------------------------------- incremental path
 
@@ -1310,6 +1375,8 @@ class DriverDevice:
             return []
 
     def act(self, action: str, element: Element | None = None, text: str = "") -> dict:
+        if self.background:
+            return self._act_background(action, element, text)
         if action == "click" and element is not None and (element.meta or {}).get("menu"):
             return self.driver.act("press", element, text)
         if element is not None and action in ("click", "press", "focus"):
@@ -1319,7 +1386,85 @@ class DriverDevice:
             element = fresh
         return self.driver.act(action, element, text)
 
+    def _act_background(self, action: str, element: Element | None, text: str) -> dict:
+        """The bg_ax path: AXPress, AXValue writes and window closes only.
+
+        No pointer event, no key event, no foreground change. A step the
+        accessibility model cannot express raises BackgroundRefused so the
+        caller can route it to a virtual display or the exclusive screen.
+        """
+        if element is not None and action in ("click", "press", "focus"):
+            fresh = self._refresh_target(element, action)
+            if fresh is None:
+                return {"did": "missed", "stale": True, "target": element.label}
+            element = fresh
+        if action in ("click", "press"):
+            if element is None:
+                raise BackgroundRefused(f"{action} needs an element in background mode")
+            if (element.meta or {}).get("menu"):
+                return {**self.driver.act("press", element, text), "mode": "background"}
+            actions = list((element.meta or {}).get("actions") or [])
+            if "AXPress" not in actions:
+                raise BackgroundRefused(
+                    f"{element.label!r} exposes no AXPress (actions: {actions}); "
+                    "background mode will not move the pointer")
+            return {**self.driver.act("press", element, text), "mode": "background"}
+        if action == "focus":
+            if element is None:
+                raise BackgroundRefused("focus needs an element in background mode")
+            return {**self.driver.act("focus", element, text), "mode": "background"}
+        if action == "type":
+            if element is None:
+                raise BackgroundRefused("type needs an element handle in background mode")
+            setter = getattr(self.driver, "set_value", None)
+            if not callable(setter):
+                raise BackgroundRefused("this driver has no AXValue setter")
+            receipt = setter(element, text)
+            return {**receipt, "did": "executed", "action": "type", "mode": "background"}
+        if action == "key":
+            combo = (text or "").strip().lower().replace(" ", "")
+            if combo in ("cmd+w", "command+w"):
+                return self._background_close_window()
+            raise BackgroundRefused(
+                f"key {text!r} needs the foreground; background mode only maps cmd+w "
+                "to AXCloseButton")
+        if action == "scroll":
+            raise BackgroundRefused("scroll needs the foreground; background mode refuses it")
+        if action == "open":
+            return self.activate(text)
+        raise BackgroundRefused(f"unsupported background action {action!r}")
+
+    def _background_close_window(self) -> dict:
+        """Close the target app's front standard window through AXCloseButton."""
+        app = self.target_app
+        if not app:
+            raise BackgroundRefused("no target app to close a window of")
+        ax = getattr(self.driver, "ax", None)
+        if ax is None:
+            raise BackgroundRefused("no accessibility backend to close a window")
+        pid = ax.pid_named(app)
+        if pid is None:
+            raise BackgroundRefused(f"{app!r} is not running")
+        windows = ax.attr(ax.app(pid), "AXWindows") or []
+        standards = [w for w in windows
+                     if ax.attr(w, "AXSubrole") in (None, "", "AXStandardWindow")]
+        if not standards:
+            raise BackgroundRefused(f"{app!r} has no standard window to close")
+        win = standards[0]
+        title = str(ax.attr(win, "AXTitle") or "")
+        btn = ax.attr(win, "AXCloseButton")
+        if btn is None:
+            raise BackgroundRefused(f"window {title!r} exposes no AXCloseButton")
+        err = ax.perform(btn, "AXPress")
+        if err != 0:
+            raise BackgroundRefused(f"AXPress on AXCloseButton failed with AX error {err}")
+        time.sleep(float(getattr(self.driver, "settle", 0.1) or 0.0))
+        return {"did": "executed", "action": "key", "closed": title,
+                "via": "AXCloseButton", "mode": "background"}
+
     def activate(self, app: str) -> dict:
+        if self.background:
+            return self._background_open(app)
         window = self._binding_for(app)
         if window:
             try:
@@ -1327,6 +1472,29 @@ class DriverDevice:
             except TypeError:
                 pass
         return self.driver.activate(app)
+
+    def _background_open(self, app: str) -> dict:
+        """`open -g` the app and read its window tree; the frontmost app stays put."""
+        opener = getattr(self.driver, "open_app", None)
+        if not callable(opener):
+            raise BackgroundRefused("this driver cannot open an app in the background")
+        receipt = opener(app)
+        self.target_app = app
+        deadline = time.time() + 2.5
+        count = 0
+        while True:
+            try:
+                count = len(self._background_observe())
+            except Exception:  # noqa: BLE001 - not readable yet
+                count = 0
+            if count or time.time() >= deadline:
+                break
+            time.sleep(0.15)
+        if not count:
+            raise BackgroundRefused(
+                f"{app!r} opened in the background but exposes no readable window tree")
+        return {"opened": app, "pid": receipt.get("pid"), "background": True,
+                "elements": count, "frontmost_untouched": True}
 
     def frontmost(self) -> str:
         return self.driver.frontmost()
@@ -1985,6 +2153,8 @@ class SkyfallAgent:
         return self._tree_key(tree) != self._tree_key(after) or not _stray_panel(after)
 
     def _run_step(self, step: PlanStep, *, replay: bool = False) -> dict:
+        if step.action == "focus" and getattr(self.device, "background", False):
+            return self._run_focus_background(step)
         if step.action in TARGET_VERBS:
             if replay:
                 pin = self._pin_for_step(step)
@@ -2010,6 +2180,34 @@ class SkyfallAgent:
         if step.action == "scroll":
             return self._run_scroll(step)
         return _step_outcome(step.action, False, f"no runner for {step.action!r}")
+
+    def _run_focus_background(self, step: PlanStep) -> dict:
+        """Resolve the focus target without pressing anything.
+
+        A background app is not key, so AXFocused does not stick on its
+        window; it is also not needed: the following type step writes AXValue
+        to this same element. The step verifies that the target resolves to
+        exactly one element and hands it on as `_last_element`.
+        """
+        started = time.perf_counter()
+        queries = step.queries()
+        if not queries:
+            return _step_outcome("focus", False, "no target to resolve")
+        outcome = self._pick(queries)
+        element = outcome.get("element")
+        ms = (time.perf_counter() - started) * 1000.0
+        if element is None:
+            return _step_outcome("focus", False, outcome.get("reason") or "unresolved",
+                                 calls=outcome.get("calls", 0), ms=round(ms, 2),
+                                 outcome="idle")
+        return _step_outcome(
+            "focus", True,
+            f"background: {element.label!r} resolved; the AXValue write targets it "
+            "directly and needs no keyboard focus",
+            calls=outcome.get("calls", 0), ms=round(ms, 2),
+            target={"role": element.role, "label": element.label,
+                    "x": element.x, "y": element.y, "w": element.w, "h": element.h},
+            _element=element)
 
     def _run_targeted(self, step: PlanStep) -> dict:
         queries = step.queries()
@@ -2138,6 +2336,14 @@ class SkyfallAgent:
         except Exception as exc:  # noqa: BLE001 - a refused activation is a step failure
             return _step_outcome("open", False, f"activate: {type(exc).__name__}: {exc}",
                                  app=app, ms=round((time.perf_counter() - started) * 1000, 2))
+        if getattr(self.device, "background", False):
+            self._front_app = app
+            ms = (time.perf_counter() - started) * 1000.0
+            return _step_outcome(
+                "open", bool(receipt.get("opened")),
+                f"{app!r} opened in the background (frontmost untouched, "
+                f"{receipt.get('elements')} elements)",
+                app=app, receipt=receipt, ms=round(ms, 2))
         try:
             front = str(self.device.frontmost())
         except Exception:  # noqa: BLE001
@@ -2497,6 +2703,36 @@ def _print_result(result: AgentResult, as_json: bool) -> None:
         print(f"reason: {result.reason}")
 
 
+def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
+                    max_tokens: int = 3000, timeout: float = 180.0,
+                    retries: int = 3) -> Callable[[str], str]:
+    """`complete(prompt) -> str` for the local Magpie gateway (no API key)."""
+    import urllib.error
+    import urllib.request
+
+    url = base_url.rstrip("/") + "/chat/completions"
+
+    def complete(prompt: str) -> str:
+        body = json.dumps({"model": model,
+                           "messages": [{"role": "user", "content": prompt}],
+                           "max_tokens": max_tokens,
+                           "temperature": 0}).encode("utf-8")
+        last: Exception | None = None
+        for attempt in range(retries):
+            try:
+                req = urllib.request.Request(
+                    url, data=body, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                return (data["choices"][0]["message"].get("content") or "")
+            except (urllib.error.HTTPError, urllib.error.URLError, OSError) as exc:
+                last = exc
+                time.sleep(2.0 * (attempt + 1))
+        raise RuntimeError(f"planner model {model}: {last}")
+
+    return complete
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m harness.skyfall_agent",
@@ -2504,6 +2740,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("instruction", help="what to do, e.g. 打开 Finder 的下载文件夹")
     parser.add_argument("--live", action="store_true",
                         help="run against the real screen (takes the shared screen lock)")
+    parser.add_argument("--background", action="store_true",
+                        help="live only: bg_ax mode — open -g, AXPress, AXValue and "
+                             "AXCloseButton only; no pointer, no key events, no foreground "
+                             "change (refuses steps that need them)")
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
     parser.add_argument("--flows", default=None,
                         help="JSONL flow file instead of the memory layer "
@@ -2528,12 +2768,28 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--vision-grounder", default=None,
                         help="crop-vision grounder: gemma (on-device, default) or deepseek "
                              "(HTTP via Magpie; env SKYFALL_GROUNDER)")
+    parser.add_argument("--planner-model", default=None,
+                        help="OpenAI-compatible model name on the Magpie gateway used to plan "
+                             "instructions no template covers")
+    parser.add_argument("--planner-base-url", default=os.environ.get(
+        "SKYFALL_PLANNER_BASE_URL", "http://127.0.0.1:3425/v1"))
+    parser.add_argument("--planner-max-tokens", type=int, default=3000)
+    parser.add_argument("--planner-steps", type=int, default=6)
     args = parser.parse_args(argv)
     bindings = parse_window_bindings(args.window)
 
     library = None if args.flows == "none" else open_library(args.flows)
     agent_kwargs = {"library": library, "max_replans": args.max_replans}
-    planner = ScriptPlanner(load_script_plan(args.plan)) if args.plan else TemplatePlanner()
+    if args.plan:
+        planner = ScriptPlanner(load_script_plan(args.plan))
+    elif args.planner_model:
+        planner = CompositePlanner(
+            TemplatePlanner(),
+            ModelPlanner(magpie_complete(args.planner_model, args.planner_base_url,
+                                         args.planner_max_tokens),
+                         max_steps=args.planner_steps))
+    else:
+        planner = TemplatePlanner()
 
     if not args.live:
         device = DemoDevice()
@@ -2546,27 +2802,32 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         with screen_lock(timeout=args.lock_timeout):
-            driver = MacDriver(allow_foreground=True, min_idle=args.min_idle)
+            driver = MacDriver(allow_foreground=not args.background, min_idle=args.min_idle)
             locked = driver.screen_locked()
             if locked:
                 result = AgentResult(args.instruction, "failed",
                                      reason="screen is locked; AX hides every window")
                 _print_result(result, args.json)
                 return 3
-            with driver.foreground(budget=args.budget):
-                device = DriverDevice(driver, window_bindings=bindings,
-                                      incremental=incremental_default())
-                policy = None
-                if args.crop_vision or os.environ.get("SKYFALL_CROP", "") in ("1", "true", "yes"):
-                    from .skyfall_clip import ClipCapturer, CropVisionPolicy
-                    from .skyfall_grounder_http import make_grounder
-
-                    policy = CropVisionPolicy(
-                        ElementPolicy(), device=device, capturer=ClipCapturer(),
-                        grounder=make_grounder(args.vision_grounder),
-                        max_nodes=args.crop_threshold)
-                agent = SkyfallAgent(device, policy=policy, planner=planner, **agent_kwargs)
+            if args.background:
+                device = DriverDevice(driver, window_bindings=bindings, background=True)
+                agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
                 result = agent.run(args.instruction)
+            else:
+                with driver.foreground(budget=args.budget):
+                    device = DriverDevice(driver, window_bindings=bindings,
+                                          incremental=incremental_default())
+                    policy = None
+                    if args.crop_vision or os.environ.get("SKYFALL_CROP", "") in ("1", "true", "yes"):
+                        from .skyfall_clip import ClipCapturer, CropVisionPolicy
+                        from .skyfall_grounder_http import make_grounder
+
+                        policy = CropVisionPolicy(
+                            ElementPolicy(), device=device, capturer=ClipCapturer(),
+                            grounder=make_grounder(args.vision_grounder),
+                            max_nodes=args.crop_threshold)
+                    agent = SkyfallAgent(device, policy=policy, planner=planner, **agent_kwargs)
+                    result = agent.run(args.instruction)
     except TimeoutError as exc:
         result = AgentResult(args.instruction, "failed", reason=str(exc))
         _print_result(result, args.json)

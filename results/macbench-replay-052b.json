@@ -1,0 +1,57 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "052-finder-toggle-sidebar",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar). Fast path: cerebellum 'finder toggle_sidebar'.",
+   "prompt_used": "Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar).",
+   "pass": false,
+   "failed_phase": "setup",
+   "setup_rc": 124,
+   "setup_out": "timeout after 120s\n",
+   "eval_rc": 1,
+   "eval_out": "post ShowSidebar: 1\nFAIL: expected 0/false, got '1'\n",
+   "agent_rc": 0,
+   "agent_wall_s": 57.4,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Finder'"
+    ],
+    [
+     "click",
+     true,
+     "menu item 'View' pressed (query 'View')"
+    ],
+    [
+     "click",
+     true,
+     "menu item 'Hide Sidebar' pressed (query 'Hide Sidebar')"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "{\n  \"instruction\": \"Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar).\",\n  \"status\": \"done\",\n  \"plan_source\": \"model\",\n  \"plan\": {\n    \"source\": \"model\",\n    \"note\": \"\",\n    \"steps\": [\n      {\n        \"action\": \"open\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"View\",\n        \"alternatives\": [\n          \"显示\"\n        ]\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"Hide Sidebar\",\n        \"alternatives\": [\n          \"Show Sidebar\",\n          \"隐藏边栏\",\n          \"显示边栏\"\n        ]\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"system-events\"\n      },\n      \"ms\": 40563.6,\n      \"at_ms\": 6075.8,\n      \"index\": 0\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'View' pressed (query 'View')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"View\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'View'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"View\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 152.52,\n      \"at_ms\": 46639.4,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'Hide Sidebar' pressed (query 'Hide Sidebar')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Hide Sidebar\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Hide Sidebar'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Hide Sidebar\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 155.21,\n      \"at_ms\": 51588.4,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Finder; click View; click Hide Sidebar\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click verified: menu item 'View' pressed (query 'View')\",\n    \"step 2 click verified: menu item 'Hide Sidebar' pressed (query 'Hide Sidebar')\"\n  ],\n  \"wall_ms\": 56733.1,\n  \"reads\": 44,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 1,
+  "ran": 1,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-replay-052b.json"
+ }
+}

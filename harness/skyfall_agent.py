@@ -2351,6 +2351,17 @@ class SkyfallAgent:
                     break
         if element is None:
             return None
+        # a menu-bar command needs a key window to act on: open one if the app has none
+        try:
+            tree = list(self._observe() or [])
+        except Exception:  # noqa: BLE001
+            tree = []
+        if not any((el.role or "") == "window" for el in tree):
+            try:
+                self.device.act("key", None, "cmd+n")
+                time.sleep(0.6)
+            except Exception:  # noqa: BLE001
+                pass
         started = time.perf_counter()
         try:
             receipt = self.device.act("click" if step.action == "click" else "press",

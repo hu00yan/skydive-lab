@@ -34,7 +34,7 @@ AUDIT: dict[str, tuple[str, str]] = {
     "E8": ("vd", "file selection then cmd+delete chord"),
     "E9": ("bg_ax", "AXPress on the window's AXCloseButton"),
     "E10": ("bg_ax", "File > New Finder Window menu AXPress + tag AXPress"),
-    "E11": ("bg_ax", "AXPress Search, AXValue write into the search field"),
+    "E11": ("vd", "Notes search field ignores AXValue (measured): needs focus + typed keys"),
     "E12": ("bg_ax", "note open + AXValue write (same shape as E11/TextEdit)"),
     "E13": ("bg_ax", "AXPress Markup toolbar toggle twice"),
     "E14": ("bg_ax", "View > Show/Hide Inspector menu AXPress twice"),
@@ -64,7 +64,7 @@ AUDIT: dict[str, tuple[str, str]] = {
 MEASURED = {
     "E1": "folded into the Finder AXPress probe (toolbar view switch)",
     "E5": "folded into the TextEdit AXValue probe",
-    "E11": "folded into the Notes search probe",
+
 }
 
 

@@ -1,8 +1,8 @@
 {
  "n_unique": 34,
  "summary": {
-  "bg_ax": 23,
-  "vd": 11
+  "bg_ax": 22,
+  "vd": 12
  },
  "step_vocabulary": {
   "open": 34,
@@ -144,9 +144,9 @@
     "click",
     "type"
    ],
-   "route": "bg_ax",
-   "why": "AXPress Search, AXValue write into the search field",
-   "measured": "folded into the Notes search probe"
+   "route": "vd",
+   "why": "Notes search field ignores AXValue (measured): needs focus + typed keys",
+   "measured": null
   },
   {
    "id": "E12",

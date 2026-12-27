@@ -108,8 +108,9 @@ static int holdDisplay(NSDictionary *opts) {
     ((void (*)(id, SEL, dispatch_queue_t))objc_msgSend)(desc, sel_registerName("setQueue:"), q);
     ((void (*)(id, SEL, id))objc_msgSend)(desc, sel_registerName("setTerminationHandler:"), nil);
 
-    id display = ((id (*)(id, SEL, id))objc_msgSend)(
-        (id)dispCls, sel_registerName("initWithDescriptor:"), desc);
+    id display = ((id (*)(id, SEL))objc_msgSend)((id)dispCls, sel_registerName("alloc"));
+    display = ((id (*)(id, SEL, id))objc_msgSend)(
+        display, sel_registerName("initWithDescriptor:"), desc);
     if (!display) {
         emit(@{@"event": @"error", @"message": @"initWithDescriptor returned nil"});
         return 4;
@@ -122,12 +123,13 @@ static int holdDisplay(NSDictionary *opts) {
         ((id (*)(id, SEL))objc_msgSend)((id)modeCls, sel_registerName("alloc")),
         sel_registerName("initWithWidth:height:refreshRate:"), width, height, refresh);
     ((void (*)(id, SEL, NSArray *))objc_msgSend)(settings, sel_registerName("setModes:"), @[mode]);
-    int rc = ((int (*)(id, SEL, id))objc_msgSend)(display, sel_registerName("applySettings:"), settings);
+    BOOL rc = ((BOOL (*)(id, SEL, id))objc_msgSend)(display, sel_registerName("applySettings:"), settings);
     uint32_t did = ((uint32_t (*)(id, SEL))objc_msgSend)(display, sel_registerName("displayID"));
-    emit(@{@"event": @"created", @"display_id": @(did), @"apply_rc": @(rc),
+    emit(@{@"event": @"created", @"display_id": @(did), @"apply_rc": @(rc ? 1 : 0),
+           @"applied": @(rc ? YES : NO),
            @"width": @(width), @"height": @(height), @"hidpi": @(hidpi ? YES : NO),
            @"refresh": @(refresh), @"name": name});
-    if (rc != 0) return 5;
+    if (!rc) return 5;
 
     signal(SIGINT, onSignal);
     signal(SIGTERM, onSignal);

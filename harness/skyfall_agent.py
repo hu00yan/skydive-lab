@@ -2316,6 +2316,14 @@ class SkyfallAgent:
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
 
+    MENU_LOCALE_ALIASES = {
+        "显示": ("view",), "视图": ("view",), "文件": ("file",), "编辑": ("edit",),
+        "窗口": ("window",), "帮助": ("help",), "前往": ("go",), "格式": ("format",),
+        "插入": ("insert",), "表格": ("table",), "shell": ("终端",), "终端": ("shell",),
+        "view": ("显示",), "file": ("文件",), "edit": ("编辑",), "window": ("窗口",),
+        "help": ("帮助",), "go": ("前往",), "format": ("格式",), "insert": ("插入",),
+    }
+
     def _menu_click(self, step: PlanStep, query: str) -> dict | None:
         """Press a menu-bar item by name; the window tree carries no menubar items."""
         menu = getattr(self.device, "menu_elements", None)
@@ -2332,6 +2340,15 @@ class SkyfallAgent:
         except Exception:  # noqa: BLE001
             return None
         element = getattr(choice, "element", None)
+        if element is None:
+            for alias in self.MENU_LOCALE_ALIASES.get(query.strip().lower(), ()):
+                try:
+                    choice = self.policy.choose(alias, elements)
+                except Exception:  # noqa: BLE001
+                    continue
+                if getattr(choice, "element", None) is not None:
+                    element = choice.element
+                    break
         if element is None:
             return None
         started = time.perf_counter()

@@ -2631,6 +2631,9 @@ def main(argv: list[str] | None = None) -> int:
                              "point with Gemma 4 E2B (env SKYFALL_CROP=1 also enables it)")
     parser.add_argument("--crop-threshold", type=int, default=200,
                         help="node count above which a refusal is recorded as a big-tree trigger")
+    parser.add_argument("--vision-grounder", default=None,
+                        help="crop-vision grounder: gemma (on-device, default) or deepseek "
+                             "(HTTP via Magpie; env SKYFALL_GROUNDER)")
     args = parser.parse_args(argv)
     bindings = parse_window_bindings(args.window)
 
@@ -2662,11 +2665,12 @@ def main(argv: list[str] | None = None) -> int:
                 policy = None
                 if args.crop_vision or os.environ.get("SKYFALL_CROP", "") in ("1", "true", "yes"):
                     from .skyfall_clip import ClipCapturer, CropVisionPolicy
-                    from .skyfall_vision import GemmaGrounder
+                    from .skyfall_grounder_http import make_grounder
 
                     policy = CropVisionPolicy(
                         ElementPolicy(), device=device, capturer=ClipCapturer(),
-                        grounder=GemmaGrounder(), max_nodes=args.crop_threshold)
+                        grounder=make_grounder(args.vision_grounder),
+                        max_nodes=args.crop_threshold)
                 agent = SkyfallAgent(device, policy=policy, planner=planner, **agent_kwargs)
                 result = agent.run(args.instruction)
     except TimeoutError as exc:

@@ -1,0 +1,76 @@
+{
+  "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+shift+n"
+      },
+      {
+        "action": "type",
+        "text": "wave4-scratch"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 648.75,
+      "at_ms": 4.8,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 key failed: tree unchanged after key",
+  "log": [
+    "memory prefix injected: 12 lines, 1143 chars",
+    "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key failed: tree unchanged after key"
+  ],
+  "wall_ms": 1655.44,
+  "reads": 4,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T040840-9d45fa",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T040310-3fa1c0] task: skylive E3: create a folder named wave4-scratch in the current Finder folder / outcome: failed via script; steps 2/2; reads 7; replans 0; calls 0 / memory: pins reused 0, le…\n- [run-20261227T040342-081690] task: skylive E9: close the Finder window / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none (none) / note: step 0…\n- [run-20261227T040338-8c55a3] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none (none)…\n## Pins\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602",
+  "task_id": "E3",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 1,
+  "wall_seconds": 2.4,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

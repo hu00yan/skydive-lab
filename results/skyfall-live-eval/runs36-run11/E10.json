@@ -1,0 +1,118 @@
+{
+  "instruction": "skylive E10: open a new Finder window and open Applications from its sidebar",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+n"
+      },
+      {
+        "action": "click",
+        "target": "Applications"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window_opened": true
+      },
+      "ms": 456.8,
+      "at_ms": 5.6,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+n",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+n",
+        "key": "cmd+n",
+        "keycode": 45,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1748.22,
+      "at_ms": 464.2,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, text:'Applications' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Applications",
+      "target": {
+        "role": "text",
+        "label": "Applications",
+        "x": 370,
+        "y": 387,
+        "w": 113,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 91.463,
+      "decide_ms": 4.329,
+      "act_ms": 190.49,
+      "verify_ms": 276.676,
+      "react_ms": 95.928,
+      "ms": 563.22,
+      "expect": "",
+      "at_ms": 2214.6,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e10: open a new finder window and open applications from its sidebar",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1158 chars",
+    "plan (script): open Finder; key cmd+n; click Applications",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key (settle poll)",
+    "step 2 click verified: tree re-read: tree changed, text:'Applications' still present (confidence 0.50)"
+  ],
+  "wall_ms": 2782.33,
+  "reads": 10,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261227T045047-37b375",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T043827-06c4e2] task: skylive E10: open a new Finder window and open Applications from its sidebar / outcome: done via script; steps 3/3; reads 10; replans 0; calls 0 / memory: pins reused 0, lea…\n- [run-20261227T044849-c456ce] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: failed via script; steps 4/4; reads 11; replans 0; calls…\n- [run-20261227T044805-bdd07a] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Finder/* text 'Applications' at 370,387 113x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder 2' at 620,500 92x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36",
+  "task_id": "E10",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.52,
+  "window_bindings": {}
+}

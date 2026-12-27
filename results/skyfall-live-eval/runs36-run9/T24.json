@@ -1,0 +1,159 @@
+{
+  "instruction": "skylive T24: on the local Safari page open the alert lab and show then close the alert dialog",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "Alert lab"
+      },
+      {
+        "action": "click",
+        "target": "Show alert"
+      },
+      {
+        "action": "click",
+        "target": "Close"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 534.12,
+      "at_ms": 5.8,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Alert lab",
+      "target": {
+        "role": "link",
+        "label": "Alert lab",
+        "x": 229,
+        "y": 225,
+        "w": 57,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 410.832,
+      "decide_ms": 4.417,
+      "act_ms": 205.213,
+      "verify_ms": 563.683,
+      "react_ms": 415.365,
+      "ms": 1184.39,
+      "expect": "",
+      "at_ms": 541.9,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Show alert' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Show alert",
+      "target": {
+        "role": "button",
+        "label": "Show alert",
+        "x": 229,
+        "y": 193,
+        "w": 72,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 63.817,
+      "decide_ms": 0.5,
+      "act_ms": 190.377,
+      "verify_ms": 314.282,
+      "react_ms": 64.387,
+      "ms": 569.17,
+      "expect": "",
+      "at_ms": 1729.3,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Close' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Close",
+      "target": {
+        "role": "button",
+        "label": "Close",
+        "x": 975,
+        "y": 516,
+        "w": 43,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 62.518,
+      "decide_ms": 0.463,
+      "act_ms": 185.49,
+      "verify_ms": 320.806,
+      "react_ms": 63.045,
+      "ms": 569.43,
+      "expect": "",
+      "at_ms": 2301.7,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t24: on the local safari page open the alert lab and show then close the alert dialog",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1190 chars",
+    "plan (script): open Safari; click Alert lab; click Show alert; click Close",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: button:'Show alert' is gone after the action (confidence 0.90)",
+    "step 3 click verified: tree re-read: button:'Close' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 2875.5,
+  "reads": 14,
+  "pins_reused": 0,
+  "pins_learned": 3,
+  "summary_id": "run-20261227T042553-cf900a",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T041059-5d101a] task: skylive T24: on the local Safari page open the alert lab and show then close the alert dialog / outcome: done via script; steps 4/4; reads 14; replans 0; calls 0 / memory: p…\n- [run-20261227T041215-01b7f7] task: skylive T33: on the local Safari page open the vision lab and return to home / outcome: done via script; steps 3/3; reads 12; replans 0; calls 0 / memory: pins reused 0, lea…\n- [run-20261227T041208-221113] task: skylive T32: on the local Safari page open the vision lab and click the arrow image link / outcome: failed via script; steps 2/2; reads 9; replans 0; calls 0 / memory: pins…\n## Pins\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,193 72x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Safari/Skyfall Safari Lab button 'Close' at 975,516 43x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,225 57x19\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,329 83x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'Vision lab' at 229,293 66x19",
+  "task_id": "T24",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 3.56,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

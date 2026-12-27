@@ -1,0 +1,148 @@
+{
+  "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+  "status": "done",
+  "plan_source": "memory",
+  "plan": {
+    "source": "memory",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "column view"
+      },
+      {
+        "action": "click",
+        "target": "icon view"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 677.78,
+      "at_ms": 5.8,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "radio 'column view' value changed 0.0 -> 1.0 (confidence 0.95); pinned element",
+      "by": "pin",
+      "calls": 0,
+      "query": "column view",
+      "target": {
+        "role": "radio",
+        "label": "column view",
+        "x": 931,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "observe_ms": 508.477,
+      "decide_ms": 0.0,
+      "act_ms": 205.992,
+      "verify_ms": 119.15,
+      "react_ms": 833.745,
+      "ms": 833.75,
+      "expect": "",
+      "receipt": {
+        "did": "executed",
+        "action": "click",
+        "driver": "macos",
+        "target": "radio:'column view'@951,166 (40x36, ax)",
+        "text": "",
+        "x": 951,
+        "y": 166,
+        "button": "left",
+        "double": false
+      },
+      "at_ms": 685.3,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "radio 'icon view' value changed 0.0 -> 1.0 (confidence 0.95); pinned element",
+      "by": "pin",
+      "calls": 0,
+      "query": "icon view",
+      "target": {
+        "role": "radio",
+        "label": "icon view",
+        "x": 850,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "observe_ms": 0.0,
+      "decide_ms": 0.0,
+      "act_ms": 185.998,
+      "verify_ms": 119.354,
+      "react_ms": 305.485,
+      "ms": 305.48,
+      "expect": "",
+      "receipt": {
+        "did": "executed",
+        "action": "click",
+        "driver": "macos",
+        "target": "radio:'icon view'@870,166 (40x36, ax)",
+        "text": "",
+        "x": 870,
+        "y": 166,
+        "button": "left",
+        "double": false
+      },
+      "at_ms": 1522.1,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": true,
+  "flow_id": "skyfall:skylive e2: switch the finder window to column view and back to icon view",
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1169 chars",
+    "flow library hit: skyfall:skylive e2: switch the finder window to column view and back to icon view",
+    "plan (memory): open Finder; click column view; click icon view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: radio 'column view' value changed 0.0 -> 1.0 (confidence 0.95); pinned element",
+    "step 2 click verified: radio 'icon view' value changed 0.0 -> 1.0 (confidence 0.95); pinned element"
+  ],
+  "wall_ms": 1830.81,
+  "reads": 3,
+  "pins_reused": 2,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T045724-d7b731",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T045718-b277e2] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261227T044949-4c293b] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via memory; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 2, learned…\n- [run-20261227T044942-ac0b6d] task: skylive E2: switch the Finder window to column view and back to icon view / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned…\n## Pins\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,229 89x19\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Safari/Skyfall Safari Lab link 'Vision lab' at 229,293 66x19\n- Safari/Skyfall Safari Lab link 'go.svg' at 229,190 80x46",
+  "task_id": "E2r",
+  "repeat_of": "E2",
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 2.65,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

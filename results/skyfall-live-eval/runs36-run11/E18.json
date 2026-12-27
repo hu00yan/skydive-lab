@@ -1,0 +1,121 @@
+{
+  "instruction": "skylive E18: open System Settings, show the Displays pane, then return to Appearance",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "System Settings"
+      },
+      {
+        "action": "click",
+        "target": "Displays"
+      },
+      {
+        "action": "click",
+        "target": "Appearance"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'System Settings'",
+      "by": "direct",
+      "calls": 0,
+      "app": "System Settings",
+      "receipt": {
+        "app": "System Settings",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 350.24,
+      "at_ms": 6.1,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Displays' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Displays",
+      "target": {
+        "role": "button",
+        "label": "Displays",
+        "x": 459,
+        "y": 774,
+        "w": 80,
+        "h": 24
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 579.838,
+      "decide_ms": 4.583,
+      "act_ms": 203.195,
+      "verify_ms": 720.557,
+      "react_ms": 584.536,
+      "ms": 1508.42,
+      "expect": "",
+      "at_ms": 358.2,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Appearance' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Appearance",
+      "target": {
+        "role": "button",
+        "label": "Appearance",
+        "x": 459,
+        "y": 710,
+        "w": 102,
+        "h": 24
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 122.861,
+      "decide_ms": 0.573,
+      "act_ms": 191.75,
+      "verify_ms": 424.354,
+      "react_ms": 123.508,
+      "ms": 739.75,
+      "expect": "",
+      "at_ms": 1870.3,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e18: open system settings, show the displays pane, then return to appearance",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1172 chars",
+    "plan (script): open System Settings; click Displays; click Appearance",
+    "step 0 open verified: frontmost is 'System Settings'",
+    "step 1 click verified: tree re-read: button:'Displays' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: button:'Appearance' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 2614.42,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T045140-18711d",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T043918-5164c7] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: done via script; steps 3/3; reads 7; replans 0; calls 0 / memory: pins reused…\n- [run-20261227T045134-11c5ca] task: skylive E17: open System Settings, show the General pane, then show About / outcome: done via script; steps 3/3; reads 7; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261227T043912-3d6518] task: skylive E17: open System Settings, show the General pane, then show About / outcome: done via script; steps 3/3; reads 7; replans 0; calls 0 / memory: pins reused 0, learned…\n## Pins\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,229 89x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,229 81x19\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- System Settings/* button 'Appearance' at 459,710 102x24\n- System Settings/* button 'Displays' at 459,774 80x24\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,193 72x19\n- System Settings/* button 'Displays' at 459,323 80x24",
+  "task_id": "E18",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.3,
+  "window_bindings": {}
+}

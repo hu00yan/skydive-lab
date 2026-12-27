@@ -101,6 +101,9 @@ def _libs():
         cf.CFGetTypeID.restype = c_long
         cf.CFGetTypeID.argtypes = [c_void_p]
         cf.CFStringGetTypeID.restype = c_long
+        cf.CFURLGetTypeID.restype = c_long
+        cf.CFURLGetString.restype = c_void_p
+        cf.CFURLGetString.argtypes = [c_void_p]
         cf.CFArrayGetTypeID.restype = c_long
         cf.CFBooleanGetTypeID.restype = c_long
         cf.CFNumberGetTypeID.restype = c_long
@@ -333,6 +336,8 @@ class CtypesAX:
         tid = cf.CFGetTypeID(value)
         if tid == cf.CFStringGetTypeID():
             return _to_str(value)
+        if tid == cf.CFURLGetTypeID():
+            return _to_str(cf.CFURLGetString(value))
         if tid == cf.CFBooleanGetTypeID():
             return bool(cf.CFBooleanGetValue(value))
         if tid == cf.CFArrayGetTypeID():
@@ -957,7 +962,36 @@ def activate_app(app: str, *, frontmost=None, ax=None, timeout: float = 1.5) -> 
     return finish(None)
 
 
-def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) -> list[Element]:
+def _image_link_name(ax, node, depth: int = 3) -> tuple[str, str]:
+    """(name, src) of the image inside an unnamed link: alt text first, then src.
+
+    Safari exposes `<a><img src="go.svg"></a>` with no link label at all (the
+    image's own accessible name is empty without alt/aria-label). The image's
+    URL is still there, so the link can be named after its file as a last
+    resort instead of vanishing from the tree.
+    """
+    name, src = "", ""
+    queue = [(kid, 1) for kid in ax.children(node)]
+    while queue:
+        kid, level = queue.pop(0)
+        role = normalise_role(ax.attr(kid, "AXRole"))
+        if role == "image":
+            alt = ax.attr(kid, "AXTitle") or ax.attr(kid, "AXDescription")
+            if not name and isinstance(alt, str) and alt.strip():
+                name = alt.strip()
+            url = ax.attr(kid, "AXURL")
+            if not src and isinstance(url, str) and url.strip():
+                src = url.strip()
+        if level < depth:
+            queue.extend((k, level + 1) for k in ax.children(kid))
+    if name:
+        return name, src
+    file_name = src.rstrip("/").split("/")[-1].split("?")[0] if src else ""
+    return file_name, src
+
+
+def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400,
+            screen: tuple[int, int] | None = None) -> list[Element]:
     """Depth-first walk of an accessibility tree into labelled Elements.
 
     Containers without a name are skipped, the same rule the AppleScript path
@@ -966,11 +1000,17 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
     0 is frontmost) so a tie across two windows can be decided in the frontmost
     one. `value` (a checkbox's 0/1, an editor's text), `focused` and the child
     index `path` ride in `meta` for verification and disambiguation.
+
+    With `screen`, the walk is clipped to each root window's frame intersected
+    with the display: a row scrolled below the fold of a resized 748x300 list
+    is not on screen and costs nothing to skip, children included. Four
+    attributes per visible node instead of a whole 41-row list is the
+    difference between a 2.5 s read and a few hundred milliseconds.
     """
     out: list[Element] = []
 
     def visit(node, level: int, window_index: int, window_title: str,
-              path: tuple = ()) -> None:
+              path: tuple = (), clip: tuple[int, int, int, int] | None = None) -> None:
         if len(out) >= limit or level > depth:
             return
         role = normalise_role(ax.attr(node, "AXRole"))
@@ -978,21 +1018,35 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
         desc = ax.attr(node, "AXDescription")
         value = ax.attr(node, "AXValue")
         label = title or desc or (value if isinstance(value, str) else "")
+        point = ax.attr(node, "AXPosition")
+        size = ax.attr(node, "AXSize")
+        geometry = (isinstance(point, tuple) and point[0] == "point"
+                    and isinstance(size, tuple) and size[0] == "size"
+                    and _finite_geometry(point, size))
+        if clip is not None and geometry and size[1] > 0 and size[2] > 0:
+            x, y, w, h = point[1], point[2], size[1], size[2]
+            cx, cy, cw, ch = clip
+            if x + w <= cx or x >= cx + cw or y + h <= cy or y >= cy + ch:
+                return
+        image_only = False
+        image_src = ""
+        if not label and role == "link":
+            image_only = True
+            label, image_src = _image_link_name(ax, node)
         if not label and role in SYNTHETIC_LABELS:
             # An empty text area is still the one thing you must click into
             # before typing; keep it addressable instead of dropping it.
             label = SYNTHETIC_LABELS[role]
-        point = ax.attr(node, "AXPosition")
-        size = ax.attr(node, "AXSize")
-        if (isinstance(point, tuple) and point[0] == "point"
-                and isinstance(size, tuple) and size[0] == "size"
-                and _finite_geometry(point, size)
-                and label and size[1] > 0 and size[2] > 0):
+        if geometry and label and size[1] > 0 and size[2] > 0:
             meta = {"handle": node, "app": app_name, "actions": ax.actions(node),
                     "window": window_title, "window_index": window_index,
                     "path": path}
             if isinstance(value, (str, bool, int, float)):
                 meta["value"] = value
+            if image_only:
+                meta["image_only"] = True
+                if image_src:
+                    meta["image_src"] = image_src
             if ax.attr(node, "AXFocused"):
                 meta["focused"] = True
             if ax.attr(node, "AXSelected"):
@@ -1000,11 +1054,23 @@ def flatten(ax, roots, *, app_name: str = "", depth: int = 6, limit: int = 400) 
             out.append(Element(role, str(label), point[1], point[2], size[1], size[2],
                                "ax", 1.0, meta))
         for index, kid in enumerate(ax.children(node)):
-            visit(kid, level + 1, window_index, window_title, path + (index,))
+            visit(kid, level + 1, window_index, window_title, path + (index,), clip)
 
     for index, root in enumerate(roots):
         title = ax.attr(root, "AXTitle")
-        visit(root, 1, index, str(title or ""))
+        clip = None
+        if screen is not None:
+            point = ax.attr(root, "AXPosition")
+            size = ax.attr(root, "AXSize")
+            if (isinstance(point, tuple) and point[0] == "point"
+                    and isinstance(size, tuple) and size[0] == "size"
+                    and _finite_geometry(point, size) and size[1] > 0 and size[2] > 0):
+                x, y, w, h = point[1], point[2], size[1], size[2]
+                x0, y0 = max(0, x), max(0, y)
+                x1, y1 = min(int(screen[0]), x + w), min(int(screen[1]), y + h)
+                if x1 > x0 and y1 > y0:
+                    clip = (x0, y0, x1 - x0, y1 - y0)
+        visit(root, 1, index, str(title or ""), (), clip)
     return out
 
 
@@ -1121,7 +1187,12 @@ class MacDriver(ForegroundGate, Driver):
         else:
             windows = self.ax.attr(element, "AXWindows")
             roots = windows if isinstance(windows, list) and windows else [element]
-        return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit)
+        try:
+            screen = self.display.size()
+        except Exception:  # noqa: BLE001 - an unreadable display only skips the clip
+            screen = None
+        return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit,
+                       screen=screen)
 
     def menu_elements(self, app: str | None = None) -> list[Element]:
         """The app's menu-bar items as Elements that AXPress can invoke.

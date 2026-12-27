@@ -272,7 +272,8 @@ class SkyfallLoop:
                  accept: Callable[[Change], bool] | None = None,
                  confirm: Callable[[Any], bool] | None = None,
                  barge: Callable[[Change], bool] | None = None,
-                 max_attempts: int = 64):
+                 max_attempts: int = 64,
+                 settle_retry_s: float = 0.0):
         self.query = query
         self.source = source
         self.observe = observe
@@ -285,6 +286,7 @@ class SkyfallLoop:
         self.confirm = confirm
         self.barge = barge
         self.max_attempts = max(1, max_attempts)
+        self.settle_retry_s = max(0.0, float(settle_retry_s or 0.0))
         self.records: list[Record] = []
         self.stale_clicks = 0
         self.halted = False
@@ -478,6 +480,43 @@ class SkyfallLoop:
                     verified = True
                     reason = (f"pointer click unchanged; AXPress verified: "
                               f"{pressed.reason} (confidence {pressed.confidence:.2f})")
+        if not verified and self.settle_retry_s > 0 and element is not None:
+            # A click can race a panel that is still settling (a permission
+            # card animating in): wait, re-read, and act once more while the
+            # target is still on screen before calling the step failed.
+            settle_started = self.clock.now()
+            self.clock.sleep(self.settle_retry_s)
+            settle_ms = (self.clock.now() - settle_started) * 1000.0
+            verify_ms = (verify_ms or 0.0) + settle_ms
+            try:
+                after_settle = list(self.observe() or [])
+                settled = self.verify(elements, after_settle, choice)
+            except Exception:  # noqa: BLE001 - a failed re-read keeps the first verdict
+                after_settle, settled = None, None
+            if settled is not None and settled.changed:
+                outcome = "verified"
+                verified = True
+                reason = (f"{settled.reason} (confidence {settled.confidence:.2f}); "
+                          f"verified on a re-read after a {settle_ms:.0f} ms settle wait")
+            elif after_settle is not None and any(_key(e) == _key(element)
+                                                  for e in after_settle):
+                retry_started = self.clock.now()
+                try:
+                    self.act(Action("click", element, query))
+                except Exception:  # noqa: BLE001 - a refused retry leaves the first verdict
+                    pass
+                else:
+                    act_ms += (self.clock.now() - retry_started) * 1000.0
+                    try:
+                        after_retry = list(self.observe() or [])
+                        retried = self.verify(elements, after_retry, choice)
+                    except Exception:  # noqa: BLE001
+                        retried = None
+                    if retried is not None and retried.changed:
+                        outcome = "verified"
+                        verified = True
+                        reason = (f"{retried.reason} (confidence {retried.confidence:.2f}); "
+                                  f"click retried after a {settle_ms:.0f} ms settle wait")
         return self._make(pending, trigger_at, n_events, seen_at, observe_ms, decide_ms,
                           react_ms, act_ms, verify_ms, target, outcome, by=by, calls=calls,
                           verified=verified, reason=reason), []

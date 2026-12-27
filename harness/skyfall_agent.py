@@ -259,6 +259,33 @@ def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | No
                               f"{chosen.role}:{chosen.label!r}{note}")
 
 
+LINK_WORDS = frozenset({"link", "hyperlink"})
+LINK_ROLES = frozenset({"link"})
+
+
+def image_link_choice(query: str, elements: list[Element]) -> AgentChoice | None:
+    """The tree's only image-only link, for a query that names a link without a label.
+
+    Safari exposes an image-only link (`<a><img src=...></a>` with no alt) as a
+    link with no accessible name. When the query asks for a link and no label
+    matched, the one link the tree cannot name by text is the only candidate:
+    a vision-needed target resolved by elimination, with no model call.
+    """
+    words = set(re.findall(r"[a-z]+", (query or "").lower()))
+    if not (words & LINK_WORDS):
+        return None
+    links = [el for el in elements
+             if (el.role or "").lower() in LINK_ROLES
+             and (el.meta or {}).get("image_only")]
+    if len(links) != 1:
+        return None
+    chosen = links[0]
+    return AgentChoice(
+        chosen, "pruner", 0.0,
+        detail=(f"vision-needed link: {query!r} matched no label, and the tree has "
+                f"one image-only link {chosen.role}:{chosen.label!r}"))
+
+
 class ElementPolicy:
     """`cua_policy.Policy` behind the loop's `choose(query, elements)` contract.
 
@@ -299,6 +326,8 @@ class ElementPolicy:
             return choice
         if self.label_fallback and decision.by == "none" and decision.model_calls == 0:
             fallback = unique_label_choice(query, elements)
+            if fallback is None:
+                fallback = image_link_choice(query, elements)
             if fallback is not None and fallback.element is not None:
                 fallback.ms = ms
                 fallback.detail = f"{fallback.detail} (cua_policy declined: {decision.reason})"
@@ -1505,7 +1534,8 @@ class SkyfallAgent:
                  planner: Any = None, library: Any = None, clock=None,
                  max_replans: int = 2, max_attempts: int = 64,
                  source_factory: Callable[[Change], Any] | None = None,
-                 abort: Callable[[], bool] | None = None):
+                 abort: Callable[[], bool] | None = None,
+                 settle_retry_s: float = 0.35):
         self.device = device
         self.policy = policy if policy is not None else ElementPolicy()
         self.planner = planner if planner is not None else TemplatePlanner()
@@ -1513,6 +1543,7 @@ class SkyfallAgent:
         self.clock = clock or SystemClock()
         self.max_replans = max(0, int(max_replans))
         self.max_attempts = max(1, int(max_attempts))
+        self.settle_retry_s = max(0.0, float(settle_retry_s))
         self.source_factory = source_factory or (
             lambda trigger: ListSource([trigger], clock=self.clock))
         self.abort = abort
@@ -1977,6 +2008,8 @@ class SkyfallAgent:
             return False
         if not _stray_panel(tree):
             return False
+        if _is_permission_card(tree):
+            return False
         try:
             self.device.act("key", None, "escape")
             after = self._observe()
@@ -2051,7 +2084,7 @@ class SkyfallAgent:
             act=lambda action: self._act_target(step, action.element,
                                                 getattr(action, "kind", "")),
             verify=self._verify_for(step), clock=self.clock,
-            max_attempts=self.max_attempts)
+            max_attempts=self.max_attempts, settle_retry_s=self.settle_retry_s)
         started = time.perf_counter()
         records = loop.run_once()
         ms = (time.perf_counter() - started) * 1000.0
@@ -2437,6 +2470,28 @@ def _stray_panel(elements: list[Element]) -> bool:
     windows = {(el.meta or {}).get("window_index") for el in elements}
     windows.discard(None)
     return len(windows) > 1
+
+
+_PERMISSION_PHRASE = re.compile(
+    r"\b(would like to|wants to|is requesting|requests? (permission|access))\b"
+    r".{0,80}\b(notifications?|camera|microphone|location|contacts|photos?|access)\b",
+    re.IGNORECASE)
+_ALLOW_LABELS = frozenset({"allow", "allow once"})
+_DENY_LABELS = frozenset({"don’t allow", "don't allow", "block", "not now", "deny",
+                          "never allow"})
+
+
+def _is_permission_card(elements: list[Element]) -> bool:
+    """A browser/OS permission prompt: never dismissed with Escape.
+
+    Its buttons are the task's own target, so a card a failed step left on
+    screen is not a stray panel to close: the next attempt answers it.
+    """
+    labels = [(el.label or "").strip() for el in elements if el.label]
+    if any(_PERMISSION_PHRASE.search(label) for label in labels):
+        return True
+    low = {label.lower() for label in labels}
+    return bool(low & _ALLOW_LABELS) and bool(low & _DENY_LABELS)
 
 
 # ---------------------------------------------------------------------- cli

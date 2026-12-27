@@ -1197,5 +1197,113 @@ class WindowBindingTests(unittest.TestCase):
             parse_window_bindings(["Finder"])
 
 
+class PermissionCardSafari(DemoDevice):
+    """Safari whose notification permission card only answers a settled click.
+
+    `dismiss_on_click=2` models the measured race: the first click lands while
+    the card is still animating in and does nothing; the click after the
+    settle wait dismisses it. `99` never dismisses and must fail without
+    closing the card with Escape.
+    """
+
+    def __init__(self, *, dismiss_on_click: int = 2):
+        super().__init__()
+        self.app = "Safari"
+        self.card = False
+        self.clicks = 0
+        self.dismiss_on_click = dismiss_on_click
+        self.escaped = False
+
+    def observe(self):
+        out = [Element("window", "Skyfall Safari Lab", 100, 100, 700, 400, "code"),
+               Element("button", "Ask notifications", 229, 167, 103, 19, "code",
+                       meta={"actions": ["AXPress"]})]
+        if self.card:
+            out += [
+                Element("sheet", "Safari", 200, 200, 400, 120, "code"),
+                Element("text", "This website would like to send you notifications "
+                                "in Notification Center.", 220, 220, 300, 30, "code"),
+                Element("button", "Don’t Allow", 229, 300, 90, 24, "code",
+                        meta={"actions": ["AXPress"]}),
+                Element("button", "Allow", 330, 300, 60, 24, "code",
+                        meta={"actions": ["AXPress"]}),
+            ]
+        return out
+
+    def act(self, action, element=None, text=""):
+        label = None if element is None else element.label
+        if action == "click" and label == "Ask notifications":
+            self.actions.append({"action": "click", "target": label, "text": text})
+            self.card = True
+            return {"did": "clicked", "label": label}
+        if action == "click" and label == "Don’t Allow":
+            self.actions.append({"action": "click", "target": label, "text": text})
+            self.clicks += 1
+            if self.clicks >= self.dismiss_on_click:
+                self.card = False
+            return {"did": "clicked", "label": label}
+        if action == "key" and text == "escape":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            self.escaped = True
+            self.card = False
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
+class HardSuiteFixTests(unittest.TestCase):
+    def test_permission_card_click_racing_a_settling_card_is_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = PermissionCardSafari(dismiss_on_click=2)
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="Ask notifications"),
+                PlanStep("click", target="Don’t Allow")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("decline the notification card")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.clicks, 2)
+            self.assertFalse(device.card)
+            self.assertFalse(device.escaped)
+            self.assertIn("settle", result.steps[-1]["reason"])
+
+    def test_a_failed_permission_card_is_not_dismissed_with_escape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = PermissionCardSafari(dismiss_on_click=99)
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="Ask notifications"),
+                PlanStep("click", target="Don’t Allow")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("decline the notification card")
+            self.assertEqual(result.status, "failed")
+            self.assertFalse(device.escaped)
+            self.assertTrue(device.card)
+
+    def test_the_only_image_only_link_answers_a_link_query_without_a_model(self):
+        els = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Plain details link", 229, 330, 100, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+            Element("link", "Back to home", 229, 380, 89, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+        ]
+        choice = ElementPolicy().choose("arrow link", els)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.label, "go.svg")
+        self.assertEqual(choice.calls, 0)
+        self.assertIn("image-only link", choice.detail)
+
+    def test_two_image_only_links_stay_ambiguous(self):
+        els = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "back.svg", 229, 330, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Plain details link", 229, 380, 100, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+        ]
+        choice = ElementPolicy().choose("arrow link", els)
+        self.assertIsNone(choice.element)
+
+
 if __name__ == "__main__":
     unittest.main()

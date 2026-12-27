@@ -1,0 +1,449 @@
+{
+ "n_unique": 34,
+ "summary": {
+  "bg_ax": 23,
+  "vd": 11
+ },
+ "step_vocabulary": {
+  "open": 34,
+  "click": 51,
+  "key": 23,
+  "type": 12,
+  "focus": 5,
+  "scroll": 1
+ },
+ "tasks": [
+  {
+   "id": "E1",
+   "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+   "steps": [
+    "open",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "open -g + AXPress on the list-view toolbar button",
+   "measured": "folded into the Finder AXPress probe (toolbar view switch)"
+  },
+  {
+   "id": "E2",
+   "instruction": "skylive E2: switch the Finder window to column view and back to icon view",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "two AXPress view buttons (column, icon)",
+   "measured": null
+  },
+  {
+   "id": "E3",
+   "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+   "steps": [
+    "open",
+    "key",
+    "type",
+    "key"
+   ],
+   "route": "vd",
+   "why": "cmd+shift+n chord; new-folder sheet needs keys",
+   "measured": null
+  },
+  {
+   "id": "E4",
+   "instruction": "skylive E4: toggle Show item info on and off in the Finder view options, then close the panel",
+   "steps": [
+    "open",
+    "key",
+    "click",
+    "click",
+    "key"
+   ],
+   "route": "bg_ax",
+   "why": "View > Show View Options menu AXPress, checkbox AXPress, close",
+   "measured": null
+  },
+  {
+   "id": "E5",
+   "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+   "steps": [
+    "open",
+    "focus",
+    "type"
+   ],
+   "route": "bg_ax",
+   "why": "AXValue write into the TextEdit text area",
+   "measured": "folded into the TextEdit AXValue probe"
+  },
+  {
+   "id": "E6",
+   "instruction": "skylive E6: type Chinese text into the TextEdit scratch document",
+   "steps": [
+    "open",
+    "focus",
+    "type"
+   ],
+   "route": "bg_ax",
+   "why": "AXValue write carries Chinese text",
+   "measured": null
+  },
+  {
+   "id": "E7",
+   "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+   "steps": [
+    "open",
+    "click",
+    "key",
+    "type",
+    "key"
+   ],
+   "route": "vd",
+   "why": "inline rename: Return-initiated edit + Return commit",
+   "measured": null
+  },
+  {
+   "id": "E8",
+   "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+   "steps": [
+    "open",
+    "click",
+    "key"
+   ],
+   "route": "vd",
+   "why": "file selection then cmd+delete chord",
+   "measured": null
+  },
+  {
+   "id": "E9",
+   "instruction": "skylive E9: close the Finder window",
+   "steps": [
+    "open",
+    "key"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress on the window's AXCloseButton",
+   "measured": null
+  },
+  {
+   "id": "E10",
+   "instruction": "skylive E10: open a new Finder window and show the green tag",
+   "steps": [
+    "open",
+    "key",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "File > New Finder Window menu AXPress + tag AXPress",
+   "measured": null
+  },
+  {
+   "id": "E11",
+   "instruction": "skylive E11: open Notes and search for skyfall",
+   "steps": [
+    "open",
+    "click",
+    "type"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress Search, AXValue write into the search field",
+   "measured": "folded into the Notes search probe"
+  },
+  {
+   "id": "E12",
+   "instruction": "skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it",
+   "steps": [
+    "open",
+    "click",
+    "focus",
+    "type"
+   ],
+   "route": "bg_ax",
+   "why": "note open + AXValue write (same shape as E11/TextEdit)",
+   "measured": null
+  },
+  {
+   "id": "E13",
+   "instruction": "skylive E13: open Preview and show then hide the markup toolbar",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress Markup toolbar toggle twice",
+   "measured": null
+  },
+  {
+   "id": "E14",
+   "instruction": "skylive E14: open Preview, open the inspector, then close it",
+   "steps": [
+    "open",
+    "key",
+    "key"
+   ],
+   "route": "bg_ax",
+   "why": "View > Show/Hide Inspector menu AXPress twice",
+   "measured": null
+  },
+  {
+   "id": "E15",
+   "instruction": "skylive E15: open Safari, open the details link on the local page, then go back",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXLink AXPress for page links (Safari web AX unverified)",
+   "measured": null
+  },
+  {
+   "id": "E16",
+   "instruction": "skylive E16: open Safari and toggle the panel on the local page twice",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress Toggle panel twice",
+   "measured": null
+  },
+  {
+   "id": "E17",
+   "instruction": "skylive E17: open System Settings, show the General pane, then show About",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress sidebar rows General / About",
+   "measured": null
+  },
+  {
+   "id": "E18",
+   "instruction": "skylive E18: open System Settings, show the Displays pane, then return to Appearance",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress sidebar rows Displays / Appearance",
+   "measured": null
+  },
+  {
+   "id": "E19",
+   "instruction": "skylive E19: in the batch Finder window, select all three files and move them to the Trash",
+   "steps": [
+    "open",
+    "click",
+    "key",
+    "key"
+   ],
+   "route": "vd",
+   "why": "cmd+a then cmd+delete chords",
+   "measured": null
+  },
+  {
+   "id": "E20",
+   "instruction": "skylive E20: in the batch Finder window, select all three files and duplicate them",
+   "steps": [
+    "open",
+    "click",
+    "key",
+    "key"
+   ],
+   "route": "vd",
+   "why": "cmd+a then cmd+d chords (menu route untested)",
+   "measured": null
+  },
+  {
+   "id": "T21",
+   "instruction": "skylive T21: open Calculator and compute 7 plus 8 using its buttons",
+   "steps": [
+    "open",
+    "click",
+    "click",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "Calculator AXPress buttons 7 Add 8 Equals",
+   "measured": null
+  },
+  {
+   "id": "T22",
+   "instruction": "skylive T22: open Calculator, clear it and compute 9 times 6 using its buttons",
+   "steps": [
+    "open",
+    "click",
+    "click",
+    "click",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "Calculator AXPress buttons AC 9 Multiply 6 Equals",
+   "measured": null
+  },
+  {
+   "id": "T23",
+   "instruction": "skylive T23: open Solo Arcanum and show the battle log twice",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "vd",
+   "why": "Solo Arcanum webview button: pointer click likely required",
+   "measured": null
+  },
+  {
+   "id": "T24",
+   "instruction": "skylive T24: on the local Safari page open the alert lab and show then close the alert dialog",
+   "steps": [
+    "open",
+    "click",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "web link + Show alert AXPress + JS alert Close button",
+   "measured": null
+  },
+  {
+   "id": "T25",
+   "instruction": "skylive T25: in Safari open the local notification lab page and decline its notification permission card",
+   "steps": [
+    "open",
+    "key",
+    "type",
+    "key",
+    "click",
+    "click"
+   ],
+   "route": "vd",
+   "why": "cmd+l URL entry; later prompt buttons are AX-reachable",
+   "measured": null
+  },
+  {
+   "id": "T26",
+   "instruction": "skylive T26: open Finder and go to the archive folder in the same window with Go to Folder",
+   "steps": [
+    "open",
+    "key",
+    "type",
+    "key"
+   ],
+   "route": "vd",
+   "why": "cmd+shift+g Go to Folder sheet with typed path",
+   "measured": null
+  },
+  {
+   "id": "T27",
+   "instruction": "skylive T27: in the Finder list view rename beta.txt to delta",
+   "steps": [
+    "open",
+    "click",
+    "key",
+    "type",
+    "key"
+   ],
+   "route": "vd",
+   "why": "inline rename beta.txt (Return keys)",
+   "measured": null
+  },
+  {
+   "id": "T28",
+   "instruction": "skylive T28: in the Finder list view rename alpha.txt to 报告.txt",
+   "steps": [
+    "open",
+    "click",
+    "key",
+    "type",
+    "key"
+   ],
+   "route": "vd",
+   "why": "inline rename alpha.txt with Chinese name (Return keys)",
+   "measured": null
+  },
+  {
+   "id": "T29",
+   "instruction": "skylive T29: open Notes, open the skyfall-eval-scratch note, and type a Chinese line into it",
+   "steps": [
+    "open",
+    "click",
+    "focus",
+    "type"
+   ],
+   "route": "bg_ax",
+   "why": "Notes note + AXValue write with Chinese text",
+   "measured": null
+  },
+  {
+   "id": "T30",
+   "instruction": "skylive T30: in the scroll-lab Finder window select item-03.txt, scroll to the end and click zulu-target.txt",
+   "steps": [
+    "open",
+    "click",
+    "scroll",
+    "click"
+   ],
+   "route": "vd",
+   "why": "scroll -40 on the window (pointer/keyboard scroll)",
+   "measured": null
+  },
+  {
+   "id": "T31",
+   "instruction": "skylive T31: open System Settings, visit Displays, then Appearance, then General and then About",
+   "steps": [
+    "open",
+    "click",
+    "click",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXPress sidebar rows Displays / Appearance / General / About",
+   "measured": null
+  },
+  {
+   "id": "T32",
+   "instruction": "skylive T32: on the local Safari page open the vision lab and click the arrow image link",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXLink AXPress on image link (Safari web AX unverified)",
+   "measured": null
+  },
+  {
+   "id": "T33",
+   "instruction": "skylive T33: on the local Safari page open the vision lab and return to home",
+   "steps": [
+    "open",
+    "click",
+    "click"
+   ],
+   "route": "bg_ax",
+   "why": "AXLink AXPress Back to home (Safari web AX unverified)",
+   "measured": null
+  },
+  {
+   "id": "T34",
+   "instruction": "skylive T34: type mixed Chinese and ASCII text into the TextEdit scratch document",
+   "steps": [
+    "open",
+    "focus",
+    "type"
+   ],
+   "route": "bg_ax",
+   "why": "AXValue write into the TextEdit text area",
+   "measured": null
+  }
+ ]
+}

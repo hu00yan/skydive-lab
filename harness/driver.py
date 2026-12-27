@@ -103,6 +103,10 @@ class Driver(ABC):
         """Put keyboard focus on the element without a pointer."""
         raise Unsupported(f"{self.name}: no focus control")
 
+    def set_value(self, element: Element, text: str) -> dict:
+        """Write text into a control through its accessibility value, no keys."""
+        raise Unsupported(f"{self.name}: cannot set an element's value")
+
     def type_text(self, text: str) -> dict:
         raise Unsupported(f"{self.name}: no keyboard input")
 

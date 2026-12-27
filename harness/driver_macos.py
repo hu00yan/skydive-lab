@@ -396,6 +396,13 @@ class CtypesAX:
         asx.AXUIElementSetAttributeValue.argtypes = [c_void_p, c_void_p, c_void_p]
         return asx.AXUIElementSetAttributeValue(element, _cfstr("AXFocused"), _kCFBooleanTrue())
 
+    def set_value(self, element, value: str) -> int:
+        """AXValue = value: background text entry with no keyboard events."""
+        asx = _libs()["asx"]
+        asx.AXUIElementSetAttributeValue.restype = c_int32
+        asx.AXUIElementSetAttributeValue.argtypes = [c_void_p, c_void_p, c_void_p]
+        return asx.AXUIElementSetAttributeValue(element, _cfstr("AXValue"), _cfstr(value))
+
     def window_list(self) -> list[dict]:
         """On-screen windows, front to back, with owner pid and name."""
         cf = _libs()["cf"]
@@ -1484,6 +1491,26 @@ class MacDriver(ForegroundGate, Driver):
             raise Unsupported(f"focusing {element.label!r} failed with AX error {err}")
         time.sleep(self.settle)
         return {"focused": element.label}
+
+    def set_value(self, element: Element, text: str) -> dict:
+        """Write text by setting AXValue, staying in the background.
+
+        No keyboard events and no pointer: the process does not need to be
+        frontmost, so someone else's front window keeps its focus. Works on
+        fields that accept AXValue (TextEdit's text area, NSTextField search
+        fields); verification is still a read-back.
+        """
+        handle = element.meta.get("handle")
+        if handle is None:
+            raise Unsupported(f"{element.label!r} carries no accessibility handle")
+        setter = getattr(self.ax, "set_value", None)
+        if not callable(setter):
+            raise Unsupported("this accessibility backend cannot set AXValue")
+        err = setter(handle, text)
+        if err != 0:
+            raise Unsupported(f"setting AXValue on {element.label!r} failed with AX error {err}")
+        time.sleep(self.settle)
+        return {"set": text, "via": "AXValue"}
 
     def focused(self, element: Element) -> bool:
         """System-wide focus identity against the element's own handle.

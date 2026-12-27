@@ -260,6 +260,39 @@ class FocusedSearchFieldFinder(DemoDevice):
         return {"did": action}
 
 
+class ClippedRowFinder(DemoDevice):
+    """Finder whose tag row sits below the fold until the window is scrolled."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+        self.scrolled = False
+        self.selected = False
+
+    def _finder_elements(self):
+        out = super()._finder_elements()
+        if self.scrolled:
+            out.append(Element("text", "绿色", 399, 300, 60, 18, "code"))
+        if self.selected:
+            out.append(Element("text", "selected: 绿色", 399, 330, 120, 18, "code"))
+        return out
+
+    def observe_unclipped(self):
+        return self.observe() + [Element("text", "绿色", 399, 864, 60, 18, "code")]
+
+    def scroll_into_view(self, element):
+        self.actions.append({"action": "scroll", "target": element.label, "text": ""})
+        self.scrolled = True
+        return True
+
+    def act(self, action, element=None, text=""):
+        if action == "click" and element is not None and element.label == "绿色":
+            self.actions.append({"action": "click", "target": element.label, "text": text})
+            self.selected = True
+            return {"did": "clicked", "label": element.label}
+        return super().act(action, element, text)
+
+
 class BurstSource:
     """Delivers one list item per poll: the trigger, then a newer event."""
 
@@ -594,6 +627,17 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual(result.status, "done", result.reason)
             self.assertIn("already on", result.steps[0]["reason"])
             self.assertEqual([a["text"] for a in device.actions], ["cmd+l"])
+
+    def test_a_row_below_the_fold_is_scrolled_into_view_then_clicked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = ClippedRowFinder()
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("click", target="绿色")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("show the green tag")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual([a["action"] for a in device.actions], ["scroll", "click"])
+            self.assertIn("scrolled into view", result.steps[0]["reason"])
 
     def test_typing_verifies_from_tree_text_when_ax_value_is_unreadable(self):
         with tempfile.TemporaryDirectory() as tmp:

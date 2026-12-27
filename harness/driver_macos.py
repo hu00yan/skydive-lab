@@ -1181,7 +1181,7 @@ class MacDriver(ForegroundGate, Driver):
         return self.ax.app(pid), pid
 
     def elements(self, *, depth: int = 8, limit: int = 400, app: str | None = None,
-                 window: str | None = None) -> list[Element]:
+                 window: str | None = None, clip: bool = True) -> list[Element]:
         caps = self.capabilities()
         if not caps.tree:
             raise Unsupported(caps.reason or "accessibility tree is unavailable")
@@ -1194,10 +1194,12 @@ class MacDriver(ForegroundGate, Driver):
         else:
             windows = self.ax.attr(element, "AXWindows")
             roots = windows if isinstance(windows, list) and windows else [element]
-        try:
-            screen = self.display.size()
-        except Exception:  # noqa: BLE001 - an unreadable display only skips the clip
-            screen = None
+        screen = None
+        if clip:
+            try:
+                screen = self.display.size()
+            except Exception:  # noqa: BLE001 - an unreadable display only skips the clip
+                screen = None
         return flatten(self.ax, roots, app_name=str(name), depth=depth, limit=limit,
                        screen=screen)
 

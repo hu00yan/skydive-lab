@@ -1134,6 +1134,70 @@ class DriverDevice:
         kwargs, _window = self._observe_spec(front)
         return self.driver.elements(**kwargs)
 
+    def observe_unclipped(self) -> list[Element]:
+        """The bound window's whole tree, including rows above/below the fold.
+
+        The clipped read is what keeps a 41-row list cheap; this one is only
+        asked when a queried target is missing from it, to find out whether
+        the row exists but is scrolled out of view.
+        """
+        try:
+            front = self.driver.frontmost()
+        except Exception:  # noqa: BLE001 - an unknown front simply runs unbound
+            front = ""
+        kwargs, _window = self._observe_spec(front)
+        kwargs.pop("limit", None)
+        try:
+            return list(self.driver.elements(**kwargs, limit=1200, clip=False) or [])
+        except Exception:  # noqa: BLE001 - no unclipped read is not a failure
+            return []
+
+    def scroll_into_view(self, element: Element) -> bool:
+        """Bring a clipped element into view: AXScrollToVisible, else a wheel scroll.
+
+        Finder's sidebar rows expose no scroll action, so the fallback points
+        the wheel at the hosting window (the element's own column, near the
+        window's bottom edge) and scrolls until the clipped read shows the
+        row. A row that never appears leaves the step failed as before.
+        """
+        handle = (element.meta or {}).get("handle")
+        ax = getattr(self.driver, "ax", None)
+        if (handle is not None and ax is not None
+                and "AXScrollToVisible" in ((element.meta or {}).get("actions") or [])):
+            try:
+                if ax.perform(handle, "AXScrollToVisible") == 0:
+                    return True
+            except Exception:  # noqa: BLE001 - fall through to the wheel
+                pass
+        move = getattr(self.driver, "move", None)
+        if not callable(move):
+            move = getattr(getattr(self.driver, "events", None), "move", None)
+        wheel = getattr(self.driver, "scroll", None)
+        if not callable(move) or not callable(wheel):
+            return False
+        try:
+            tree = self.observe_unclipped()
+        except Exception:  # noqa: BLE001
+            tree = []
+        host = next((e for e in tree
+                     if (e.role or "") == "window" and e.x <= element.cx <= e.x + e.w),
+                    None)
+        if host is None or host.h < 120:
+            return False
+        x = min(max(element.cx, host.x + 20), host.x + host.w - 20)
+        y = host.y + host.h - 40
+        move(x, y)
+        for _ in range(10):
+            wheel(-6)
+            time.sleep(0.12)
+            try:
+                seen = self.observe()
+            except Exception:  # noqa: BLE001 - an unreadable window is not a scroll
+                return False
+            if any((e.role, e.label) == (element.role, element.label) for e in seen):
+                return True
+        return False
+
     def _background_observe(self) -> list[Element]:
         """Read the target app by name; the frontmost app is never consulted."""
         app = self.target_app
@@ -2308,6 +2372,10 @@ class SkyfallAgent:
                 return fallback
         if step.action in ("click", "press"):
             for query in queries:
+                scrolled = self._scroll_and_retry(step, query)
+                if scrolled is not None:
+                    return scrolled
+            for query in queries:
                 pressed = self._menu_click(step, query)
                 if pressed is not None:
                     return pressed
@@ -2315,6 +2383,42 @@ class SkyfallAgent:
         chosen = real or attempts[-1]
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
+
+    def _scroll_and_retry(self, step: PlanStep, query: str) -> dict | None:
+        """A target that exists but sits below the fold: scroll it in, then act.
+
+        The clipped tree is what the policy sees, so a row scrolled out of the
+        window is simply absent and the step fails honestly. Look for it in
+        the unclipped tree and let the app scroll it into view (AXScrollToVisible)
+        before trying the step once more.
+        """
+        deep_read = getattr(self.device, "observe_unclipped", None)
+        scroll = getattr(self.device, "scroll_into_view", None)
+        if not callable(deep_read) or not callable(scroll):
+            return None
+        try:
+            deep = list(deep_read() or [])
+        except Exception:  # noqa: BLE001
+            return None
+        if not deep:
+            return None
+        front = [e for e in deep if (e.meta or {}).get("window_index") == 0]
+        if front:
+            deep = front
+        try:
+            choice = self.policy.choose(query, deep)
+        except Exception:  # noqa: BLE001
+            return None
+        element = getattr(choice, "element", None)
+        if element is None:
+            return None
+        if not scroll(element):
+            return None
+        outcome = self._run_targeted_query(step, query)
+        if outcome.get("verified"):
+            outcome["reason"] = f"{outcome['reason']} (scrolled into view)"
+            return outcome
+        return None
 
     MENU_LOCALE_ALIASES = {
         "显示": ("view",), "视图": ("view",), "文件": ("file",), "编辑": ("edit",),

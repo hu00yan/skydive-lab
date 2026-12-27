@@ -131,9 +131,37 @@ the app; `click` → expected state / tree changed; `focus` → editable area ha
 keyboard focus; `type` → read back (`Hello from Skydive`, `Skyfall`, `Typed
 line one` — TextEdit capitalised the first letter, the tree holds it).
 
-The hotkey→microphone→pill leg was **not** exercised: the demo enters at the
-WAV fixture, because no one is at the keyboard. The pill and the hotkey helper
-are compiled and probed but never shown/pressed live.
+### mlx-whisper engine (`SKYFALL_STT=mlx`, 2026-12-27 12:02 local)
+
+Same demo under the venv interpreter (`~/.capy/work/skydive-audio/venv/bin/python`),
+log `results/voice-demo-mlx.json`: **4/4 done**. STT 1195 / 233 / 247 ms — the
+first utterance pays the in-process model load; warm STT is ~233–247 ms (a
+second run at 12:29 with a silent-clip warm-up first measured 568 / 109 / 87 ms,
+log `results/voice-demo-mlx-rerun.json`). Speech end → transcript 1435 / 506 /
+458 ms; transcript → first action 783 / 765 / 758 ms (the typed task's 17.8 s
+spawn was a wait for the shared screen flock held by another thread);
+per-step p50 656 ms (p95 8159 ms — the Notes Search re-read).
+
+### Hotkey → microphone → pill (2026-12-27 12:28 local)
+
+`python3 experiments/voice_hotkey_smoke.py` — nobody at the keyboard: the
+script posts a synthetic `ctrl+alt+space` press (CGEvent), speaks the
+instruction aloud with `say`, and the microphone really hears it. Log
+`results/voice-hotkey-smoke.json`, screenshot of the pill
+`results/voice-hotkey-shots/pill-20261227-122800.png`.
+
+| point | value |
+| --- | --- |
+| press → heard (0.8 s wait + TTS speech + 420 ms endpoint + STT 979 ms cold) | 8478 ms |
+| press → done | 13420 ms |
+| heard | `TextEdit, new document, type hello from skydive` |
+| done | `TextEdit, new document, type hello from skydive (4/4 steps, plan template:textedit, 4035 ms)` |
+
+The pill showed `✓ done: TextEdit, new document, type hello from skydive…`.
+The hotkey helper is now a listen-only `CGEventTap` (CoreGraphics), not a
+Carbon `RegisterEventHotKey`: Carbon hotkeys never saw synthetic CGEvent
+presses (tried CGEvent post and System Events), the tap sees both synthetic
+and real key-downs and needs the host's Accessibility grant.
 
 ## Spoken instruction shapes (template planner)
 

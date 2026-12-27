@@ -85,19 +85,36 @@ the latency ratio does not (window capture was ~101–145 ms there too).
   the display-point rect for window/app scopes — this is the rect every point
   mapping depends on.
 
-## Not yet measured (stopped when the Mac was claimed)
+## Live phase B and C (second pass, `results/crop-live-bc.json`)
 
-- **B (T32 image-only link)**: the first live attempt failed before grounding
-  because of the rect-offset bug above (`crop (221,33,...) falls outside
-  (221,64,...)`); fixed offline, needs one re-run.
-- **C (big Finder window, scroll-lab 41 files)**: the script hit an
-  `AgentChoice.as_dict` typo after the window state was prepared; fixed offline,
-  needs one re-run.
+Run 09:58:36-09:58:55 CST, Safari window moved to 1200x820 at (221, 60).
 
-Both are one script invocation each once the screen is free:
+**B — T32 image-only link, two steps, agent + ScriptPlanner, status done,
+7.5 s wall (3.3 s Gemma load).**
 
-    flock -w 600 ~/.capy/locks/screen.lock \
-      ~/.capy/work/skyfall-eval/venv-litert/bin/python experiments/crop_live.py --phase bc
+| step | by | ms | note |
+| --- | --- | ---: | --- |
+| click "Vision lab" | pruner (tree) | 485 | navigated to vision.html |
+| click "arrow link" | vision-crop | 3214 | window crop rect (221,60,1200,820), image 2400x1640, 144,616 B, capture 137.6 ms, grounder 2425.1 ms, total 2800.6 ms |
 
-(The Gemma grounder needs `~/.capy/work/skyfall-eval/venv-litert/bin/python`;
-system python3 has no `litert_lm`.)
+The crop path engaged on the refusal (23 nodes, trigger `no-match`), and the
+grounder answered `{"point": [22, 174]}` → display point **[430, 78]**.
+**Outcome: landed, but wrong — the Details page did not appear.** The point is
+18 px below the window top, i.e. in the Safari toolbar/title strip, not the
+arrow image lower in the page. (The loop's own re-read said only that the
+synthetic `point:'arrow link'` element is no longer in the tree, which is not
+a window-navigation check.) The first attempt of this phase, on a page a
+sibling left at notify.html, also cropped the wrong link with the old
+single-word matcher ("lab" in "Notify Lab"); fixed — element-region match now
+needs the whole query or every word — and Safari is navigated back to the lab
+index in `ensure_safari`.
+
+**C — big Finder window (scroll-lab, 41 files, 247 nodes > 200 threshold).**
+The tree policy answered: pruner picked `zulu-target.txt` in **1.62 ms**
+("the only candidate that matches"). By design the crop path was **not**
+triggered when the tree sufficed, so this case measures the tree, not the crop.
+To exercise the crop path on a big window the query has to be one the tree
+cannot answer.
+
+The Gemma grounder needs `~/.capy/work/skyfall-eval/venv-litert/bin/python`
+(system python3 has no `litert_lm`). Re-run: `experiments/crop_live.py --phase bc`.

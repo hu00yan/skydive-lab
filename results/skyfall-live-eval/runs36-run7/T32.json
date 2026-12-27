@@ -1,0 +1,100 @@
+{
+  "instruction": "skylive T32: on the local Safari page open the vision lab and click the arrow image link",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "Vision lab"
+      },
+      {
+        "action": "click",
+        "target": "arrow link"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 518.51,
+      "at_ms": 6.4,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Vision lab",
+      "target": {
+        "role": "link",
+        "label": "Vision lab",
+        "x": 229,
+        "y": 293,
+        "w": 66,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 397.028,
+      "decide_ms": 4.376,
+      "act_ms": 208.214,
+      "verify_ms": 538.455,
+      "react_ms": 401.514,
+      "ms": 1148.29,
+      "expect": "",
+      "at_ms": 526.3,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 2 click failed: arrow link: deterministic declined: no link matches 'arrow'; the pool has ['Plain details link', 'Back to home']",
+  "log": [
+    "memory prefix injected: 14 lines, 1189 chars",
+    "plan (script): open Safari; click Vision lab; click arrow link",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+    "step 2 click failed: arrow link: deterministic declined: no link matches 'arrow'; the pool has ['Plain details link', 'Back to home']"
+  ],
+  "wall_ms": 2068.18,
+  "reads": 9,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261227T040642-5a95db",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T032336-329f22] task: skylive T32: on the local Safari page open the vision lab and click the arrow image link / outcome: done via script; steps 3/3; reads 10; replans 0; calls 0 / memory: pins r…\n- [run-20261227T032401-fb1edf] task: skylive T33: on the local Safari page open the vision lab and return to home / outcome: done via script; steps 3/3; reads 8; replans 0; calls 0 / memory: pins reused 0, lear…\n- [run-20261227T040539-19e739] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: failed via script; steps 4/4; reads 16; replans 0; calls…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Safari/Skyfall Safari Lab link 'Vision lab' at 229,293 66x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,225 57x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'go.svg' at 229,190 80x46\n- Safari/Skyfall Safari Lab field 'smart search field' at 649,78 426x31\n- Safari/Skyfall Safari Lab button 'Close' at 975,516 43x19",
+  "task_id": "T32",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 2.77,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

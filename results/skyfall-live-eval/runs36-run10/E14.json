@@ -1,0 +1,119 @@
+{
+  "instruction": "skylive E14: open Preview, open the inspector, then close it",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Preview"
+      },
+      {
+        "action": "key",
+        "text": "cmd+i"
+      },
+      {
+        "action": "key",
+        "text": "cmd+i"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Preview'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Preview",
+      "receipt": {
+        "app": "Preview",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-preview-lab.png"
+      },
+      "ms": 626.18,
+      "at_ms": 5.9,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+i",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+i",
+        "key": "cmd+i",
+        "keycode": 34,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1631.98,
+      "at_ms": 633.7,
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+i",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+i",
+        "key": "cmd+i",
+        "keycode": 34,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 905.96,
+      "at_ms": 2267.8,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e14: open preview, open the inspector, then close it",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1153 chars",
+    "plan (script): open Preview; key cmd+i; key cmd+i",
+    "step 0 open verified: frontmost is 'Preview'",
+    "step 1 key verified: tree changed after key (settle poll)",
+    "step 2 key verified: tree changed after key (settle poll)"
+  ],
+  "wall_ms": 3176.99,
+  "reads": 14,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T043853-757c73",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T042440-293935] task: skylive E14: open Preview, open the inspector, then close it / outcome: done via script; steps 3/3; reads 17; replans 0; calls 0 / memory: pins reused 0, learned 0; flow sky…\n- [run-20261227T043846-7fd78d] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: done via script; steps 3/3; reads 8; replans 0; calls 0 / memory: pins reused 0, learned 0; flow s…\n- [run-20261227T042848-5ab7c5] task: skylive T24: on the local Safari page open the alert lab and show then close the alert dialog / outcome: done via script; steps 4/4; reads 14; replans 0; calls 0 / memory: p…\n## Pins\n- Safari/Skyfall Safari Lab button 'Close' at 975,516 43x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1011,155 29x36\n- Finder/* text 'Applications' at 370,387 113x18\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64",
+  "task_id": "E14",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.92,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

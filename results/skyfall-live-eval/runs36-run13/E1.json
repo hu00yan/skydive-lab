@@ -1,0 +1,95 @@
+{
+  "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "list view"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 669.8,
+      "at_ms": 5.2,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "radio 'list view' value changed 0.0 -> 1.0 (confidence 0.95)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "list view",
+      "target": {
+        "role": "radio",
+        "label": "list view",
+        "x": 890,
+        "y": 148,
+        "w": 40,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 553.678,
+      "decide_ms": 4.569,
+      "act_ms": 205.815,
+      "verify_ms": 378.322,
+      "react_ms": 558.383,
+      "ms": 1142.59,
+      "expect": "",
+      "at_ms": 676.4,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e1: show the skyfall-eval finder window in list view",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1116 chars",
+    "plan (script): open Finder; click list view",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: radio 'list view' value changed 0.0 -> 1.0 (confidence 0.95)"
+  ],
+  "wall_ms": 1823.48,
+  "reads": 3,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261227T051322-31c944",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T045712-9be580] task: skylive E1: show the skyfall-eval Finder window in list view / outcome: done via script; steps 2/2; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n- [run-20261227T050033-e89a26] task: skylive T28: in the Finder list view rename alpha.txt to 报告.txt / outcome: done via script; steps 5/5; reads 8; replans 0; calls 0 / memory: pins reused 0, learned 2; flow s…\n- [run-20261227T050022-ea22a7] task: skylive T27: in the Finder list view rename beta.txt to delta / outcome: done via script; steps 5/5; reads 17; replans 0; calls 0 / memory: pins reused 0, learned 2; flow sk…\n## Pins\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Finder/skyfall-eval field 'alpha.txt' at 534,225 59x18",
+  "task_id": "E1",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 2,
+  "returncode": 0,
+  "wall_seconds": 2.62,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

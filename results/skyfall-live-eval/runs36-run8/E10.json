@@ -1,0 +1,117 @@
+{
+  "instruction": "skylive E10: open a new Finder window and open Applications from its sidebar",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+n"
+      },
+      {
+        "action": "click",
+        "target": "Applications"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 434.22,
+      "at_ms": 4.9,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+n",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+n",
+        "key": "cmd+n",
+        "keycode": 45,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1880.46,
+      "at_ms": 440.6,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, text:'Applications' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Applications",
+      "target": {
+        "role": "text",
+        "label": "Applications",
+        "x": 370,
+        "y": 387,
+        "w": 113,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 154.705,
+      "decide_ms": 4.801,
+      "act_ms": 188.839,
+      "verify_ms": 414.296,
+      "react_ms": 159.674,
+      "ms": 762.94,
+      "expect": "",
+      "at_ms": 2323.5,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e10: open a new finder window and open applications from its sidebar",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1158 chars",
+    "plan (script): open Finder; key cmd+n; click Applications",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key (settle poll)",
+    "step 2 click verified: tree re-read: tree changed, text:'Applications' still present (confidence 0.50)"
+  ],
+  "wall_ms": 3090.66,
+  "reads": 8,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261227T040916-cc002a",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T040347-bab3dd] task: skylive E10: open a new Finder window and open Applications from its sidebar / outcome: done via script; steps 3/3; reads 8; replans 0; calls 0 / memory: pins reused 0, lear…\n- [run-20261227T040907-eb7143] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0 / memory: pins reused 0, learned 0; flow none (none)…\n- [run-20261227T040846-485033] task: skylive E4: toggle Show item info on and off in the Finder view options, then close the panel / outcome: failed via script; steps 0/0; reads 0; replans 0; calls 0 / memory:…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Finder/* text 'Applications' at 370,387 113x18\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'Vision lab' at 229,293 66x19",
+  "task_id": "E10",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.81,
+  "window_bindings": {}
+}

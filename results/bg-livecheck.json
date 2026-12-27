@@ -1,0 +1,217 @@
+{
+ "tasks": [
+  "E1",
+  "E5",
+  "E9"
+ ],
+ "all_status_done": true,
+ "all_cursor_unchanged": true,
+ "all_front_unchanged": true,
+ "cursor_start": [
+  273,
+  294
+ ],
+ "cursor_end": [
+  273,
+  294
+ ],
+ "front_start": "Finder",
+ "front_end": "Finder",
+ "scratch_cleared_at_start": true,
+ "results": [
+  {
+   "task": "E1",
+   "instruction": "skylive E1: show the skyfall-eval Finder window in list view",
+   "status": "done",
+   "rc": 0,
+   "wall_s": 1.52,
+   "steps": [
+    {
+     "action": "open",
+     "verified": true,
+     "ms": 784.83,
+     "by": "direct",
+     "outcome": null,
+     "reason": "'Finder' opened in the background (frontmost untouched, 61 elements)",
+     "receipt": {
+      "opened": "Finder",
+      "pid": 788,
+      "background": true,
+      "elements": 61,
+      "frontmost_untouched": true
+     }
+    },
+    {
+     "action": "click",
+     "verified": true,
+     "ms": 479.38,
+     "by": "pin",
+     "outcome": "verified",
+     "reason": "radio 'list view' value changed 0.0 -> 1.0 (confidence 0.95); pinned element",
+     "receipt": {
+      "did": "executed",
+      "action": "press",
+      "driver": "macos",
+      "target": "radio:'list view'@910,166 (40x36, ax)",
+      "text": "",
+      "pressed": "list view",
+      "via": "AXPress",
+      "mode": "background"
+     }
+    }
+   ],
+   "mode": "background",
+   "cursor_before": [
+    273,
+    294
+   ],
+   "cursor_after": [
+    273,
+    294
+   ],
+   "cursor_unchanged": true,
+   "front_before": "Finder",
+   "front_after": "Finder",
+   "front_unchanged": true,
+   "log": [
+    "plan (memory): open Finder; click list view",
+    "step 0 open verified: 'Finder' opened in the background (frontmost untouched, 61 elements)",
+    "step 1 click verified: radio 'list view' value changed 0.0 -> 1.0 (confidence 0.95); pinned element"
+   ],
+   "effect": {
+    "list_view_selected": 1.0,
+    "icon_view_selected": 0.0
+   }
+  },
+  {
+   "task": "E5",
+   "instruction": "skylive E5: type wave4 line one into the TextEdit scratch document",
+   "status": "done",
+   "rc": 0,
+   "wall_s": 1.2,
+   "steps": [
+    {
+     "action": "open",
+     "verified": true,
+     "ms": 728.44,
+     "by": "direct",
+     "outcome": null,
+     "reason": "'TextEdit' opened in the background (frontmost untouched, 13 elements)",
+     "receipt": {
+      "opened": "TextEdit",
+      "pid": 2041,
+      "background": true,
+      "elements": 13,
+      "frontmost_untouched": true
+     }
+    },
+    {
+     "action": "focus",
+     "verified": true,
+     "ms": 19.17,
+     "by": "direct",
+     "outcome": null,
+     "reason": "background: 'editable area' resolved; the AXValue write targets it directly and needs no keyboard focus",
+     "receipt": null
+    },
+    {
+     "action": "type",
+     "verified": true,
+     "ms": 210.97,
+     "by": "direct",
+     "outcome": "verified",
+     "reason": "read back 'wave4 line one'",
+     "receipt": {
+      "set": "wave4 line one",
+      "via": "AXValue",
+      "did": "executed",
+      "action": "type",
+      "mode": "background"
+     }
+    }
+   ],
+   "mode": "background",
+   "cursor_before": [
+    273,
+    294
+   ],
+   "cursor_after": [
+    273,
+    294
+   ],
+   "cursor_unchanged": true,
+   "front_before": "Finder",
+   "front_after": "Finder",
+   "front_unchanged": true,
+   "log": [
+    "step 0 open verified: 'TextEdit' opened in the background (frontmost untouched, 13 elements)",
+    "step 1 focus verified: background: 'editable area' resolved; the AXValue write targets it directly and needs no keyboard focus",
+    "step 2 type verified: read back 'wave4 line one'"
+   ],
+   "effect": {
+    "text": "wave4 line one"
+   }
+  },
+  {
+   "task": "E9",
+   "instruction": "skylive E9: close the Finder window",
+   "status": "done",
+   "rc": 0,
+   "wall_s": 4.75,
+   "steps": [
+    {
+     "action": "open",
+     "verified": true,
+     "ms": 827.9,
+     "by": "direct",
+     "outcome": null,
+     "reason": "'Finder' opened in the background (frontmost untouched, 92 elements)",
+     "receipt": {
+      "opened": "Finder",
+      "pid": 788,
+      "background": true,
+      "elements": 92,
+      "frontmost_untouched": true
+     }
+    },
+    {
+     "action": "key",
+     "verified": true,
+     "ms": 3680.67,
+     "by": "direct",
+     "outcome": null,
+     "reason": "tree changed after key (settle poll)",
+     "receipt": {
+      "did": "executed",
+      "action": "key",
+      "closed": "skyfall-eval",
+      "via": "AXCloseButton",
+      "mode": "background"
+     }
+    }
+   ],
+   "mode": "background",
+   "cursor_before": [
+    273,
+    294
+   ],
+   "cursor_after": [
+    273,
+    294
+   ],
+   "cursor_unchanged": true,
+   "front_before": "Finder",
+   "front_after": "Finder",
+   "front_unchanged": true,
+   "log": [
+    "plan (memory): open Finder; key cmd+w",
+    "step 0 open verified: 'Finder' opened in the background (frontmost untouched, 92 elements)",
+    "step 1 key verified: tree changed after key (settle poll)"
+   ],
+   "effect": {
+    "finder_window_gone": true
+   }
+  }
+ ],
+ "when": "2026-12-27T13:24:59+0800"
+}

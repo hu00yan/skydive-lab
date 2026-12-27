@@ -1,0 +1,91 @@
+{
+  "instruction": "skylive E9: close the Finder window",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+w"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 658.08,
+      "at_ms": 5.6,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "bound window closed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+w",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+w",
+        "key": "cmd+w",
+        "keycode": 13,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 2395.94,
+      "at_ms": 665.2,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e9: close the finder window",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1164 chars",
+    "plan (script): open Finder; key cmd+w",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: bound window closed after key"
+  ],
+  "wall_ms": 3064.01,
+  "reads": 2,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T043820-166688",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T042408-e6a815] task: skylive E9: close the Finder window / outcome: done via script; steps 2/2; reads 2; replans 0; calls 0 / memory: pins reused 0, learned 0; flow skyfall:skylive e9: close the…\n- [run-20261227T043804-852966] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 15; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfa…\n- [run-20261227T043743-69308f] task: skylive E4: toggle Show item info on and off in the Finder view options, then close the panel / outcome: done via script; steps 5/5; reads 16; replans 0; calls 0 / memory: p…\n## Pins\n- Safari/Skyfall Safari Lab button 'Close' at 975,516 43x19\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder 2' at 620,500 92x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36",
+  "task_id": "E9",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 2,
+  "returncode": 0,
+  "wall_seconds": 3.83,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

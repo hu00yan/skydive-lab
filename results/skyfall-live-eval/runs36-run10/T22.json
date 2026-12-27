@@ -1,0 +1,224 @@
+{
+  "instruction": "skylive T22: open Calculator, clear it and compute 9 times 6 using its buttons",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Calculator"
+      },
+      {
+        "action": "click",
+        "target": "All Clear"
+      },
+      {
+        "action": "click",
+        "target": "9"
+      },
+      {
+        "action": "click",
+        "target": "Multiply"
+      },
+      {
+        "action": "click",
+        "target": "6"
+      },
+      {
+        "action": "click",
+        "target": "Equals"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Calculator'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Calculator",
+      "receipt": {
+        "app": "Calculator",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Calculator"
+      },
+      "ms": 647.7,
+      "at_ms": 5.8,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'All Clear' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "All Clear",
+      "target": {
+        "role": "button",
+        "label": "All Clear",
+        "x": 370,
+        "y": 589,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 450.114,
+      "decide_ms": 4.267,
+      "act_ms": 206.794,
+      "verify_ms": 299.37,
+      "react_ms": 454.532,
+      "ms": 960.76,
+      "expect": "",
+      "at_ms": 655.4,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'9' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "9",
+      "target": {
+        "role": "button",
+        "label": "9",
+        "x": 424,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 59.562,
+      "decide_ms": 0.52,
+      "act_ms": 191.291,
+      "verify_ms": 311.711,
+      "react_ms": 60.163,
+      "ms": 563.27,
+      "expect": "",
+      "at_ms": 1619.6,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'Multiply' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Multiply",
+      "target": {
+        "role": "button",
+        "label": "Multiply",
+        "x": 478,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 63.159,
+      "decide_ms": 0.426,
+      "act_ms": 190.498,
+      "verify_ms": 306.315,
+      "react_ms": 63.648,
+      "ms": 560.55,
+      "expect": "",
+      "at_ms": 2186.3,
+      "index": 3
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'6' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "6",
+      "target": {
+        "role": "button",
+        "label": "6",
+        "x": 424,
+        "y": 697,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 59.755,
+      "decide_ms": 0.453,
+      "act_ms": 190.647,
+      "verify_ms": 308.94,
+      "react_ms": 60.274,
+      "ms": 559.94,
+      "expect": "",
+      "at_ms": 2749.7,
+      "index": 4
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'Equals' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Equals",
+      "target": {
+        "role": "button",
+        "label": "Equals",
+        "x": 478,
+        "y": 805,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 61.065,
+      "decide_ms": 0.459,
+      "act_ms": 191.387,
+      "verify_ms": 319.366,
+      "react_ms": 61.585,
+      "ms": 572.45,
+      "expect": "",
+      "at_ms": 3313.2,
+      "index": 5
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t22: open calculator, clear it and compute 9 times 6 using its buttons",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1123 chars",
+    "plan (script): open Calculator; click All Clear; click 9; click Multiply; click 6; click Equals",
+    "step 0 open verified: frontmost is 'Calculator'",
+    "step 1 click verified: tree re-read: tree changed, button:'All Clear' still present (confidence 0.50)",
+    "step 2 click verified: tree re-read: tree changed, button:'9' still present (confidence 0.50)",
+    "step 3 click verified: tree re-read: tree changed, button:'Multiply' still present (confidence 0.50)",
+    "step 4 click verified: tree re-read: tree changed, button:'6' still present (confidence 0.50)",
+    "step 5 click verified: tree re-read: tree changed, button:'Equals' still present (confidence 0.50)"
+  ],
+  "wall_ms": 3890.83,
+  "reads": 20,
+  "pins_reused": 0,
+  "pins_learned": 5,
+  "summary_id": "run-20261227T043950-5cab7a",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T042536-d69c03] task: skylive T22: open Calculator, clear it and compute 9 times 6 using its buttons / outcome: done via script; steps 6/6; reads 20; replans 0; calls 0 / memory: pins reused 0, l…\n- [run-20261227T043942-d3e5b2] task: skylive T21: open Calculator and compute 7 plus 8 using its buttons / outcome: done via script; steps 5/5; reads 16; replans 0; calls 0 / memory: pins reused 0, learned 4; f…\n- [run-20261227T042529-c68caa] task: skylive T21: open Calculator and compute 7 plus 8 using its buttons / outcome: done via script; steps 5/5; reads 16; replans 0; calls 0 / memory: pins reused 0, learned 4; f…\n## Pins\n- Calculator/Calculator button '6' at 424,697 48x48\n- Calculator/Calculator button '9' at 424,643 48x48\n- Calculator/Calculator button 'All Clear' at 370,589 48x48\n- Calculator/Calculator button 'Equals' at 478,805 48x48\n- Calculator/Calculator button '8' at 370,643 48x48\n- Calculator/Calculator button 'Add' at 478,751 48x48\n- Calculator/Calculator button '7' at 316,643 48x48\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19",
+  "task_id": "T22",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 6,
+  "returncode": 0,
+  "wall_seconds": 4.62,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab",
+    "Calculator": "Calculator"
+  }
+}

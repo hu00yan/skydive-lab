@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Finder"}, {"action": "click", "target": "beta.txt"}, {"action": "key", "text": "Return"}, {"action": "type", "text": "delta"}, {"action": "key", "text": "Return"}]}

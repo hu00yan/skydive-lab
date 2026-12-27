@@ -239,8 +239,14 @@ class CropVisionPolicy:
                     pid = driver.ax.pid_named(self.device.frontmost())
                 except Exception:  # noqa: BLE001
                     pid = None
-        wins = [w for w in cg_windows(pid) if w["layer"] == 0 and w["bounds"][2] > 0
-                and w["bounds"][3] > 0] if pid is not None else []
+        if pid is not None:
+            pool = cg_windows(pid)
+        elif self.device is None:
+            pool = cg_windows()
+        else:
+            pool = []
+        wins = [w for w in pool if w["layer"] == 0 and w["bounds"][2] > 0
+                and w["bounds"][3] > 0]
         if not wins:
             return None, None, "no-window"
         win = max(wins, key=lambda w: w["bounds"][2] * w["bounds"][3])
@@ -251,8 +257,14 @@ class CropVisionPolicy:
             area = getattr(el, "w", 0) * getattr(el, "h", 0)
             if area <= 0 or area >= window_rect.w * window_rect.h:
                 continue
-            label = (getattr(el, "label", "") or "").lower()
-            if label and words and any(word in label for word in words):
+            label = (getattr(el, "label", "") or "").lower().strip()
+            if not label:
+                continue
+            # A single shared word ("lab" in "Notify lab" for "Vision lab") is
+            # not the target: accept only the whole query or every word.
+            matched = (query.lower().strip() in label
+                       or (words and all(word in label for word in words)))
+            if matched:
                 rect = Rect(int(el.x), int(el.y), int(el.w), int(el.h))
                 if best is None or area < best.w * best.h:
                     best = rect

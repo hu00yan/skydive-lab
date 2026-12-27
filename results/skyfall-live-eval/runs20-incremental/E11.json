@@ -1,0 +1,138 @@
+{
+  "instruction": "skylive E11: open Notes and search for skyfall",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "Search",
+        "alternatives": [
+          "Search field",
+          "Search notes",
+          "搜索"
+        ]
+      },
+      {
+        "action": "type",
+        "text": "skyfall"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 484.73,
+      "at_ms": 4.7,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'Search' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Search",
+      "target": {
+        "role": "button",
+        "label": "Search",
+        "x": 1011,
+        "y": 155,
+        "w": 29,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 568.885,
+      "decide_ms": 4.513,
+      "act_ms": 247.895,
+      "verify_ms": 149.17,
+      "react_ms": 573.5,
+      "ms": 970.68,
+      "expect": "",
+      "at_ms": 491.5,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'skyfall'",
+      "by": "direct",
+      "calls": 0,
+      "text": "skyfall",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "button:'Search'@1025,173 (29x36, ax)",
+        "text": "skyfall",
+        "typed": "skyfall",
+        "characters": 7,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 322.11,
+      "outcome": "verified",
+      "at_ms": 1465.5,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e11: open notes and search for skyfall",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1159 chars",
+    "plan (script): open Notes; click Search; type skyfall",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click verified: tree re-read: tree changed, button:'Search' still present (confidence 0.50)",
+    "step 2 type verified: read back 'skyfall'"
+  ],
+  "wall_ms": 1791.88,
+  "reads": 3,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T215751-552631",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T062621-830618] task: skylive E11: open Notes and search for skyfall / outcome: done via script; steps 3/3; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfall:skylive e1…\n- [run-20261226T062632-80fb3a] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins reused…\n- [run-20261226T215744-403fbd] task: skylive E10: open a new Finder window and show the green tag / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,173 81x19\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36\n- Finder/skyfall-eval radio 'column view' at 931,148 40x36\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36",
+  "task_id": "E11",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 2.54,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

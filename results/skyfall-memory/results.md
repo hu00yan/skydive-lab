@@ -67,3 +67,21 @@ report the fields automatically.
 
 harness 371/371 OK (6 new tests in `harness/tests/test_skyfall_agent.py`), pipeline
 `tests` 17/17 OK, `cua_policy` 38/38 OK.
+
+## Memory-layer upgrade (2026-12-27): task working memory, prefs, query retrieval, revision/TTL
+
+`harness/skyfall_memory.py` now also holds `prefs` (scope global/app -> key -> value, injected
+whole ahead of every other section) and `task_state` + `task_items` (goal, rules, plan revision,
+committed step, next hint, status; per-session notes capped at 64). Every write bumps a store
+revision and accepts `base_revision` (stale base raises `RevisionConflict`). Pins carry
+`verified_at` and `fails`: `lookup_pin`/`pins` accept `max_age` (agent uses 7 days) and two
+consecutive misses tombstone a pin or flow until it is verified again. `memory_prefix(query=...,
+session_id=...)` ranks pins, flows and summaries by query-token overlap and packs whole lines
+only (never clips a line). `SkyfallAgent` writes task state on plan, on every verified step and
+on every replan, records pin misses, and passes the instruction as the prefix query.
+
+Replay after the change (same script, `measure.json`): fresh 4 reads / 1 planner call, replay
+3 reads / 0 planner calls, 2 pins reused (2/2 targeted steps = 100% pin hit); cross-session
+process 2 reused=true, reads 2, pins_reused 1 (1/1 targeted step). Store after the offline run:
+2 summaries, 2 pins, 1 flow, 2 task_state. Harness suite 522/522 OK (20 new tests in
+`harness/tests/test_skyfall_memory.py`, 1 in `harness/tests/test_skyfall_agent.py`).

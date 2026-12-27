@@ -1,0 +1,158 @@
+{
+  "instruction": "skylive T26: open Finder and go to the archive folder in the same window with Go to Folder",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+shift+g"
+      },
+      {
+        "action": "type",
+        "text": "~/Documents/skyfall-eval/archive"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 570.11,
+      "at_ms": 5.7,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+shift+g",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+shift+g",
+        "key": "cmd+shift+g",
+        "keycode": 5,
+        "flags": 1179648,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1945.94,
+      "at_ms": 577.7,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '~/Documents/skyfall-eval/archive'",
+      "by": "direct",
+      "calls": 0,
+      "text": "~/Documents/skyfall-eval/archive",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'~/Documents/skyfall-eval/archive'@723,259 (344x22, ax)",
+        "text": "~/Documents/skyfall-eval/archive",
+        "typed": "~/Documents/skyfall-eval/archive",
+        "characters": 45,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 1328.34,
+      "outcome": "verified",
+      "at_ms": 2525.7,
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "bound window closed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1023.76,
+      "at_ms": 3857.4,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t26: open finder and go to the archive folder in the same window with go to folder",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1203 chars",
+    "plan (script): open Finder; key cmd+shift+g; type ~/Documents/skyfall-eval/archive; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key",
+    "step 2 type verified: read back '~/Documents/skyfall-eval/archive'",
+    "step 3 key verified: bound window closed after key"
+  ],
+  "wall_ms": 4884.32,
+  "reads": 5,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261226T221521-dd21c0",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221425-82d673] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins…\n- [run-20261226T215843-ef596c] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pins…\n- [run-20261226T221434-95077a] task: skylive E20: in the batch Finder window, select all three files and duplicate them / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins reused 0…\n## Pins\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,165 89x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,165 81x19\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15\n- Safari/Skyfall Safari Lab button 'Ask notifications' at 229,167 103x19\n- Safari/Skyfall Safari Lab field 'smart search field' at 649,52 464x31\n- Safari/Skyfall Safari Lab button 'Close' at 1020,519 43x19\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,167 72x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,199 57x19",
+  "task_id": "T26",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 5.54,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

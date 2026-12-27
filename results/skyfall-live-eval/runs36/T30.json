@@ -1,0 +1,152 @@
+{
+  "instruction": "skylive T30: in the scroll-lab Finder window select item-03.txt, scroll to the end and click zulu-target.txt",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "item-03.txt"
+      },
+      {
+        "action": "scroll",
+        "text": "-40"
+      },
+      {
+        "action": "click",
+        "target": "zulu-target.txt"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "scroll-lab"
+      },
+      "ms": 599.21,
+      "at_ms": 5.8,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: field:'item-03.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "item-03.txt",
+      "target": {
+        "role": "field",
+        "label": "item-03.txt",
+        "x": 538,
+        "y": 326,
+        "w": 74,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 2078.191,
+      "decide_ms": 5.393,
+      "act_ms": 210.924,
+      "verify_ms": 2152.346,
+      "react_ms": 2083.701,
+      "ms": 4447.57,
+      "expect": "",
+      "at_ms": 607.0,
+      "index": 1
+    },
+    {
+      "action": "scroll",
+      "verified": true,
+      "reason": "tree changed after scroll",
+      "by": "direct",
+      "calls": 0,
+      "text": "-40",
+      "receipt": {
+        "did": "executed",
+        "action": "scroll",
+        "driver": "macos",
+        "target": null,
+        "text": "-40",
+        "dy": -40,
+        "dx": 0
+      },
+      "ms": 4828.37,
+      "at_ms": 5057.9,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: field:'zulu-target.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "zulu-target.txt",
+      "target": {
+        "role": "field",
+        "label": "zulu-target.txt",
+        "x": 538,
+        "y": 443,
+        "w": 93,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 2601.592,
+      "decide_ms": 1.622,
+      "act_ms": 190.1,
+      "verify_ms": 2755.235,
+      "react_ms": 2603.309,
+      "ms": 5549.03,
+      "expect": "",
+      "at_ms": 9888.4,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t30: in the scroll-lab finder window select item-03.txt, scroll to the end and click zulu-target.txt",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1187 chars",
+    "plan (script): open Finder; click item-03.txt; scroll -40; click zulu-target.txt",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: field:'item-03.txt' is gone after the action (confidence 0.90)",
+    "step 2 scroll verified: tree changed after scroll",
+    "step 3 click verified: tree re-read: field:'zulu-target.txt' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 15442.25,
+  "reads": 6,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T221604-219b0f",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221425-82d673] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins…\n- [run-20261226T215843-ef596c] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pins…\n- [run-20261226T221521-dd21c0] task: skylive T26: open Finder and go to the archive folder in the same window with Go to Folder / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins…\n## Pins\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,165 89x19\n- Finder/skyfall-eval field 'alpha.txt' at 534,225 59x18\n- Finder/skyfall-eval field 'beta.txt' at 534,285 53x18\n- Safari/Skyfall Safari Lab button 'Ask notifications' at 229,167 103x19\n- Safari/Skyfall Safari Lab field 'smart search field' at 649,52 464x31\n- Safari/Skyfall Safari Lab button 'Close' at 1020,519 43x19\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,167 72x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,199 57x19",
+  "task_id": "T30",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 16.08,
+  "window_bindings": {
+    "Finder": "scroll-lab",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

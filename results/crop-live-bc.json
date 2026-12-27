@@ -1,0 +1,169 @@
+{
+ "holder": "jam_01MATH8Z1XE9PAQDG8MQH1S3GE",
+ "started": "2026-12-27T09:58:36+0800",
+ "frontmost_before": "Finder",
+ "work": "/tmp/skyfall-crop-live",
+ "phase_b": {
+  "result": {
+   "instruction": "skylive T32: on the local Safari page open the vision lab and click the arrow image link",
+   "status": "done",
+   "plan_source": "script",
+   "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+     {
+      "action": "click",
+      "target": "Vision lab"
+     },
+     {
+      "action": "click",
+      "target": "arrow link"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "action": "click",
+     "verified": true,
+     "reason": "tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+     "by": "pruner",
+     "calls": 0,
+     "query": "Vision lab",
+     "target": {
+      "role": "link",
+      "label": "Vision lab",
+      "x": 229,
+      "y": 293,
+      "w": 66,
+      "h": 19
+     },
+     "outcome": "verified",
+     "cancelled": 0,
+     "observe_ms": 167.299,
+     "decide_ms": 6.96,
+     "act_ms": 209.375,
+     "verify_ms": 101.201,
+     "react_ms": 174.35,
+     "ms": 485.06,
+     "expect": "",
+     "at_ms": 0.3,
+     "index": 0
+    },
+    {
+     "action": "click",
+     "verified": true,
+     "reason": "tree re-read: point:'arrow link' is gone after the action (confidence 0.90)",
+     "by": "vision-crop",
+     "calls": 1,
+     "query": "arrow link",
+     "target": {
+      "role": "point",
+      "label": "arrow link",
+      "x": 429,
+      "y": 77,
+      "w": 2,
+      "h": 2
+     },
+     "outcome": "verified",
+     "cancelled": 0,
+     "observe_ms": 99.596,
+     "decide_ms": 2800.689,
+     "act_ms": 190.246,
+     "verify_ms": 123.671,
+     "react_ms": 2900.379,
+     "ms": 3214.41,
+     "expect": "",
+     "at_ms": 485.5,
+     "index": 1
+    }
+   ],
+   "replans": 0,
+   "calls": 1,
+   "reused": false,
+   "flow_id": null,
+   "recorded": false,
+   "reason": "",
+   "log": [
+    "plan (script): click Vision lab; click arrow link",
+    "step 0 click verified: tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+    "step 1 click verified: tree re-read: point:'arrow link' is gone after the action (confidence 0.90)"
+   ],
+   "wall_ms": 3700.1,
+   "reads": 4,
+   "pins_reused": 0,
+   "pins_learned": 0,
+   "summary_id": "",
+   "memory_prefix": ""
+  },
+  "load_ms": 3255.8,
+  "wall_ms": 7534.4,
+  "details_visible": false,
+  "crop_steps": [
+   {
+    "query": "arrow link",
+    "trigger": "no-match",
+    "nodes": 23,
+    "outcome": "landed",
+    "scope": "window",
+    "rect": [
+     221,
+     60,
+     1200,
+     820
+    ],
+    "image_px": [
+     2400,
+     1640
+    ],
+    "bytes": 144616,
+    "capture_ms": 137.64,
+    "encode_ms": 38.91,
+    "roundtrip_ms": 331.8,
+    "window_ids": [
+     69199
+    ],
+    "call_ms": 2425.13,
+    "grid": [
+     22,
+     174
+    ],
+    "raw": "```json\n[\n  {\"point\": [22, 174]}\n]\n```",
+    "error": "",
+    "total_ms": 2800.59,
+    "point": [
+     430,
+     78
+    ]
+   }
+  ]
+ },
+ "phase_c": {
+  "nodes": 247,
+  "tree_choice": {
+   "by": "pruner",
+   "detail": "the only candidate that matches (zulu-target.txt)",
+   "target": "zulu-target.txt"
+  },
+  "tree_ms": 1.62,
+  "load_ms": 2877.2,
+  "crop_choice": {
+   "by": "pruner",
+   "detail": "the only candidate that matches (zulu-target.txt)",
+   "point": [
+    539,
+    1087
+   ]
+  },
+  "choose_ms": 570.9,
+  "target_rect": [
+   538,
+   1086,
+   93,
+   18
+  ],
+  "point_in_target_rect": true,
+  "crop_steps": []
+ },
+ "ended": "2026-12-27T09:58:55+0800"
+}

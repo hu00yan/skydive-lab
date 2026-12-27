@@ -1,0 +1,22 @@
+Instant-command grammar live demo — 2026-12-27 (macbook.local)
+match latency over 30 instructions: n=12000 p50=4.333 us p99=12.167 us
+plan latency (in-memory state): n=12000 p50=9.75 us p99=19.709 us
+
+SMOKE  idle_before_s=2475 frontmost_before=Safari restored=Safari
+  'type hello from instant': status=unplanned source= wall_ms=5.6 reason=no template or model produced a plan
+  'scroll down': status=failed source=instant:scroll wall_ms=793.7 reason=step 0 scroll failed and no replans left: tree unchanged
+  'again': status=failed source=instant:again wall_ms=305.9 reason=step 0 scroll failed and no replans left: tree unchanged
+
+FULL DEMO  idle_before_s=2558 frontmost_before=TextEdit restored=TextEdit
+  'type "hello from instant"': status=failed source=instant:type wall_ms=1401.1 detail=step 0 type failed and no replans left: read-back failed: Unsupported: 'editable area' exposes no readable AXValue; typed text 'hello from instant' not in the tree text
+  'scroll down': status=failed source=instant:scroll wall_ms=312.7 detail=step 0 scroll failed and no replans left: tree unchanged
+  'scroll up': status=done source=instant:scroll wall_ms=257.5 detail=tree changed after scroll
+  'again': status=done source=instant:again wall_ms=261.0 detail=tree changed after scroll
+  'close window': status=done source=instant:close wall_ms=313.1 detail=bound window closed after key
+  'open Calculator': status=done source=instant:open wall_ms=480.5 detail=frontmost is 'Calculator'
+
+Note: the type command landed in the TextEdit file (file head reads 'hello from instan',
+last character missing) but the agent's read-back verifier could not see it in AX
+(TextEdit's AXValue is unreadable), so the step was reported failed by the existing verifier.
+scroll down was delivered (dy=12) but the AX tree was unchanged, so unverified; the
+following scroll up / again changed the tree and verified.

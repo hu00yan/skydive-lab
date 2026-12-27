@@ -1,0 +1,30 @@
+{
+ "model": "opencode-zen-free/deepseek-v4.1-flash-free",
+ "query": "arrow link",
+ "sets": {
+  "t32": {
+   "file": "/tmp/skyfall-crop-live/clip/crop-1.png",
+   "size": [
+    2400,
+    1640
+   ],
+   "calls": [
+    {
+     "grid": null,
+     "point": null,
+     "call_ms": 20153.6,
+     "error": "HTTPError 429: Too Many Requests",
+     "raw": "",
+     "inside_go_rect": false
+    }
+   ],
+   "hit": false
+  }
+ },
+ "latency_ms": {
+  "median": 20153.6,
+  "min": 20153.6,
+  "max": 20153.6
+ },
+ "at": "2026-12-27T10:08:13+0800"
+}

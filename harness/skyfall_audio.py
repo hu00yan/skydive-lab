@@ -305,6 +305,7 @@ class WavCapture:
         self.rate = SAMPLE_RATE
         self._pcm = b""
         self._pos = 0
+        self.started_at: float | None = None
 
     def start(self) -> None:
         pcm, rate = read_pcm_wav(self.path)
@@ -315,6 +316,7 @@ class WavCapture:
     def frames(self) -> Iterator[tuple[bytes, float]]:
         step = max(1, self.rate * self.frame_ms // 1000) * SAMPLE_WIDTH
         started = self.clock()
+        self.started_at = started
         i = 0
         while self._pos < len(self._pcm):
             chunk = self._pcm[self._pos:self._pos + step]

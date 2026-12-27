@@ -1,0 +1,72 @@
+{
+  "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "gamma.txt"
+      },
+      {
+        "action": "key",
+        "text": "cmd+delete"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 666.74,
+      "at_ms": 5.6,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: gamma.txt: tree re-read unchanged; image:'gamma.txt' still present (confidence 0.80)",
+  "log": [
+    "memory prefix injected: 13 lines, 1097 chars",
+    "plan (script): open Finder; click gamma.txt; key cmd+delete",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click failed: gamma.txt: tree re-read unchanged; image:'gamma.txt' still present (confidence 0.80)"
+  ],
+  "wall_ms": 2801.75,
+  "reads": 6,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T020914-f79272",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221314-79760e] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:skyli…\n- [run-20261227T020907-e25574] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfal…\n- [run-20261226T221425-82d673] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pins…\n## Pins\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,259 89x19\n- Finder/scroll-lab field 'zulu-target.txt' at 538,443 93x18\n- Finder/scroll-lab field 'item-03.txt' at 538,326 74x18\n- Finder/skyfall-eval field 'alpha.txt' at 534,225 59x18",
+  "task_id": "E8",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 3.57,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

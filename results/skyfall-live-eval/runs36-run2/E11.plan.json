@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Notes"}, {"action": "click", "target": "Search", "alternatives": ["Search field", "Search notes", "搜索"]}, {"action": "type", "text": "skyfall"}]}

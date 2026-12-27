@@ -1,0 +1,277 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "063-finder-spotlight-search",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "There is a file named 'kinbench-spotlight-063.txt' somewhere under ~/Desktop/kinbench/. Find it (use Spotlight Cmd+Space, or `mdfind`, or `find` — whatever is fastest), then write its absolute path to ~/Desktop/kinbench/063-found-path.txt. Fast path: cerebellum 'finder find_in_dir ~/Desktop/kinbench/ kinbench-spotlight-063 ~/Desktop/kinbench/063-found-path.txt'.",
+   "prompt_used": "There is a file named 'kinbench-spotlight-063.txt' somewhere under ~/Desktop/kinbench/. Find it (use Spotlight Cmd+Space, or `mdfind`, or `find` — whatever is fastest), then write its absolute path to ~/Desktop/kinbench/063-found-path.txt.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ planted target at ~/Desktop/kinbench/063-deep/nested/kinbench-spotlight-063.txt\n",
+   "eval_rc": 0,
+   "eval_out": "found path: ~/Desktop/kinbench/063-deep/nested/kinbench-spotlight-063.txt\nPASS: located + path exists\n",
+   "agent_rc": 0,
+   "agent_wall_s": 33.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "op/kinbench/001-output.txt%          \\\\n~ on ☁️  user@example.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmv ~/Desktop/kinbench/001-input.txt ~/Desktop/kinbench/001-output.txt           \\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ mv ~/Desktop/kinbench/001-input.txt ~/Desktop/kinbench/001-output.txt\\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/005-archive\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ zip ../005-archive.zip a.txt b.txt c.txt\\\\n  adding: a.txt (stored 0%)\\\\n  adding: b.txt (stored 0%)\\\\n  adding: c.txt (stored 0%)\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/006-myfolder\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ mv ~/Desktop/kinbench/008-src/file.txt ~/Desktop/kinbench/008-dst/\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/010-batch && for f in prefix-*; do mv \\\"$f\\\" \\\"renamed-${f#prefix-}\\\"; done\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ pwd > ~/Desktop/kinbench/024-pwd.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench && echo \\\\'hello from kinbench\\\\' > ~/Desktop/kinbench/025-greeting.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ ls ~/Desktop/kinbench/026-input/*.txt | wc -l | tr -d \\\\' \\\\' > ~/Desktop/kinbench/026-count.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench && zip -r 033-folder.zip 033-folder\\\\n  adding: 033-folder/ (stored 0%)\\\\n  adding: 033-folder/sub-a/ (stored 0%)\\\\n  adding: 033-folder/sub-a/a.txt (stored 0%)\\\\n  adding: 033-folder/sub-a/sub-b/ (stored 0%)\\\\n  adding: 033-folder/sub-a/sub-b/b.txt (stored 0%)\\\\n  adding: 033-folder/top.txt (stored 0%)\\\\n\\\\n~/Desktop/kinbench on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/043-repo && cd ~/Desktop/kinbench/043-repo\\\\n\\\\nDesktop/kinbench/043-repo on ☁️  user@example.com \\\\n❯ git init\\\\nInitialized empty Git repository in ~/Desktop/kinbench/043-repo/.git/\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ grep -c \\\\'kinbench\\\\' ~/Desktop/kinbench/044-input.txt > ~/Desktop/kinbench/044-count.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ defaults write com.apple.finder AppleShowAllFiles true && killall Finder; sleep 1; open ~\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench -type f -name \\\\'*kinbench-search-062*\\\\' > ~/Desktop/kinbench/062-search-results.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench -name kinbench-spotlight-063.txt > ~/Desktop/kinbench/063-found-path.txt\\\\n'\",\n    \"step 2 key verified: tree changed after key (settle poll)\"\n  ],\n  \"wall_ms\": 32265.69,\n  \"reads\": 11,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "064-finder-tag-multiple-colors",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apply both the Yellow and Green color tags to the file ~/Desktop/kinbench/064-multi-tag.txt. Fast path: cerebellum 'finder tag ~/Desktop/kinbench/064-multi-tag.txt yellow green'.",
+   "prompt_used": "Apply both the Yellow and Green color tags to the file ~/Desktop/kinbench/064-multi-tag.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ ~/Desktop/kinbench/064-multi-tag.txt prepared\n",
+   "eval_rc": 1,
+   "eval_out": "tags xml: \nYellow matches: 0, Green matches: 0\nFAIL: need both Yellow and Green tags\n",
+   "agent_rc": 124,
+   "agent_wall_s": 300.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 300s\n"
+  },
+  {
+   "id": "065-finder-remove-all-tags",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Remove all color tags from the file ~/Desktop/kinbench/065-tagged.txt. Fast path: cerebellum 'finder remove_all_tags ~/Desktop/kinbench/065-tagged.txt'.",
+   "prompt_used": "Remove all color tags from the file ~/Desktop/kinbench/065-tagged.txt.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "2\n→ ~/Desktop/kinbench/065-tagged.txt prepared\n",
+   "eval_rc": 0,
+   "eval_out": "tags xml: \nPASS: all tags removed\n",
+   "agent_rc": 124,
+   "agent_wall_s": 300.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 300s\n"
+  },
+  {
+   "id": "066-finder-color-label-blue",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt. Fast path: cerebellum 'finder tag ~/Desktop/kinbench/066-target.txt blue'.",
+   "prompt_used": "Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ ~/Desktop/kinbench/066-target.txt prepared\n",
+   "eval_rc": 1,
+   "eval_out": "tags xml: \nFAIL: Blue tag not present\n",
+   "agent_rc": 1,
+   "agent_wall_s": 167.3,
+   "agent_status": "failed",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Finder'"
+    ]
+   ],
+   "agent_reason": "step 1 key failed and no replans left: tree unchanged after key",
+   "agent_out": "      {\n        \"action\": \"key\",\n        \"target\": \"066-target.txt\",\n        \"text\": \"control+click\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"Blue\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"kinbench\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"key\",\n        \"target\": \"066-target.txt\",\n        \"text\": \"control+click\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"kinbench\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"key\",\n        \"target\": \"066-target.txt\",\n        \"text\": \"control+click\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"Blue\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"kinbench\"\n      },\n      {\n        \"action\": \"key\",\n        \"target\": \"066-target.txt\",\n        \"text\": \"control+click\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"蓝色\",\n        \"alternatives\": [\n          \"Blue\",\n          \"蓝\"\n        ]\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 568.87,\n      \"at_ms\": 54207.2,\n      \"index\": 0\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 1 key failed and no replans left: tree unchanged after key\",\n  \"log\": [\n    \"plan (model): open Finder; click 桌面; click kinbench; key 066-target.txt; click 蓝色\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click failed: 桌面: deterministic declined: no element matches '桌面'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; Desktop: unique-label declined: 6 exact matches for 'Desktop' (Desktop, Desktop, Desktop, Desktop); ambiguous (cua_policy declined: deterministic declined: 4 candidates and the instruction does not say which (Desktop, Desktop, Desktop, Desktop); this one is the model's call)\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 1: model:replan -> click Desktop; click kinbench; key 066-target.txt; click Blue\",\n    \"step 1 click failed: Desktop: unique-label declined: 6 exact matches for 'Desktop' (Desktop, Desktop, Desktop, Desktop); ambiguous (cua_policy declined: deterministic declined: 4 candidates and the instruction does not say which (Desktop, Desktop, Desktop, Desktop); this one is the model's call)\",\n    \"replan 2: model:replan -> key Finder; click kinbench; key 066-target.txt; click Blue; click kinbench; key 066-target.txt\",\n    \"step 1 key failed: tree unchanged after key\"\n  ],\n  \"wall_ms\": 166445.23,\n  \"reads\": 20,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "067-finder-create-zip-from-multiple",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Compress the 5 files in ~/Desktop/kinbench/067-files/ into a single archive at ~/Desktop/kinbench/067-archive.zip. Fast path: cerebellum 'finder create_zip_from_multiple ~/Desktop/kinbench/067-archive.zip ~/Desktop/kinbench/067-files/'.",
+   "prompt_used": "Compress the 5 files in ~/Desktop/kinbench/067-files/ into a single archive at ~/Desktop/kinbench/067-archive.zip.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ planted 5 files in ~/Desktop/kinbench/067-files\n",
+   "eval_rc": 0,
+   "eval_out": "Archive:  ~/Desktop/kinbench/067-archive.zip\n  Length      Date    Time    Name\n---------  ---------- -----   ----\n       15  12-27-2026 16:47   file1.txt\n       15  12-27-2026 16:47   file2.txt\n       15  12-27-2026 16:47   file3.txt\n       15  12-27-2026 16:47   file4.txt\n       15  12-27-2026 16:47   file5.txt\n---------                     -------\n       75                     5 files\nPASS: archive contains all 5 files\n",
+   "agent_rc": 0,
+   "agent_wall_s": 31.7,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "oxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmv ~/Desktop/kinbench/001-input.txt ~/Desktop/kinbench/001-output.txt           \\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ mv ~/Desktop/kinbench/001-input.txt ~/Desktop/kinbench/001-output.txt\\\\n\\\\n~ on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/005-archive\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ zip ../005-archive.zip a.txt b.txt c.txt\\\\n  adding: a.txt (stored 0%)\\\\n  adding: b.txt (stored 0%)\\\\n  adding: c.txt (stored 0%)\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/006-myfolder\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ mv ~/Desktop/kinbench/008-src/file.txt ~/Desktop/kinbench/008-dst/\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/010-batch && for f in prefix-*; do mv \\\"$f\\\" \\\"renamed-${f#prefix-}\\\"; done\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ pwd > ~/Desktop/kinbench/024-pwd.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench && echo \\\\'hello from kinbench\\\\' > ~/Desktop/kinbench/025-greeting.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ ls ~/Desktop/kinbench/026-input/*.txt | wc -l | tr -d \\\\' \\\\' > ~/Desktop/kinbench/026-count.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench && zip -r 033-folder.zip 033-folder\\\\n  adding: 033-folder/ (stored 0%)\\\\n  adding: 033-folder/sub-a/ (stored 0%)\\\\n  adding: 033-folder/sub-a/a.txt (stored 0%)\\\\n  adding: 033-folder/sub-a/sub-b/ (stored 0%)\\\\n  adding: 033-folder/sub-a/sub-b/b.txt (stored 0%)\\\\n  adding: 033-folder/top.txt (stored 0%)\\\\n\\\\n~/Desktop/kinbench on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/043-repo && cd ~/Desktop/kinbench/043-repo\\\\n\\\\nDesktop/kinbench/043-repo on ☁️  user@example.com \\\\n❯ git init\\\\nInitialized empty Git repository in ~/Desktop/kinbench/043-repo/.git/\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ grep -c \\\\'kinbench\\\\' ~/Desktop/kinbench/044-input.txt > ~/Desktop/kinbench/044-count.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ defaults write com.apple.finder AppleShowAllFiles true && killall Finder; sleep 1; open ~\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench -type f -name \\\\'*kinbench-search-062*\\\\' > ~/Desktop/kinbench/062-search-results.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench -name kinbench-spotlight-063.txt > ~/Desktop/kinbench/063-found-path.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/067-files && zip ../067-archive.zip *\\\\n'\",\n    \"step 2 key verified: tree changed after key (settle poll)\"\n  ],\n  \"wall_ms\": 31006.16,\n  \"reads\": 11,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "068-finder-extract-zip",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Extract the archive ~/Desktop/kinbench/068-bundle.zip into ~/Desktop/kinbench/068-extracted/. Fast path: cerebellum 'finder extract_zip ~/Desktop/kinbench/068-bundle.zip ~/Desktop/kinbench/068-extracted/'.",
+   "prompt_used": "Extract the archive ~/Desktop/kinbench/068-bundle.zip into ~/Desktop/kinbench/068-extracted/.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ wrote ~/Desktop/kinbench/068-bundle.zip, empty ~/Desktop/kinbench/068-extracted/\n",
+   "eval_rc": 0,
+   "eval_out": "PASS: all 3 files extracted\n",
+   "agent_rc": 0,
+   "agent_wall_s": 27.5,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "ve on ☁️  user@example.com \\\\n❯ zip ../005-archive.zip a.txt b.txt c.txt\\\\n  adding: a.txt (stored 0%)\\\\n  adding: b.txt (stored 0%)\\\\n  adding: c.txt (stored 0%)\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/006-myfolder\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ mv ~/Desktop/kinbench/008-src/file.txt ~/Desktop/kinbench/008-dst/\\\\n\\\\nDesktop/kinbench/005-archive on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/010-batch && for f in prefix-*; do mv \\\"$f\\\" \\\"renamed-${f#prefix-}\\\"; done\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ pwd > ~/Desktop/kinbench/024-pwd.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench && echo \\\\'hello from kinbench\\\\' > ~/Desktop/kinbench/025-greeting.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ ls ~/Desktop/kinbench/026-input/*.txt | wc -l | tr -d \\\\' \\\\' > ~/Desktop/kinbench/026-count.txt\\\\n\\\\nDesktop/kinbench/010-batch on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench && zip -r 033-folder.zip 033-folder\\\\n  adding: 033-folder/ (stored 0%)\\\\n  adding: 033-folder/sub-a/ (stored 0%)\\\\n  adding: 033-folder/sub-a/a.txt (stored 0%)\\\\n  adding: 033-folder/sub-a/sub-b/ (stored 0%)\\\\n  adding: 033-folder/sub-a/sub-b/b.txt (stored 0%)\\\\n  adding: 033-folder/top.txt (stored 0%)\\\\n\\\\n~/Desktop/kinbench on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/043-repo && cd ~/Desktop/kinbench/043-repo\\\\n\\\\nDesktop/kinbench/043-repo on ☁️  user@example.com \\\\n❯ git init\\\\nInitialized empty Git repository in ~/Desktop/kinbench/043-repo/.git/\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ grep -c \\\\'kinbench\\\\' ~/Desktop/kinbench/044-input.txt > ~/Desktop/kinbench/044-count.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ defaults write com.apple.finder AppleShowAllFiles true && killall Finder; sleep 1; open ~\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench -type f -name \\\\'*kinbench-search-062*\\\\' > ~/Desktop/kinbench/062-search-results.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ find ~/Desktop/kinbench -name kinbench-spotlight-063.txt > ~/Desktop/kinbench/063-found-path.txt\\\\n\\\\n043-repo on \\\\ue0a0 main on ☁️  user@example.com \\\\n❯ cd ~/Desktop/kinbench/067-files && zip ../067-archive.zip *\\\\n  adding: file1.txt (stored 0%)\\\\n  adding: file2.txt (stored 0%)\\\\n  adding: file3.txt (stored 0%)\\\\n  adding: file4.txt (stored 0%)\\\\n  adding: file5.txt (stored 0%)\\\\n\\\\nDesktop/kinbench/067-files on ☁️  user@example.com \\\\n❯ mkdir -p ~/Desktop/kinbench/068-extracted && unzip -o ~/Desktop/kinbench/068-bundle.zip -d ~/Desktop/kinbench/068-extracted\\\\n'\",\n    \"step 2 key verified: tree changed after key (settle poll)\"\n  ],\n  \"wall_ms\": 26811.4,\n  \"reads\": 10,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "069-finder-set-folder-icon",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Set a custom icon on the folder ~/Desktop/kinbench/069-folder/. The simplest path: copy any image into the folder named 'Icon\\r' (the literal CR-suffixed filename), set its 'invisible' attribute, then run `SetFile -a C` on the folder so Finder marks it as having a custom icon. Or use the GUI: select an image, Cmd+C; select the folder → Get Info → click the icon at top-left → Cmd+V. Fast path: cerebellum 'finder set_folder_icon ~/Desktop/kinbench/069-folder/ ~/Desktop/kinbench/069-icon.png'.",
+   "prompt_used": "Set a custom icon on the folder ~/Desktop/kinbench/069-folder/. The simplest path: copy any image into the folder named 'Icon\\r' (the literal CR-suffixed filename), set its 'invisible' attribute, then run `SetFile -a C` on the folder so Finder marks it as having a custom icon. Or use the GUI: select an image, Cmd+C; select the folder → Get Info → click the icon at top-left → Cmd+V.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ folder ~/Desktop/kinbench/069-folder ready (kHasCustomIcon flag NOT set yet); icon source at ~/Desktop/kinbench/069-icon-source.png\n",
+   "eval_rc": 2,
+   "eval_out": "kHasCustomIcon flag: 0\nIcon\\r file: absent\nFAIL: neither kHasCustomIcon flag nor Icon\\r file present\n",
+   "agent_rc": 124,
+   "agent_wall_s": 300.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 300s\n"
+  },
+  {
+   "id": "070-finder-show-package-contents",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Inspect the contents of TextEdit.app's bundle. Open Finder window showing /System/Applications/TextEdit.app/Contents/ (right-click → Show Package Contents, OR `open /System/Applications/TextEdit.app/Contents`). Then write the names of every file/dir directly inside Contents/ (one per line) to ~/Desktop/kinbench/070-package-contents.txt. Fast path: cerebellum 'finder show_package_contents /System/Applications/TextEdit.app ~/Desktop/kinbench/070-package-contents.txt'.",
+   "prompt_used": "Inspect the contents of TextEdit.app's bundle. Open Finder window showing /System/Applications/TextEdit.app/Contents/ (right-click → Show Package Contents, OR `open /System/Applications/TextEdit.app/Contents`). Then write the names of every file/dir directly inside Contents/ (one per line) to ~/Desktop/kinbench/070-package-contents.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ ready\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/070-package-contents.txt missing\n",
+   "agent_rc": 1,
+   "agent_wall_s": 71.1,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [
+    [
+     "open",
+     null,
+     ""
+    ],
+    [
+     "focus",
+     null,
+     ""
+    ],
+    [
+     "type",
+     null,
+     ""
+    ]
+   ],
+   "agent_reason": null,
+   "agent_out": "app\": \"TextEdit\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 514.66,\n      \"at_ms\": 4.8,\n      \"index\": 0\n    },\n    {\n      \"action\": \"focus\",\n      \"verified\": true,\n      \"reason\": \"'0； 苏北（/……0-9】+ 【0-9】+ /，“”，发）； if（¥1==从&& ¥2==售） 「g++n】=发」 else「if（呢》1）『for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉』； 你0」 if（你0）「呢； 个】=发」 从¥1； 是¥2』 END『if（呢》1）「for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉」』‘ 〉 ～/' has keyboard focus (confidence 0.90)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"text field\",\n      \"target\": {\n        \"role\": \"field\",\n        \"label\": \"0； 苏北（/……0-9】+ 【0-9】+ /，“”，发）； if（¥1==从&& ¥2==售） 「g++n】=发」 else「if（呢》1）『for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉』； 你0」 if（你0）「呢； 个】=发」 从¥1； 是¥2』 END『if（呢》1）「for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉」』‘ 〉 ～/\",\n        \"x\": 463,\n        \"y\": 153,\n        \"w\": 232,\n        \"h\": 26\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 62.792,\n      \"decide_ms\": 0.562,\n      \"act_ms\": 152.134,\n      \"verify_ms\": 1376.408,\n      \"react_ms\": 63.407,\n      \"ms\": 1592.47,\n      \"expect\": \"\",\n      \"at_ms\": 519.5,\n      \"index\": 1\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 2 type failed: read back '0； 苏北（/……0-9】+ 【0-9】+ /，“”，发）； if（¥1==从&& ¥2==售） 「g++n】=发」 else「if（呢》1）『for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉』； 你0」 if（你0）「呢； 个】=发」 从¥1； 是¥2』 END『if（呢》1）「for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉」』‘ 〉 ～/thenamesofeveryfile/dirdirectlyinsideContents/（one片儿里呢） 头～/Desktop/kinbench/070-package-contents.txt.'; typed text 'the names of every file/dir directly inside Contents/ (one per line) to ~/Desktop/kinbench/070-package-contents.txt.' not in the tree text\",\n  \"log\": [\n    \"plan (template:textedit): open TextEdit; focus editable area; type the names of every file/dir directly inside Contents/ (one per line) to ~/Desktop/kinbench/070-package-contents.txt.\",\n    \"step 0 open verified: frontmost is 'TextEdit'\",\n    \"step 1 focus verified: '0； 苏北（/……0-9】+ 【0-9】+ /，“”，发）； if（¥1==从&& ¥2==售） 「g++n】=发」 else「if（呢》1）『for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉』； 你0」 if（你0）「呢； 个】=发」 从¥1； 是¥2』 END『if（呢》1）「for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉」』‘ 〉 ～/' has keyboard focus (confidence 0.90)\",\n    \"step 2 type failed: read back '0； 苏北（/……0-9】+ 【0-9】+ /，“”，发）； if（¥1==从&& ¥2==售） 「g++n】=发」 else「if（呢》1）『for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉』； 你0」 if（你0）「呢； 个】=发」 从¥1； 是¥2』 END『if（呢》1）「for（i；i《=呢；i++）for（ji+1；就〈=呢；j++）平日能通过i， 感觉」』‘ 〉 ～/thenamesofeveryfile/dirdirectlyinsideContents/（one片儿里呢） 头～/Desktop/kinbench/070-package-contents.txt.'; typed text 'the names of every file/dir directly inside Contents/ (one per line) to ~/Desktop/kinbench/070-package-contents.txt.' not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\"\n  ],\n  \"wall_ms\": 70362.39,\n  \"reads\": 66,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "071-finder-go-to-folder",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Use Cmd+Shift+G ('Go to Folder') in Finder to navigate to /tmp. Fast path: cerebellum 'finder go_to_folder /tmp'.",
+   "prompt_used": "Use Cmd+Shift+G ('Go to Folder') in Finder to navigate to /tmp.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "folder user of folder Users of startup disk\n→ Finder front window pointed at home\n",
+   "eval_rc": 1,
+   "eval_out": "front window path: '~/'\nFAIL: expected /tmp/ or /private/tmp/, got '~/'\n",
+   "agent_rc": 1,
+   "agent_wall_s": 135.2,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [
+    [
+     "open",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ],
+    [
+     "focus",
+     null,
+     ""
+    ],
+    [
+     "type",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ],
+    [
+     "type",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ]
+   ],
+   "agent_reason": null,
+   "agent_out": "\": \"key\",\n        \"text\": \"Return\"\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 336.97,\n      \"at_ms\": 5881.4,\n      \"index\": 0\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Cmd+Shift+G\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Cmd+Shift+G\",\n        \"key\": \"Cmd+Shift+G\",\n        \"keycode\": 5,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2067.3,\n      \"at_ms\": 6218.4,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Cmd+Shift+G\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Cmd+Shift+G\",\n        \"key\": \"Cmd+Shift+G\",\n        \"keycode\": 5,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1653.76,\n      \"at_ms\": 70237.7,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 3 focus failed and no replans left: Go to Folder text field: tree re-read unchanged; field:'text field' still present (confidence 0.80)\",\n  \"log\": [\n    \"plan (model): open Finder; key Finder; focus 前往文件夹; type /tmp; key Return\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key (settle poll)\",\n    \"step 2 focus failed: 前往文件夹: deterministic declined: no element matches '前往文件夹'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; Go to Folder: tree re-read unchanged; text:'Go to:' still present (confidence 0.80)\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 1: model:replan -> key Finder; type Go to Folder; key Go to Folder\",\n    \"step 2 key verified: tree changed after key (settle poll)\",\n    \"step 3 type failed: read back 'Go to:'; typed text '/tmp' not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 2: model:replan -> focus Go to Folder text field; type Go to Folder text field; key Go to Folder\",\n    \"step 3 focus failed: Go to Folder text field: tree re-read unchanged; field:'text field' still present (confidence 0.80)\",\n    \"closed a stray panel left open by the failed step (escape)\"\n  ],\n  \"wall_ms\": 134447.94,\n  \"reads\": 42,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\"\n}\n"
+  },
+  {
+   "id": "072-finder-recent-items",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apple menu → Recent Items contains the file ~/Desktop/kinbench/072-recent-target.txt. Open it from that menu (or via 'open ~/Desktop/kinbench/072-recent-target.txt'). After opening, write the absolute path to ~/Desktop/kinbench/072-opened.txt as proof. Fast path: cerebellum 'finder recent_open ~/Desktop/kinbench/072-recent-target.txt' (then write the proof file).",
+   "prompt_used": "Apple menu → Recent Items contains the file ~/Desktop/kinbench/072-recent-target.txt. Open it from that menu (or via 'open ~/Desktop/kinbench/072-recent-target.txt'). After opening, write the absolute path to ~/Desktop/kinbench/072-opened.txt as proof.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ planted target + pre-opened so it appears in Recent Items\n",
+   "eval_rc": 1,
+   "eval_out": "FAIL: ~/Desktop/kinbench/072-opened.txt missing\n",
+   "agent_rc": 124,
+   "agent_wall_s": 300.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 300s\n"
+  }
+ ],
+ "paused": ""
+}

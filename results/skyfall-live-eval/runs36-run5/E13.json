@@ -1,0 +1,135 @@
+{
+  "instruction": "skylive E13: open Preview and show then hide the markup toolbar",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Preview"
+      },
+      {
+        "action": "click",
+        "target": "Markup",
+        "alternatives": [
+          "Show Markup Toolbar",
+          "标记"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "Markup",
+        "alternatives": [
+          "Hide Markup Toolbar",
+          "标记"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Preview'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Preview",
+      "receipt": {
+        "app": "Preview",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-preview-lab.png"
+      },
+      "ms": 666.14,
+      "at_ms": 5.2,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Markup",
+      "target": {
+        "role": "menuitem",
+        "label": "Show Markup Toolbar",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 325.715,
+      "decide_ms": 1.637,
+      "act_ms": 150.893,
+      "verify_ms": 360.681,
+      "react_ms": 327.416,
+      "ms": 839.57,
+      "expect": "",
+      "at_ms": 673.2,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Markup",
+      "target": {
+        "role": "menuitem",
+        "label": "Show Markup Toolbar",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 156.133,
+      "decide_ms": 2.172,
+      "act_ms": 154.219,
+      "verify_ms": 445.372,
+      "react_ms": 158.38,
+      "ms": 758.6,
+      "expect": "",
+      "at_ms": 1909.8,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e13: open preview and show then hide the markup toolbar",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1117 chars",
+    "plan (script): open Preview; click Markup; click Markup",
+    "step 0 open verified: frontmost is 'Preview'",
+    "step 1 click verified: tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+    "step 2 click verified: tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)"
+  ],
+  "wall_ms": 2734.73,
+  "reads": 8,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T031542-202adf",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T030826-6e0150] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: done via script; steps 3/3; reads 8; replans 0; calls 0 / memory: pins reused 0, learned 0; flow s…\n- [run-20261227T030951-39000f] task: skylive T24: on the local Safari page open the alert lab and show then close the alert dialog / outcome: done via script; steps 4/4; reads 14; replans 0; calls 0 / memory: p…\n- [run-20261227T031525-e0caeb] task: skylive E10: open a new Finder window and show the green tag / outcome: failed via script; steps 2/2; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 0; flow no…\n## Pins\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,193 72x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* button 'Search' at 1011,155 29x36\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64",
+  "task_id": "E13",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.51,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

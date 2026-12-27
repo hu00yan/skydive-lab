@@ -1,0 +1,91 @@
+{
+  "instruction": "skylive E10: open a new Finder window and show the green tag",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+n"
+      },
+      {
+        "action": "click",
+        "target": "绿色"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window_opened": true
+      },
+      "ms": 474.58,
+      "at_ms": 5.5,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+n",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+n",
+        "key": "cmd+n",
+        "keycode": 45,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1152.24,
+      "at_ms": 482.0,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
+  "log": [
+    "memory prefix injected: 14 lines, 1172 chars",
+    "plan (script): open Finder; key cmd+n; click 绿色",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key (settle poll)",
+    "step 2 click failed: 绿色: deterministic declined: no element matches '绿色'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
+  ],
+  "wall_ms": 2327.29,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T031525-e0caeb",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T030807-6bb73e] task: skylive E10: open a new Finder window and show the green tag / outcome: failed via script; steps 2/2; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 0; flow no…\n- [run-20261227T031008-5f44de] task: skylive T26: open Finder and go to the archive folder in the same window with Go to Folder / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pins…\n- [run-20261227T031426-2bf879] task: skylive E4: toggle Show item info on and off in the Finder view options, then close the panel / outcome: done via script; steps 5/5; reads 12; replans 0; calls 0 / memory: p…\n## Pins\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,193 72x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36",
+  "task_id": "E10",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 1,
+  "wall_seconds": 3.09,
+  "window_bindings": {}
+}

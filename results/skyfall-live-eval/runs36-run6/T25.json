@@ -1,0 +1,195 @@
+{
+  "instruction": "skylive T25: in Safari open the local notification lab page and decline its notification permission card",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "key",
+        "text": "cmd+l"
+      },
+      {
+        "action": "type",
+        "text": "http://localhost:8791/notify.html"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "click",
+        "target": "Ask notifications"
+      },
+      {
+        "action": "click",
+        "target": "Don’t Allow"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 736.3,
+      "at_ms": 6.7,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+l",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+l",
+        "key": "cmd+l",
+        "keycode": 37,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1144.56,
+      "at_ms": 745.2,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'http://localhost:8791/notify.html'",
+      "by": "direct",
+      "calls": 0,
+      "text": "http://localhost:8791/notify.html",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'smart search field'@862,93 (426x31, ax)",
+        "text": "http://localhost:8791/notify.html",
+        "typed": "http://localhost:8791/notify.html",
+        "characters": 33,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 696.11,
+      "outcome": "verified",
+      "at_ms": 1891.9,
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1004.89,
+      "at_ms": 2591.5,
+      "index": 3
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'Ask notifications' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Ask notifications",
+      "target": {
+        "role": "button",
+        "label": "Ask notifications",
+        "x": 229,
+        "y": 193,
+        "w": 103,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 69.744,
+      "decide_ms": 4.572,
+      "act_ms": 184.344,
+      "verify_ms": 330.464,
+      "react_ms": 74.453,
+      "ms": 589.33,
+      "expect": "",
+      "at_ms": 3598.2,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 5 click failed: Don’t Allow: deterministic declined: no element matches 'do'; the pool has ['Notify Lab', 'Ask notifications', 'result: denied', 'Back to home', 'Back to home', 'show sidebar']",
+  "log": [
+    "memory prefix injected: 14 lines, 1190 chars",
+    "plan (script): open Safari; key cmd+l; type http://localhost:8791/notify.html; key Return; click Ask notifications; click Don’t Allow",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 key verified: tree changed after key (settle poll)",
+    "step 2 type verified: read back 'http://localhost:8791/notify.html'",
+    "step 3 key verified: tree changed after key (settle poll)",
+    "step 4 click verified: tree re-read: tree changed, button:'Ask notifications' still present (confidence 0.50)",
+    "step 5 click failed: Don’t Allow: deterministic declined: no element matches 'do'; the pool has ['Notify Lab', 'Ask notifications', 'result: denied', 'Back to home', 'Back to home', 'show sidebar']"
+  ],
+  "wall_ms": 4646.35,
+  "reads": 19,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T032227-811251",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T031709-350334] task: skylive T25: in Safari open the local notification lab page and decline its notification permission card / outcome: done via script; steps 6/6; reads 19; replans 0; calls 0…\n- [run-20261227T032216-7d16a0] task: skylive T24: on the local Safari page open the alert lab and show then close the alert dialog / outcome: done via script; steps 4/4; reads 10; replans 0; calls 0 / memory: p…\n- [run-20261227T031832-16d042] task: skylive T33: on the local Safari page open the vision lab and return to home / outcome: done via script; steps 3/3; reads 12; replans 0; calls 0 / memory: pins reused 0, lea…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Safari/Skyfall Safari Lab button 'Close' at 975,516 43x19\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,193 72x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,225 57x19\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,329 83x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'Vision lab' at 229,293 66x19",
+  "task_id": "T25",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 6,
+  "returncode": 1,
+  "wall_seconds": 5.48,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

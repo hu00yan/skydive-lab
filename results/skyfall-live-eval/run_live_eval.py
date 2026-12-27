@@ -210,6 +210,10 @@ def cleanup_pass(spec: dict, setup_report: dict) -> dict:
     return report
 
 
+# A task may wait on the on-device grounder (Gemma load is 13 s, and slower on
+# a cold page cache): the CLI's 60 s default budget ran out mid-task on T32.
+TASK_BUDGET_S = "240"
+
 NOTIFY_HOST_FILE = Path.home() / ".capy/work/skyfall-eval/notify-host.txt"
 LOOPBACK_NOTIFY = "http://127.0.0.1:8791/"
 
@@ -294,8 +298,8 @@ def main(argv: list[str] | None = None) -> int:
         started = time.perf_counter()
         proc = subprocess.run(
             [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
-             "--live", "--min-idle", "0", "--json", "--plan", str(plan_path),
-             *window_args(bindings)],
+             "--live", "--min-idle", "0", "--json", "--budget", TASK_BUDGET_S,
+             "--plan", str(plan_path), *window_args(bindings)],
             cwd=ROOT, capture_output=True, text=True, timeout=300)
         wall = time.perf_counter() - started
         try:

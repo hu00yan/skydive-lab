@@ -1,0 +1,151 @@
+{
+  "instruction": "skylive E20: in the batch Finder window, select all three files and duplicate them",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "one.txt"
+      },
+      {
+        "action": "key",
+        "text": "cmd+a"
+      },
+      {
+        "action": "key",
+        "text": "cmd+d"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "batch"
+      },
+      "ms": 504.57,
+      "at_ms": 5.5,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "one.txt",
+      "target": {
+        "role": "image",
+        "label": "one.txt",
+        "x": 522,
+        "y": 205,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 502.398,
+      "decide_ms": 4.251,
+      "act_ms": 211.272,
+      "verify_ms": 298.967,
+      "react_ms": 506.76,
+      "ms": 1017.14,
+      "expect": "",
+      "at_ms": 511.5,
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+a",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+a",
+        "key": "cmd+a",
+        "keycode": 0,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 392.5,
+      "at_ms": 1531.4,
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+d",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+d",
+        "key": "cmd+d",
+        "keycode": 2,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 407.74,
+      "at_ms": 1925.6,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e20: in the batch finder window, select all three files and duplicate them",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1138 chars",
+    "plan (script): open Finder; click one.txt; key cmd+a; key cmd+d",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: image:'one.txt' is gone after the action (confidence 0.90)",
+    "step 2 key verified: tree changed after key",
+    "step 3 key verified: tree changed after key"
+  ],
+  "wall_ms": 2337.91,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261227T194821-129e93",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T194815-4ca1e5] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pins…\n- [run-20261227T194716-b1a12c] task: skylive E10: open a new Finder window and show the green tag / outcome: failed via script; steps 2/2; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 0; flow no…\n- [run-20261227T194652-9497c2] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 18; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfa…\n## Pins\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Calculator/Calculator button 'All Clear' at 370,589 48x48\n- System Settings/* button 'Appearance' at 459,702 102x24\n- System Settings/* button 'Displays' at 459,766 80x24\n- System Settings/* button 'About' at 694,433 468x48\n- System Settings/* button 'General' at 459,638 76x24\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,329 83x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19",
+  "task_id": "E20",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 3.0,
+  "window_bindings": {
+    "Finder": "batch",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

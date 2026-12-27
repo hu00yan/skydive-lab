@@ -1,0 +1,127 @@
+{
+  "instruction": "skylive E15: open Safari, open the details link on the local page, then go back",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "Open details"
+      },
+      {
+        "action": "click",
+        "target": "Back to home"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 706.09,
+      "at_ms": 5.5,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Open details' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Open details",
+      "target": {
+        "role": "link",
+        "label": "Open details",
+        "x": 229,
+        "y": 191,
+        "w": 81,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 411.371,
+      "decide_ms": 4.415,
+      "act_ms": 207.588,
+      "verify_ms": 525.736,
+      "react_ms": 415.928,
+      "ms": 1149.35,
+      "expect": "",
+      "at_ms": 713.1,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Back to home' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Back to home",
+      "target": {
+        "role": "link",
+        "label": "Back to home",
+        "x": 229,
+        "y": 191,
+        "w": 89,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 57.659,
+      "decide_ms": 0.499,
+      "act_ms": 190.763,
+      "verify_ms": 532.346,
+      "react_ms": 58.232,
+      "ms": 781.43,
+      "expect": "",
+      "at_ms": 1865.5,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e15: open safari, open the details link on the local page, then go back",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1196 chars",
+    "plan (script): open Safari; click Open details; click Back to home",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Open details' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: link:'Back to home' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 2650.74,
+  "reads": 12,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T200413-84e3cc",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T194749-e500de] task: skylive E15: open Safari, open the details link on the local page, then go back / outcome: done via script; steps 3/3; reads 12; replans 0; calls 0 / memory: pins reused 0,…\n- [run-20261227T195007-42715b] task: skylive T32: on the local Safari page open the vision lab and click the arrow image link / outcome: failed via script; steps 2/2; reads 8; replans 0; calls 0 / memory: pins…\n- [run-20261227T194856-8bbb8a] task: skylive T24: on the local Safari page open the alert lab and show then close the alert dialog / outcome: done via script; steps 4/4; reads 14; replans 0; calls 0 / memory: p…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,191 81x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19\n- Safari/Skyfall Safari Lab link 'go.svg' at 229,190 80x46\n- Safari/Skyfall Safari Lab link 'Vision lab' at 229,293 66x19\n- Safari/Skyfall Safari Lab link 'Alert lab' at 229,225 57x19\n- Safari/Skyfall Safari Lab button 'Don’t Allow' at 706,518 112x30\n- Safari/Skyfall Safari Lab button 'Ask notifications' at 229,193 103x19",
+  "task_id": "E15",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 3.44,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

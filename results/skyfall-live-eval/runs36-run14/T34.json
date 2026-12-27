@@ -1,0 +1,134 @@
+{
+  "instruction": "skylive T34: type mixed Chinese and ASCII text into the TextEdit scratch document",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "TextEdit"
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "测试 line 42"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'TextEdit'",
+      "by": "direct",
+      "calls": 0,
+      "app": "TextEdit",
+      "receipt": {
+        "app": "TextEdit",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "scratch.txt"
+      },
+      "ms": 659.01,
+      "at_ms": 6.7,
+      "index": 0
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'editable area' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "editable area",
+        "x": 221,
+        "y": 105,
+        "w": 656,
+        "h": 384
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 477.738,
+      "decide_ms": 4.035,
+      "act_ms": 151.454,
+      "verify_ms": 1338.371,
+      "react_ms": 481.912,
+      "ms": 1980.42,
+      "expect": "",
+      "at_ms": 667.9,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '测试 line 42'",
+      "by": "direct",
+      "calls": 0,
+      "text": "测试 line 42",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'editable area'@549,297 (656x384, ax)",
+        "text": "测试 line 42",
+        "typed": "测试 line 42",
+        "characters": 10,
+        "unicode_fallback": 4,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 609.07,
+      "outcome": "verified",
+      "at_ms": 2650.7,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t34: type mixed chinese and ascii text into the textedit scratch document",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1192 chars",
+    "plan (script): open TextEdit; focus editable area; type 测试 line 42",
+    "step 0 open verified: frontmost is 'TextEdit'",
+    "step 1 focus verified: 'editable area' has keyboard focus (confidence 0.90)",
+    "step 2 type verified: read back '测试 line 42'"
+  ],
+  "wall_ms": 3265.8,
+  "reads": 16,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T195125-1d75a6",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T194645-32f052] task: skylive E6: type Chinese text into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 15; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261227T194943-d222b7] task: skylive T29: open Notes, open the skyfall-eval-scratch note, and type a Chinese line into it / outcome: done via script; steps 4/4; reads 8; replans 0; calls 0 / memory: pin…\n- [run-20261227T194638-1a6df3] task: skylive E5: type wave4 line one into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 15; replans 0; calls 0 / memory: pins reused 0, learned 2; fl…\n## Pins\n- Notes/* text 'Skyfall-eval-scratch' at 518,256 135x18\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18\n- Notes/* editor 'Skyfall note lineSkyfall-eval-scratch Skyfall b…' at 685,199 571x602\n- Notes/* editor 'Skyfall-eval-scratch Skyfall base line' at 685,199 571x602\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602",
+  "task_id": "T34",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 4.02,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

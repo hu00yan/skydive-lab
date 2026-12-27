@@ -1,0 +1,168 @@
+{
+  "instruction": "skylive T29: open Notes, open the skyfall-eval-scratch note, and type a Chinese line into it",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "skyfall-eval-scratch",
+        "alternatives": [
+          "skyfall-eval-scratch, skyfall base line"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "中文笔记一行"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 531.3,
+      "at_ms": 6.1,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: field:'skyfall' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "skyfall-eval-scratch",
+      "target": {
+        "role": "field",
+        "label": "skyfall",
+        "x": 1008,
+        "y": 155,
+        "w": 240,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 534.357,
+      "decide_ms": 4.573,
+      "act_ms": 209.714,
+      "verify_ms": 417.342,
+      "react_ms": 539.077,
+      "ms": 1166.27,
+      "expect": "",
+      "at_ms": 539.3,
+      "index": 1
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'Skyfall note lineSkyfall-eval-scratch\\nSkyfall base line' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "editable area",
+      "target": {
+        "role": "editor",
+        "label": "Skyfall note lineSkyfall-eval-scratch\nSkyfall base line",
+        "x": 685,
+        "y": 199,
+        "w": 571,
+        "h": 602
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 91.336,
+      "decide_ms": 0.719,
+      "act_ms": 185.34,
+      "verify_ms": 259.02,
+      "react_ms": 92.14,
+      "ms": 543.98,
+      "expect": "",
+      "at_ms": 1708.9,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'Skyfall note line中文笔记一行Skyfall-eval-scratch\\nSkyfall base line'",
+      "by": "direct",
+      "calls": 0,
+      "text": "中文笔记一行",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "editor:'Skyfall note lineSkyfall-eval-scratch\\nSkyfall base line'@970,500 (571x602, ax)",
+        "text": "中文笔记一行",
+        "typed": "中文笔记一行",
+        "characters": 6,
+        "unicode_fallback": 6,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 559.28,
+      "outcome": "verified",
+      "at_ms": 2255.8,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t29: open notes, open the skyfall-eval-scratch note, and type a chinese line into it",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 12 lines, 1195 chars",
+    "plan (script): open Notes; click skyfall-eval-scratch; focus editable area; type 中文笔记一行",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click verified: tree re-read: field:'skyfall' is gone after the action (confidence 0.90)",
+    "step 2 focus verified: 'Skyfall note lineSkyfall-eval-scratch\\nSkyfall base line' has keyboard focus (confidence 0.90)",
+    "step 3 type verified: read back 'Skyfall note line中文笔记一行Skyfall-eval-scratch\\nSkyfall base line'"
+  ],
+  "wall_ms": 2822.05,
+  "reads": 8,
+  "pins_reused": 0,
+  "pins_learned": 3,
+  "summary_id": "run-20261227T194943-d222b7",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T194729-7daf26] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 9; replans 0; calls 0 / memory: pins reused…\n- [run-20261227T194645-32f052] task: skylive E6: type Chinese text into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 15; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261227T194638-1a6df3] task: skylive E5: type wave4 line one into the TextEdit scratch document / outcome: done via script; steps 3/3; reads 15; replans 0; calls 0 / memory: pins reused 0, learned 2; fl…\n## Pins\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 554x602",
+  "task_id": "T29",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 3.69,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

@@ -2598,6 +2598,11 @@ class SkyfallAgent:
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
+        if self._commits(step.text):
+            # A Return sent in the same breath as the last typed character is
+            # taken as accepting the field's autocompletion, not as a submit:
+            # give the field a moment to finish the edit first.
+            time.sleep(0.15)
         try:
             receipt = self.device.act("key", None, step.text)
         except Exception as exc:  # noqa: BLE001
@@ -2612,7 +2617,7 @@ class SkyfallAgent:
                                      text=step.text, receipt=receipt, ms=round(ms, 2))
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
-        changed, why = self._key_landed(before, after)
+        changed, why = self._key_landed(before, after, step.text)
         if not changed:
             noop = _focus_already_held(before, after, step.text)
             if noop is not None:
@@ -2633,7 +2638,7 @@ class SkyfallAgent:
                         changed, why = True, "bound window closed after key"
                     retried = None
                 if retried is not None:
-                    changed, why = self._key_landed(before, retried)
+                    changed, why = self._key_landed(before, retried, step.text)
                     if changed:
                         why += " (key retried once the tree stayed unchanged)"
         ok = changed
@@ -2641,9 +2646,21 @@ class SkyfallAgent:
         return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
                              ms=round(ms, 2))
 
-    def _key_landed(self, before: list[Element], after: list[Element]) -> tuple[bool, str]:
+    @staticmethod
+    def _commits(combo: str) -> bool:
+        return (combo or "").strip().lower() in ("return", "enter")
+
+    def _key_landed(self, before: list[Element], after: list[Element],
+                    combo: str = "") -> tuple[bool, str]:
         """Did the key change the tree? Poll a lagging or cached read first."""
         if self._tree_key(before) != self._tree_key(after):
+            if self.settle_retry_s > 0 and self._commits(combo):
+                # Return closes a sheet or starts a page load: the first tree
+                # change is only the address bar collapsing, the page arrives
+                # a moment later. Let it settle before the next step looks.
+                settle_tree(self._observe, before, after, clock=self.clock,
+                            poll_s=0.05, quiet_s=0.75, cap_s=1.8)
+                return True, "tree changed after key (settled)"
             return True, "tree changed after key"
         if self._inexact():
             try:

@@ -222,6 +222,29 @@ class RadioToolbarFinder(DemoDevice):
         return super().act(action, element, text)
 
 
+class DroppingReturnFinder(DemoDevice):
+    """Finder whose first Return is dropped while its sheet is still coming up."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+        self.returns = 0
+
+    def _finder_elements(self):
+        out = super()._finder_elements()
+        out.append(Element("sheet", "Go to the Folder", 200, 100, 300, 60, "code"))
+        if self.returns < 2:
+            out.append(Element("text", "Go to the Folder", 220, 130, 260, 20, "code"))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if action == "key":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            self.returns += 1
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
 class BurstSource:
     """Delivers one list item per poll: the trigger, then a newer event."""
 
@@ -533,6 +556,17 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual([a["action"] for a in device.actions],
                              ["click", "press", "click", "press"])
             self.assertIn("AXPress verified", result.steps[0]["reason"])
+
+    def test_a_dropped_key_is_pressed_once_more(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DroppingReturnFinder()
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("key", text="Return")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("confirm the go to folder sheet")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.returns, 2)
+            self.assertIn("key retried once", result.steps[0]["reason"])
 
     def test_typing_verifies_from_tree_text_when_ax_value_is_unreadable(self):
         with tempfile.TemporaryDirectory() as tmp:

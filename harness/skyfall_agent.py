@@ -2582,20 +2582,42 @@ class SkyfallAgent:
                                      text=step.text, receipt=receipt, ms=round(ms, 2))
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
-        changed = self._tree_key(before) != self._tree_key(after)
-        why = "tree changed after key" if changed else "tree unchanged after key"
-        if not changed and self._inexact():
+        changed, why = self._key_landed(before, after)
+        if not changed and self.settle_retry_s > 0:
+            # A key pressed while a sheet is still animating in (a Go to Folder
+            # field, a rename field) can be dropped with the tree left exactly
+            # as it was: press it once more before calling the step failed.
+            try:
+                receipt = self.device.act("key", None, step.text)
+            except Exception:  # noqa: BLE001
+                pass
+            else:
+                try:
+                    retried = self._observe()
+                except Exception:  # noqa: BLE001
+                    if self._bound_window_closed():
+                        changed, why = True, "bound window closed after key"
+                    retried = None
+                if retried is not None:
+                    changed, why = self._key_landed(before, retried)
+                    if changed:
+                        why += " (key retried once the tree stayed unchanged)"
+        ok = changed
+        ms = (time.perf_counter() - started) * 1000.0
+        return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
+                             ms=round(ms, 2))
+
+    def _key_landed(self, before: list[Element], after: list[Element]) -> tuple[bool, str]:
+        """Did the key change the tree? Poll a lagging or cached read first."""
+        if self._tree_key(before) != self._tree_key(after):
+            return True, "tree changed after key"
+        if self._inexact():
             try:
                 full = self._observe(fresh=True)
             except Exception:  # noqa: BLE001
-                if self._bound_window_closed():
-                    ms = (time.perf_counter() - started) * 1000.0
-                    return _step_outcome("key", True, "bound window closed after key",
-                                         text=step.text, receipt=receipt, ms=round(ms, 2))
                 full = None
             if full is not None and self._tree_key(before) != self._tree_key(full):
-                changed = True
-                why = "tree changed after key (full re-read)"
+                return True, "tree changed after key (full re-read)"
         if self.settle_retry_s > 0:
             # The tree can lag a key press (a focus ring, an address-bar
             # popup, a page loading after Return): poll until it has been
@@ -2603,9 +2625,8 @@ class SkyfallAgent:
             settled = settle_tree(self._observe, before, after, clock=self.clock,
                                   poll_s=0.05, quiet_s=0.45, cap_s=1.6)
             if self._tree_key(before) != self._tree_key(settled):
-                changed = True
-                why = "tree changed after key (settle poll)"
-        if not changed and self._inexact():
+                return True, "tree changed after key (settle poll)"
+        if self._inexact():
             # A key that focuses an address bar posts no AX notification on
             # some apps, so an incrementally cached tree can stay stale for
             # the whole settle window: read the window in full once more.
@@ -2614,12 +2635,8 @@ class SkyfallAgent:
             except Exception:  # noqa: BLE001
                 full = None
             if full is not None and self._tree_key(before) != self._tree_key(full):
-                changed = True
-                why = "tree changed after key (full re-read)"
-        ok = changed
-        ms = (time.perf_counter() - started) * 1000.0
-        return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
-                             ms=round(ms, 2))
+                return True, "tree changed after key (full re-read)"
+        return False, "tree unchanged after key"
 
     def _run_scroll(self, step: PlanStep) -> dict:
         started = time.perf_counter()

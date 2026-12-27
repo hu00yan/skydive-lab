@@ -1,0 +1,120 @@
+{
+ "model": "sensenova/sensenova-6.8-flash-lite",
+ "query": "arrow link",
+ "sets": {
+  "links": [
+   {
+    "file": "link-vision-1.png",
+    "size": [
+     1,
+     1
+    ],
+    "skipped": "1x1 placeholder"
+   },
+   {
+    "file": "link-vision-2.png",
+    "size": [
+     160,
+     92
+    ],
+    "calls": [
+     {
+      "grid": null,
+      "point": null,
+      "call_ms": 9491.6,
+      "error": "no usable point in the reply",
+      "raw": ""
+     }
+    ],
+    "hit": false
+   },
+   {
+    "file": "link-vision-3.png",
+    "size": [
+     160,
+     92
+    ],
+    "calls": [
+     {
+      "grid": null,
+      "point": null,
+      "call_ms": 5282.5,
+      "error": "no usable point in the reply",
+      "raw": ""
+     }
+    ],
+    "hit": false
+   },
+   {
+    "file": "link-vision-4.png",
+    "size": [
+     160,
+     92
+    ],
+    "calls": [
+     {
+      "grid": [
+       500,
+       250
+      ],
+      "point": [
+       249,
+       213
+      ],
+      "call_ms": 3946.6,
+      "error": "",
+      "raw": "{\"point\": [500, 250]}"
+     }
+    ],
+    "hit": true
+   },
+   {
+    "file": "link-vision-5.png",
+    "size": [
+     160,
+     92
+    ],
+    "calls": [
+     {
+      "grid": null,
+      "point": null,
+      "call_ms": 6975.5,
+      "error": "no usable point in the reply",
+      "raw": ""
+     }
+    ],
+    "hit": false
+   }
+  ],
+  "t32": {
+   "file": "/tmp/skyfall-crop-live/clip/crop-1.png",
+   "size": [
+    2400,
+    1640
+   ],
+   "calls": [
+    {
+     "grid": [
+      286,
+      43
+     ],
+     "point": [
+      273,
+      295
+     ],
+     "call_ms": 3863.0,
+     "error": "",
+     "raw": "\n\n{\"point\": [286, 43]}",
+     "inside_go_rect": false
+    }
+   ],
+   "hit": false
+  }
+ },
+ "latency_ms": {
+  "median": 5282.5,
+  "min": 3863.0,
+  "max": 9491.6
+ },
+ "at": "2026-12-27T10:07:37+0800"
+}

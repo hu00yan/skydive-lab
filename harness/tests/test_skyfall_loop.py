@@ -201,7 +201,7 @@ class HappyPath(unittest.TestCase):
         self.assertEqual(rec.calls, 0)
         self.assertEqual(rec.events, 1)
         self.assertAlmostEqual(rec.react_ms, 12.0, places=1)   # event -> click issued
-        self.assertEqual(app.observes, 3)       # snapshot + verify re-read + the idle pass on the click's own event
+        self.assertEqual(app.observes, 5)       # snapshot + verify re-read + 2 settle polls + the idle pass
 
     def test_empty_source_does_no_work(self):
         world, app, source, loop = rig()
@@ -356,7 +356,7 @@ class BargeIn(unittest.TestCase):
         acted = [r for r in loop.records if r.outcome == "verified"]
         self.assertEqual(len(acted), 1)
         self.assertEqual(acted[0].events, 3)
-        self.assertEqual(app.observes, 3)           # snapshot + verify + the idle re-read of the click's own event
+        self.assertEqual(app.observes, 5)           # snapshot + verify + 2 settle polls + the idle re-read
 
     def test_older_event_is_superseded_not_acted_on(self):
         world, app, source, loop = rig(delay_s=0.050)
@@ -549,7 +549,43 @@ class SettleRetryTests(unittest.TestCase):
         rec = loop.records[-1]
         self.assertEqual(rec.outcome, "verified")
         self.assertEqual(state["clicks"], 1)
-        self.assertIn("settle", rec.reason)
+        self.assertIn("is gone", rec.reason)
+
+    def test_a_change_after_the_first_read_is_caught_by_the_settle_poll(self):
+        world = FakeWorld()
+        tree = [panel(), target()]
+        state = {"clicks": 0, "dismissed": False}
+
+        def observe():
+            if state["clicks"] and world.clock.now() >= 0.4:
+                state["dismissed"] = True
+            return [panel()] if state["dismissed"] else list(tree)
+
+        def act(action):
+            state["clicks"] += 1
+            return {"did": "click"}
+
+        loop = SkyfallLoop("Click the Target button", source=WorldSource(world),
+                           observe=observe, policy=Policy("pruner"), act=act,
+                           clock=world.clock)
+        world.at(0.0, lambda t: world.emit(t, "show"))
+        loop.run_once()
+        rec = loop.records[-1]
+        self.assertEqual(rec.outcome, "verified")
+        self.assertEqual(state["clicks"], 1)
+        self.assertGreaterEqual(world.clock.now(), 0.4)
+
+    def test_an_unchanged_tree_is_polled_to_the_cap_then_unverified(self):
+        world = FakeWorld()
+        tree = [panel(), target()]
+        loop = SkyfallLoop("Click the Target button", source=WorldSource(world),
+                           observe=lambda: tree, policy=Policy("pruner"),
+                           act=lambda action: {"did": "click"}, clock=world.clock)
+        world.at(0.0, lambda t: world.emit(t, "show"))
+        loop.run_once()
+        rec = loop.records[-1]
+        self.assertEqual(rec.outcome, "unverified")
+        self.assertGreaterEqual(world.clock.now(), 1.2)
 
     def test_without_a_settle_wait_an_unchanged_tree_is_not_retried(self):
         world = FakeWorld()

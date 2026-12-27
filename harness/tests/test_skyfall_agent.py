@@ -726,7 +726,7 @@ class SkyfallMemoryTests(unittest.TestCase):
             fresh = SkyfallAgent(DemoDevice(), planner=ScriptPlanner(plan),
                                  library=library).run("memory two clicks")
             self.assertEqual(fresh.status, "done")
-            self.assertEqual(fresh.reads, 4)
+            self.assertEqual(fresh.reads, 10)   # 4 + settle polls after each click
             self.assertEqual([s.get("by") for s in fresh.steps], ["direct", "pruner", "pruner"])
             self.assertEqual(fresh.pins_learned, 2)
 
@@ -1274,7 +1274,52 @@ class SettlingKeySafari(DemoDevice):
         return super().act(action, element, text)
 
 
+class SelectedFinder(DemoDevice):
+    """Finder whose list item is already selected; a click changes nothing."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+
+    def observe(self):
+        return [
+            Element("window", "Finder — 下载", 0, 0, 400, 24, "code"),
+            Element("row", "下载", 10, 40, 160, 24, "code", meta={"selected": True}),
+            Element("cell", "gamma.txt", 220, 40, 240, 24, "code",
+                    meta={"selected": True}),
+        ]
+
+    def act(self, action, element=None, text=""):
+        if action == "click":
+            self.actions.append({"action": "click",
+                                 "target": None if element is None else element.label,
+                                 "text": text})
+            return {"did": "clicked"}
+        return super().act(action, element, text)
+
+
 class HardSuiteFixTests(unittest.TestCase):
+    def test_a_click_on_an_already_selected_item_verifies_as_a_noop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="gamma.txt")]))
+            result = SkyfallAgent(SelectedFinder(), planner=planner,
+                                  library=_library(tmp), clock=FakeClock()).run(
+                                      "select gamma")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertIn("already selected", result.steps[0]["reason"])
+
+    def test_ime_spaced_read_back_still_counts_as_landed(self):
+        from harness.driver import _text_landed
+        self.assertTrue(_text_landed("skyfall", "s k y fa l l"))
+        self.assertFalse(_text_landed("skyfall", "skylab"))
+        device = DemoDevice()
+        device.document = True
+        device.editor_text = "s k y fa l l"
+        check = device.verify_typed(
+            Element("editor", "editable area", 0, 0, 1, 1, "code"), "skyfall")
+        self.assertTrue(check["ok"])
+
     def test_a_key_whose_tree_change_lags_verifies_on_the_settle_re_read(self):
         with tempfile.TemporaryDirectory() as tmp:
             device = SettlingKeySafari()

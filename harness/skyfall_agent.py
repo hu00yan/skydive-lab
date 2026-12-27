@@ -63,7 +63,8 @@ from cua_policy import Policy as CuaPolicy
 from cua_policy import Rect, TreeNode
 
 from .elements import Element
-from .skyfall_loop import Change, ListSource, SkyfallLoop, SystemClock, tree_verify
+from .skyfall_loop import (Change, ListSource, SkyfallLoop, SystemClock, settle_tree,
+                           tree_verify)
 from .verify import Verdict
 
 TARGET_VERBS = ("click", "press", "focus")
@@ -1493,8 +1494,10 @@ class DemoDevice:
         return {"ok": ok, "why": f"{element.label!r} {'has' if ok else 'does not have'} keyboard focus"}
 
     def verify_typed(self, element: Element, expected: str) -> dict:
+        from .driver import _text_landed
         seen = self.editor_text if self.document else ""
-        return {"expected": expected, "seen": seen, "ok": bool(expected) and expected in seen}
+        return {"expected": expected, "seen": seen,
+                "ok": bool(expected) and _text_landed(expected, seen)}
 
 
 # -------------------------------------------------------------------- agent
@@ -2174,6 +2177,9 @@ class SkyfallAgent:
                 toggled = _checkbox_toggle(before, after, getattr(choice, "element", None))
                 if toggled is not None:
                     return toggled
+                noop = _selection_noop(before, after, getattr(choice, "element", None))
+                if noop is not None:
+                    return noop
             for needle in needles:
                 low = needle.lower()
                 hit = any(low in (el.label or "").lower()
@@ -2414,19 +2420,14 @@ class SkyfallAgent:
             if full is not None and self._tree_key(before) != self._tree_key(full):
                 changed = True
                 why = "tree changed after key (full re-read)"
-        if not changed and self.settle_retry_s > 0:
-            # The tree can lag a key press by a frame (a focus ring, an
-            # address-bar popup): re-read for a short settle before failing.
-            deadline = time.perf_counter() + max(self.settle_retry_s, 0.6)
-            while not changed and time.perf_counter() < deadline:
-                time.sleep(0.1)
-                try:
-                    settled = self._observe()
-                except Exception:  # noqa: BLE001
-                    break
-                if self._tree_key(before) != self._tree_key(settled):
-                    changed = True
-                    why = "tree changed after key (settle re-read)"
+        if self.settle_retry_s > 0:
+            # The tree can lag a key press (a focus ring, an address-bar
+            # popup): poll until it has been quiet for ~150 ms (cap 1.2 s).
+            settled = settle_tree(self._observe, before, after, clock=self.clock,
+                                  poll_s=0.05, quiet_s=0.15, cap_s=1.2)
+            if self._tree_key(before) != self._tree_key(settled):
+                changed = True
+                why = "tree changed after key (settle poll)"
         ok = changed
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
@@ -2485,6 +2486,27 @@ def _checkbox_toggle(before: list[Element], after: list[Element],
                               f"{before_value!r} -> {after_value!r}", 0.95)
     return Verdict(False, f"checkbox {target.label!r} value unchanged at "
                            f"{after_value!r} after the click", 0.9)
+
+
+def _selection_noop(before: list[Element], after: list[Element],
+                    target: Element | None) -> Verdict | None:
+    """A click on an element that was already selected is a verified no-op.
+
+    Finder's icons and rows keep AXSelected across a click on the same item,
+    so the tree before and after is identical. The click cannot be shown to
+    have failed: E8 clicked the file E7 had just renamed (still selected).
+    """
+    if target is None:
+        return None
+    sig = _element_sig(target)
+    was = next((e for e in before if _element_sig(e) == sig), None)
+    now = next((e for e in after if _element_sig(e) == sig), None)
+    if was is None or now is None:
+        return None
+    if bool((was.meta or {}).get("selected")) and bool((now.meta or {}).get("selected")):
+        return Verdict(True, f"target {target.role}:{target.label!r} was already selected; "
+                              f"a click on a selected element is a no-op", 0.85)
+    return None
 
 
 def _label_hits(elements: list[Element], needle: str) -> int:

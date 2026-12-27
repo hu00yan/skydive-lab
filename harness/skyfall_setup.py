@@ -271,7 +271,42 @@ def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         wait(0.2)
     else:
         raise SetupError(f"TextEdit did not open a window for {doc}")
-    return {"document": str(doc)}
+    cleared = _empty_textedit_editor(driver, wait)
+    if not cleared:
+        raise SetupError(f"TextEdit document {doc.name!r} still shows leftover text "
+                         f"after the reset")
+    return {"document": str(doc), "cleared": True}
+
+
+def _empty_textedit_editor(driver, wait) -> bool:
+    """Empty the open TextEdit editor when a leftover buffer survived the reopen.
+
+    A window closed with unsaved text can come back with the old buffer even
+    though the file on disk is empty; selecting all and deleting is what makes
+    the document really empty for the pass.
+    """
+    try:
+        elements = driver.elements(app="TextEdit")
+    except Exception:  # noqa: BLE001
+        return True
+    editors = [e for e in elements if (e.role or "").lower() == "editor"]
+    if not editors:
+        return True
+    if not str((editors[0].meta or {}).get("value") or "").strip():
+        return True
+    editor = editors[0]
+    try:
+        driver.click(editor.cx, editor.cy)
+        wait(0.2)
+        driver.key("cmd+a")
+        wait(0.1)
+        driver.key("delete")
+        wait(0.3)
+        after = driver.elements(app="TextEdit")
+    except Exception:  # noqa: BLE001
+        return False
+    now = [e for e in after if (e.role or "").lower() == "editor"]
+    return not now or not str((now[0].meta or {}).get("value") or "").strip()
 
 
 NOTES_NEW_LABELS = ("new note", "新建备忘录", "新建笔记")

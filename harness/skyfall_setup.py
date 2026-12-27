@@ -381,6 +381,29 @@ def reset_preview(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
     return {"window": title, "path": str(path), "created": not existing}
 
 
+def _safari_on_page(driver, title: str, path: Path) -> bool:
+    """Whether the Safari window really shows `path` — the title cannot tell.
+
+    Every fixture page in the lab is titled the same ('Skyfall Safari Lab'),
+    so a window left on notify.html or details.html looks exactly like the
+    index. The smart search field carries the loaded URL: compare its file
+    name with the expected page.
+    """
+    want = path.name.lower()
+    try:
+        elements = driver.elements(app="Safari", window=title)
+    except Exception:  # noqa: BLE001 - an unreadable window is not proof of state
+        return False
+    for element in elements:
+        label = (element.label or "").strip().lower()
+        if element.role == "field" and ("search" in label or "address" in label
+                                        or label == "url"):
+            value = str((element.meta or {}).get("value") or "").strip().lower()
+            name = value.rsplit("/", 1)[-1].split("?", 1)[0]
+            return name == want
+    return False
+
+
 def reset_safari(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
                  timeout: float = 8.0) -> dict:
     sw = spec["safari_window"]
@@ -388,7 +411,9 @@ def reset_safari(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
     title = str(sw["title"])
     existing = any(title.lower() in w["title"].lower()
                    for w in _standard_windows(driver, "Safari"))
-    if spec.get("safari_reset") == "reopen":
+    if existing and not _safari_on_page(driver, title, path):
+        existing = False
+    if not existing or spec.get("safari_reset") == "reopen":
         for _ in range(10):
             wins = [w for w in _standard_windows(driver, "Safari")
                     if title.lower() in w["title"].lower()]

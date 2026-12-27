@@ -2414,6 +2414,19 @@ class SkyfallAgent:
             if full is not None and self._tree_key(before) != self._tree_key(full):
                 changed = True
                 why = "tree changed after key (full re-read)"
+        if not changed and self.settle_retry_s > 0:
+            # The tree can lag a key press by a frame (a focus ring, an
+            # address-bar popup): re-read for a short settle before failing.
+            deadline = time.perf_counter() + max(self.settle_retry_s, 0.3)
+            while not changed and time.perf_counter() < deadline:
+                time.sleep(0.1)
+                try:
+                    settled = self._observe()
+                except Exception:  # noqa: BLE001
+                    break
+                if self._tree_key(before) != self._tree_key(settled):
+                    changed = True
+                    why = "tree changed after key (settle re-read)"
         ok = changed
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("key", ok, why, text=step.text, receipt=receipt,

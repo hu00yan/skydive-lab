@@ -30,6 +30,13 @@ def main(argv: list[str] | None = None) -> int:
                                        SkyfallAgent, screen_lock)
     from harness.skyfall_vision import GemmaGrounder, ImageLinkVision, RegionGrabber
 
+    here = ROOT / "results" / "skyfall-live-eval"
+    if str(here) not in sys.path:
+        sys.path.insert(0, str(here))
+    import run_live_eval as runner
+    spec = json.loads((here / "tasks36.json").read_text(encoding="utf-8"))["setup"]
+    runner.prepare_task_state(spec, "safari-index")
+
     driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
     report: dict = {}
     with screen_lock():

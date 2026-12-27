@@ -68,6 +68,11 @@ def ensure_safari() -> dict:
     ensure_files(spec)
     driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
     report = reset_safari(spec, driver)
+    index = Path(str(spec["safari_window"]["path"])).expanduser().resolve()
+    subprocess.run(["osascript", "-e",
+                    f'tell application "Safari" to set URL of front document to '
+                    f'"file://{index}"'], capture_output=True, text=True, timeout=15)
+    time.sleep(0.5)
     win = find_window("Safari")
     if win and (win["bounds"][0] < 0 or win["bounds"][1] < 0
                 or win["bounds"][2] < 800 or win["bounds"][3] < 500):

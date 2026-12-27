@@ -174,6 +174,17 @@ class TestCropVisionPolicy(unittest.TestCase):
         self.capturer.crop.assert_called_once()
         self.assertEqual((choice.element.x + 1, choice.element.y + 1), (140, 120))
 
+    def test_element_match_needs_every_query_word(self):
+        policy = CropVisionPolicy(RefusingBase(), capturer=self.capturer,
+                                  grounder=StubGrounder(grid=(500, 500)))
+        wins = [{"id": 42, "layer": 0, "owner": "Safari", "bounds": (0, 0, 1000, 800)}]
+        els = [Element("link", "Notify Lab", 229, 133, 149, 38, "ax"),
+               Element("link", "Vision lab", 300, 200, 120, 30, "ax")]
+        with mock.patch("harness.skyfall_clip.cg_windows", return_value=wins):
+            wid, rect, _ = policy._window_for_query("Vision lab", els)
+        self.assertEqual(wid, 42)
+        self.assertEqual(rect, Rect(300, 200, 120, 30))
+
     def test_big_tree_trigger_label(self):
         self.capturer.capture.return_value = self._shot()
         grounder = StubGrounder(grid=(0, 0))

@@ -723,7 +723,7 @@ class CtypesEvents:
                     cg.CGEventSetFlags(event, SHIFT_FLAG if shift else 0)
                     cg.CGEventPost(kCGHIDEventTap, event)
                     cf.CFRelease(event)
-            time.sleep(0.012)
+            time.sleep(0.02)
             posted += 1
         return {"typed": text, "characters": posted, "unicode_fallback": unicode_chars,
                 "modifiers_before": mods["before"], "modifiers_after": mods["after"]}
@@ -1581,6 +1581,9 @@ class MacDriver(ForegroundGate, Driver):
         switched = self.input_source.select_ascii()
         restored = None
         try:
+            if switched.get("switched"):
+                # let the layout switch settle; typing during it drops characters
+                time.sleep(0.15)
             receipt = self.events.type_text(text)
         finally:
             if switched.get("switched"):

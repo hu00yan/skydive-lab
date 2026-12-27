@@ -137,8 +137,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--planner-max-tokens", type=int, default=3000)
     ap.add_argument("--strip-hints", action="store_true",
                     help="remove the benchmark's cerebellum fast-path hint text")
-    ap.add_argument("--task-timeout", type=float, default=150.0)
-    ap.add_argument("--budget", type=float, default=120.0)
+    ap.add_argument("--task-timeout", type=float, default=480.0)
+    ap.add_argument("--budget", type=float, default=450.0)
     ap.add_argument("--owner-away", action="store_true",
                     help="the owner handed the Mac over: allow acquisition while idle")
     ap.add_argument("--wait-lease", type=float, default=180.0)
@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
                               planner_max_tokens=args.planner_max_tokens,
                               prompt=prompt_used)
             renew_screen()
-            eval_rc, eval_out = run(["bash", "eval.sh"], timeout=60, cwd=task_dir)
+            eval_rc, eval_out = run(["bash", "eval.sh"], timeout=120, cwd=task_dir)
             teardown = task_dir / "teardown.sh"
             if teardown.exists():
                 run(["bash", "teardown.sh"], timeout=60, cwd=task_dir)

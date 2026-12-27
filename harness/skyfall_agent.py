@@ -518,6 +518,8 @@ def _folder_steps(instruction: str) -> Plan | None:
 def _textedit_steps(instruction: str) -> Plan | None:
     if not TEXTEDIT_HINT.search(instruction):
         return None
+    if re.search(r"textedit\.app|textedit's|textedit\s+bundle", instruction, re.I):
+        return None
     match = TYPE_BODY.search(instruction)
     if not match:
         return None
@@ -2304,10 +2306,48 @@ class SkyfallAgent:
             fallback = self._focus_editable_fallback()
             if fallback is not None:
                 return fallback
+        if step.action in ("click", "press"):
+            for query in queries:
+                pressed = self._menu_click(step, query)
+                if pressed is not None:
+                    return pressed
         real = next((o for o in attempts if o.get("outcome") != "idle"), None)
         chosen = real or attempts[-1]
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
+
+    def _menu_click(self, step: PlanStep, query: str) -> dict | None:
+        """Press a menu-bar item by name; the window tree carries no menubar items."""
+        menu = getattr(self.device, "menu_elements", None)
+        if not callable(menu):
+            return None
+        try:
+            elements = list(menu() or [])
+        except Exception:  # noqa: BLE001
+            return None
+        if not elements:
+            return None
+        try:
+            choice = self.policy.choose(query, elements)
+        except Exception:  # noqa: BLE001
+            return None
+        element = getattr(choice, "element", None)
+        if element is None:
+            return None
+        started = time.perf_counter()
+        try:
+            receipt = self.device.act("click" if step.action == "click" else "press",
+                                      element, step.text)
+        except Exception as exc:  # noqa: BLE001
+            return None
+        ms = round((time.perf_counter() - started) * 1000.0, 2)
+        self._last_element = element
+        return _step_outcome(step.action, True,
+                             f"menu item {element.label!r} pressed (query {query!r})",
+                             target={"role": element.role, "label": element.label,
+                                     "x": element.x, "y": element.y,
+                                     "w": element.w, "h": element.h},
+                             receipt=receipt, ms=ms, by="menu", _element=element)
 
     def _focus_editable_fallback(self) -> dict | None:
         """A window cannot take AXFocused; focus the app's single editable child."""

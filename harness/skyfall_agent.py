@@ -2613,6 +2613,10 @@ class SkyfallAgent:
             return _step_outcome("key", False, f"key: {type(exc).__name__}: {exc}",
                                  text=step.text)
         changed, why = self._key_landed(before, after)
+        if not changed:
+            noop = _focus_already_held(before, after, step.text)
+            if noop is not None:
+                changed, why = True, noop.reason
         if not changed and self.settle_retry_s > 0:
             # A key pressed while a sheet is still animating in (a Go to Folder
             # field, a rename field) can be dropped with the tree left exactly
@@ -2728,6 +2732,34 @@ def _checkbox_toggle(before: list[Element], after: list[Element],
                               f"{before_value!r} -> {after_value!r}", 0.95)
     return Verdict(False, f"{role} {target.label!r} value unchanged at "
                            f"{after_value!r} after the click", 0.9)
+
+
+FOCUS_FIELD_ROLES = ("field", "text field", "search field", "combo box", "editor")
+
+
+def _focus_already_held(before: list[Element], after: list[Element],
+                        combo: str) -> Verdict | None:
+    """A shortcut that focuses a text field is a verified no-op when it already has it.
+
+    cmd+L on a Safari window whose smart search field already holds the focus
+    changes nothing at all: the tree before and after is identical, the field
+    is still focused, and the next step types into it either way.
+    """
+    if "+" not in (combo or ""):
+        return None
+
+    def focused_field(elements: list[Element]) -> Element | None:
+        return next((e for e in elements
+                     if (e.meta or {}).get("focused")
+                     and (e.role or "").lower() in FOCUS_FIELD_ROLES), None)
+
+    was, now = focused_field(before), focused_field(after)
+    if was is None or now is None:
+        return None
+    if (was.role, was.label) != (now.role, now.label):
+        return None
+    return Verdict(True, f"focus was already on {now.role}:{now.label!r}; "
+                          f"{combo!r} changed nothing", 0.85)
 
 
 def _selection_noop(before: list[Element], after: list[Element],

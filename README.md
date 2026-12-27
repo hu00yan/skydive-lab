@@ -128,6 +128,19 @@ non-activating pill shows listening, transcript and result.
 `tools/skydive "instruction"` is the typed path and `tools/skydive once
 FILE.wav` replays a WAV as if spoken. See `docs/voice-command.md`.
 
+## Background first, virtual display second
+
+`harness/vdisplay.py` creates a headless `CGVirtualDisplay` head (private
+CoreGraphics class, same mechanism as BetterDisplay/DeskPad) through
+`harness/vdisplay.m`, and captures a display or one window through
+ScreenCaptureKit (`harness/sck_probe.swift`). `MacDriver.set_value()` writes a
+text control's `AXValue` without any key event or pointer move. The route a
+task should take (background AX -> virtual display -> exclusive screen) is
+the pure function `vdisplay.choose_mode`. See `docs/virtual-display.md`:
+22 of the 34 suite tasks can run purely through AX actions, 12 need pointer
+or key input; measured on this Mac (virtual head 368 ms create, SCK capture
+works, AX background switches work, one head at a time).
+
 ## What is not here
 
 Transport, multi-display composition, and model quality. `--source screen` is

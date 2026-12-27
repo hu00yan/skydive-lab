@@ -63,7 +63,8 @@ from cua_policy import Policy as CuaPolicy
 from cua_policy import Rect, TreeNode
 
 from .elements import Element
-from .skyfall_loop import Change, ListSource, SkyfallLoop, SystemClock, tree_verify
+from .skyfall_loop import (Change, ListSource, SkyfallLoop, SystemClock, settle_tree,
+                           tree_verify)
 from .verify import Verdict
 
 TARGET_VERBS = ("click", "press", "focus")
@@ -259,6 +260,33 @@ def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | No
                               f"{chosen.role}:{chosen.label!r}{note}")
 
 
+LINK_WORDS = frozenset({"link", "hyperlink"})
+LINK_ROLES = frozenset({"link"})
+
+
+def image_link_choice(query: str, elements: list[Element]) -> AgentChoice | None:
+    """The tree's only image-only link, for a query that names a link without a label.
+
+    Safari exposes an image-only link (`<a><img src=...></a>` with no alt) as a
+    link with no accessible name. When the query asks for a link and no label
+    matched, the one link the tree cannot name by text is the only candidate:
+    a vision-needed target resolved by elimination, with no model call.
+    """
+    words = set(re.findall(r"[a-z]+", (query or "").lower()))
+    if not (words & LINK_WORDS):
+        return None
+    links = [el for el in elements
+             if (el.role or "").lower() in LINK_ROLES
+             and (el.meta or {}).get("image_only")]
+    if len(links) != 1:
+        return None
+    chosen = links[0]
+    return AgentChoice(
+        chosen, "pruner", 0.0,
+        detail=(f"vision-needed link: {query!r} matched no label, and the tree has "
+                f"one image-only link {chosen.role}:{chosen.label!r}"))
+
+
 class ElementPolicy:
     """`cua_policy.Policy` behind the loop's `choose(query, elements)` contract.
 
@@ -274,9 +302,11 @@ class ElementPolicy:
     """
 
     def __init__(self, model=None, *, min_confidence: str = "certain",
-                 policy: CuaPolicy | None = None, label_fallback: bool = True):
+                 policy: CuaPolicy | None = None, label_fallback: bool = True,
+                 vision: Callable[[str, list[Element]], Any] | None = None):
         self.policy = policy or CuaPolicy(model, min_confidence=min_confidence)
         self.label_fallback = label_fallback
+        self.vision = vision
         self.last: AgentChoice | None = None
         self.decisions: list[dict] = []
 
@@ -299,6 +329,20 @@ class ElementPolicy:
             return choice
         if self.label_fallback and decision.by == "none" and decision.model_calls == 0:
             fallback = unique_label_choice(query, elements)
+            if fallback is None and self.vision is not None:
+                try:
+                    grounded = self.vision(query, elements)
+                except Exception:  # noqa: BLE001 - a vision failure declines
+                    grounded = None
+                if grounded is not None and getattr(grounded, "element", None) is not None:
+                    grounded.ms = (time.perf_counter() - started) * 1000.0
+                    grounded.decision = decision.as_dict()
+                    self.decisions.append({"status": "chosen", "by": "vision",
+                                           "reason": getattr(grounded, "detail", "")})
+                    self.last = grounded
+                    return grounded
+            if fallback is None:
+                fallback = image_link_choice(query, elements)
             if fallback is not None and fallback.element is not None:
                 fallback.ms = ms
                 fallback.detail = f"{fallback.detail} (cua_policy declined: {decision.reason})"
@@ -1450,8 +1494,10 @@ class DemoDevice:
         return {"ok": ok, "why": f"{element.label!r} {'has' if ok else 'does not have'} keyboard focus"}
 
     def verify_typed(self, element: Element, expected: str) -> dict:
+        from .driver import _text_landed
         seen = self.editor_text if self.document else ""
-        return {"expected": expected, "seen": seen, "ok": bool(expected) and expected in seen}
+        return {"expected": expected, "seen": seen,
+                "ok": bool(expected) and _text_landed(expected, seen)}
 
 
 # -------------------------------------------------------------------- agent
@@ -1505,14 +1551,18 @@ class SkyfallAgent:
                  planner: Any = None, library: Any = None, clock=None,
                  max_replans: int = 2, max_attempts: int = 64,
                  source_factory: Callable[[Change], Any] | None = None,
-                 abort: Callable[[], bool] | None = None):
+                 abort: Callable[[], bool] | None = None,
+                 settle_retry_s: float = 0.35,
+                 vision: Callable[[str, list[Element]], Any] | None = None):
         self.device = device
-        self.policy = policy if policy is not None else ElementPolicy()
+        hook = vision if vision is not None else self._link_vision()
+        self.policy = policy if policy is not None else ElementPolicy(vision=hook)
         self.planner = planner if planner is not None else TemplatePlanner()
         self.library = library
         self.clock = clock or SystemClock()
         self.max_replans = max(0, int(max_replans))
         self.max_attempts = max(1, int(max_attempts))
+        self.settle_retry_s = max(0.0, float(settle_retry_s))
         self.source_factory = source_factory or (
             lambda trigger: ListSource([trigger], clock=self.clock))
         self.abort = abort
@@ -1526,6 +1576,28 @@ class SkyfallAgent:
         self._pins_reused = 0
         self._pins_learned = 0
         self._session_id = ""
+
+    def _link_vision(self):
+        """The local vision grounder for image-only links, when this host has one."""
+        driver = getattr(self.device, "driver", None)
+        if driver is None:
+            return None
+        raw = os.environ.get("SKYFALL_VISION_LINKS", "1").strip().lower()
+        if raw in ("0", "false", "off", "no"):
+            return None
+        try:
+            from .skyfall_vision import (DEFAULT_MODEL, GemmaGrounder, ImageLinkVision,
+                                         RegionGrabber)
+            if not DEFAULT_MODEL.exists():
+                return None
+            try:
+                scale = float(driver.display.scale())
+            except Exception:  # noqa: BLE001
+                scale = 1.0
+        except Exception:  # noqa: BLE001 - no vision runtime on this machine
+            return None
+        return ImageLinkVision(grabber=RegionGrabber(), grounder=GemmaGrounder(),
+                               scale=scale)
 
     def _memory_call(self, name: str, default: Any = None) -> Any:
         fn = getattr(self.library, name, None) if self.library is not None else None
@@ -1977,6 +2049,8 @@ class SkyfallAgent:
             return False
         if not _stray_panel(tree):
             return False
+        if _is_permission_card(tree):
+            return False
         try:
             self.device.act("key", None, "escape")
             after = self._observe()
@@ -2051,7 +2125,7 @@ class SkyfallAgent:
             act=lambda action: self._act_target(step, action.element,
                                                 getattr(action, "kind", "")),
             verify=self._verify_for(step), clock=self.clock,
-            max_attempts=self.max_attempts)
+            max_attempts=self.max_attempts, settle_retry_s=self.settle_retry_s)
         started = time.perf_counter()
         records = loop.run_once()
         ms = (time.perf_counter() - started) * 1000.0
@@ -2103,6 +2177,9 @@ class SkyfallAgent:
                 toggled = _checkbox_toggle(before, after, getattr(choice, "element", None))
                 if toggled is not None:
                     return toggled
+                noop = _selection_noop(before, after, getattr(choice, "element", None))
+                if noop is not None:
+                    return noop
             for needle in needles:
                 low = needle.lower()
                 hit = any(low in (el.label or "").lower()
@@ -2343,6 +2420,14 @@ class SkyfallAgent:
             if full is not None and self._tree_key(before) != self._tree_key(full):
                 changed = True
                 why = "tree changed after key (full re-read)"
+        if self.settle_retry_s > 0:
+            # The tree can lag a key press (a focus ring, an address-bar
+            # popup): poll until it has been quiet for ~150 ms (cap 1.2 s).
+            settled = settle_tree(self._observe, before, after, clock=self.clock,
+                                  poll_s=0.05, quiet_s=0.15, cap_s=1.2)
+            if self._tree_key(before) != self._tree_key(settled):
+                changed = True
+                why = "tree changed after key (settle poll)"
         ok = changed
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("key", ok, why, text=step.text, receipt=receipt,
@@ -2403,6 +2488,27 @@ def _checkbox_toggle(before: list[Element], after: list[Element],
                            f"{after_value!r} after the click", 0.9)
 
 
+def _selection_noop(before: list[Element], after: list[Element],
+                    target: Element | None) -> Verdict | None:
+    """A click on an element that was already selected is a verified no-op.
+
+    Finder's icons and rows keep AXSelected across a click on the same item,
+    so the tree before and after is identical. The click cannot be shown to
+    have failed: E8 clicked the file E7 had just renamed (still selected).
+    """
+    if target is None:
+        return None
+    sig = _element_sig(target)
+    was = next((e for e in before if _element_sig(e) == sig), None)
+    now = next((e for e in after if _element_sig(e) == sig), None)
+    if was is None or now is None:
+        return None
+    if bool((was.meta or {}).get("selected")) and bool((now.meta or {}).get("selected")):
+        return Verdict(True, f"target {target.role}:{target.label!r} was already selected; "
+                              f"a click on a selected element is a no-op", 0.85)
+    return None
+
+
 def _label_hits(elements: list[Element], needle: str) -> int:
     """How many elements carry `needle` in their own label (a folder row)."""
     low = (needle or "").lower()
@@ -2437,6 +2543,28 @@ def _stray_panel(elements: list[Element]) -> bool:
     windows = {(el.meta or {}).get("window_index") for el in elements}
     windows.discard(None)
     return len(windows) > 1
+
+
+_PERMISSION_PHRASE = re.compile(
+    r"\b(would like to|wants to|is requesting|requests? (permission|access))\b"
+    r".{0,80}\b(notifications?|camera|microphone|location|contacts|photos?|access)\b",
+    re.IGNORECASE)
+_ALLOW_LABELS = frozenset({"allow", "allow once"})
+_DENY_LABELS = frozenset({"don’t allow", "don't allow", "block", "not now", "deny",
+                          "never allow"})
+
+
+def _is_permission_card(elements: list[Element]) -> bool:
+    """A browser/OS permission prompt: never dismissed with Escape.
+
+    Its buttons are the task's own target, so a card a failed step left on
+    screen is not a stray panel to close: the next attempt answers it.
+    """
+    labels = [(el.label or "").strip() for el in elements if el.label]
+    if any(_PERMISSION_PHRASE.search(label) for label in labels):
+        return True
+    low = {label.lower() for label in labels}
+    return bool(low & _ALLOW_LABELS) and bool(low & _DENY_LABELS)
 
 
 # ---------------------------------------------------------------------- cli

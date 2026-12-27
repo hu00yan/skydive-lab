@@ -1,0 +1,135 @@
+{
+  "instruction": "skylive E13: open Preview and show then hide the markup toolbar",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Preview"
+      },
+      {
+        "action": "click",
+        "target": "Markup",
+        "alternatives": [
+          "Show Markup Toolbar",
+          "标记"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "Markup",
+        "alternatives": [
+          "Hide Markup Toolbar",
+          "标记"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Preview'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Preview",
+      "receipt": {
+        "app": "Preview",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-preview-lab.png"
+      },
+      "ms": 694.3,
+      "at_ms": 10.4,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Markup",
+      "target": {
+        "role": "menuitem",
+        "label": "Show Markup Toolbar",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 392.53,
+      "decide_ms": 1.536,
+      "act_ms": 152.044,
+      "verify_ms": 190.695,
+      "react_ms": 394.129,
+      "ms": 737.7,
+      "expect": "",
+      "at_ms": 706.7,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: menuitem:'Show Markup Toolbar' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Markup",
+      "target": {
+        "role": "menuitem",
+        "label": "Show Markup Toolbar",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 185.78,
+      "decide_ms": 1.819,
+      "act_ms": 155.22,
+      "verify_ms": 28680.315,
+      "react_ms": 187.651,
+      "ms": 29025.17,
+      "expect": "",
+      "at_ms": 1921.3,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e13: open preview and show then hide the markup toolbar",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1160 chars",
+    "plan (script): open Preview; click Markup; click Markup",
+    "step 0 open verified: frontmost is 'Preview'",
+    "step 1 click verified: tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+    "step 2 click verified: tree re-read: menuitem:'Show Markup Toolbar' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 31058.02,
+  "reads": 6,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T020945-417794",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221347-7cb28c] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 0; flow s…\n- [run-20261226T221507-0d67bf] task: skylive T24: on the local Safari page open the alert lab and show then close the alert dialog / outcome: done via script; steps 4/4; reads 6; replans 0; calls 0 / memory: pi…\n- [run-20261227T020927-ef6509] task: skylive E10: open a new Finder window and show the green tag / outcome: failed via script; steps 2/2; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 0; flow no…\n## Pins\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Safari/Skyfall Safari Lab button 'Show alert' at 229,167 72x19\n- Safari/Skyfall Safari Lab link 'Open details' at 229,165 81x19\n- Notes/* button 'Search' at 1011,155 29x36\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36",
+  "task_id": "E13",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 31.84,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

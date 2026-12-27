@@ -230,6 +230,38 @@ def tree_digest(elements: list[Element]) -> tuple:
     return tuple(_key(e) for e in elements)
 
 
+def settle_tree(observe: Callable[[], list[Element]], before: list[Element],
+                after: list[Element], *, clock: Any, poll_s: float = 0.05,
+                quiet_s: float = 0.15, cap_s: float = 1.2) -> list[Element]:
+    """Poll the tree after an action until it stops changing (quiet `quiet_s`), capped.
+
+    The read right after a click or key can still be the old tree: a permission
+    card animating in, a focus ring one frame late, a menu closing. Polling
+    until ~150 ms pass with no change (cap 1.2 s) gives the action its chance
+    to land before the verify decides it did nothing. A tree that never
+    changes before the cap is returned unchanged and verifies as such.
+    """
+    if cap_s <= 0:
+        return after
+    deadline = clock.now() + cap_s
+    last = tree_digest(after)
+    changed_at = clock.now() if tree_digest(before) != last else None
+    while clock.now() < deadline:
+        if changed_at is not None and clock.now() - changed_at >= quiet_s:
+            break
+        clock.sleep(poll_s)
+        try:
+            fresh = list(observe() or [])
+        except Exception:  # noqa: BLE001 - a failed re-read keeps the last tree
+            break
+        key = tree_digest(fresh)
+        if key != last:
+            last = key
+            after = fresh
+            changed_at = clock.now()
+    return after
+
+
 def tree_verify(before: list[Element], after: list[Element], choice: Any) -> Verdict:
     """The default re-read check: did the tree actually change after the action?
 
@@ -272,7 +304,11 @@ class SkyfallLoop:
                  accept: Callable[[Change], bool] | None = None,
                  confirm: Callable[[Any], bool] | None = None,
                  barge: Callable[[Change], bool] | None = None,
-                 max_attempts: int = 64):
+                 max_attempts: int = 64,
+                 settle_retry_s: float = 0.0,
+                 settle_poll_s: float = 0.05,
+                 settle_quiet_s: float = 0.15,
+                 settle_cap_s: float = 1.2):
         self.query = query
         self.source = source
         self.observe = observe
@@ -285,6 +321,10 @@ class SkyfallLoop:
         self.confirm = confirm
         self.barge = barge
         self.max_attempts = max(1, max_attempts)
+        self.settle_retry_s = max(0.0, float(settle_retry_s or 0.0))
+        self.settle_poll_s = max(0.0, float(settle_poll_s))
+        self.settle_quiet_s = max(0.0, float(settle_quiet_s))
+        self.settle_cap_s = max(0.0, float(settle_cap_s))
         self.records: list[Record] = []
         self.stale_clicks = 0
         self.halted = False
@@ -442,6 +482,9 @@ class SkyfallLoop:
         t3 = self.clock.now()
         try:
             after = list(self.observe() or [])
+            after = settle_tree(self.observe, elements, after, clock=self.clock,
+                                poll_s=self.settle_poll_s, quiet_s=self.settle_quiet_s,
+                                cap_s=self.settle_cap_s)
         except Exception as exc:
             return self._make(pending, trigger_at, n_events, seen_at, observe_ms, decide_ms,
                               react_ms, act_ms, None, target, "error", by=by, calls=calls,
@@ -478,6 +521,33 @@ class SkyfallLoop:
                     verified = True
                     reason = (f"pointer click unchanged; AXPress verified: "
                               f"{pressed.reason} (confidence {pressed.confidence:.2f})")
+        if not verified and self.settle_retry_s > 0 and element is not None:
+            # The click was delivered while the panel was still settling and
+            # the tree stayed unchanged for the whole settle window: act once
+            # more while the target is still on screen before failing.
+            if any(_key(e) == _key(element) for e in after):
+                retry_started = self.clock.now()
+                try:
+                    self.act(Action("click", element, query))
+                except Exception:  # noqa: BLE001 - a refused retry leaves the first verdict
+                    pass
+                else:
+                    act_ms += (self.clock.now() - retry_started) * 1000.0
+                    try:
+                        after_retry = list(self.observe() or [])
+                        after_retry = settle_tree(self.observe, elements, after_retry,
+                                                  clock=self.clock,
+                                                  poll_s=self.settle_poll_s,
+                                                  quiet_s=self.settle_quiet_s,
+                                                  cap_s=self.settle_cap_s)
+                        retried = self.verify(elements, after_retry, choice)
+                    except Exception:  # noqa: BLE001
+                        retried = None
+                    if retried is not None and retried.changed:
+                        outcome = "verified"
+                        verified = True
+                        reason = (f"{retried.reason} (confidence {retried.confidence:.2f}); "
+                                  f"click retried once the settled tree stayed unchanged")
         return self._make(pending, trigger_at, n_events, seen_at, observe_ms, decide_ms,
                           react_ms, act_ms, verify_ms, target, outcome, by=by, calls=calls,
                           verified=verified, reason=reason), []

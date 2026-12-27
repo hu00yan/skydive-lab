@@ -1,0 +1,190 @@
+{
+  "instruction": "skylive T28: in the Finder list view rename alpha.txt to 报告.txt",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "alpha.txt"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "type",
+        "text": "报告"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 563.37,
+      "at_ms": 6.5,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: field:'alpha.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "alpha.txt",
+      "target": {
+        "role": "field",
+        "label": "alpha.txt",
+        "x": 534,
+        "y": 225,
+        "w": 59,
+        "h": 18
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 511.572,
+      "decide_ms": 4.542,
+      "act_ms": 213.231,
+      "verify_ms": 378.358,
+      "react_ms": 516.234,
+      "ms": 1108.02,
+      "expect": "",
+      "at_ms": 571.7,
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 764.44,
+      "at_ms": 1682.7,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '报告.txt'",
+      "by": "direct",
+      "calls": 0,
+      "text": "报告",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'alpha.txt'@563,234 (59x18, ax)",
+        "text": "报告",
+        "typed": "报告",
+        "characters": 2,
+        "unicode_fallback": 2,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 385.6,
+      "outcome": "verified",
+      "at_ms": 2448.9,
+      "index": 3
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 757.39,
+      "at_ms": 2837.9,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive t28: in the finder list view rename alpha.txt to 报告.txt",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1069 chars",
+    "plan (script): open Finder; click alpha.txt; key Return; type 报告; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: field:'alpha.txt' is gone after the action (confidence 0.90)",
+    "step 2 key verified: tree changed after key (settle poll)",
+    "step 3 type verified: read back '报告.txt'",
+    "step 4 key verified: tree changed after key (settle poll)"
+  ],
+  "wall_ms": 3598.31,
+  "reads": 10,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261227T031735-588a79",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T031032-f7915b] task: skylive T28: in the Finder list view rename alpha.txt to 报告.txt / outcome: done via script; steps 5/5; reads 10; replans 0; calls 0 / memory: pins reused 0, learned 2; flow…\n- [run-20261227T031727-769b05] task: skylive T27: in the Finder list view rename beta.txt to delta / outcome: done via script; steps 5/5; reads 10; replans 0; calls 0 / memory: pins reused 0, learned 2; flow sk…\n- [run-20261227T031021-76070c] task: skylive T27: in the Finder list view rename beta.txt to delta / outcome: failed via script; steps 1/1; reads 19; replans 0; calls 0 / memory: pins reused 0, learned 0; flow…\n## Pins\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- Finder/skyfall-eval radio 'list view' at 890,148 40x36\n- Finder/skyfall-eval field 'alpha.txt' at 534,225 59x18\n- Finder/skyfall-eval field 'beta.txt' at 534,285 53x18\n- Solo Arcanum/独弈 checkbox '战报 35' at 1450,34 49x22\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,191 89x19",
+  "task_id": "T28",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 0,
+  "wall_seconds": 4.31,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

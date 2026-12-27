@@ -299,5 +299,64 @@ class TestGemmaGrounder(unittest.TestCase):
         self.assertEqual(grounder.calls, 0)
 
 
+class LinkVisionTests(unittest.TestCase):
+    def test_crops_the_image_only_link_frame_and_grounds_it(self):
+        from harness.elements import Element
+        from harness.skyfall_vision import ImageLinkVision
+
+        seen = []
+
+        class Recorder:
+            def grab(self, target, name="shot"):
+                seen.append((target.frame, name))
+                return StubGrabber().grab(target, name=name)
+
+        links = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Back to home", 229, 380, 89, 19, "ax", 1.0, {}),
+        ]
+        vision = ImageLinkVision(grabber=Recorder(), grounder=StubGrounder(grid=(500, 500)),
+                                 scale=2.0)
+        choice = vision("arrow link", links)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.label, "go.svg")
+        self.assertEqual(choice.by, "vision")
+        self.assertEqual(choice.calls, 1)
+        self.assertEqual(seen, [((229, 267, 80, 40), "link-vision-1")])
+        summary = vision.summary()
+        self.assertEqual(summary["attempts"], 1)
+        self.assertEqual(summary["landed"], 1)
+        self.assertEqual(summary["hit_rate"], 1.0)
+
+    def test_no_image_only_link_means_no_capture(self):
+        from harness.elements import Element
+        from harness.skyfall_vision import ImageLinkVision
+
+        class Never:
+            def grab(self, target, name="shot"):
+                raise AssertionError("no capture expected")
+
+        links = [Element("link", "Plain details link", 229, 330, 100, 19, "ax", 1.0, {})]
+        vision = ImageLinkVision(grabber=Never(), grounder=StubGrounder())
+        self.assertIsNone(vision("arrow link", links))
+
+    def test_region_grabber_screencaptures_the_frame_rect(self):
+        from harness.skyfall_vision import RegionGrabber
+
+        calls = []
+
+        def runner(args):
+            calls.append(args)
+            png_with_size(Path(args[-1]), 160, 80)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            grabber = RegionGrabber(out_dir=Path(tmp), runner=runner)
+            shot = grabber.grab(target(x=100, y=50, w=80, h=40, scale=2.0))
+        self.assertEqual(calls[0][-2], "100,50,80,40")
+        self.assertEqual((shot.width, shot.height), (160, 80))
+        self.assertEqual(shot.frame, (100, 50, 80, 40))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,6 +32,21 @@ from .elements import Element
 ACTIONS = ("click", "press", "focus", "type", "key", "scroll", "open")
 
 
+def _text_landed(expected: str, seen: str) -> bool:
+    """Did `expected` land in `seen`? Exact first, then ignoring whitespace and case.
+
+    An IME or input-source change can space the characters out ("s k y fa l l"
+    for "skyfall"): the same characters in order still prove the text arrived.
+    """
+    if not expected:
+        return False
+    if expected in seen:
+        return True
+    compact_expected = "".join(expected.split()).casefold()
+    compact_seen = "".join(seen.split()).casefold()
+    return bool(compact_expected) and compact_expected in compact_seen
+
+
 class Unsupported(RuntimeError):
     """This host cannot do that, or cannot prove it can. Never silently faked."""
 
@@ -103,6 +118,10 @@ class Driver(ABC):
         """Put keyboard focus on the element without a pointer."""
         raise Unsupported(f"{self.name}: no focus control")
 
+    def set_value(self, element: Element, text: str) -> dict:
+        """Write text into a control through its accessibility value, no keys."""
+        raise Unsupported(f"{self.name}: cannot set an element's value")
+
     def type_text(self, text: str) -> dict:
         raise Unsupported(f"{self.name}: no keyboard input")
 
@@ -135,7 +154,7 @@ class Driver(ABC):
     def verify_typed(self, element: Element, expected: str) -> dict:
         seen = self.read_text(element)
         return {"expected": expected, "seen": seen,
-                "ok": bool(expected) and expected in seen}
+                "ok": bool(expected) and _text_landed(expected, seen)}
 
     def act(self, action: str, element: Element | None = None, text: str = "",
             **kw) -> dict:

@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Finder"}, {"action": "click", "target": "gamma.txt"}, {"action": "key", "text": "cmd+delete"}]}

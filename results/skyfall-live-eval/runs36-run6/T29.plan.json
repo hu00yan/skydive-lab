@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Notes"}, {"action": "click", "target": "skyfall-eval-scratch", "alternatives": ["skyfall-eval-scratch, skyfall base line"]}, {"action": "focus", "target": "editable area"}, {"action": "type", "text": "中文笔记一行"}]}

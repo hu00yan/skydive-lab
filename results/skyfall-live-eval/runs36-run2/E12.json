@@ -1,0 +1,78 @@
+{
+  "instruction": "skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it",
+  "status": "failed",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "skyfall-eval-scratch",
+        "alternatives": [
+          "skyfall-eval-scratch, skyfall base line"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "skyfall note line"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 411.73,
+      "at_ms": 6.0,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: skyfall-eval-scratch: unique-label declined: 2 substring matches for 'skyfall-eval-scratch' (Skyfall note lineskyfall note line中文Skyfall note lineskyfall-eval-scratch Sky fall base lineskyfall note line, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval-scratch\nSky fall base lineskyfall note line); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (Skyfall note lineskyfall note line中文Skyfall note lineskyfall-eval-scratch Sky fall base lineskyfall note line, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval…, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval-scratch\nSky fall base lineskyfall note line); this one is the model's call); skyfall-eval-scratch, skyfall base line: deterministic declined: 2 candidates and the instruction does not say which (Skyfall note lineskyfall note line中文Skyfall note lineskyfall-eval-scratch Sky fall base lineskyfall note line, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval-scratch\nSky fall base lineskyfall note line); this one is the model's call",
+  "log": [
+    "memory prefix injected: 12 lines, 1158 chars",
+    "plan (script): open Notes; click skyfall-eval-scratch; focus editable area; type skyfall note line",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click failed: skyfall-eval-scratch: unique-label declined: 2 substring matches for 'skyfall-eval-scratch' (Skyfall note lineskyfall note line中文Skyfall note lineskyfall-eval-scratch Sky fall base lineskyfall note line, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval-scratch\nSky fall base lineskyfall note line); ambiguous (cua_policy declined: deterministic declined: 3 candidates and the instruction does not say which (Skyfall note lineskyfall note line中文Skyfall note lineskyfall-eval-scratch Sky fall base lineskyfall note line, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval…, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval-scratch\nSky fall base lineskyfall note line); this one is the model's call); skyfall-eval-scratch, skyfall base line: deterministic declined: 2 candidates and the instruction does not say which (Skyfall note lineskyfall note line中文Skyfall note lineskyfall-eval-scratch Sky fall base lineskyfall note line, Skyfall note lineskyfall note line中文笔记一行Skyfall note lineskyfall-eval-scratch\nSky fall base lineskyfall note line); this one is the model's call"
+  ],
+  "wall_ms": 1695.26,
+  "reads": 5,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "run-20261227T020940-4acf17",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T221341-977be1] task: skylive E12: open Notes, open the skyfall-eval-scratch note, and type a line into it / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins reused…\n- [run-20261226T221555-16508f] task: skylive T29: open Notes, open the skyfall-eval-scratch note, and type a Chinese line into it / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pin…\n- [run-20261227T020933-933852] task: skylive E11: open Notes and search for skyfall / outcome: failed via script; steps 2/2; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 1; flow none (none) / no…\n## Pins\n- Notes/* editor 'Skyfall note lineskyfall note lineSkyfall note…' at 685,199 571x602\n- Notes/* editor 'Skyfall note lineSkyfall note lineskyfall-eval-…' at 685,199 571x602\n- Notes/* editor 'Skyfall note lineskyfall-eval-scratch Sky fall…' at 685,199 571x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base lineskyfall…' at 685,199 571x602\n- Notes/* editor 'skyfall-eval-scratch Sky fall base line' at 685,199 571x602\n- Notes/* text 'skyfall-eval-scratch' at 518,256 135x18",
+  "task_id": "E12",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 1,
+  "wall_seconds": 2.48,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

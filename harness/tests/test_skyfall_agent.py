@@ -16,8 +16,8 @@ import unittest
 from pathlib import Path
 
 from harness.elements import Element
-from harness.skyfall_agent import (AgentResult, CompositePlanner, DemoDevice, DriverDevice,
-                                  parse_window_bindings,
+from harness.skyfall_agent import (AgentChoice, AgentResult, CompositePlanner, DemoDevice,
+                                  DriverDevice, parse_window_bindings,
                                    ElementPolicy, JsonlFlowLibrary,
                                    MemoryLayerBridge, ModelPlanner, Plan,
                                    PlanStep, ScriptPlanner, SkyfallAgent,
@@ -726,7 +726,7 @@ class SkyfallMemoryTests(unittest.TestCase):
             fresh = SkyfallAgent(DemoDevice(), planner=ScriptPlanner(plan),
                                  library=library).run("memory two clicks")
             self.assertEqual(fresh.status, "done")
-            self.assertEqual(fresh.reads, 4)
+            self.assertEqual(fresh.reads, 10)   # 4 + settle polls after each click
             self.assertEqual([s.get("by") for s in fresh.steps], ["direct", "pruner", "pruner"])
             self.assertEqual(fresh.pins_learned, 2)
 
@@ -1195,6 +1195,212 @@ class WindowBindingTests(unittest.TestCase):
             {"Finder": "skyfall-eval", "TextEdit": "scratch.txt"})
         with self.assertRaises(ValueError):
             parse_window_bindings(["Finder"])
+
+
+class PermissionCardSafari(DemoDevice):
+    """Safari whose notification permission card only answers a settled click.
+
+    `dismiss_on_click=2` models the measured race: the first click lands while
+    the card is still animating in and does nothing; the click after the
+    settle wait dismisses it. `99` never dismisses and must fail without
+    closing the card with Escape.
+    """
+
+    def __init__(self, *, dismiss_on_click: int = 2):
+        super().__init__()
+        self.app = "Safari"
+        self.card = False
+        self.clicks = 0
+        self.dismiss_on_click = dismiss_on_click
+        self.escaped = False
+
+    def observe(self):
+        out = [Element("window", "Skyfall Safari Lab", 100, 100, 700, 400, "code"),
+               Element("button", "Ask notifications", 229, 167, 103, 19, "code",
+                       meta={"actions": ["AXPress"]})]
+        if self.card:
+            out += [
+                Element("sheet", "Safari", 200, 200, 400, 120, "code"),
+                Element("text", "This website would like to send you notifications "
+                                "in Notification Center.", 220, 220, 300, 30, "code"),
+                Element("button", "Don’t Allow", 229, 300, 90, 24, "code",
+                        meta={"actions": ["AXPress"]}),
+                Element("button", "Allow", 330, 300, 60, 24, "code",
+                        meta={"actions": ["AXPress"]}),
+            ]
+        return out
+
+    def act(self, action, element=None, text=""):
+        label = None if element is None else element.label
+        if action == "click" and label == "Ask notifications":
+            self.actions.append({"action": "click", "target": label, "text": text})
+            self.card = True
+            return {"did": "clicked", "label": label}
+        if action == "click" and label == "Don’t Allow":
+            self.actions.append({"action": "click", "target": label, "text": text})
+            self.clicks += 1
+            if self.clicks >= self.dismiss_on_click:
+                self.card = False
+            return {"did": "clicked", "label": label}
+        if action == "key" and text == "escape":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            self.escaped = True
+            self.card = False
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
+class SettlingKeySafari(DemoDevice):
+    """Safari whose cmd+l focus change shows up only on the read after a lag."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Safari"
+        self.reads = 0
+
+    def observe(self):
+        self.reads += 1
+        focused = self.reads >= 3
+        return [
+            Element("window", "Skyfall Safari Lab", 100, 100, 700, 400, "code"),
+            Element("field", "smart search field", 100, 120, 300, 24, "code",
+                    meta={"focused": focused}),
+        ]
+
+    def act(self, action, element=None, text=""):
+        if action == "key":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
+class SelectedFinder(DemoDevice):
+    """Finder whose list item is already selected; a click changes nothing."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+
+    def observe(self):
+        return [
+            Element("window", "Finder — 下载", 0, 0, 400, 24, "code"),
+            Element("row", "下载", 10, 40, 160, 24, "code", meta={"selected": True}),
+            Element("cell", "gamma.txt", 220, 40, 240, 24, "code",
+                    meta={"selected": True}),
+        ]
+
+    def act(self, action, element=None, text=""):
+        if action == "click":
+            self.actions.append({"action": "click",
+                                 "target": None if element is None else element.label,
+                                 "text": text})
+            return {"did": "clicked"}
+        return super().act(action, element, text)
+
+
+class HardSuiteFixTests(unittest.TestCase):
+    def test_a_click_on_an_already_selected_item_verifies_as_a_noop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="gamma.txt")]))
+            result = SkyfallAgent(SelectedFinder(), planner=planner,
+                                  library=_library(tmp), clock=FakeClock()).run(
+                                      "select gamma")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertIn("already selected", result.steps[0]["reason"])
+
+    def test_ime_spaced_read_back_still_counts_as_landed(self):
+        from harness.driver import _text_landed
+        self.assertTrue(_text_landed("skyfall", "s k y fa l l"))
+        self.assertFalse(_text_landed("skyfall", "skylab"))
+        device = DemoDevice()
+        device.document = True
+        device.editor_text = "s k y fa l l"
+        check = device.verify_typed(
+            Element("editor", "editable area", 0, 0, 1, 1, "code"), "skyfall")
+        self.assertTrue(check["ok"])
+
+    def test_a_key_whose_tree_change_lags_verifies_on_the_settle_re_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = SettlingKeySafari()
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("key", text="cmd+l")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("focus the address bar")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertIn("settle", result.steps[0]["reason"])
+
+    def test_permission_card_click_racing_a_settling_card_is_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = PermissionCardSafari(dismiss_on_click=2)
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="Ask notifications"),
+                PlanStep("click", target="Don’t Allow")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("decline the notification card")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.clicks, 2)
+            self.assertFalse(device.card)
+            self.assertFalse(device.escaped)
+            self.assertIn("settle", result.steps[-1]["reason"])
+
+    def test_a_failed_permission_card_is_not_dismissed_with_escape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = PermissionCardSafari(dismiss_on_click=99)
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="Ask notifications"),
+                PlanStep("click", target="Don’t Allow")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("decline the notification card")
+            self.assertEqual(result.status, "failed")
+            self.assertFalse(device.escaped)
+            self.assertTrue(device.card)
+
+    def test_the_only_image_only_link_answers_a_link_query_without_a_model(self):
+        els = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Plain details link", 229, 330, 100, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+            Element("link", "Back to home", 229, 380, 89, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+        ]
+        choice = ElementPolicy().choose("arrow link", els)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.label, "go.svg")
+        self.assertEqual(choice.calls, 0)
+        self.assertIn("image-only link", choice.detail)
+
+    def test_two_image_only_links_stay_ambiguous(self):
+        els = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "back.svg", 229, 330, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Plain details link", 229, 380, 100, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+        ]
+        choice = ElementPolicy().choose("arrow link", els)
+        self.assertIsNone(choice.element)
+
+    def test_the_vision_hook_grounds_an_image_only_link_before_the_unique_fallback(self):
+        calls = []
+
+        def vision(query, elements):
+            calls.append(query)
+            link = next(e for e in elements if (e.meta or {}).get("image_only"))
+            return AgentChoice(link, "vision", 1.0, calls=1, detail="vision: grounded")
+
+        els = [
+            Element("link", "go.svg", 229, 267, 80, 40, "ax", 1.0,
+                    {"image_only": True, "actions": ["AXPress"]}),
+            Element("link", "Back to home", 229, 380, 89, 19, "ax", 1.0,
+                    {"actions": ["AXPress"]}),
+        ]
+        choice = ElementPolicy(vision=vision).choose("arrow link", els)
+        self.assertEqual(calls, ["arrow link"])
+        self.assertEqual(choice.by, "vision")
+        self.assertEqual(choice.element.label, "go.svg")
 
 
 if __name__ == "__main__":

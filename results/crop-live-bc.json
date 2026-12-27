@@ -1,7 +1,7 @@
 {
  "holder": "jam_01MATH8Z1XE9PAQDG8MQH1S3GE",
- "started": "2026-12-27T09:46:51+0800",
- "frontmost_before": "Capy",
+ "started": "2026-12-27T09:57:09+0800",
+ "frontmost_before": "Finder",
  "work": "/tmp/skyfall-crop-live",
  "phase_b": {
   "result": {
@@ -28,39 +28,79 @@
    "reused": false,
    "flow_id": null,
    "recorded": false,
-   "reason": "step 0 click failed: Vision lab: crop capture failed: capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)",
+   "reason": "step 0 click failed: Vision lab: observe: WindowMismatch(\"bound window 'Skyfall Safari Lab' is not open in 'Safari'; open windows are ['Safari']\")",
    "log": [
     "plan (script): click Vision lab; click arrow link",
-    "step 0 click failed: Vision lab: crop capture failed: capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)"
+    "step 0 click failed: Vision lab: observe: WindowMismatch(\"bound window 'Skyfall Safari Lab' is not open in 'Safari'; open windows are ['Safari']\")"
    ],
-   "wall_ms": 1165.01,
+   "wall_ms": 6604.66,
    "reads": 3,
    "pins_reused": 0,
    "pins_learned": 0,
    "summary_id": "",
    "memory_prefix": ""
   },
-  "load_ms": 6776.6,
-  "wall_ms": 8499.3,
+  "load_ms": 14294.4,
+  "wall_ms": 21442.6,
   "details_visible": false,
   "crop_steps": [
    {
     "query": "Vision lab",
     "trigger": "no-match",
-    "nodes": 2,
-    "outcome": "error",
-    "error": "capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)",
-    "total_ms": 440.24
-   },
-   {
-    "query": "Vision lab",
-    "trigger": "no-match",
-    "nodes": 121,
-    "outcome": "error",
-    "error": "capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)",
-    "total_ms": 225.17
+    "nodes": 27,
+    "outcome": "no-point",
+    "scope": "region",
+    "rect": [
+     229,
+     133,
+     149,
+     38
+    ],
+    "image_px": [
+     298,
+     76
+    ],
+    "bytes": 6468,
+    "capture_ms": 21.24,
+    "encode_ms": 0.0,
+    "roundtrip_ms": 0.0,
+    "window_ids": [
+     69168
+    ],
+    "call_ms": 2800.4,
+    "grid": null,
+    "raw": "I'm sorry, but I cannot point to \"Vision lab\" in the image you provided. The image only contains the text \"Notify Lab\".",
+    "error": "no usable point in the reply",
+    "total_ms": 3208.78
    }
   ]
  },
- "ended": "2026-12-27T09:47:10+0800"
+ "phase_c": {
+  "nodes": 247,
+  "tree_choice": {
+   "by": "pruner",
+   "detail": "the only candidate that matches (zulu-target.txt)",
+   "target": "zulu-target.txt"
+  },
+  "tree_ms": 1.85,
+  "load_ms": 2968.2,
+  "crop_choice": {
+   "by": "pruner",
+   "detail": "the only candidate that matches (zulu-target.txt)",
+   "point": [
+    539,
+    1087
+   ]
+  },
+  "choose_ms": 575.0,
+  "target_rect": [
+   538,
+   1086,
+   93,
+   18
+  ],
+  "point_in_target_rect": true,
+  "crop_steps": []
+ },
+ "ended": "2026-12-27T09:57:41+0800"
 }

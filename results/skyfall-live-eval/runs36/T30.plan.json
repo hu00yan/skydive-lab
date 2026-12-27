@@ -1,0 +1,1 @@
+{"steps": [{"action": "open", "app": "Finder"}, {"action": "click", "target": "item-03.txt"}, {"action": "scroll", "text": "-40"}, {"action": "click", "target": "zulu-target.txt"}]}

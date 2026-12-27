@@ -170,11 +170,17 @@ def prepare_task_state(spec: dict, state: str) -> dict:
     """Restore the start state a task declares; setup, never measured."""
     from harness.driver_macos import MacDriver
     from harness.skyfall_agent import screen_lock
-    from harness.skyfall_setup import SetupError, reset_batch, reset_settings
+    from harness.skyfall_setup import (SetupError, reset_batch, reset_finder_eval,
+                                       reset_finder_list, reset_safari,
+                                       reset_scroll_lab, reset_settings)
 
     dispatch = {
         "finder-batch": reset_batch,
         "settings-appearance": reset_settings,
+        "finder-eval": reset_finder_eval,
+        "finder-list": reset_finder_list,
+        "finder-scroll": reset_scroll_lab,
+        "safari-index": reset_safari,
     }
     if state not in dispatch:
         print(f"unknown prepare_state {state!r} before task (pass stopped)")
@@ -193,11 +199,13 @@ def prepare_task_state(spec: dict, state: str) -> dict:
 def cleanup_pass(spec: dict, setup_report: dict) -> dict:
     from harness.driver_macos import MacDriver
     from harness.skyfall_agent import screen_lock
-    from harness.skyfall_setup import cleanup_extra_windows
+    from harness.skyfall_setup import cleanup_extra_windows, stop_lab_server
 
     driver = MacDriver(allow_foreground=True, min_idle=0, probe_capture=False)
     with screen_lock():
         report = cleanup_extra_windows(spec, driver, setup_report.get("apps"))
+        if spec.get("lab_server"):
+            report["lab_server"] = stop_lab_server()
     print("cleanup: " + json.dumps(report, ensure_ascii=False))
     return report
 

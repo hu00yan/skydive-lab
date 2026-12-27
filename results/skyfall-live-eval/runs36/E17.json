@@ -1,0 +1,121 @@
+{
+  "instruction": "skylive E17: open System Settings, show the General pane, then show About",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "System Settings"
+      },
+      {
+        "action": "click",
+        "target": "General"
+      },
+      {
+        "action": "click",
+        "target": "About"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'System Settings'",
+      "by": "direct",
+      "calls": 0,
+      "app": "System Settings",
+      "receipt": {
+        "app": "System Settings",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 365.98,
+      "at_ms": 4.6,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "pointer click unchanged; AXPress verified: tree re-read: button:'General' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "General",
+      "target": {
+        "role": "button",
+        "label": "General",
+        "x": 459,
+        "y": 195,
+        "w": 76,
+        "h": 24
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 834.486,
+      "decide_ms": 5.098,
+      "act_ms": 365.018,
+      "verify_ms": 410.031,
+      "react_ms": 839.706,
+      "ms": 2038.07,
+      "expect": "",
+      "at_ms": 372.1,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'About' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "About",
+      "target": {
+        "role": "button",
+        "label": "About",
+        "x": 694,
+        "y": 433,
+        "w": 468,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 348.437,
+      "decide_ms": 0.687,
+      "act_ms": 189.137,
+      "verify_ms": 449.765,
+      "react_ms": 349.189,
+      "ms": 988.25,
+      "expect": "",
+      "at_ms": 2413.4,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e17: open system settings, show the general pane, then show about",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1180 chars",
+    "plan (script): open System Settings; click General; click About",
+    "step 0 open verified: frontmost is 'System Settings'",
+    "step 1 click verified: pointer click unchanged; AXPress verified: tree re-read: button:'General' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: button:'About' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 3405.55,
+  "reads": 5,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T221409-eac09b",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T215826-a4ee5e] task: skylive E17: open System Settings, show the General pane, then show About / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned…\n- [run-20261226T215835-b6a76b] task: skylive E18: open System Settings, show the Displays pane, then return to Appearance / outcome: done via script; steps 3/3; reads 4; replans 0; calls 0 / memory: pins reused…\n- [run-20261226T221347-7cb28c] task: skylive E13: open Preview and show then hide the markup toolbar / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 0; flow s…\n## Pins\n- Safari/Skyfall Safari Lab link 'Open details' at 229,165 81x19\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- System Settings/* button 'About' at 694,433 468x48\n- System Settings/* button 'General' at 459,195 76x24\n- Safari/Skyfall Safari Lab button 'Toggle panel' at 229,303 83x19\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,165 89x19\n- Notes/* editor 'Skyfall note lineSkyfall note lineskyfall-eval-…' at 685,199 571x602\n- Notes/* field 'skyfall' at 1008,155 240x36",
+  "task_id": "E17",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 4.01,
+  "window_bindings": {}
+}

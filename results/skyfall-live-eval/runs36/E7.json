@@ -1,0 +1,190 @@
+{
+  "instruction": "skylive E7: rename alpha.txt to gamma in the Finder window",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "alpha.txt"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      },
+      {
+        "action": "type",
+        "text": "gamma"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 650.19,
+      "at_ms": 4.2,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: image:'alpha.txt' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "alpha.txt",
+      "target": {
+        "role": "image",
+        "label": "alpha.txt",
+        "x": 522,
+        "y": 205,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 931.573,
+      "decide_ms": 5.167,
+      "act_ms": 206.648,
+      "verify_ms": 575.407,
+      "react_ms": 936.84,
+      "ms": 1719.16,
+      "expect": "",
+      "at_ms": 656.4,
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1341.8,
+      "at_ms": 2378.9,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'gamma.txt'",
+      "by": "direct",
+      "calls": 0,
+      "text": "gamma",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "image:'alpha.txt'@554,237 (64x64, ax)",
+        "text": "gamma",
+        "typed": "gamma",
+        "characters": 5,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 796.29,
+      "outcome": "verified",
+      "at_ms": 3722.7,
+      "index": 3
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1317.94,
+      "at_ms": 4521.8,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e7: rename alpha.txt to gamma in the finder window",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 14 lines, 1155 chars",
+    "plan (script): open Finder; click alpha.txt; key Return; type gamma; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: image:'alpha.txt' is gone after the action (confidence 0.90)",
+    "step 2 key verified: tree changed after key",
+    "step 3 type verified: read back 'gamma.txt'",
+    "step 4 key verified: tree changed after key"
+  ],
+  "wall_ms": 5843.34,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 2,
+  "summary_id": "run-20261226T221304-6dc9af",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261226T215720-ef51c7] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 7; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfal…\n- [run-20261226T215843-ef596c] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pins…\n- [run-20261226T215728-b48b52] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: done via script; steps 3/3; reads 6; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:skyli…\n## Pins\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 522,205 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/batch image 'one.txt' at 522,205 64x64\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,165 89x19\n- Finder/skyfall-eval checkbox 'Show item info' at 755,377 97x16\n- Finder/skyfall-eval field 'untitled folder' at 513,500 82x15\n- Finder/skyfall-eval radio 'icon view' at 850,148 40x36",
+  "task_id": "E7",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 5,
+  "returncode": 0,
+  "wall_seconds": 6.49,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt",
+    "Preview": "skyfall-preview-lab.png",
+    "Safari": "Skyfall Safari Lab"
+  }
+}

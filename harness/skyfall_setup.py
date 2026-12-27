@@ -256,9 +256,33 @@ def reset_finder(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
     return {"window": title, "view": view, "folder": str(folder)}
 
 
+def _revert_textedit_alert(driver, wait) -> bool:
+    """Press Revert on TextEdit's "could not be autosaved" alert, if it is up.
+
+    The file on disk is the fixture; the in-memory text is the leftover. Revert
+    reloads the (empty) file and clears the alert.
+    """
+    try:
+        elements = driver.elements(app="TextEdit")
+    except Exception:  # noqa: BLE001
+        return False
+    button = next((e for e in elements
+                   if (e.role or "").lower() == "button"
+                   and "revert" in (e.label or "").lower()), None)
+    if button is None:
+        return False
+    try:
+        driver.press(button)
+        wait(0.4)
+    except Exception:  # noqa: BLE001
+        return False
+    return True
+
+
 def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
                    timeout: float = 8.0) -> dict:
     doc = Path(str(spec["textedit_document"])).expanduser()
+    _revert_textedit_alert(driver, wait)
     _close_standard_windows(driver, "TextEdit", wait=wait)
     _dismiss_unsaved_prompt(driver, "TextEdit", wait=wait)
     _close_standard_windows(driver, "TextEdit", wait=wait)
@@ -271,6 +295,7 @@ def reset_textedit(spec: dict, driver, *, run=subprocess.run, wait=time.sleep,
         wait(0.2)
     else:
         raise SetupError(f"TextEdit did not open a window for {doc}")
+    _revert_textedit_alert(driver, wait)
     cleared = _empty_textedit_editor(driver, wait)
     if not cleared:
         raise SetupError(f"TextEdit document {doc.name!r} still shows leftover text "

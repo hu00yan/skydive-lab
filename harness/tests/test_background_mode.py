@@ -203,6 +203,21 @@ class BackgroundAgentTests(unittest.TestCase):
         self.assertEqual(result.status, "done", result.reason)
         self.assertEqual(driver.texts["doc"], "后台文字 42")
 
+    def test_focus_step_resolves_without_pressing(self):
+        driver = FakeBgDriver()
+        agent, driver = self._agent([
+            PlanStep("open", app="TextEdit"),
+            PlanStep("focus", target="editable area"),
+            PlanStep("type", text="后台文字 42"),
+        ], driver=driver)
+        result = agent.run("输字")
+        self.assertEqual(result.status, "done", result.reason)
+        focus_step = result.steps[1]
+        self.assertEqual(focus_step["action"], "focus")
+        self.assertIn("needs no keyboard focus", focus_step["reason"])
+        self.assertFalse(any(c[:2] == ("act", "focus") for c in driver.calls))
+        self.assertEqual(driver.texts["doc"], "后台文字 42")
+
     def test_pointer_only_step_fails_with_background_refusal(self):
         agent, driver = self._agent([
             PlanStep("open", app="TextEdit"),

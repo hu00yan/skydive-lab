@@ -1,0 +1,66 @@
+{
+ "holder": "jam_01MATH8Z1XE9PAQDG8MQH1S3GE",
+ "started": "2026-12-27T09:46:51+0800",
+ "frontmost_before": "Capy",
+ "work": "/tmp/skyfall-crop-live",
+ "phase_b": {
+  "result": {
+   "instruction": "skylive T32: on the local Safari page open the vision lab and click the arrow image link",
+   "status": "failed",
+   "plan_source": "script",
+   "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+     {
+      "action": "click",
+      "target": "Vision lab"
+     },
+     {
+      "action": "click",
+      "target": "arrow link"
+     }
+    ]
+   },
+   "steps": [],
+   "replans": 0,
+   "calls": 0,
+   "reused": false,
+   "flow_id": null,
+   "recorded": false,
+   "reason": "step 0 click failed: Vision lab: crop capture failed: capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)",
+   "log": [
+    "plan (script): click Vision lab; click arrow link",
+    "step 0 click failed: Vision lab: crop capture failed: capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)"
+   ],
+   "wall_ms": 1165.01,
+   "reads": 3,
+   "pins_reused": 0,
+   "pins_learned": 0,
+   "summary_id": "",
+   "memory_prefix": ""
+  },
+  "load_ms": 6776.6,
+  "wall_ms": 8499.3,
+  "details_visible": false,
+  "crop_steps": [
+   {
+    "query": "Vision lab",
+    "trigger": "no-match",
+    "nodes": 2,
+    "outcome": "error",
+    "error": "capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)",
+    "total_ms": 440.24
+   },
+   {
+    "query": "Vision lab",
+    "trigger": "no-match",
+    "nodes": 121,
+    "outcome": "error",
+    "error": "capture: VisionError: crop (221, 33, 1291, 885) falls outside (221, 64, 1291, 885)",
+    "total_ms": 225.17
+   }
+  ]
+ },
+ "ended": "2026-12-27T09:47:10+0800"
+}

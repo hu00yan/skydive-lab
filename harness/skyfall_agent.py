@@ -2612,6 +2612,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--window", action="append", default=[], metavar="APP=TITLE",
                         help="live only: bind APP's steps to the window titled TITLE "
                              "(repeatable; refuse when another window is in front)")
+    parser.add_argument("--crop-vision", action="store_true",
+                        help="live only: when the tree policy refuses, crop the window (or "
+                             "matching element region) with ScreenCaptureKit and ground the "
+                             "point with Gemma 4 E2B (env SKYFALL_CROP=1 also enables it)")
+    parser.add_argument("--crop-threshold", type=int, default=200,
+                        help="node count above which a refusal is recorded as a big-tree trigger")
     args = parser.parse_args(argv)
     bindings = parse_window_bindings(args.window)
 
@@ -2640,7 +2646,15 @@ def main(argv: list[str] | None = None) -> int:
             with driver.foreground(budget=args.budget):
                 device = DriverDevice(driver, window_bindings=bindings,
                                       incremental=incremental_default())
-                agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
+                policy = None
+                if args.crop_vision or os.environ.get("SKYFALL_CROP", "") in ("1", "true", "yes"):
+                    from .skyfall_clip import ClipCapturer, CropVisionPolicy
+                    from .skyfall_vision import GemmaGrounder
+
+                    policy = CropVisionPolicy(
+                        ElementPolicy(), device=device, capturer=ClipCapturer(),
+                        grounder=GemmaGrounder(), max_nodes=args.crop_threshold)
+                agent = SkyfallAgent(device, policy=policy, planner=planner, **agent_kwargs)
                 result = agent.run(args.instruction)
     except TimeoutError as exc:
         result = AgentResult(args.instruction, "failed", reason=str(exc))

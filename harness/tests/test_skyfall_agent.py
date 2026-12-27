@@ -1250,7 +1250,41 @@ class PermissionCardSafari(DemoDevice):
         return super().act(action, element, text)
 
 
+class SettlingKeySafari(DemoDevice):
+    """Safari whose cmd+l focus change shows up only on the read after a lag."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Safari"
+        self.reads = 0
+
+    def observe(self):
+        self.reads += 1
+        focused = self.reads >= 3
+        return [
+            Element("window", "Skyfall Safari Lab", 100, 100, 700, 400, "code"),
+            Element("field", "smart search field", 100, 120, 300, 24, "code",
+                    meta={"focused": focused}),
+        ]
+
+    def act(self, action, element=None, text=""):
+        if action == "key":
+            self.actions.append({"action": "key", "target": None, "text": text})
+            return {"did": "key", "combo": text}
+        return super().act(action, element, text)
+
+
 class HardSuiteFixTests(unittest.TestCase):
+    def test_a_key_whose_tree_change_lags_verifies_on_the_settle_re_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = SettlingKeySafari()
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("key", text="cmd+l")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("focus the address bar")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertIn("settle", result.steps[0]["reason"])
+
     def test_permission_card_click_racing_a_settling_card_is_retried(self):
         with tempfile.TemporaryDirectory() as tmp:
             device = PermissionCardSafari(dismiss_on_click=2)

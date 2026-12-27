@@ -146,6 +146,12 @@ class FakeAX:
         self.focus_handle = element
         return 0
 
+    def set_value(self, element, value):
+        self.set_values = getattr(self, "set_values", [])
+        self.set_values.append(value)
+        element["value"] = value
+        return 0
+
     def window_list(self):
         return [{"layer": 25, "pid": self.pid, "id": 1, "owner": "Window Server", "title": ""},
                 {"layer": 0, "pid": self.pid, "id": self.window_id, "owner": self.name,
@@ -428,6 +434,22 @@ class MacDriverTests(unittest.TestCase):
         d.act("focus", editor)
         self.assertEqual(len(ax.focused), 1)
         self.assertEqual(events.calls, [])
+
+    def test_set_value_writes_axvalue_without_any_event(self):
+        ax, events = FakeAX(), FakeEvents()
+        d = mac_driver(ax=ax, events=events)
+        editor = Element("editor", "editable area", 10, 40, 380, 250, "ax",
+                         meta={"handle": node("AXTextArea"), "actions": []})
+        receipt = d.set_value(editor, "后台输入")
+        self.assertEqual(receipt["via"], "AXValue")
+        self.assertEqual(d.read_text(editor), "后台输入")
+        self.assertEqual(events.calls, [])
+
+    def test_set_value_refuses_without_an_ax_handle(self):
+        d = mac_driver(ax=FakeAX(), events=FakeEvents())
+        editor = Element("editor", "editable area", 10, 40, 380, 250, "ax", meta={})
+        with self.assertRaises(Unsupported):
+            d.set_value(editor, "x")
 
     def test_focus_is_verified_by_reading_it_back(self):
         ax = FakeAX()

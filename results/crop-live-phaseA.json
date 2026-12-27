@@ -1,0 +1,125 @@
+{
+ "holder": "jam_01MATH8Z1XE9PAQDG8MQH1S3GE",
+ "started": "2026-12-27T09:45:55+0800",
+ "frontmost_before": "Capy",
+ "work": "/tmp/skyfall-crop-live",
+ "phase_a": {
+  "app": "Safari",
+  "window_id": 68493,
+  "rect": [
+   16,
+   538,
+   140,
+   155
+  ],
+  "trials": 15,
+  "cli_trials": 7,
+  "summary": {
+   "screen": {
+    "n": 15,
+    "errors": 0,
+    "p50_ms": 237.25,
+    "p99_ms": 281.76,
+    "min_ms": 229.65,
+    "max_ms": 281.76,
+    "bytes_p50": 2370170,
+    "size": [
+     3024,
+     1964
+    ]
+   },
+   "window": {
+    "n": 15,
+    "errors": 0,
+    "p50_ms": 100.86,
+    "p99_ms": 106.3,
+    "min_ms": 93.36,
+    "max_ms": 106.3,
+    "bytes_p50": 21331,
+    "size": [
+     282,
+     312
+    ]
+   },
+   "app": {
+    "n": 15,
+    "errors": 0,
+    "p50_ms": 99.35,
+    "p99_ms": 108.94,
+    "min_ms": 94.52,
+    "max_ms": 108.94,
+    "bytes_p50": 21331,
+    "size": [
+     282,
+     310
+    ]
+   },
+   "region": {
+    "n": 15,
+    "errors": 0,
+    "p50_ms": 103.64,
+    "p99_ms": 114.72,
+    "min_ms": 96.57,
+    "max_ms": 114.72,
+    "bytes_p50": 40595,
+    "size": [
+     280,
+     310
+    ]
+   },
+   "crop": {
+    "n": 15,
+    "errors": 0,
+    "p50_ms": 310.91,
+    "p99_ms": 347.89,
+    "min_ms": 302.49,
+    "max_ms": 347.89,
+    "bytes_p50": 37790,
+    "size": [
+     280,
+     310
+    ]
+   },
+   "cli-screen": {
+    "n": 7,
+    "errors": 0,
+    "p50_ms": 290.59,
+    "p99_ms": 322.54,
+    "min_ms": 266.95,
+    "max_ms": 322.54,
+    "bytes_p50": 2783132,
+    "size": [
+     3024,
+     1964
+    ]
+   },
+   "cli-window": {
+    "n": 7,
+    "errors": 0,
+    "p50_ms": 152.07,
+    "p99_ms": 189.8,
+    "min_ms": 144.22,
+    "max_ms": 189.8,
+    "bytes_p50": 54353,
+    "size": [
+     280,
+     310
+    ]
+   },
+   "cli-region": {
+    "n": 7,
+    "errors": 0,
+    "p50_ms": 139.9,
+    "p99_ms": 164.49,
+    "min_ms": 120.08,
+    "max_ms": 164.49,
+    "bytes_p50": 75243,
+    "size": [
+     280,
+     310
+    ]
+   }
+  }
+ },
+ "ended": "2026-12-27T09:46:26+0800"
+}

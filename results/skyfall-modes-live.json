@@ -1,0 +1,290 @@
+{
+  "slice": "/Users/huyan00/mycode/skydive-lab/results/skyfall-live-eval/tasks-modes-slice.json",
+  "modes": {
+    "local": {
+      "tasks": 10,
+      "successes": 7,
+      "stopped_for_owner": null,
+      "steps_verified": 29,
+      "steps_planned": 32,
+      "step_ms_p50": 649.1,
+      "step_ms_p95": 1383.2,
+      "model_calls_total": 13,
+      "network_tasks": 0,
+      "wall_seconds_total": 940.25,
+      "restore_failures": [],
+      "rows": [
+        {
+          "id": "E9",
+          "instruction": "close the Finder window",
+          "status": "done",
+          "success": true,
+          "steps_verified": 1,
+          "steps_expected": 2,
+          "step_ms": [
+            1383.21
+          ],
+          "plan_source": "instant:close",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 6.73
+        },
+        {
+          "id": "E11",
+          "instruction": "open Notes and search for skyfall",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            653.66,
+            1097.92,
+            602.9
+          ],
+          "plan_source": "template:notes-search",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 3.28
+        },
+        {
+          "id": "T21",
+          "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 5,
+          "step_ms": [
+            1070.39,
+            1110.85,
+            581.75
+          ],
+          "plan_source": "model",
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            893.1
+          ],
+          "reason": "",
+          "wall_seconds": 137.06
+        },
+        {
+          "id": "T26",
+          "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+          "status": "failed",
+          "success": false,
+          "steps_verified": 3,
+          "steps_expected": 4,
+          "step_ms": [
+            560.38,
+            1112.55,
+            611.95
+          ],
+          "plan_source": "model",
+          "planner_calls": 2,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            1226.4,
+            2938.3
+          ],
+          "reason": "step 3 type failed: read-back failed: Unsupported: 'archive' exposes no readable AXValue; typed text '目录' not in the tree text",
+          "wall_seconds": 186.52
+        },
+        {
+          "id": "E17",
+          "instruction": "open System Settings, show the General pane, then show About",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            338.6,
+            1354.19,
+            614.97
+          ],
+          "plan_source": "model",
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            933.5
+          ],
+          "reason": "",
+          "wall_seconds": 39.91
+        },
+        {
+          "id": "E13",
+          "instruction": "open Preview and show then hide the markup toolbar",
+          "status": "failed",
+          "success": false,
+          "steps_verified": 1,
+          "steps_expected": 3,
+          "step_ms": [
+            850.55
+          ],
+          "plan_source": "model",
+          "planner_calls": 3,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            3669.4,
+            1328.0,
+            7713.9
+          ],
+          "reason": "step 1 focus failed: 文本框: deterministic declined: no element matches '文本框'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']",
+          "wall_seconds": 196.98
+        },
+        {
+          "id": "T33",
+          "instruction": "on the local Safari page open the vision lab and return to home",
+          "status": "done",
+          "success": true,
+          "steps_verified": 4,
+          "steps_expected": 3,
+          "step_ms": [
+            522.35,
+            1173.32,
+            647.62
+          ],
+          "plan_source": "model",
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            1126.0
+          ],
+          "reason": "",
+          "wall_seconds": 4.58
+        },
+        {
+          "id": "E1",
+          "instruction": "show the skyfall-eval Finder window in list view",
+          "status": "failed",
+          "success": false,
+          "steps_verified": 1,
+          "steps_expected": 2,
+          "step_ms": [
+            649.08
+          ],
+          "plan_source": "model",
+          "planner_calls": 3,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            859.8,
+            1237.2,
+            7953.3
+          ],
+          "reason": "step 1 focus failed: editable area: observe: WindowMismatch(\"bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['Downloads', '']\")",
+          "wall_seconds": 203.57
+        },
+        {
+          "id": "E5",
+          "instruction": "type wave4 line one into the TextEdit scratch document",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            524.25,
+            1982.4,
+            703.86
+          ],
+          "plan_source": "template:textedit",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 54.11
+        },
+        {
+          "id": "T24",
+          "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+          "status": "done",
+          "success": true,
+          "steps_verified": 7,
+          "steps_expected": 4,
+          "step_ms": [
+            666.46,
+            498.81,
+            648.43,
+            460.83
+          ],
+          "plan_source": "model",
+          "planner_calls": 2,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            1751.4,
+            1712.5
+          ],
+          "reason": "",
+          "wall_seconds": 107.51
+        }
+      ]
+    },
+    "hybrid": {
+      "partial": true,
+      "rows": [
+        {
+          "id": "E9",
+          "instruction": "close the Finder window",
+          "status": "error",
+          "success": false,
+          "steps_verified": 0,
+          "steps_expected": 2,
+          "step_ms": [],
+          "plan_source": null,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "agent timed out or unparseable output",
+          "wall_seconds": 300.01
+        },
+        {
+          "id": "E11",
+          "instruction": "open Notes and search for skyfall",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            488.52,
+            1070.75,
+            598.28
+          ],
+          "plan_source": "template:notes-search",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 247.24
+        }
+      ]
+    }
+  }
+}

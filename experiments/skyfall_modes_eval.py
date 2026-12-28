@@ -128,7 +128,15 @@ def live(modes: list[str]) -> dict:
     bindings_default = setup.get("windows") or {}
     runs_root = ROOT / "results/skyfall-modes-runs"
     runs_root.mkdir(parents=True, exist_ok=True)
+    live_path = ROOT / "results/skyfall-modes-live.json"
     out = {"slice": str(TASKS), "modes": {}}
+    if live_path.exists():
+        try:
+            prior = json.loads(live_path.read_text(encoding="utf-8"))
+            if isinstance(prior, dict) and isinstance(prior.get("modes"), dict):
+                out["modes"] = prior["modes"]
+        except ValueError:
+            pass
     idle_min = int(os.environ.get("SKYFALL_LIVE_MIN_IDLE", "300"))
     idle = idle_seconds()
     print(f"idle before live pass: {idle:.0f} s (gate {idle_min} s)")
@@ -144,10 +152,29 @@ def live(modes: list[str]) -> dict:
         setup_report = R.prepare_start_state(setup)
         runs_dir = runs_root / mode
         runs_dir.mkdir(parents=True, exist_ok=True)
-        rows = []
-        restore_failures = []
+        existing = out["modes"].get(mode)
+        if (isinstance(existing, dict) and isinstance(existing.get("tasks"), int)
+                and not existing.get("partial")
+                and existing.get("tasks", 0) >= len(spec["tasks"])):
+            print(f"[{mode}] already complete ({existing.get('tasks')} tasks)")
+            continue
+        if isinstance(existing, dict) and isinstance(existing.get("tasks"), list):
+            existing = {**existing, "rows": existing["tasks"]}
+            existing.pop("tasks", None)
+            out["modes"][mode] = existing
+        prior_rows = existing.get("rows") if isinstance(existing, dict) else []
+        prior_rows = prior_rows if isinstance(prior_rows, list) else []
+        # a task that merely timed out waiting for the screen lock is retried
+        rows = [r for r in prior_rows if isinstance(r, dict)
+                and not (r.get("status") == "error" and "timed out" in (r.get("reason") or ""))]
+        done_ids = {r.get("id") for r in rows}
+        restore_failures = list((out["modes"].get(mode) or {}).get("restore_failures") or [])
         stopped_for_owner = None
-        for task_index, task in enumerate(spec["tasks"]):
+        todo = [t for t in spec["tasks"] if t["id"] not in done_ids]
+        if not todo:
+            print(f"[{mode}] already complete ({len(rows)} tasks)")
+            continue
+        for task_index, task in enumerate(todo):
             if task_index:
                 R.reset_document_between_tasks(setup)
             if task.get("prepare_state"):
@@ -156,18 +183,24 @@ def live(modes: list[str]) -> dict:
             if not R.wake_display():
                 raise SystemExit("session not readable before task")
             started = time.perf_counter()
-            proc = subprocess.run(
-                [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
-                 "--live", "--min-idle", "0", "--json", "--flows", "none",
-                 "--mode", mode, "--config", str(CONFIG),
-                 *R.window_args(bindings)],
-                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            try:
+                proc = subprocess.run(
+                    [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
+                     "--live", "--min-idle", "0", "--json", "--flows", "none",
+                     "--mode", mode, "--config", str(CONFIG),
+                     *R.window_args(bindings)],
+                    cwd=ROOT, capture_output=True, text=True, timeout=300)
+                stdout, stderr = proc.stdout, proc.stderr
+            except subprocess.TimeoutExpired as exc:
+                stdout = (exc.stdout or b"").decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+                stderr = (exc.stderr or b"").decode() if isinstance(exc.stderr, bytes) else (exc.stderr or "")
             wall = time.perf_counter() - started
             try:
-                payload = json.loads(proc.stdout)
+                payload = json.loads(stdout)
             except Exception:  # noqa: BLE001
                 payload = {"status": "error", "instruction": task["instruction"],
-                           "steps": [], "stdout": proc.stdout, "stderr": proc.stderr}
+                           "steps": [], "reason": "agent timed out or unparseable output",
+                           "stdout": stdout, "stderr": stderr}
             payload["wall_seconds"] = round(wall, 2)
             (runs_dir / f"{task['id']}.json").write_text(
                 json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -189,8 +222,8 @@ def live(modes: list[str]) -> dict:
                 "wall_seconds": payload["wall_seconds"],
             }
             rows.append(rec)
-            out["modes"][mode] = {"tasks": rows, "partial": True}
-            (ROOT / "results/skyfall-modes-live.json").write_text(
+            out["modes"][mode] = {"rows": rows, "partial": True}
+            live_path.write_text(
                 json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"[{mode}] {rec['id']}: {rec['status']} steps {rec['steps_verified']}/"
                   f"{rec['steps_expected']} calls {rec['planner_calls']} "
@@ -206,7 +239,7 @@ def live(modes: list[str]) -> dict:
         R.cleanup_pass(setup, setup_report)
         step_ms = [ms for r in rows for ms in r["step_ms"]]
         out["modes"][mode] = {
-            "tasks": rows,
+            "rows": rows,
             "successes": sum(1 for r in rows if r["success"]),
             "tasks": len(rows),
             "stopped_for_owner": stopped_for_owner,

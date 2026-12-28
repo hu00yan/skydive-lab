@@ -67,27 +67,46 @@ a generic hello-text plan), and Qwen2.5-1.5B is not better on these prompts.
 So local-only is fast and fully offline, hybrid uses cloud only for the six
 multi-step tasks, cloud is the most reliable planner at 3–15 s/call.
 
-### Live (task success, step latency) — not measured
+### Live on the real screen — partial, contended
 
-The Mac was in use throughout the day: the HID idle gate never stayed ≥ 300 s
-except for one window at 09:44, when another crew run (`macbench_eval.py`) was
-already driving the screen and the setup step woke the display, which reset the
-in-pass idle check and aborted the pass at tick 0. A second watcher waited for
-a quiet idle window for the remaining time without one arriving. No live
-task-success number is claimed; `results/skyfall-modes-live.json` is not
-present because the pass did not run.
+The live pass ran while another crew benchmark (`macbench_eval.py` / kinbench,
+62 tasks) was continuously driving the same screen and taking the harness
+screen lock. The runner queues behind that lock, so wall times include lock
+waits and some tasks fail on state disturbed by the other pass. Raw rows:
+`results/skyfall-modes-live.json`.
 
-To collect it when the Mac is free (5–10 min, one pass per mode):
+**Local mode (full 10-task pass, contended):**
+
+| metric | value |
+| --- | --- |
+| tasks passed | **7 / 10** |
+| steps verified | 29 / 32 |
+| step p50 / p95 | **649.1 ms / 1383.2 ms** |
+| planner model calls | 13 total (1.3 per task; 3 tasks used the deterministic path) |
+| tasks needing network | 0 / 10 |
+| wall time total | 940.3 s (mean 94 s; inflated by 1.5–3 min lock waits) |
+
+Per task: E9 done (instant, 6.7 s), E11 done (template, 3.3 s), T21 done (137 s),
+T26 failed (186 s; local plan typed `目录` into the Go-to-Folder field), E17 done
+(39.9 s), E13 failed (197 s; local plan focused a non-existent `文本框`), T33
+done (4.6 s), E1 failed (204 s; bound Finder window missing after the other
+pass moved it), E5 done (template, 54 s), T24 done (107 s). Lock waiting, not
+the planner, dominates the wall times.
+
+**Hybrid / cloud:** only hybrid E11 completed (3/3 steps, template, 0 calls,
+no network); hybrid E9 timed out at 300 s purely waiting for the lock, and the
+remaining hybrid / cloud tasks could not be run cleanly while the other
+benchmark held the screen. No live success number is claimed for those modes;
+their clean comparison is the planner-only table above. To collect them in a
+quiet ~10 min window:
 
 ```bash
-python3 experiments/skyfall_modes_eval.py --live           # all three modes
-python3 experiments/skyfall_modes_eval.py --live --modes local
+python3 experiments/skyfall_modes_eval.py --live --modes hybrid,cloud
 ```
 
-The runner uses the suite's own setup/reset/restore discipline, takes the
-screen lock through the harness, and writes `results/skyfall-modes-live.json`
-with per-task status, verified steps, step ms, planner calls, network flag and
-wall time.
+The runner resumes already-recorded tasks, uses the suite's setup/reset/restore
+discipline, and writes per-task status, verified steps, step ms, planner calls,
+network flag and wall time into `results/skyfall-modes-live.json`.
 
 ## App smoke test
 

@@ -148,6 +148,7 @@ class HotkeyProcess:
         self._reader: threading.Thread | None = None
         self.presses = 0
         self.stderr: list[dict] = []
+        self.error: str = ""
 
     def start(self) -> None:
         self.proc = self._popen(
@@ -156,6 +157,19 @@ class HotkeyProcess:
         )
         self._reader = threading.Thread(target=self._read, name="voice-hotkey", daemon=True)
         self._reader.start()
+        self._err_reader = threading.Thread(target=self._read_err, name="voice-hotkey-err",
+                                            daemon=True)
+        self._err_reader.start()
+
+    def _read_err(self) -> None:
+        assert self.proc is not None and self.proc.stderr is not None
+        try:
+            for line in self.proc.stderr:
+                line = line.strip()
+                if line:
+                    self.error = line[:400]
+        except ValueError:
+            return
 
     def _read(self) -> None:
         assert self.proc is not None and self.proc.stdout is not None
@@ -648,6 +662,9 @@ class VoiceCommandLoop:
                 if max_instructions and self.finished >= max_instructions and self.state == IDLE:
                     break
                 if self.state == IDLE and self.hotkeys.exhausted:
+                    if not self._stopped and getattr(self.hotkeys, "error", ""):
+                        self._emit({"kind": "error",
+                                    "reason": f"hotkey helper stopped: {self.hotkeys.error}"})
                     break
                 self.sleep(self.poll_s)
         finally:

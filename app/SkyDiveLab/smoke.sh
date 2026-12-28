@@ -11,7 +11,7 @@ echo "app:    $(pgrep -f "SkyDiveLab.app/Contents/MacOS/SkyDiveLab" | tr '\n' ' 
 echo "child:  $(pgrep -f "harness.voice_command listen" | tr '\n' ' ')"
 echo "hotkey: $(pgrep -f "voice-hotkey" | tr '\n' ' ')"
 [ -f "$LOG" ] && tail -3 "$LOG"
-osascript -e 'tell application "SkyDiveLab" to quit' >/dev/null 2>&1 || pkill -f "SkyDiveLab.app/Contents/MacOS/SkyDiveLab"
+pkill -f "SkyDiveLab.app/Contents/MacOS/SkyDiveLab"
 sleep 1.5
 left="$(pgrep -f "harness.voice_command listen" | tr '\n' ' ')"
 if [ -z "$left" ]; then echo "child stopped: yes"; else echo "child stopped: NO ($left)"; pkill -f "harness.voice_command listen"; fi

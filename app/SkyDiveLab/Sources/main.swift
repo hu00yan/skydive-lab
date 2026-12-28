@@ -174,7 +174,7 @@ final class Runner {
     var onExit: ((Int32) -> Void)?
     private var stdoutBuffer = Data()
 
-    private let pyWrapper = "import os,sys; os.setsid(); os.execv(sys.executable, [sys.executable]+sys.argv[1:])"
+    private let pyWrapper = "import os,sys\ntry:\n os.setsid()\nexcept OSError:\n pass\nos.execv(sys.executable, [sys.executable]+sys.argv[1:])"
 
     func start(config: Config) throws {
         stop()
@@ -224,13 +224,19 @@ final class Runner {
             Self.appendLog(text)
         }
         proc.terminationHandler = { [weak self] p in
+            Runner.appendLog("child exited: status \(p.terminationStatus) reason \(String(describing: p.terminationReason))\n")
             DispatchQueue.main.async {
                 self?.running = false
                 self?.process = nil
                 self?.onExit?(p.terminationStatus)
             }
         }
-        try proc.run()
+        Runner.appendLog("launch: \(exe) \(args.joined(separator: " "))\n")
+        do { try proc.run() } catch {
+            Runner.appendLog("proc.run threw: \(error)\n")
+            throw error
+        }
+        Runner.appendLog("pid \(proc.processIdentifier)\n")
         process = proc
         running = true
     }
@@ -394,6 +400,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var settingsController: SettingsController?
     var stateText = "Starting…"
     var lastError: String?
+    var stopping = false
 
     let modeTitles: [(String, String)] = [
         ("local", "Local only"),
@@ -411,9 +418,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         runner.onEvent = { [weak self] event in self?.handle(event) }
         runner.onExit = { [weak self] code in
-            self?.stateText = "Stopped (exit \(code))"
-            self?.statusItem.button?.image = self?.icon(running: false)
-            self?.rebuildMenu()
+            guard let self = self else { return }
+            if code != 0 && !self.stopping {
+                self.stateText = "Stopped — needs Accessibility permission?"
+                self.pill.show("SkyDiveLab needs Accessibility permission (menu → Grant Accessibility Permission…)", seconds: 8)
+                Runner.appendLog("exit \(code): Accessibility permission may be missing for the hotkey helper.\n")
+            } else {
+                self.stateText = "Stopped"
+            }
+            self.statusItem.button?.image = self.icon(running: false)
+            self.rebuildMenu()
         }
         rebuildMenu()
         startRunner()
@@ -427,6 +441,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func startRunner() {
+        stopping = false
         do {
             try runner.start(config: config)
             stateText = "Listening on \(hotkeyHint())"
@@ -434,6 +449,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } catch {
             stateText = "Not running"
             lastError = error.localizedDescription
+            Runner.appendLog("start failed: \(error.localizedDescription)\n")
             pill.show("SkyDiveLab: \(error.localizedDescription)", seconds: 5)
         }
         statusItem.button?.image = icon(running: runner.running)
@@ -441,6 +457,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func stopRunner() {
+        stopping = true
         runner.stop()
         stateText = "Stopped"
         statusItem.button?.image = icon(running: false)
@@ -481,6 +498,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
+        let axItem = NSMenuItem(title: "Grant Accessibility Permission…",
+                                action: #selector(openAccessibility), keyEquivalent: "")
+        axItem.target = self
+        menu.addItem(axItem)
         let logItem = NSMenuItem(title: "Open Log", action: #selector(openLog), keyEquivalent: "")
         logItem.target = self
         menu.addItem(logItem)
@@ -520,6 +541,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func openLog() {
         NSWorkspace.shared.open(logFileURL)
+    }
+
+    @objc func openAccessibility() {
+        let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
+        NSWorkspace.shared.open(url)
     }
 
     @objc func quit() {
@@ -595,4 +621,18 @@ let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 let delegate = AppDelegate()
 app.delegate = delegate
+
+signal(SIGTERM, SIG_IGN)
+signal(SIGINT, SIG_IGN)
+var signalSources: [DispatchSourceSignal] = []
+for sig in [SIGTERM, SIGINT] {
+    let source = DispatchSource.makeSignalSource(signal: sig, queue: .main)
+    source.setEventHandler {
+        delegate.runner.stop()
+        exit(0)
+    }
+    signalSources.append(source)
+    source.resume()
+}
+
 app.run()

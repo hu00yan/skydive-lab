@@ -7,9 +7,8 @@ until the owner gives the go-ahead.
 Screenshot suggestion (attach to post 2 or 7):
 `results/voice-hotkey-shots/pill-20261227-122800.png` — the HUD pill:
 `✓ done: TextEdit, new document, type hello from skydive (4/4 steps, plan
-template:textedit, 4035 ms)`. Crop to the pill and the transcript; the raw
-file is a full desktop capture. The repo and the GitHub link stay private
-until the publish switch is flipped.
+template:textedit, 4035 ms)`. This file is cropped to the pill only; the
+full-screen capture with the desktop was removed before publication.
 
 ---
 

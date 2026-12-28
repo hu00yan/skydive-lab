@@ -77,7 +77,8 @@ _TAB = re.compile(
 _ZOOM = re.compile(r"^zoom\s+(?P<dir>in|out)$|^(?P<cn>放大|缩小)$", re.I)
 _QUIT = re.compile(r"^(?:quit(?:\s+(?:the\s+)?app(?:lication)?)?|exit|退出|退出应用|退出程序)$", re.I)
 _CLOSE = re.compile(
-    r"^(?:(?:please\s+)?)?(?:close|关闭|关掉)(?:\s+(?:the\s+|this\s+)?window)?$|^关闭窗口$|^关掉窗口$", re.I)
+    r"^(?:(?:please\s+)?)?(?:close|关闭|关掉)"
+    r"(?:\s+(?:the\s+|this\s+)?(?:[\w-]+\s+)?window)?$|^关闭窗口$|^关掉窗口$", re.I)
 _OPEN = re.compile(r"^(?:open|launch|start|打开|启动)\s+(?P<app>.+)$", re.I)
 _OPEN_CN = re.compile(r"^(?:打开|启动)\s*(?P<app>[\w\u4e00-\u9fff .&+'-]+?)$")
 _TYPE = re.compile(r"^(?:type|enter|输入|键入)\s*[:：]?\s*(?P<body>.+)$", re.I)

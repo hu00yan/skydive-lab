@@ -83,8 +83,8 @@ writes the summary JSON to `/tmp/skyfall-demo-summary.json`.
 
 `results/voice-hotkey-shots/pill-20261227-122800.png` — the HUD pill after
 the live hotkey smoke: `✓ done: TextEdit, new document, type hello from
-skydive (4/4 steps, plan template:textedit, 4035 ms)`. Crop to the pill plus
-the spoken-text area; the raw frame is 4.1 MB and contains the whole desktop.
+skydive (4/4 steps, plan template:textedit, 4035 ms)`. This file is already
+cropped to the pill; the full desktop frame was removed before publication.
 
 After recording, check the output with `ls -lh ~/Desktop/skyfall-*-demo.mov`
 and `open ~/Desktop/skyfall-voice-demo.mov`.

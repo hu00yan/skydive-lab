@@ -25,12 +25,17 @@ struct Config: Codable {
     var local_base_url: String = ""
     var cloud_base_url: String = "http://127.0.0.1:3425/v1"
     var cloud_model: String = "prime-inference/PrimeIntellect/INTELLECT-4-free"
+    var planner_provider: String = "magpie"
+    var antseed_base_url: String = "http://127.0.0.1:8379/v1"
+    var antseed_model: String = "nvidia-nemotron-3-5-lightning-30b-a3b"
+    var antseed_key_file: String = "~/.config/antseed/key.txt"
     var stt_engine: String = "mlx"
 
     enum CodingKeys: String, CodingKey {
         case mode, repo_root, python_path, min_idle_seconds
         case local_model, local_port, local_base_url
         case cloud_base_url, cloud_model, stt_engine
+        case planner_provider, antseed_base_url, antseed_model, antseed_key_file
     }
 
     init() {}
@@ -50,6 +55,13 @@ struct Config: Codable {
             ?? "http://127.0.0.1:3425/v1"
         cloud_model = try c.decodeIfPresent(String.self, forKey: .cloud_model)
             ?? "prime-inference/PrimeIntellect/INTELLECT-4-free"
+        planner_provider = try c.decodeIfPresent(String.self, forKey: .planner_provider) ?? "magpie"
+        antseed_base_url = try c.decodeIfPresent(String.self, forKey: .antseed_base_url)
+            ?? "http://127.0.0.1:8379/v1"
+        antseed_model = try c.decodeIfPresent(String.self, forKey: .antseed_model)
+            ?? "nvidia-nemotron-3-5-lightning-30b-a3b"
+        antseed_key_file = try c.decodeIfPresent(String.self, forKey: .antseed_key_file)
+            ?? "~/.config/antseed/key.txt"
         stt_engine = try c.decodeIfPresent(String.self, forKey: .stt_engine) ?? "mlx"
     }
 }
@@ -280,6 +292,10 @@ final class Runner {
 final class SettingsController: NSObject {
     let window: NSWindow
     var modePopup = NSPopUpButton()
+    var providerPopup = NSPopUpButton()
+    var antseedBaseField = NSTextField()
+    var antseedModelField = NSTextField()
+    var antseedKeyFileField = NSTextField()
     var localModelField = NSTextField()
     var localBaseField = NSTextField()
     var cloudBaseField = NSTextField()
@@ -292,9 +308,10 @@ final class SettingsController: NSObject {
     var onSave: ((Config) -> Void)?
 
     let modeValues = ["local", "hybrid", "cloud"]
+    let providerValues = ["magpie", "antseed"]
 
     override init() {
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 430),
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 560),
                           styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.title = "SkyDiveLab Settings"
         window.center()
@@ -304,7 +321,7 @@ final class SettingsController: NSObject {
     }
 
     func buildUI() {
-        let content = NSView(frame: NSRect(x: 0, y: 0, width: 620, height: 430))
+        let content = NSView(frame: NSRect(x: 0, y: 0, width: 620, height: 560))
         window.contentView = content
         let grid = NSGridView(views: [])
         grid.rowSpacing = 10
@@ -312,6 +329,7 @@ final class SettingsController: NSObject {
         grid.translatesAutoresizingMaskIntoConstraints = false
 
         modePopup.addItems(withTitles: ["Local only", "Hybrid (local + cloud)", "Cloud API"])
+        providerPopup.addItems(withTitles: ["Magpie (INTELLECT-4-free)", "Antseed gateway"])
         sttPopup.addItems(withTitles: ["mlx-whisper (local, fast)", "whisper.cpp (local)"])
 
         func row(_ label: String, _ view: NSView) -> [NSView] {
@@ -326,9 +344,13 @@ final class SettingsController: NSObject {
         grid.addRow(with: row("Mode", modePopup))
         grid.addRow(with: row("Local model (GGUF)", localModelField))
         grid.addRow(with: row("Local server URL", localBaseField))
-        grid.addRow(with: row("Cloud base URL", cloudBaseField))
-        grid.addRow(with: row("Cloud model", cloudModelField))
-        grid.addRow(with: row("Cloud API key", apiKeyField))
+        grid.addRow(with: row("Cloud planner", providerPopup))
+        grid.addRow(with: row("Magpie base URL", cloudBaseField))
+        grid.addRow(with: row("Magpie model", cloudModelField))
+        grid.addRow(with: row("Magpie API key", apiKeyField))
+        grid.addRow(with: row("Antseed base URL", antseedBaseField))
+        grid.addRow(with: row("Antseed model", antseedModelField))
+        grid.addRow(with: row("Antseed key file", antseedKeyFileField))
         grid.addRow(with: row("Python interpreter", pythonField))
         grid.addRow(with: row("skydive-lab folder", repoField))
         grid.addRow(with: row("Min idle (seconds)", idleField))
@@ -336,7 +358,7 @@ final class SettingsController: NSObject {
         content.addSubview(grid)
 
         let hint = NSTextField(labelWithString:
-            "Cloud API key is stored in the macOS Keychain. Local mode needs no key and no network.")
+            "Cloud planner: Magpie uses the Keychain key; Antseed reads its local gateway key file. Local mode needs no key or network.")
         hint.font = NSFont.systemFont(ofSize: 11)
         hint.textColor = .secondaryLabelColor
         hint.translatesAutoresizingMaskIntoConstraints = false
@@ -361,6 +383,10 @@ final class SettingsController: NSObject {
 
     func load(_ cfg: Config) {
         modePopup.selectItem(at: max(0, modeValues.firstIndex(of: cfg.mode) ?? 1))
+        providerPopup.selectItem(at: max(0, providerValues.firstIndex(of: cfg.planner_provider) ?? 0))
+        antseedBaseField.stringValue = cfg.antseed_base_url
+        antseedModelField.stringValue = cfg.antseed_model
+        antseedKeyFileField.stringValue = cfg.antseed_key_file
         localModelField.stringValue = cfg.local_model
         localBaseField.stringValue = cfg.local_base_url
         cloudBaseField.stringValue = cfg.cloud_base_url
@@ -379,6 +405,10 @@ final class SettingsController: NSObject {
         cfg.local_base_url = localBaseField.stringValue
         cfg.cloud_base_url = cloudBaseField.stringValue
         cfg.cloud_model = cloudModelField.stringValue
+        cfg.planner_provider = providerValues[max(0, providerPopup.indexOfSelectedItem)]
+        cfg.antseed_base_url = antseedBaseField.stringValue
+        cfg.antseed_model = antseedModelField.stringValue
+        cfg.antseed_key_file = antseedKeyFileField.stringValue
         cfg.python_path = pythonField.stringValue
         cfg.repo_root = repoField.stringValue
         cfg.min_idle_seconds = Int(idleField.stringValue) ?? 300

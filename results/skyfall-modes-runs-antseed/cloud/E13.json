@@ -1,0 +1,29 @@
+{
+  "instruction": "open Preview and show then hide the markup toolbar",
+  "status": "unplanned",
+  "plan_source": "",
+  "plan": null,
+  "steps": [],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "no template or model produced a plan",
+  "log": [],
+  "wall_ms": 993.38,
+  "reads": 0,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 1,
+  "planner_network": true,
+  "planner_backends": [
+    "antseed"
+  ],
+  "planner_ms": [
+    979.2
+  ],
+  "wall_seconds": 1.7
+}

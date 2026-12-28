@@ -1,0 +1,132 @@
+{
+  "instruction": "open Notes and search for skyfall",
+  "status": "done",
+  "plan_source": "template:notes-search",
+  "plan": {
+    "source": "template:notes-search",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "Search",
+        "alternatives": [
+          "Search field",
+          "Search notes",
+          "搜索"
+        ],
+        "app": "Notes"
+      },
+      {
+        "action": "type",
+        "text": "skyfall",
+        "expect": "skyfall"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 672.14,
+      "at_ms": 15.9,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "menu item 'Note List Search…' pressed (query 'Search notes')",
+      "by": "menu",
+      "calls": 0,
+      "target": {
+        "role": "menuitem",
+        "label": "Note List Search…",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "receipt": {
+        "did": "executed",
+        "action": "press",
+        "driver": "macos",
+        "target": "menuitem:'Note List Search…'@0,0 (0x0, ax)",
+        "text": "",
+        "pressed": "Note List Search…",
+        "via": "AXPress"
+      },
+      "ms": 154.26,
+      "at_ms": 688.0,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'December 28, 2026 at 4:06\\u202fAM\\nSkyfall note line中文笔记一行skyfall note line中文笔记一行Skyfall-eval-scratch\\nSkyfall base line\\nOff\\nskyfall\\nSearch\\nFound 1 notes'",
+      "by": "direct",
+      "calls": 0,
+      "text": "skyfall",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "menuitem:'Note List Search…'@0,0 (0x0, ax)",
+        "text": "skyfall",
+        "typed": "skyfall",
+        "characters": 7,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 752.33,
+      "outcome": "verified",
+      "at_ms": 24462.2,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (template:notes-search): open Notes; click Search; type skyfall",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click verified: menu item 'Note List Search…' pressed (query 'Search notes')",
+    "step 2 type verified: read back 'December 28, 2026 at 4:06\\u202fAM\\nSkyfall note line中文笔记一行skyfall note line中文笔记一行Skyfall-eval-scratch\\nSkyfall base line\\nOff\\nskyfall\\nSearch\\nFound 1 notes'"
+  ],
+  "wall_ms": 25214.66,
+  "reads": 119,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 0,
+  "planner_network": false,
+  "planner_backends": [],
+  "planner_ms": [],
+  "wall_seconds": 26.1
+}

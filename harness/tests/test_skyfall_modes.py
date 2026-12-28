@@ -107,7 +107,7 @@ class PlannerCompositionTests(unittest.TestCase):
                    "cloud_base_url": srv.base_url, "cloud_model": "cloud-m"}
             planner = build_planner("hybrid", cfg, stats=stats)
             planner.plan("open Preview and rotate the image twice")
-            self.assertEqual(stats.backends, ["cloud"])
+            self.assertEqual(stats.backends, ["magpie"])
             stats2 = PlannerStats()
             planner2 = build_planner("hybrid", cfg, stats=stats2)
             planner2.plan("zoom the screen")  # unknown but not hard -> local
@@ -160,6 +160,28 @@ class CompletionTests(unittest.TestCase):
             self.assertEqual((stats.model_calls, stats.network_calls), (1, 1))
             self.assertEqual(_ChatHandler.seen[0]["auth"], "Bearer sk-test")
             self.assertEqual(_ChatHandler.seen[0]["body"]["model"], "some-cloud-model")
+
+    def test_antseed_provider_reads_key_file_and_model(self):
+        with _Server() as srv, tempfile.TemporaryDirectory() as tmp:
+            key_file = Path(tmp) / "key.txt"
+            key_file.write_text("antseed-test-key\n")
+            stats = PlannerStats()
+            complete = cloud_complete({
+                "planner_provider": "antseed",
+                "antseed_base_url": srv.base_url,
+                "antseed_model": "nvidia-nemotron-3-5-lightning-30b-a3b",
+                "antseed_key_file": str(key_file),
+            }, stats)
+            complete("plan this")
+            self.assertEqual(stats.backends, ["antseed"])
+            self.assertEqual((stats.model_calls, stats.network_calls), (1, 1))
+            self.assertEqual(_ChatHandler.seen[0]["auth"], "Bearer antseed-test-key")
+            self.assertEqual(_ChatHandler.seen[0]["body"]["model"],
+                             "nvidia-nemotron-3-5-lightning-30b-a3b")
+
+    def test_unknown_provider_is_rejected(self):
+        with self.assertRaises(ValueError):
+            cloud_complete({"planner_provider": "warp"}, PlannerStats())
 
     def test_hybrid_falls_back_to_cloud_when_local_fails(self):
         with _Server() as srv:

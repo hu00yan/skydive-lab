@@ -33,6 +33,10 @@ DEFAULT_LOCAL_MODEL = Path.home() / ".capy/work/skyfall-models/MiniCPM4-0.5B-Q4_
 DEFAULT_LOCAL_PORT = 18181
 DEFAULT_CLOUD_BASE_URL = "http://127.0.0.1:3425/v1"
 DEFAULT_CLOUD_MODEL = "prime-inference/PrimeIntellect/INTELLECT-4-free"
+DEFAULT_PLANNER_PROVIDER = "magpie"
+DEFAULT_ANTSEED_BASE_URL = "http://127.0.0.1:8379/v1"
+DEFAULT_ANTSEED_MODEL = "nvidia-nemotron-3-5-lightning-30b-a3b"
+DEFAULT_ANTSEED_KEY_FILE = Path.home() / ".config/antseed/key.txt"
 STATE_DIR = Path.home() / ".capy/work/skyfall-models"
 
 
@@ -72,10 +76,14 @@ def _defaults() -> dict:
         "local_model": str(DEFAULT_LOCAL_MODEL),
         "local_port": DEFAULT_LOCAL_PORT,
         "local_base_url": "",
+        "planner_provider": DEFAULT_PLANNER_PROVIDER,
         "cloud_base_url": DEFAULT_CLOUD_BASE_URL,
         "cloud_model": DEFAULT_CLOUD_MODEL,
         "cloud_max_tokens": 6000,
         "api_key": "",
+        "antseed_base_url": DEFAULT_ANTSEED_BASE_URL,
+        "antseed_model": DEFAULT_ANTSEED_MODEL,
+        "antseed_key_file": str(DEFAULT_ANTSEED_KEY_FILE),
         "stt_engine": "mlx",
         "min_idle_seconds": 300,
     }
@@ -101,6 +109,10 @@ def load_config(path: str | Path | None = None) -> dict:
                 "local_base_url": "localBaseURL", "cloud_base_url": "cloudBaseURL",
                 "cloud_model": "cloudModel", "stt_engine": "sttEngine",
                 "min_idle_seconds": "minIdleSeconds",
+                "planner_provider": "plannerProvider",
+                "antseed_base_url": "antseedBaseURL",
+                "antseed_model": "antseedModel",
+                "antseed_key_file": "antseedKeyFile",
             }
             for snake, camel in aliases.items():
                 if camel in data and data[camel] not in (None, ""):
@@ -113,6 +125,10 @@ def load_config(path: str | Path | None = None) -> dict:
         "SKYFALL_CLOUD_BASE_URL": "cloud_base_url",
         "SKYFALL_CLOUD_MODEL": "cloud_model",
         "SKYFALL_API_KEY": "api_key",
+        "SKYFALL_PLANNER_PROVIDER": "planner_provider",
+        "SKYFALL_ANTSEED_BASE_URL": "antseed_base_url",
+        "SKYFALL_ANTSEED_MODEL": "antseed_model",
+        "SKYFALL_ANTSEED_KEY_FILE": "antseed_key_file",
     }
     for env, key in env_map.items():
         if os.environ.get(env):
@@ -255,12 +271,43 @@ def local_complete(config: dict, stats: PlannerStats) -> Callable[[str], str]:
     return complete
 
 
+def resolve_cloud_route(config: dict) -> dict:
+    """Pick the cloud planner route: Magpie (existing) or Antseed.
+
+    Antseed is the local gateway in front of free marketplace models; its
+    bearer key lives in `~/.config/antseed/key.txt` unless `api_key` is set.
+    """
+    provider = str(config.get("planner_provider") or DEFAULT_PLANNER_PROVIDER).strip().lower()
+    if provider not in ("magpie", "antseed"):
+        raise ValueError(f"unknown planner_provider {provider!r}; known: magpie, antseed")
+    if provider == "antseed":
+        base_url = str(config.get("antseed_base_url") or DEFAULT_ANTSEED_BASE_URL).strip()
+        model = str(config.get("antseed_model") or DEFAULT_ANTSEED_MODEL)
+        key_file = Path(str(config.get("antseed_key_file") or DEFAULT_ANTSEED_KEY_FILE)).expanduser()
+        api_key = str(config.get("api_key") or "")
+        if not api_key and key_file.exists():
+            try:
+                api_key = key_file.read_text(encoding="utf-8").strip()
+            except OSError:
+                api_key = ""
+        return {"provider": provider, "base_url": base_url, "model": model,
+                "api_key": api_key, "key_file": str(key_file)}
+    return {
+        "provider": provider,
+        "base_url": str(config.get("cloud_base_url") or DEFAULT_CLOUD_BASE_URL).strip(),
+        "model": str(config.get("cloud_model") or DEFAULT_CLOUD_MODEL),
+        "api_key": str(config.get("api_key") or ""),
+        "key_file": "",
+    }
+
+
 def cloud_complete(config: dict, stats: PlannerStats) -> Callable[[str], str]:
-    """`complete(prompt) -> str` against an OpenAI-compatible cloud endpoint."""
-    base_url = str(config.get("cloud_base_url") or DEFAULT_CLOUD_BASE_URL).strip()
-    url = base_url.rstrip("/") + "/chat/completions"
-    model = str(config.get("cloud_model") or DEFAULT_CLOUD_MODEL)
-    api_key = str(config.get("api_key") or "")
+    """`complete(prompt) -> str` against the selected OpenAI-compatible cloud route."""
+    route = resolve_cloud_route(config)
+    url = route["base_url"].rstrip("/") + "/chat/completions"
+    model = route["model"]
+    api_key = route["api_key"]
+    provider = route["provider"]
     max_tokens = int(config.get("cloud_max_tokens") or 6000)
 
     def complete(prompt: str) -> str:
@@ -269,9 +316,9 @@ def cloud_complete(config: dict, stats: PlannerStats) -> Callable[[str], str]:
             text = _chat_completion(url, model, prompt, api_key=api_key,
                                     max_tokens=max_tokens, timeout=180.0, retries=3)
         except Exception:
-            stats.note("cloud", (time.perf_counter() - started) * 1000.0, network=True)
+            stats.note(provider, (time.perf_counter() - started) * 1000.0, network=True)
             raise
-        stats.note("cloud", (time.perf_counter() - started) * 1000.0, network=True)
+        stats.note(provider, (time.perf_counter() - started) * 1000.0, network=True)
         return text
 
     return complete
@@ -378,10 +425,20 @@ def probe(mode: str | None = None, config_path: str | Path | None = None) -> dic
         "local_model_present": server.model_path.exists(),
         "local_server_healthy": server.healthy() if server.model_path.exists() else False,
         "local_base_url": cfg.get("local_base_url", ""),
+        "planner_provider": cfg.get("planner_provider", DEFAULT_PLANNER_PROVIDER),
         "cloud_base_url": cfg.get("cloud_base_url", ""),
         "cloud_model": cfg.get("cloud_model", ""),
         "cloud_key_set": bool(cfg.get("api_key")),
+        "antseed_base_url": cfg.get("antseed_base_url", DEFAULT_ANTSEED_BASE_URL),
+        "antseed_model": cfg.get("antseed_model", DEFAULT_ANTSEED_MODEL),
+        "antseed_key_file": str(Path(str(cfg.get("antseed_key_file")
+                                           or DEFAULT_ANTSEED_KEY_FILE)).expanduser()),
     }
+    try:
+        out["cloud_route"] = {k: (v if k != "api_key" else bool(v))
+                              for k, v in resolve_cloud_route(cfg).items()}
+    except ValueError as exc:
+        out["cloud_route"] = {"error": str(exc)}
     return out
 
 

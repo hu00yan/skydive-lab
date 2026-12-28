@@ -1,0 +1,186 @@
+{
+  "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+  "status": "done",
+  "plan_source": "instant:calc",
+  "plan": {
+    "source": "instant:calc",
+    "note": "calculator 7 + 8",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Calculator"
+      },
+      {
+        "action": "click",
+        "target": "7"
+      },
+      {
+        "action": "click",
+        "target": "Add",
+        "alternatives": [
+          "plus"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "8"
+      },
+      {
+        "action": "click",
+        "target": "Equals"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Calculator'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Calculator",
+      "receipt": {
+        "app": "Calculator",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Calculator"
+      },
+      "ms": 912.88,
+      "at_ms": 20.7,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "the window around button:'7' changed after the action (2 elements) (confidence 0.60)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "7",
+      "target": {
+        "role": "button",
+        "label": "7",
+        "x": 316,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 81.748,
+      "decide_ms": 4.294,
+      "act_ms": 205.277,
+      "verify_ms": 290.661,
+      "react_ms": 86.177,
+      "ms": 582.33,
+      "expect": "",
+      "at_ms": 933.7,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "the window around button:'Add' changed after the action (2 elements) (confidence 0.60)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Add",
+      "target": {
+        "role": "button",
+        "label": "Add",
+        "x": 478,
+        "y": 751,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 57.501,
+      "decide_ms": 0.467,
+      "act_ms": 192.607,
+      "verify_ms": 319.909,
+      "react_ms": 58.081,
+      "ms": 570.71,
+      "expect": "",
+      "at_ms": 2068.0,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "the window around button:'8' changed after the action (2 elements) (confidence 0.60)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "8",
+      "target": {
+        "role": "button",
+        "label": "8",
+        "x": 370,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 65.579,
+      "decide_ms": 0.449,
+      "act_ms": 189.19,
+      "verify_ms": 353.553,
+      "react_ms": 66.227,
+      "ms": 609.04,
+      "expect": "",
+      "at_ms": 2700.5,
+      "index": 3
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "the window around button:'Equals' changed after the action (5 elements) (confidence 0.60)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Equals",
+      "target": {
+        "role": "button",
+        "label": "Equals",
+        "x": 478,
+        "y": 805,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 65.856,
+      "decide_ms": 0.41,
+      "act_ms": 192.64,
+      "verify_ms": 322.579,
+      "react_ms": 66.369,
+      "ms": 581.67,
+      "expect": "",
+      "at_ms": 3383.6,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (instant:calc): open Calculator; click 7; click Add; click 8; click Equals",
+    "step 0 open verified: frontmost is 'Calculator'",
+    "step 1 click verified: the window around button:'7' changed after the action (2 elements) (confidence 0.60)",
+    "step 2 click verified: the window around button:'Add' changed after the action (2 elements) (confidence 0.60)",
+    "step 3 click verified: the window around button:'8' changed after the action (2 elements) (confidence 0.60)",
+    "step 4 click verified: the window around button:'Equals' changed after the action (5 elements) (confidence 0.60)"
+  ],
+  "wall_ms": 4037.75,
+  "reads": 20,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 0,
+  "planner_network": false,
+  "planner_backends": [],
+  "planner_ms": [],
+  "wall_seconds": 4.91
+}

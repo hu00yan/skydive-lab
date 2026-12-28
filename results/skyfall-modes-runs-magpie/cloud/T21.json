@@ -1,0 +1,105 @@
+{
+  "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Calculator"
+      },
+      {
+        "action": "click",
+        "target": "7"
+      },
+      {
+        "action": "click",
+        "target": "+"
+      },
+      {
+        "action": "click",
+        "target": "8"
+      },
+      {
+        "action": "click",
+        "target": "="
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Calculator'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Calculator",
+      "receipt": {
+        "app": "Calculator",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Calculator"
+      },
+      "ms": 763.11,
+      "at_ms": 3814.8,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'7' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "7",
+      "target": {
+        "role": "button",
+        "label": "7",
+        "x": 316,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 535.088,
+      "decide_ms": 4.31,
+      "act_ms": 206.812,
+      "verify_ms": 333.683,
+      "react_ms": 539.545,
+      "ms": 1080.08,
+      "expect": "",
+      "at_ms": 4578.4,
+      "index": 1
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 2 click failed: +: deterministic declined: 23 candidates, and they are not the same row repeated (Edit field [text@490,545], Delete [button@316,589], Clear [button@370,589], Percent [button@424,589]); the instruction does not say which; this one is the model's call",
+  "log": [
+    "plan (model): open Calculator; click 7; click +; click 8; click =",
+    "step 0 open verified: frontmost is 'Calculator'",
+    "step 1 click verified: tree re-read: tree changed, button:'7' still present (confidence 0.50)",
+    "step 2 click failed: +: deterministic declined: 23 candidates, and they are not the same row repeated (Edit field [text@490,545], Delete [button@316,589], Clear [button@370,589], Percent [button@424,589]); the instruction does not say which; this one is the model's call"
+  ],
+  "wall_ms": 131060.97,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 2,
+  "planner_network": true,
+  "planner_backends": [
+    "cloud"
+  ],
+  "planner_ms": [
+    3809.1,
+    124999.5
+  ],
+  "wall_seconds": 131.99
+}

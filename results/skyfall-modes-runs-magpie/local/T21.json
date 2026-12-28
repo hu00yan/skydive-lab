@@ -1,0 +1,123 @@
+{
+  "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Calculator"
+      },
+      {
+        "action": "click",
+        "target": "7"
+      },
+      {
+        "action": "click",
+        "target": "8"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Calculator'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Calculator",
+      "receipt": {
+        "app": "Calculator",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Calculator"
+      },
+      "ms": 1070.39,
+      "at_ms": 920.7,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'7' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "7",
+      "target": {
+        "role": "button",
+        "label": "7",
+        "x": 316,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 560.804,
+      "decide_ms": 4.166,
+      "act_ms": 210.521,
+      "verify_ms": 335.058,
+      "react_ms": 565.235,
+      "ms": 1110.85,
+      "expect": "",
+      "at_ms": 1991.2,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'8' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "8",
+      "target": {
+        "role": "button",
+        "label": "8",
+        "x": 370,
+        "y": 643,
+        "w": 48,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 63.218,
+      "decide_ms": 0.508,
+      "act_ms": 186.327,
+      "verify_ms": 331.525,
+      "react_ms": 63.801,
+      "ms": 581.75,
+      "expect": "",
+      "at_ms": 3102.2,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open Calculator; click 7; click 8",
+    "step 0 open verified: frontmost is 'Calculator'",
+    "step 1 click verified: tree re-read: tree changed, button:'7' still present (confidence 0.50)",
+    "step 2 click verified: tree re-read: tree changed, button:'8' still present (confidence 0.50)"
+  ],
+  "wall_ms": 3684.16,
+  "reads": 8,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 1,
+  "planner_network": false,
+  "planner_backends": [
+    "local"
+  ],
+  "planner_ms": [
+    893.1
+  ],
+  "wall_seconds": 137.06
+}

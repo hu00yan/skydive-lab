@@ -1,0 +1,79 @@
+{
+  "instruction": "open System Settings, show the General pane, then show About",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "alternatives": [
+          "系统设置"
+        ],
+        "app": "System Settings"
+      },
+      {
+        "action": "click",
+        "target": "General",
+        "alternatives": [
+          "通用"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "About",
+        "alternatives": [
+          "关于"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'System Settings'",
+      "by": "direct",
+      "calls": 0,
+      "app": "System Settings",
+      "receipt": {
+        "app": "System Settings",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 517.88,
+      "at_ms": 3618.7,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 click failed: General: deterministic declined: no element matches 'general'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; 通用: deterministic declined: no element matches '通用'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']",
+  "log": [
+    "plan (model): open System Settings; click General; click About",
+    "step 0 open verified: frontmost is 'System Settings'",
+    "step 1 click failed: General: deterministic declined: no element matches 'general'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; 通用: deterministic declined: no element matches '通用'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']"
+  ],
+  "wall_ms": 118202.37,
+  "reads": 6,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 3,
+  "planner_network": true,
+  "planner_backends": [
+    "cloud",
+    "local"
+  ],
+  "planner_ms": [
+    3613.6,
+    105981.4,
+    2404.7
+  ],
+  "wall_seconds": 118.93
+}

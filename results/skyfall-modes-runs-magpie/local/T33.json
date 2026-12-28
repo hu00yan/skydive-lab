@@ -1,0 +1,156 @@
+{
+  "instruction": "on the local Safari page open the vision lab and return to home",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "text": "打开 Safari",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "vision lab",
+        "alternatives": [
+          "打开 vision 实验室"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "vision 实验室"
+      },
+      {
+        "action": "type",
+        "text": " Vision 实验室"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 522.35,
+      "at_ms": 1146.3,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "vision lab",
+      "target": {
+        "role": "link",
+        "label": "Vision lab",
+        "x": 229,
+        "y": 293,
+        "w": 66,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 422.359,
+      "decide_ms": 4.29,
+      "act_ms": 207.653,
+      "verify_ms": 538.811,
+      "react_ms": 426.829,
+      "ms": 1173.32,
+      "expect": "",
+      "at_ms": 1668.7,
+      "index": 1
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "window target cannot take focus; focused its editable 'smart search field'",
+      "by": "direct",
+      "calls": 0,
+      "target": {
+        "role": "field",
+        "label": "smart search field",
+        "x": 649,
+        "y": 78,
+        "w": 426,
+        "h": 31
+      },
+      "at_ms": 2842.2,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back ' Vision 实验室'",
+      "by": "direct",
+      "calls": 0,
+      "text": " Vision 实验室",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'smart search field'@862,93 (426x31, ax)",
+        "text": " Vision 实验室",
+        "typed": " Vision 实验室",
+        "characters": 11,
+        "unicode_fallback": 5,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 647.62,
+      "outcome": "verified",
+      "at_ms": 3185.2,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open 打开 Safari; click vision lab; focus vision 实验室; type  Vision 实验室",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+    "step 2 focus verified: window target cannot take focus; focused its editable 'smart search field'",
+    "step 3 type verified: read back ' Vision 实验室'"
+  ],
+  "wall_ms": 3832.95,
+  "reads": 9,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 1,
+  "planner_network": false,
+  "planner_backends": [
+    "local"
+  ],
+  "planner_ms": [
+    1126.0
+  ],
+  "wall_seconds": 4.58
+}

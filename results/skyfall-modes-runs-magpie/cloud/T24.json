@@ -1,0 +1,166 @@
+{
+  "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "alert lab",
+        "alternatives": [
+          "Alert Lab",
+          "警报实验室"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "show alert",
+        "alternatives": [
+          "Show Alert",
+          "显示警告"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "Close"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 503.86,
+      "at_ms": 8559.3,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "alert lab",
+      "target": {
+        "role": "link",
+        "label": "Alert lab",
+        "x": 229,
+        "y": 225,
+        "w": 57,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 431.119,
+      "decide_ms": 4.349,
+      "act_ms": 206.827,
+      "verify_ms": 530.965,
+      "react_ms": 435.619,
+      "ms": 1173.47,
+      "expect": "",
+      "at_ms": 9063.2,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Show alert' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "show alert",
+      "target": {
+        "role": "button",
+        "label": "Show alert",
+        "x": 229,
+        "y": 193,
+        "w": 72,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 59.111,
+      "decide_ms": 0.515,
+      "act_ms": 185.943,
+      "verify_ms": 313.461,
+      "react_ms": 59.694,
+      "ms": 559.21,
+      "expect": "",
+      "at_ms": 10236.8,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Close' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Close",
+      "target": {
+        "role": "button",
+        "label": "Close",
+        "x": 975,
+        "y": 516,
+        "w": 43,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 68.445,
+      "decide_ms": 0.467,
+      "act_ms": 188.86,
+      "verify_ms": 327.012,
+      "react_ms": 69.141,
+      "ms": 585.05,
+      "expect": "",
+      "at_ms": 45229.0,
+      "index": 3
+    }
+  ],
+  "replans": 1,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open Safari; click alert lab; click show alert; click OK",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: button:'Show alert' is gone after the action (confidence 0.90)",
+    "step 3 click failed: OK: deterministic declined: no element matches 'ok'; the pool has ['JavaScript', 'Skyfall alert', 'Close', 'show sidebar', 'Tab Group picker', 'Go back']; 确定: deterministic declined: no element matches '确定'; the pool has ['JavaScript', 'Skyfall alert', 'Close', 'show sidebar', 'Tab Group picker', 'Go back']",
+    "replan 1: model:replan -> click Close",
+    "step 3 click verified: tree re-read: button:'Close' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 45814.29,
+  "reads": 19,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 2,
+  "planner_network": true,
+  "planner_backends": [
+    "cloud"
+  ],
+  "planner_ms": [
+    8552.9,
+    33179.4
+  ],
+  "wall_seconds": 46.55
+}

@@ -1,0 +1,232 @@
+{
+  "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "alert lab"
+      },
+      {
+        "action": "click",
+        "target": "Show alert",
+        "app": "Safari"
+      },
+      {
+        "action": "key",
+        "target": "Alert Lab",
+        "text": "Enter",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "Back to home",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "Alert lab",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "关闭",
+        "app": "Safari"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 533.97,
+      "at_ms": 858.0,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "alert lab",
+      "target": {
+        "role": "link",
+        "label": "Alert lab",
+        "x": 229,
+        "y": 225,
+        "w": 57,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 450.878,
+      "decide_ms": 4.497,
+      "act_ms": 212.247,
+      "verify_ms": 529.139,
+      "react_ms": 455.54,
+      "ms": 1197.0,
+      "expect": "",
+      "at_ms": 1392.0,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'Show alert' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Show alert",
+      "target": {
+        "role": "button",
+        "label": "Show alert",
+        "x": 229,
+        "y": 193,
+        "w": 72,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 70.786,
+      "decide_ms": 0.5,
+      "act_ms": 188.44,
+      "verify_ms": 334.153,
+      "react_ms": 71.418,
+      "ms": 594.08,
+      "expect": "",
+      "at_ms": 4065.6,
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settled)",
+      "by": "direct",
+      "calls": 0,
+      "text": "Enter",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Enter",
+        "key": "Enter",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1340.22,
+      "at_ms": 4659.8,
+      "index": 3
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Back to home' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Back to home",
+      "target": {
+        "role": "link",
+        "label": "Back to home",
+        "x": 229,
+        "y": 227,
+        "w": 89,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 60.536,
+      "decide_ms": 0.593,
+      "act_ms": 189.076,
+      "verify_ms": 556.462,
+      "react_ms": 61.222,
+      "ms": 806.81,
+      "expect": "",
+      "at_ms": 6000.1,
+      "index": 4
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Alert lab",
+      "target": {
+        "role": "link",
+        "label": "Alert lab",
+        "x": 229,
+        "y": 225,
+        "w": 57,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 73.351,
+      "decide_ms": 0.573,
+      "act_ms": 186.276,
+      "verify_ms": 538.502,
+      "react_ms": 74.056,
+      "ms": 798.87,
+      "expect": "",
+      "at_ms": 8771.2,
+      "index": 5
+    }
+  ],
+  "replans": 2,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 6 click failed and no replans left: 关闭: deterministic declined: no element matches '关闭'; the pool has ['Alert Lab', 'Show alert', 'Back to home', 'Back to home', 'show sidebar', 'Tab Group picker']",
+  "log": [
+    "plan (model): open Safari; click alert lab; click 确定; click 关闭",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+    "step 2 click failed: 确定: deterministic declined: no element matches '确定'; the pool has ['Alert Lab', 'Show alert', 'Back to home', 'Back to home', 'show sidebar', 'Tab Group picker']",
+    "replan 1: model:replan -> click Show alert; key Alert Lab; click Back to home",
+    "step 2 click verified: tree re-read: button:'Show alert' is gone after the action (confidence 0.90)",
+    "step 3 key verified: tree changed after key (settled)",
+    "step 4 click verified: tree re-read: link:'Back to home' is gone after the action (confidence 0.90)",
+    "step 5 click failed: 关闭: deterministic declined: no element matches '关闭'; the pool has ['Skyfall Home', 'Open details', 'Open details', 'Alert lab', 'Alert lab', 'Notify lab']",
+    "replan 2: model:replan -> click Alert lab; click 关闭",
+    "step 5 click verified: tree re-read: link:'Alert lab' is gone after the action (confidence 0.90)",
+    "step 6 click failed: 关闭: deterministic declined: no element matches '关闭'; the pool has ['Alert Lab', 'Show alert', 'Back to home', 'Back to home', 'show sidebar', 'Tab Group picker']"
+  ],
+  "wall_ms": 10164.52,
+  "reads": 40,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 3,
+  "planner_network": true,
+  "planner_backends": [
+    "antseed"
+  ],
+  "planner_ms": [
+    844.3,
+    818.6,
+    1332.1
+  ],
+  "wall_seconds": 10.87
+}

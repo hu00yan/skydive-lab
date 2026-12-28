@@ -1,0 +1,249 @@
+{
+  "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "text": "打开 Safari",
+        "app": "Safari"
+      },
+      {
+        "action": "focus",
+        "target": "Alert 实验室",
+        "text": "Alert 实验室",
+        "app": "Safari"
+      },
+      {
+        "action": "type",
+        "text": "实验室",
+        "app": "Safari"
+      },
+      {
+        "action": "focus",
+        "target": "Alert 实验室"
+      },
+      {
+        "action": "type",
+        "text": "Alert 实验室"
+      },
+      {
+        "action": "focus",
+        "target": "Alert 实验室"
+      },
+      {
+        "action": "type",
+        "text": "实验室"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 666.46,
+      "at_ms": 1773.9,
+      "index": 0
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "window target cannot take focus; focused its editable 'smart search field'",
+      "by": "direct",
+      "calls": 0,
+      "target": {
+        "role": "field",
+        "label": "smart search field",
+        "x": 649,
+        "y": 78,
+        "w": 426,
+        "h": 31
+      },
+      "at_ms": 5344.2,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '实验室'",
+      "by": "direct",
+      "calls": 0,
+      "text": "实验室",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'smart search field'@862,93 (426x31, ax)",
+        "text": "实验室",
+        "typed": "实验室",
+        "characters": 3,
+        "unicode_fallback": 3,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 498.81,
+      "outcome": "verified",
+      "at_ms": 5701.4,
+      "index": 2
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "window target cannot take focus; focused its editable 'smart search field'",
+      "by": "direct",
+      "calls": 0,
+      "target": {
+        "role": "field",
+        "label": "smart search field",
+        "x": 649,
+        "y": 78,
+        "w": 426,
+        "h": 31
+      },
+      "at_ms": 6200.2,
+      "index": 3
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '实验室Alert 实验室'",
+      "by": "direct",
+      "calls": 0,
+      "text": "Alert 实验室",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'smart search field'@862,93 (426x31, ax)",
+        "text": "Alert 实验室",
+        "typed": "Alert 实验室",
+        "characters": 9,
+        "unicode_fallback": 4,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 648.43,
+      "outcome": "verified",
+      "at_ms": 6518.6,
+      "index": 4
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "window target cannot take focus; focused its editable 'smart search field'",
+      "by": "direct",
+      "calls": 0,
+      "target": {
+        "role": "field",
+        "label": "smart search field",
+        "x": 649,
+        "y": 78,
+        "w": 426,
+        "h": 31
+      },
+      "at_ms": 7167.1,
+      "index": 5
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back '实验室Alert 实验室实验室'",
+      "by": "direct",
+      "calls": 0,
+      "text": "实验室",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'smart search field'@862,93 (426x31, ax)",
+        "text": "实验室",
+        "typed": "实验室",
+        "characters": 3,
+        "unicode_fallback": 3,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 460.83,
+      "outcome": "verified",
+      "at_ms": 7534.3,
+      "index": 6
+    }
+  ],
+  "replans": 1,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open 打开 Safari; click Alert 实验室; focus Alert 实验室; type Alert 实验室; focus Alert 实验室; type 实验室",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click failed: Alert 实验室: deterministic declined: no element matches 'alert 实验室'; the pool has ['Skyfall Home', 'Open details', 'Open details', 'Alert lab', 'Alert lab', 'Notify lab']",
+    "replan 1: model:replan -> focus Alert 实验室; type 实验室",
+    "step 1 focus verified: window target cannot take focus; focused its editable 'smart search field'",
+    "step 2 type verified: read back '实验室'",
+    "step 3 focus verified: window target cannot take focus; focused its editable 'smart search field'",
+    "step 4 type verified: read back '实验室Alert 实验室'",
+    "step 5 focus verified: window target cannot take focus; focused its editable 'smart search field'",
+    "step 6 type verified: read back '实验室Alert 实验室实验室'"
+  ],
+  "wall_ms": 7995.43,
+  "reads": 12,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 2,
+  "planner_network": false,
+  "planner_backends": [
+    "local"
+  ],
+  "planner_ms": [
+    1751.4,
+    1712.5
+  ],
+  "wall_seconds": 107.51
+}

@@ -1,0 +1,253 @@
+{
+  "slice": "/Users/huyan00/mycode/skydive-lab/results/skyfall-live-eval/tasks-modes-slice.json",
+  "modes": {
+    "cloud": {
+      "rows": [
+        {
+          "id": "E9",
+          "instruction": "close the Finder window",
+          "status": "done",
+          "success": true,
+          "steps_verified": 1,
+          "steps_expected": 2,
+          "step_ms": [
+            1211.37
+          ],
+          "plan_source": "instant:close",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 3.91
+        },
+        {
+          "id": "E11",
+          "instruction": "open Notes and search for skyfall",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            672.14,
+            154.26,
+            752.33
+          ],
+          "plan_source": "template:notes-search",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 26.1
+        },
+        {
+          "id": "T21",
+          "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+          "status": "done",
+          "success": true,
+          "steps_verified": 5,
+          "steps_expected": 5,
+          "step_ms": [
+            912.88,
+            582.33,
+            570.71,
+            609.04,
+            581.67
+          ],
+          "plan_source": "instant:calc",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 4.91
+        },
+        {
+          "id": "T26",
+          "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+          "status": "failed",
+          "success": false,
+          "steps_verified": 3,
+          "steps_expected": 4,
+          "step_ms": [
+            535.59,
+            154.66,
+            151.17
+          ],
+          "plan_source": "model",
+          "planner_calls": 3,
+          "planner_network": true,
+          "planner_backends": [
+            "antseed"
+          ],
+          "planner_ms": [
+            1586.7,
+            995.3,
+            1127.0
+          ],
+          "reason": "step 3 type failed and no replans left: observe: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['Recents', 'Recents', 'Recents', 'Google Drive', '']",
+          "wall_seconds": 50.94
+        },
+        {
+          "id": "E17",
+          "instruction": "open System Settings, show the General pane, then show About",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            358.51,
+            1322.62,
+            910.79
+          ],
+          "plan_source": "model",
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "antseed"
+          ],
+          "planner_ms": [
+            842.9
+          ],
+          "reason": "",
+          "wall_seconds": 4.21
+        },
+        {
+          "id": "E13",
+          "instruction": "open Preview and show then hide the markup toolbar",
+          "status": "unplanned",
+          "success": false,
+          "steps_verified": 0,
+          "steps_expected": 3,
+          "step_ms": [],
+          "plan_source": "",
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "antseed"
+          ],
+          "planner_ms": [
+            979.2
+          ],
+          "reason": "no template or model produced a plan",
+          "wall_seconds": 1.7
+        },
+        {
+          "id": "T33",
+          "instruction": "on the local Safari page open the vision lab and return to home",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            547.33,
+            1236.54,
+            819.51
+          ],
+          "plan_source": "model",
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "antseed"
+          ],
+          "planner_ms": [
+            935.2
+          ],
+          "reason": "",
+          "wall_seconds": 4.31
+        },
+        {
+          "id": "E1",
+          "instruction": "show the skyfall-eval Finder window in list view",
+          "status": "done",
+          "success": true,
+          "steps_verified": 6,
+          "steps_expected": 2,
+          "step_ms": [
+            155.13,
+            155.15,
+            156.77,
+            155.1,
+            155.48,
+            152.34
+          ],
+          "plan_source": "model",
+          "planner_calls": 3,
+          "planner_network": true,
+          "planner_backends": [
+            "antseed"
+          ],
+          "planner_ms": [
+            839.6,
+            886.4,
+            840.2
+          ],
+          "reason": "",
+          "wall_seconds": 12.37
+        },
+        {
+          "id": "E5",
+          "instruction": "type wave4 line one into the TextEdit scratch document",
+          "status": "done",
+          "success": true,
+          "steps_verified": 3,
+          "steps_expected": 3,
+          "step_ms": [
+            510.27,
+            1943.38,
+            714.53
+          ],
+          "plan_source": "template:textedit",
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "reason": "",
+          "wall_seconds": 3.9
+        },
+        {
+          "id": "T24",
+          "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+          "status": "failed",
+          "success": false,
+          "steps_verified": 6,
+          "steps_expected": 4,
+          "step_ms": [
+            533.97,
+            1197.0,
+            594.08,
+            1340.22,
+            806.81,
+            798.87
+          ],
+          "plan_source": "model",
+          "planner_calls": 3,
+          "planner_network": true,
+          "planner_backends": [
+            "antseed"
+          ],
+          "planner_ms": [
+            844.3,
+            818.6,
+            1332.1
+          ],
+          "reason": "step 6 click failed and no replans left: 关闭: deterministic declined: no element matches '关闭'; the pool has ['Alert Lab', 'Show alert', 'Back to home', 'Back to home', 'show sidebar', 'Tab Group picker']",
+          "wall_seconds": 10.87
+        }
+      ],
+      "partial": false,
+      "successes": 7,
+      "tasks": 10,
+      "stopped_for_owner": null,
+      "steps_verified": 33,
+      "steps_planned": 32,
+      "step_ms_p50": 582.3,
+      "step_ms_p95": 1322.6,
+      "model_calls_total": 12,
+      "network_tasks": 6,
+      "wall_seconds_total": 123.22,
+      "restore_failures": []
+    }
+  }
+}

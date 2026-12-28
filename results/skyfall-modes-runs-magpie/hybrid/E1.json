@@ -1,0 +1,117 @@
+{
+  "instruction": "show the skyfall-eval Finder window in list view",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "Google Drive",
+        "text": "Google Drive"
+      },
+      {
+        "action": "type",
+        "text": "hello",
+        "app": "Recents"
+      },
+      {
+        "action": "click",
+        "target": "editable area",
+        "alternatives": [
+          "Downloads"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "Recents",
+        "text": "Recents"
+      },
+      {
+        "action": "click",
+        "target": "Downloads",
+        "text": "Downloads"
+      },
+      {
+        "action": "focus",
+        "target": "Google Drive",
+        "text": "Google Drive"
+      },
+      {
+        "action": "type",
+        "text": "hello",
+        "app": "Recents"
+      },
+      {
+        "action": "click",
+        "target": "下载",
+        "alternatives": [
+          "Downloads"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "editable area"
+      },
+      {
+        "action": "type",
+        "text": "hello"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "window target cannot take focus; focused its editable 'editable area'",
+      "by": "direct",
+      "calls": 0,
+      "target": {
+        "role": "editor",
+        "label": "editable area",
+        "x": 221,
+        "y": 105,
+        "w": 656,
+        "h": 384
+      },
+      "at_ms": 209969.4,
+      "index": 0
+    }
+  ],
+  "replans": 2,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 type failed and no replans left: type: ForegroundBusy: foreground budget spent; restore the machine and stop",
+  "log": [
+    "plan (model): open Finder; click 下载; focus editable area; type hello",
+    "step 0 open failed: activate: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['Recents', 'Recents', 'Google Drive', '']",
+    "replan 1: model:replan -> click Recents; focus Google Drive; type hello",
+    "step 0 click failed: Recents: deterministic declined: no element matches 'recents'; the pool has ['editable area', 'document actions', 'scratch.txt']",
+    "replan 2: model:replan -> focus Google Drive; type hello; click editable area; focus Recents; click Downloads",
+    "step 0 focus verified: window target cannot take focus; focused its editable 'editable area'",
+    "step 1 type failed: type: ForegroundBusy: foreground budget spent; restore the machine and stop"
+  ],
+  "wall_ms": 210368.61,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 5,
+  "planner_network": true,
+  "planner_backends": [
+    "local",
+    "cloud"
+  ],
+  "planner_ms": [
+    1213.3,
+    102171.3,
+    1306.0,
+    101501.7,
+    1859.6
+  ],
+  "wall_seconds": 211.11
+}

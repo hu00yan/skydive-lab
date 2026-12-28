@@ -1,0 +1,199 @@
+{
+  "instruction": "open Preview and show then hide the markup toolbar",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Preview"
+      },
+      {
+        "action": "click",
+        "target": "显示",
+        "alternatives": [
+          "View"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "显示标记工具栏",
+        "alternatives": [
+          "Show Markup Toolbar"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "显示",
+        "alternatives": [
+          "View"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "隐藏标记工具栏",
+        "alternatives": [
+          "Hide Markup Toolbar"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Preview'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Preview",
+      "receipt": {
+        "app": "Preview",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-preview-lab.png"
+      },
+      "ms": 792.6,
+      "at_ms": 6034.2,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menubutton:'View' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "View",
+      "target": {
+        "role": "menubutton",
+        "label": "View",
+        "x": 313,
+        "y": 37,
+        "w": 56,
+        "h": 52
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 50.578,
+      "decide_ms": 0.407,
+      "act_ms": 209.721,
+      "verify_ms": 317.142,
+      "react_ms": 51.044,
+      "ms": 578.0,
+      "expect": "",
+      "at_ms": 6826.8,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Show Markup Toolbar",
+      "target": {
+        "role": "menuitem",
+        "label": "Show Markup Toolbar",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 230.204,
+      "decide_ms": 2.08,
+      "act_ms": 155.181,
+      "verify_ms": 661.828,
+      "react_ms": 232.35,
+      "ms": 1050.01,
+      "expect": "",
+      "at_ms": 8284.0,
+      "index": 2
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menubutton:'View' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "View",
+      "target": {
+        "role": "menubutton",
+        "label": "View",
+        "x": 313,
+        "y": 37,
+        "w": 56,
+        "h": 52
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 56.39,
+      "decide_ms": 0.47,
+      "act_ms": 201.942,
+      "verify_ms": 344.497,
+      "react_ms": 56.918,
+      "ms": 603.45,
+      "expect": "",
+      "at_ms": 9613.0,
+      "index": 3
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, menuitem:'Hide Markup Toolbar' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Hide Markup Toolbar",
+      "target": {
+        "role": "menuitem",
+        "label": "Hide Markup Toolbar",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 253.395,
+      "decide_ms": 2.289,
+      "act_ms": 154.99,
+      "verify_ms": 602.075,
+      "react_ms": 255.746,
+      "ms": 1013.43,
+      "expect": "",
+      "at_ms": 10509.3,
+      "index": 4
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open Preview; click 显示; click 显示标记工具栏; click 显示; click 隐藏标记工具栏",
+    "step 0 open verified: frontmost is 'Preview'",
+    "step 1 click verified: tree re-read: tree changed, menubutton:'View' still present (confidence 0.50)",
+    "step 2 click verified: tree re-read: tree changed, menuitem:'Show Markup Toolbar' still present (confidence 0.50)",
+    "step 3 click verified: tree re-read: tree changed, menubutton:'View' still present (confidence 0.50)",
+    "step 4 click verified: tree re-read: tree changed, menuitem:'Hide Markup Toolbar' still present (confidence 0.50)"
+  ],
+  "wall_ms": 11831.59,
+  "reads": 26,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 1,
+  "planner_network": true,
+  "planner_backends": [
+    "cloud"
+  ],
+  "planner_ms": [
+    6028.9
+  ],
+  "wall_seconds": 12.67
+}

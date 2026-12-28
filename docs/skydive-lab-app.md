@@ -27,10 +27,19 @@ asked only for an unknown instruction.
 | Cloud API | deterministic → cloud model (OpenAI-compatible + key) | planner only | local |
 
 The local model is a llama.cpp GGUF (default MiniCPM4-0.5B, ~266 MB) served by a
-warm `llama-server` child on `127.0.0.1:18181`; the cloud default in this
-checkout is the local Magpie gateway on `127.0.0.1:3425` (free models such as
-`prime-inference/PrimeIntellect/INTELLECT-4-free`), and any OpenAI-compatible
-endpoint + key works instead.
+warm `llama-server` child on `127.0.0.1:18181`. The cloud planner route is
+chosen with `planner_provider`:
+
+- `magpie` (default) — local Magpie gateway on `127.0.0.1:3425`
+  (`prime-inference/PrimeIntellect/INTELLECT-4-free`, key from the Keychain).
+- `antseed` — local Antseed gateway on `127.0.0.1:8379`, default model
+  `nvidia-nemotron-3-5-lightning-30b-a3b`, bearer key read from
+  `~/.config/antseed/key.txt`. Kept running by
+  `~/Library/LaunchAgents/com.antseed.gateway.plist`.
+
+The app's Settings pane has a Cloud planner popup and Antseed base URL / model
+/ key-file fields alongside the Magpie fields; any OpenAI-compatible endpoint
+still works through `cloud_base_url` + `cloud_model` + API key.
 
 Config lives in `~/Library/Application Support/SkyDiveLab/config.json`; the
 cloud API key is kept in the macOS Keychain (`ai.skydivelab.app`) and passed to

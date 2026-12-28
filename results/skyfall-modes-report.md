@@ -111,6 +111,33 @@ Two harness fixes came out of the live pass: a driver exception
 instead of an empty-stdout traceback, and the voice runner's foreground budget
 default is 120 s instead of 60 s.
 
+### Cloud route: Antseed gateway vs Magpie (cloud mode, live 10-task slice)
+
+`planner_provider` now selects the cloud planner: `magpie` (existing
+INTELLECT-4-free via 127.0.0.1:3425) or `antseed` (local Antseed gateway
+127.0.0.1:8379, default `nvidia-nemotron-3-5-lightning-30b-a3b`, bearer key
+read from `~/.config/antseed/key.txt`). The Antseed gateway is kept alive by
+`~/Library/LaunchAgents/com.antseed.gateway.plist` (`RunAtLoad`, `KeepAlive`,
+log `~/.antseed/gateway.log`).
+
+Same cloud mode, same 10-task slice, same runner; raw rows
+`results/skyfall-modes-live-antseed.json`, payloads
+`results/skyfall-modes-runs-antseed/cloud/`:
+
+| cloud planner | task success | steps verified | step p50 / p95 | planner calls | tasks needing network | wall total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Magpie INTELLECT-4-free (earlier) | 7/10 | 26/32 | 714 / 1306 ms | 11 | 7/10 | 478 s |
+| Antseed nemotron-3-5-lightning-30b | 7/10 | 33/32 | 582 / 1323 ms | 12 | 6/10 | 123 s |
+
+The Antseed run is 3.9x smaller end-to-end wall time (123 s vs 478 s) and
+slightly lower step latency, same 7/10 task success. Note the Antseed pass ran
+on the current harness after the run, which now has an instant `calc` grammar
+for T21: that task passed in 4.9 s with 0 planner calls. Per task with Antseed:
+E9 done, E11 done, T21 done (instant:calc), T26 failed (WindowMismatch from
+extra Finder windows), E17 done, E13 unplanned (one call returned no parseable
+plan), T33 done, E1 done (3 calls, 6/2 steps), E5 done, T24 failed (the
+`Close` label was not in the tree; 3 calls).
+
 ## App smoke test
 
 `~/Applications/SkyDiveLab.app` was launched and observed on an idle screen:

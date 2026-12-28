@@ -31,7 +31,7 @@ if str(ROOT) not in sys.path:
 
 HERE = Path(__file__).resolve().parent
 TASKS = ROOT / "results/skyfall-live-eval/tasks-modes-slice.json"
-CONFIG = Path.home() / ".capy/work/skydive-modes/config.json"
+CONFIG = Path(os.environ.get("SKYFALL_MODES_CONFIG") or (Path.home() / ".capy/work/skydive-modes/config.json"))
 MODES = ("local", "hybrid", "cloud")
 
 
@@ -64,10 +64,11 @@ def _pct(values: list[float], q: float) -> float | None:
     return round(ordered[idx], 1)
 
 
-def ensure_config():
-    CONFIG.parent.mkdir(parents=True, exist_ok=True)
-    if not CONFIG.exists():
-        CONFIG.write_text(json.dumps({
+def ensure_config(config_path: Path | None = None):
+    path = config_path or CONFIG
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        path.write_text(json.dumps({
             "mode": "hybrid",
             "local_model": "~/.capy/work/skyfall-models/MiniCPM4-0.5B-Q4_K_M.gguf",
             "local_port": 18181,
@@ -120,15 +121,17 @@ def plan_only(modes: list[str]) -> dict:
     return out
 
 
-def live(modes: list[str]) -> dict:
-    ensure_config()
+def live(modes: list[str], *, config_path: Path | None = None,
+         output: Path | None = None, runs_dir_name: str = "skyfall-modes-runs") -> dict:
+    cfg_path = config_path or CONFIG
+    ensure_config(cfg_path)
     R = _load_live_eval()
     spec = json.loads(TASKS.read_text(encoding="utf-8"))
     setup = spec.get("setup") or {}
     bindings_default = setup.get("windows") or {}
-    runs_root = ROOT / "results/skyfall-modes-runs"
+    runs_root = ROOT / "results" / runs_dir_name
     runs_root.mkdir(parents=True, exist_ok=True)
-    live_path = ROOT / "results/skyfall-modes-live.json"
+    live_path = output or (ROOT / "results/skyfall-modes-live.json")
     out = {"slice": str(TASKS), "modes": {}}
     if live_path.exists():
         try:
@@ -187,7 +190,7 @@ def live(modes: list[str]) -> dict:
                 proc = subprocess.run(
                     [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
                      "--live", "--min-idle", "0", "--json", "--flows", "none",
-                     "--mode", mode, "--config", str(CONFIG), "--budget", "180",
+                     "--mode", mode, "--config", str(cfg_path), "--budget", "180",
                      *R.window_args(bindings)],
                     cwd=ROOT, capture_output=True, text=True, timeout=300)
                 stdout, stderr = proc.stdout, proc.stderr
@@ -252,9 +255,8 @@ def live(modes: list[str]) -> dict:
             "wall_seconds_total": round(sum(r["wall_seconds"] for r in rows), 2),
             "restore_failures": restore_failures,
         }
-        path = ROOT / "results/skyfall-modes-live.json"
-        path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("wrote", ROOT / "results/skyfall-modes-live.json")
+        live_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("wrote", live_path)
     return out
 
 
@@ -263,10 +265,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--modes", default=",".join(MODES))
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--config", default=None, help="Skyfall config JSON for the subprocess")
+    ap.add_argument("--output", default=None, help="live results JSON path")
+    ap.add_argument("--runs-root", default="skyfall-modes-runs",
+                    help="directory under results/ for per-task payloads")
     args = ap.parse_args(argv)
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
     if args.live:
-        live(modes)
+        live(modes,
+             config_path=Path(args.config).expanduser() if args.config else None,
+             output=Path(args.output).expanduser() if args.output else None,
+             runs_dir_name=args.runs_root)
     else:
         plan_only(modes)
     return 0

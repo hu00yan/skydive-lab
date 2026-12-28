@@ -1,0 +1,41 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "080-finder-show-on-desktop",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "In Finder Preferences, enable 'Show these items on the desktop: Hard disks'. Fast path: cerebellum 'finder show_on_desktop hard_disks'.",
+   "prompt_used": "In Finder Preferences, enable 'Show these items on the desktop: Hard disks'.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ pre: 0; forced ShowHardDrivesOnDesktop=false\n",
+   "eval_rc": 1,
+   "eval_out": "post ShowHardDrivesOnDesktop: 0\nFAIL: expected 1/true, got '0'\n",
+   "agent_rc": 4,
+   "agent_wall_s": 120.3,
+   "agent_status": "failed",
+   "plan_source": "",
+   "steps": [],
+   "agent_reason": "screen lock /Users/huyan00/.capy/locks/screen.lock is held (waited 120s)",
+   "agent_out": "{\n  \"instruction\": \"In Finder Preferences, enable 'Show these items on the desktop: Hard disks'.\",\n  \"status\": \"failed\",\n  \"plan_source\": \"\",\n  \"plan\": null,\n  \"steps\": [],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"screen lock /Users/huyan00/.capy/locks/screen.lock is held (waited 120s)\",\n  \"log\": [],\n  \"wall_ms\": 0.0,\n  \"reads\": 0,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 1,
+  "ran": 1,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-replay-080.json"
+ }
+}

@@ -2494,6 +2494,18 @@ class SkyfallAgent:
         "help": ("帮助",), "go": ("前往",), "format": ("格式",), "insert": ("插入",),
     }
 
+    # macOS 13 renamed "Preferences…" to "Settings…"; a prompt written for the
+    # older name still has to find the item on a newer system.
+    MENU_RENAMES = (("preferences", "settings…"), ("偏好设置", "设置…"))
+
+    def _menu_aliases(self, query: str) -> list[str]:
+        low = query.strip().lower()
+        out = list(self.MENU_LOCALE_ALIASES.get(low, ()))
+        for old, new in self.MENU_RENAMES:
+            if old in low:
+                out.append(re.sub(re.escape(old), new, query.strip(), flags=re.I))
+        return out
+
     def _menu_click(self, step: PlanStep, query: str) -> dict | None:
         """Press a menu-bar item by name; the window tree carries no menubar items."""
         menu = getattr(self.device, "menu_elements", None)
@@ -2511,7 +2523,7 @@ class SkyfallAgent:
             return None
         element = getattr(choice, "element", None)
         if element is None:
-            for alias in self.MENU_LOCALE_ALIASES.get(query.strip().lower(), ()):
+            for alias in self._menu_aliases(query):
                 try:
                     choice = self.policy.choose(alias, elements)
                 except Exception:  # noqa: BLE001

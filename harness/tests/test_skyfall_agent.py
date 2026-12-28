@@ -1281,6 +1281,27 @@ class MenuFallbackTests(unittest.TestCase):
             self.assertTrue(device.markup)
             self.assertEqual(device.actions[-1]["target"], "Show Markup Toolbar")
 
+    def test_preferences_query_finds_the_renamed_settings_menu_item(self):
+        class SettingsDevice(MenuPreviewDevice):
+            def menu_elements(self):
+                return [Element("menuitem", "Settings…", 0, 0, 0, 0, "ax", 1.0,
+                                {"menu": True})]
+
+            def act(self, action, element=None, text=""):
+                if action in ("click", "press") and element is not None \
+                        and element.label == "Settings…":
+                    self.markup = True
+                return super().act(action, element, text)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            device = SettingsDevice()
+            plan = Plan([PlanStep("click", "Preferences…")], source="script")
+            agent = SkyfallAgent(device, planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("open Finder preferences")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.actions[-1]["target"], "Settings…")
+
     def test_driver_device_routes_a_menu_click_to_axpress(self):
         class MenuBoundDriver(FakeBoundDriver):
             def act(self, action, element=None, text=""):

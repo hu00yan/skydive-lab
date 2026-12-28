@@ -1,0 +1,172 @@
+{
+  "before": {
+    "tasks36": {
+      "n": 35,
+      "instant": 1,
+      "deterministic": 5
+    },
+    "macbench": {
+      "n": 62,
+      "instant": 0,
+      "deterministic": 0
+    },
+    "voice": {
+      "n": 4,
+      "instant": 0,
+      "deterministic": 4
+    }
+  },
+  "after": {
+    "tasks36": {
+      "n": 35,
+      "instant": 8,
+      "deterministic": 10,
+      "hits": [
+        {
+          "id": "E3",
+          "source": "instant:new_folder",
+          "instruction": "create a folder named wave4-scratch in the current Finder folder"
+        },
+        {
+          "id": "E5",
+          "source": "template:textedit",
+          "instruction": "type wave4 line one into the TextEdit scratch document"
+        },
+        {
+          "id": "E7",
+          "source": "instant:rename",
+          "instruction": "rename alpha.txt to gamma in the Finder window"
+        },
+        {
+          "id": "E8",
+          "source": "instant:delete_file",
+          "instruction": "move gamma.txt to the Trash from Finder"
+        },
+        {
+          "id": "E9",
+          "source": "instant:close",
+          "instruction": "close the Finder window"
+        },
+        {
+          "id": "E11",
+          "source": "template:notes-search",
+          "instruction": "open Notes and search for skyfall"
+        },
+        {
+          "id": "T21",
+          "source": "instant:calc",
+          "instruction": "open Calculator and compute 7 plus 8 using its buttons"
+        },
+        {
+          "id": "T22",
+          "source": "instant:calc",
+          "instruction": "open Calculator, clear it and compute 9 times 6 using its buttons"
+        },
+        {
+          "id": "T27",
+          "source": "instant:rename",
+          "instruction": "in the Finder list view rename beta.txt to delta"
+        },
+        {
+          "id": "T28",
+          "source": "instant:rename",
+          "instruction": "in the Finder list view rename alpha.txt to 报告.txt"
+        }
+      ]
+    },
+    "macbench": {
+      "n": 62,
+      "instant": 10,
+      "deterministic": 10,
+      "hits": [
+        {
+          "id": "001-finder-rename",
+          "source": "instant:rename",
+          "instruction": "Rename the file at ~/Desktop/kinbench/001-input.txt to 001-output.txt (keep it in the same folder)."
+        },
+        {
+          "id": "007-finder-trash-file",
+          "source": "instant:delete_file",
+          "instruction": "Move the file ~/Desktop/kinbench/007-doomed.txt to the Trash."
+        },
+        {
+          "id": "008-finder-move-file",
+          "source": "instant:move_file",
+          "instruction": "Move the file file.txt from ~/Desktop/kinbench/008-src/ to ~/Desktop/kinbench/008-dst/."
+        },
+        {
+          "id": "052-finder-toggle-sidebar",
+          "source": "instant:toggle",
+          "instruction": "Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar)."
+        },
+        {
+          "id": "053-finder-toggle-statusbar",
+          "source": "instant:toggle",
+          "instruction": "Toggle the Finder status bar (View menu > Show / Hide Status Bar)."
+        },
+        {
+          "id": "054-finder-toggle-pathbar",
+          "source": "instant:toggle",
+          "instruction": "Toggle the Finder path bar (View menu > Show / Hide Path Bar)."
+        },
+        {
+          "id": "057-finder-set-view-list",
+          "source": "instant:finder_view",
+          "instruction": "Switch Finder's default view to List."
+        },
+        {
+          "id": "058-finder-set-view-column",
+          "source": "instant:finder_view",
+          "instruction": "Switch Finder's default view to Column."
+        },
+        {
+          "id": "059-finder-set-view-gallery",
+          "source": "instant:finder_view",
+          "instruction": "Switch Finder's default view to Gallery."
+        },
+        {
+          "id": "075-finder-rename-extension",
+          "source": "instant:rename",
+          "instruction": "Rename ~/Desktop/kinbench/075-doc.txt to 075-doc.md (changing the extension; keep contents)."
+        }
+      ]
+    },
+    "voice": {
+      "n": 4,
+      "instant": 0,
+      "deterministic": 4,
+      "hits": [
+        {
+          "id": "finder-documents",
+          "source": "template:finder-folder",
+          "instruction": "Open the Documents folder and finder"
+        },
+        {
+          "id": "textedit-new-doc",
+          "source": "template:textedit",
+          "instruction": "TextEdit, New Document, Type Hello from Skydive"
+        },
+        {
+          "id": "notes-search",
+          "source": "template:notes-search",
+          "instruction": "Search Notes for Skyfall"
+        },
+        {
+          "id": "typed-textedit",
+          "source": "template:textedit",
+          "instruction": "TextEdit, new document, type typed line one"
+        }
+      ]
+    }
+  },
+  "negatives": {
+    "strict": {
+      "checked": 85,
+      "false_matches": []
+    },
+    "non_strict": {
+      "checked": 85,
+      "false_matches": []
+    }
+  }
+}

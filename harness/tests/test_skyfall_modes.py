@@ -106,7 +106,7 @@ class PlannerCompositionTests(unittest.TestCase):
                    "local_base_url": srv.base_url, "local_model_name": "local",
                    "cloud_base_url": srv.base_url, "cloud_model": "cloud-m"}
             planner = build_planner("hybrid", cfg, stats=stats)
-            planner.plan("open Calculator and compute 7 plus 8 using its buttons")
+            planner.plan("open Preview and rotate the image twice")
             self.assertEqual(stats.backends, ["cloud"])
             stats2 = PlannerStats()
             planner2 = build_planner("hybrid", cfg, stats=stats2)
@@ -132,7 +132,7 @@ class PlannerCompositionTests(unittest.TestCase):
             cfg = {"local_base_url": srv.base_url, "local_model_name": "local"}
             stats = PlannerStats()
             planner = build_planner("local", {**cfg, "mode": "local"}, stats=stats)
-            plan = planner.plan("open Calculator and compute 7 plus 8 using its buttons")
+            plan = planner.plan("open Preview and rotate the image twice")
             self.assertIsNotNone(plan)
             self.assertEqual(plan.source, "model")
             self.assertEqual(stats.model_calls, 1)
@@ -172,7 +172,7 @@ class CompletionTests(unittest.TestCase):
             with mock.patch("harness.skyfall_modes._chat_completion",
                             side_effect=[RuntimeError("local down"),
                                          _ChatHandler.reply]):
-                plan = planner.plan("open Calculator and compute 7 plus 8 using its buttons")
+                plan = planner.plan("open Preview and rotate the image twice")
             self.assertIsNotNone(plan)
             self.assertEqual(stats.as_dict()["planner_network"], True)
 

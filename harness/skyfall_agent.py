@@ -423,6 +423,7 @@ class PlanStep:
     expect: str = ""               # a substring that would prove the effect
     expect_any: list[str] = field(default_factory=list)
     note: str = ""
+    strict: bool = False           # deterministic target: exactly one tree match or decline
 
     def queries(self) -> list[str]:
         out: list[str] = []
@@ -530,15 +531,24 @@ TYPE_BODY = re.compile(
     r"(?:输入|键入|写入|写|type|write)\s*(?:下面的?)?(?:文字|内容|文本|text)?\s*[:：]?\s*"
     r"[\"'“”「」『』]?(?P<body>.+?)[\"'“”「」『』]?\s*$", re.I)
 NEW_DOC_HINT = re.compile(r"新建|新文档|新的?文档|new\s*(?:document|doc|file)", re.I)
+_PLACEHOLDER_TEXT = re.compile(
+    r"^(?:some\s+)?(?:(?:chinese|english|mixed(?:\s+chinese\s+and\s+ascii)?|sample|"
+    r"test|placeholder|generic|any)\s+)+text$", re.I)
 NOTES_HINT = re.compile(r"\bnotes?\b|备忘录", re.I)
 NOTES_SEARCH_ASK = re.compile(
-    r"(?:search\s+(?:the\s+)?notes\s+for|(?:open\s+)?notes\s+(?:and\s+)?search\s+for"
-    r"|搜索备忘录(?:里的|中的)?|在备忘录里?(?:搜索|找))"
+    r"(?:search\s+(?:in\s+)?(?:the\s+)?notes\s+for|(?:open\s+)?notes\s+(?:and\s+)?search\s+for"
+    r"|搜索\s*(?:备忘录|notes)(?:里的|中的)?|在\s*(?:备忘录|notes)\s*(?:里|中)?(?:搜索|找))"
     r"\s*(?P<query>.+?)\s*$", re.I)
 OPEN_APP = re.compile(
     r"^(?:请|please)?\s*(?:(?:打开|启动)\s*|(?:open|launch|start)\s+)"
     r"(?:应用(?:程序)?\s*|the\s+app\s+|app\s+)?"
     r"(?P<app>[\w\u4e00-\u9fff .&+'-]+?)\s*$", re.I)
+NOT_APP = re.compile(
+    r"^(?:it|that|this|them|they|something|anything|everything|things?|stuff|"
+    r"app|application|apps|file|files|folder|folders|document|documents|doc|docs|"
+    r"window|windows|tab|tabs|page|pages|link|links|url|website|webpage|door|doors|"
+    r"pod\s+bay\s+doors|(?:something|anything|everything|nothing|someone)\b.*|"
+    r"文件|文件夹|窗口|标签页|网页|链接|应用|程序|东西)$", re.I)
 
 
 def _has_cjk(text: str) -> bool:
@@ -552,6 +562,11 @@ def _folder_steps(instruction: str) -> Plan | None:
     if not match:
         return None
     key = match.group("folder").lower()
+    tail = instruction[match.end():]
+    tail = re.sub(r"^\s*(?:folder\s*)?(?:in\s+(?:the\s+)?finder|(?:and|in)\s+(?:the\s+)?finder)\s*$",
+                  "", tail, flags=re.I)
+    if re.search(r"\b(and|then|after|before)\b|[,;]|[，；]|然后|接着", tail, re.I):
+        return None
     zh, en = FOLDERS[key]
     ordered = [zh, en] if _has_cjk(instruction) else [en, zh]
     return Plan([PlanStep("open", app="Finder"),
@@ -573,6 +588,10 @@ def _textedit_steps(instruction: str) -> Plan | None:
                     body, maxsplit=1, flags=re.I)[0].strip()
     if not body:
         return None
+    if _PLACEHOLDER_TEXT.match(body):
+        return None
+    if re.search(r"\b(and|then)\b", instruction, re.I):
+        return None
     steps = [PlanStep("open", app="TextEdit")]
     if NEW_DOC_HINT.search(instruction):
         steps.append(PlanStep("click", target="新建文稿",
@@ -590,7 +609,7 @@ def _notes_search_steps(instruction: str) -> Plan | None:
     if not match:
         return None
     query = match.group("query").strip().strip("\"'“”「」『』")
-    if not query:
+    if not query or re.search(r"\b(and|then|after|before)\b|[,;]|[，；]|然后|接着", query, re.I):
         return None
     return Plan([PlanStep("open", app="Notes"),
                  PlanStep("click", target="Search", alternatives=["Search field", "Search notes", "搜索"],
@@ -606,12 +625,13 @@ def _open_app_steps(instruction: str, strict: bool = False) -> Plan | None:
     app = match.group("app").strip().strip("的").strip()
     if not app:
         return None
+    app = re.sub(r"^(?:the|a|an)\s+", "", app, flags=re.I)
     if app in APP_ALIASES:
         app = APP_ALIASES[app]
-    if FOLDER_WORD.search(app) or any(k in app.lower() for k in FOLDERS):
+    if FOLDER_WORD.search(app) or any(k in app.lower() for k in FOLDERS) or NOT_APP.match(app):
         return None
-    if strict and (re.search(r"\b(and|then|with|using|for|into|from|after|before|about)\b|[,;:!?]",
-                              app, re.I) or re.search(r"\bsearch\b", instruction, re.I)):
+    if (re.search(r"\b(and|then|with|using|for|into|from|after|before|about)\b|[,;:!?]",
+                  app, re.I) or re.search(r"\bsearch\b", instruction, re.I)):
         return None
     if app.lower() in ("the downloads folder", "downloads folder"):
         return None
@@ -2455,6 +2475,10 @@ class SkyfallAgent:
         if step.action == "focus" and getattr(self.device, "background", False):
             return self._run_focus_background(step)
         if step.action in TARGET_VERBS:
+            if step.strict:
+                verdict = self._strict_target_check(step)
+                if verdict is not None:
+                    return verdict
             if replay:
                 pin = self._pin_for_step(step)
                 if pin is not None:
@@ -2479,6 +2503,27 @@ class SkyfallAgent:
         if step.action == "scroll":
             return self._run_scroll(step)
         return _step_outcome(step.action, False, f"no runner for {step.action!r}")
+
+    def _strict_target_check(self, step: PlanStep) -> dict | None:
+        """A deterministic plan step runs only when its target is unique in the tree.
+
+        The normal path has fuzzy label tiers, model fallback, scroll-into-view and
+        menu retries; a grammar-generated target is a literal label, so anything
+        other than exactly one matching element is a decline, never a guess.
+        """
+        from .instant import gate_step
+
+        try:
+            tree = self._observe()
+        except Exception as exc:  # noqa: BLE001
+            return _step_outcome(step.action, False,
+                                 f"strict target: tree unreadable ({type(exc).__name__}: {exc})",
+                                 outcome="declined")
+        ok, reason = gate_step(step, tree)
+        if not ok:
+            return _step_outcome(step.action, False,
+                                 f"strict target declined: {reason}", outcome="declined")
+        return None
 
     def _run_focus_background(self, step: PlanStep) -> dict:
         """Resolve the focus target without pressing anything.

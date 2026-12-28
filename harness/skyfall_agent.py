@@ -2699,6 +2699,12 @@ class SkyfallAgent:
                 if hit:
                     label = step.expect if needle == step.expect else needle
                     return Verdict(True, f"expected state present: {label!r}", 0.9)
+            tied = _tied_verdict(before, after, target)
+            if tied is not None:
+                return tied
+            if target is not None and tree_verify(before, after, choice).changed:
+                return Verdict(False, f"tree changed elsewhere; nothing about "
+                                      f"{target.role}:{target.label!r} did", 0.3)
             return tree_verify(before, after, choice)
 
         def check(before: list[Element], after: list[Element], choice) -> Verdict:
@@ -3192,6 +3198,70 @@ def _state_verdict(before: list[Element], after: list[Element],
     if was_meta.get("enabled") is not False and now_meta.get("enabled") is False:
         return Verdict(True, f"element state: {target.role}:{target.label!r} is disabled "
                               "after the action", 0.8)
+    return None
+
+
+MENU_ROLES = frozenset({"menu", "menuitem", "menubar", "menu bar", "popup", "menubutton",
+                          "menu button"})
+
+
+def _tied_verdict(before: list[Element], after: list[Element],
+                  target: Element | None) -> Verdict | None:
+    """A tree change counts only when it is about the target itself.
+
+    The loop's default check accepts *any* tree change at confidence 0.50, so a
+    popover closing or a menu dismissing verified a click that never did
+    anything: 061 reported five verified steps while Finder's default sort
+    stayed 'Name'. Accept only what the target owns: it is gone from the tree,
+    it moved or resized, its own state or subtree changed, or the keyboard
+    focus moved onto it. Everything else is unverified and the step retries or
+    fails loudly.
+    """
+    if target is None:
+        return None
+    sig = _element_sig(target)
+    was = next((e for e in before if _element_sig(e) == sig), None)
+    now = next((e for e in after if _element_sig(e) == sig), None)
+    if now is None:
+        return Verdict(True, f"tree re-read: {target.role}:{target.label!r} is gone after "
+                              "the action", 0.9)
+    if was is not None and (was.x, was.y, was.w, was.h) != (now.x, now.y, now.w, now.h):
+        return Verdict(True, f"{target.role}:{target.label!r} moved after the action", 0.7)
+    path = tuple((now.meta or {}).get("path") or ())
+
+    def inside(el: Element) -> bool:
+        other = tuple((el.meta or {}).get("path") or ())
+        return bool(path) and len(other) > len(path) and other[:len(path)] == path
+
+    def shape(elements: list[Element]) -> list[tuple]:
+        return [(e.role, e.label, e.x, e.y) for e in elements if inside(e)]
+
+    if shape(before) != shape(after):
+        return Verdict(True, f"the subtree of {target.role}:{target.label!r} changed "
+                              "after the action", 0.75)
+    focus_before = next((e for e in before if (e.meta or {}).get("focused")), None)
+    focus_after = next((e for e in after if (e.meta or {}).get("focused")), None)
+    if focus_after is not None and (
+            focus_before is None
+            or _element_sig(focus_after) != _element_sig(focus_before)) and (
+            _element_sig(focus_after) == sig or inside(focus_after)):
+        return Verdict(True, f"focus moved to {focus_after.role}:{focus_after.label!r} "
+                              "after the action", 0.8)
+    # The window the target sits in changed, and not only by a menu coming or
+    # going: a sidebar row that swaps the pane, a press that adds its controls.
+    window = (now.meta or {}).get("window_index")
+
+    def in_window(elements: list[Element]) -> set[tuple]:
+        return {(e.role, e.label, e.x, e.y) for e in elements
+                if window is None or (e.meta or {}).get("window_index") == window}
+
+    appeared = in_window(after) - in_window(before)
+    vanished = in_window(before) - in_window(after)
+    real = [shape for shape in list(appeared) + list(vanished)
+            if (shape[0] or "").lower() not in MENU_ROLES]
+    if real:
+        return Verdict(True, f"the window around {target.role}:{target.label!r} changed "
+                              f"after the action ({len(real)} elements)", 0.6)
     return None
 
 

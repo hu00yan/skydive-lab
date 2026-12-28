@@ -1500,6 +1500,31 @@ class SelectedFinder(DemoDevice):
         return super().act(action, element, text)
 
 
+class MenuChurnDevice(DemoDevice):
+    """A click whose only tree change is a menu opening in another window."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+        self.menu_open = False
+
+    def observe(self):
+        out = [Element("window", "Finder", 0, 0, 400, 30, "code"),
+               Element("button", "Use as Defaults", 10, 40, 120, 22, "ax", 1.0,
+                       {"actions": ["AXPress"], "window_index": 0})]
+        if self.menu_open:
+            out.append(Element("menuitem", "Size", 500, 60, 80, 20, "ax", 1.0,
+                               {"window_index": 5}))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if action in ("click", "press") and element is not None:
+            self.menu_open = True
+            self.actions.append({"action": action, "target": element.label})
+            return {"did": "clicked"}
+        return super().act(action, element, text)
+
+
 class HardSuiteFixTests(unittest.TestCase):
     def test_a_click_on_an_already_selected_item_verifies_as_a_noop(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1510,6 +1535,16 @@ class HardSuiteFixTests(unittest.TestCase):
                                       "select gamma")
             self.assertEqual(result.status, "done", result.reason)
             self.assertIn("already selected", result.steps[0]["reason"])
+
+    def test_a_click_verified_only_by_a_menu_closing_is_not_verified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = MenuChurnDevice()
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("click", target="Use as Defaults")]))
+            result = SkyfallAgent(device, planner=planner, library=_library(tmp),
+                                  clock=FakeClock()).run("use the defaults")
+            self.assertEqual(result.status, "failed", result.reason)
+            self.assertIn("tree changed elsewhere", result.reason)
 
     def test_state_verdict_reads_the_element_not_the_tree(self):
         from harness.skyfall_agent import _selection_noop, _state_verdict

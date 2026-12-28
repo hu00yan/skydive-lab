@@ -1,0 +1,205 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "289-terminal-edit-profile",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Change the Terminal window's active profile to 'Pro' (any built-in non-default profile is acceptable — Pro, Homebrew, Ocean, etc). Use Terminal > Settings > Profiles, the Shell menu's Use Settings As Default, or Window > Profiles. Apply it to the front window. Fast path: cerebellum 'terminal edit_profile Pro'.",
+   "prompt_used": "Change the Terminal window's active profile to 'Pro' (any built-in non-default profile is acceptable — Pro, Homebrew, Ocean, etc). Use Terminal > Settings > Profiles, the Shell menu's Use Settings As Default, or Window > Profiles. Apply it to the front window.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ baseline profile = Basic\n",
+   "eval_rc": 1,
+   "eval_out": "baseline='Basic' current='Basic'\nFAIL: profile still 'Basic'\n",
+   "agent_rc": 1,
+   "agent_wall_s": 399.5,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "Window\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Window'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Window\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 151.35,\n      \"at_ms\": 113053.9,\n      \"index\": 2\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"tree re-read: tree changed, editor:'shell' still present (confidence 0.50)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"shell\",\n      \"target\": {\n        \"role\": \"editor\",\n        \"label\": \"shell\",\n        \"x\": 367,\n        \"y\": 245,\n        \"w\": 580,\n        \"h\": 353\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 94.304,\n      \"decide_ms\": 0.778,\n      \"act_ms\": 187.358,\n      \"verify_ms\": 1399.742,\n      \"react_ms\": 95.234,\n      \"ms\": 1682.37,\n      \"expect\": \"\",\n      \"at_ms\": 396465.9,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 4 click failed and no replans left: Pro: deterministic declined: no element matches 'pro'; the pool has ['shell', 'KinBench 287', 'Close tab', 'new tab', 'KinBench 287 — 80×24', 'Connect']\",\n  \"log\": [\n    \"plan (model): open Terminal; click Window; click Profiles; click Pro\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 click verified: menu item 'Window' pressed (query 'Window')\",\n    \"step 2 click failed: Profiles: deterministic declined: no element matches 'profiles'; the pool has ['shell', 'KinBench 287', 'Close tab', 'new tab', 'KinBench 287 — 80×24', 'Connect']; 配置文件: deterministic declined: no element matches '配置文件'; the pool has ['shell', 'KinBench 287', 'Close tab', 'new tab', 'KinBench 287 — 80×24', 'Connect']\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 1: model:replan -> click Window; click Profiles; click Pro\",\n    \"step 2 click verified: menu item 'Window' pressed (query 'Window')\",\n    \"step 3 click failed: Profiles: deterministic declined: no element matches 'profiles'; the pool has ['shell', 'KinBench 287', 'Close tab', 'new tab', 'KinBench 287 — 80×24', 'Connect']\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 2: model:replan -> click shell; click Pro; click Pro\",\n    \"step 3 click verified: tree re-read: tree changed, editor:'shell' still present (confidence 0.50)\",\n    \"step 4 click failed: Pro: deterministic declined: no element matches 'pro'; the pool has ['shell', 'KinBench 287', 'Close tab', 'new tab', 'KinBench 287 — 80×24', 'Connect']\",\n    \"closed a stray panel left open by the failed step (escape)\"\n  ],\n  \"wall_ms\": 398833.12,\n  \"reads\": 78,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "291-terminal-brew-list",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "In Terminal, run 'brew list' and write the output to ~/Desktop/kinbench/291-brew-list.txt. If brew is not installed, write 'brew not installed' to that file. Fast path: cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && (command -v brew >/dev/null 2>&1 && brew list || echo brew not installed) > ~/Desktop/kinbench/291-brew-list.txt\"'.",
+   "prompt_used": "In Terminal, run 'brew list' and write the output to ~/Desktop/kinbench/291-brew-list.txt. If brew is not installed, write 'brew not installed' to that file.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "",
+   "eval_rc": 1,
+   "eval_out": "FAIL: /Users/huyan00/Desktop/kinbench/291-brew-list.txt missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 35.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [
+    [
+     "open",
+     null,
+     ""
+    ],
+    [
+     "type",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ]
+   ],
+   "agent_reason": null,
+   "agent_out": "  \"verified\": true,\n      \"reason\": \"text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 193 chars into the focused editor\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"mkdir -p ~/Desktop/kinbench; if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@657,421 (580x353, ax)\",\n        \"text\": \"mkdir -p ~/Desktop/kinbench; if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi\",\n        \"typed\": \"mkdir -p ~/Desktop/kinbench; if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi\",\n        \"characters\": 193,\n        \"unicode_fallback\": 21,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 5518.75,\n      \"outcome\": \"verified\",\n      \"at_ms\": 26480.1,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"return\",\n        \"key\": \"return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2341.32,\n      \"at_ms\": 31998.9,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type mkdir -p ~/Desktop/kinbench; if command -v brew >/dev/null 2>&1; then brew list > ~/Desktop/kinbench/291-brew-list.txt; else echo 'brew not installed' > ~/Desktop/kinbench/291-brew-list.txt; fi; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 193 chars into the focused editor\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 34340.4,\n  \"reads\": 19,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "292-terminal-curl-and-save",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Use curl in Terminal to fetch https://example.com and save the response body to ~/Desktop/kinbench/292-page.html. Fast path: cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && curl -sSL https://example.com -o ~/Desktop/kinbench/292-page.html\"'.",
+   "prompt_used": "Use curl in Terminal to fetch https://example.com and save the response body to ~/Desktop/kinbench/292-page.html.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "",
+   "eval_rc": 1,
+   "eval_out": "FAIL: /Users/huyan00/Desktop/kinbench/292-page.html missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 19.3,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ],
+    [
+     "type",
+     true,
+     "text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\n\\n[Process completed]\\n\\n\\n\\n\\n\\n\\n\\n\\n"
+    ],
+    [
+     "key",
+     true,
+     "tree changed after key (settled)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "\"Return\"\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Terminal'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 345.89,\n      \"at_ms\": 12838.9,\n      \"index\": 0\n    },\n    {\n      \"action\": \"type\",\n      \"verified\": true,\n      \"reason\": \"text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 91 chars into the focused editor\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"mkdir -p ~/Desktop/kinbench && curl https://example.com -o ~/Desktop/kinbench/292-page.html\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@657,421 (580x353, ax)\",\n        \"text\": \"mkdir -p ~/Desktop/kinbench && curl https://example.com -o ~/Desktop/kinbench/292-page.html\",\n        \"typed\": \"mkdir -p ~/Desktop/kinbench && curl https://example.com -o ~/Desktop/kinbench/292-page.html\",\n        \"characters\": 91,\n        \"unicode_fallback\": 7,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 3053.31,\n      \"outcome\": \"verified\",\n      \"at_ms\": 13184.9,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2334.62,\n      \"at_ms\": 16238.2,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type mkdir -p ~/Desktop/kinbench && curl https://example.com -o ~/Desktop/kinbench/292-page.html; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 91 chars into the focused editor\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 18573.03,\n  \"reads\": 19,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "293-terminal-grep-recursive",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Use grep -r in Terminal to find all files in ~/Desktop/kinbench/293-corpus/ that contain the word 'kinbench'. Write matching file paths to ~/Desktop/kinbench/293-matches.txt. Fast path: cerebellum 'terminal run_to_file \"grep -rl kinbench ~/Desktop/kinbench/293-corpus/ 2>/dev/null\" ~/Desktop/kinbench/293-matches.txt'.",
+   "prompt_used": "Use grep -r in Terminal to find all files in ~/Desktop/kinbench/293-corpus/ that contain the word 'kinbench'. Write matching file paths to ~/Desktop/kinbench/293-matches.txt.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "",
+   "eval_rc": 1,
+   "eval_out": "FAIL: /Users/huyan00/Desktop/kinbench/293-matches.txt missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 46.5,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ],
+    [
+     "type",
+     true,
+     "text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\n\\n[Process completed]\\n\\n\\n\\n\\n\\n\\n\\n\\n"
+    ],
+    [
+     "key",
+     true,
+     "tree changed after key (settled)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "t\": \"return\"\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Terminal'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 354.12,\n      \"at_ms\": 40118.9,\n      \"index\": 0\n    },\n    {\n      \"action\": \"type\",\n      \"verified\": true,\n      \"reason\": \"text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 88 chars into the focused editor\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"grep -r -l \\\"kinbench\\\" ~/Desktop/kinbench/293-corpus > ~/Desktop/kinbench/293-matches.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@657,421 (580x353, ax)\",\n        \"text\": \"grep -r -l \\\"kinbench\\\" ~/Desktop/kinbench/293-corpus > ~/Desktop/kinbench/293-matches.txt\",\n        \"typed\": \"grep -r -l \\\"kinbench\\\" ~/Desktop/kinbench/293-corpus > ~/Desktop/kinbench/293-matches.txt\",\n        \"characters\": 88,\n        \"unicode_fallback\": 6,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 2989.33,\n      \"outcome\": \"verified\",\n      \"at_ms\": 40473.1,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"return\",\n        \"key\": \"return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2327.31,\n      \"at_ms\": 43462.5,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type grep -r -l \\\"kinbench\\\" ~/Desktop/kinbench/293-corpus > ~/Desktop/kinbench/293-matches.txt; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 88 chars into the focused editor\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 45789.96,\n  \"reads\": 19,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "295-terminal-script-creation",
+   "category": "terminal",
+   "difficulty": "T3",
+   "prompt": "In Terminal, create a shell script at ~/Desktop/kinbench/295-script.sh that prints 'hello kinbench', make it executable, run it, capture output to ~/Desktop/kinbench/295-output.txt. Fast path: two cerebellum 'terminal run' calls — first write the script (echo '#!/bin/sh' > script; echo 'echo hello kinbench' >> script), then chmod +x and run it capturing output to 295-output.txt.",
+   "prompt_used": "In Terminal, create a shell script at ~/Desktop/kinbench/295-script.sh that prints 'hello kinbench', make it executable, run it, capture output to ~/Desktop/kinbench/295-output.txt.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "",
+   "eval_rc": 1,
+   "eval_out": "FAIL: /Users/huyan00/Desktop/kinbench/295-script.sh missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 39.1,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": "tree changed after key (settled)",
+   "agent_out": "/kinbench/295-script.sh && chmod +x ~/Desktop/kinbench/295-script.sh && ~/Desktop/kinbench/295-script.sh > ~/Desktop/kinbench/295-output.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@657,421 (580x353, ax)\",\n        \"text\": \"printf '#!/bin/bash\\\\necho hello kinbench\\\\n' > ~/Desktop/kinbench/295-script.sh && chmod +x ~/Desktop/kinbench/295-script.sh && ~/Desktop/kinbench/295-script.sh > ~/Desktop/kinbench/295-output.txt\",\n        \"typed\": \"printf '#!/bin/bash\\\\necho hello kinbench\\\\n' > ~/Desktop/kinbench/295-script.sh && chmod +x ~/Desktop/kinbench/295-script.sh && ~/Desktop/kinbench/295-script.sh > ~/Desktop/kinbench/295-output.txt\",\n        \"characters\": 195,\n        \"unicode_fallback\": 13,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 4393.8,\n      \"outcome\": \"verified\",\n      \"at_ms\": 31658.9,\n      \"index\": 3\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"return\",\n        \"key\": \"return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2325.98,\n      \"at_ms\": 36052.7,\n      \"index\": 4\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type mkdir -p ~/Desktop/kinbench; key return; type printf '#!/bin/bash\\\\necho hello kinbench\\\\n' > ~/Desktop/kinbench/295-script.sh && chmod +x ~/Desktop/kinbench/295-script.sh && ~/Desktop/kinbench/295-script.sh > ~/Desktop/kinbench/295-output.txt; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 27 chars into the focused editor\",\n    \"step 2 key verified: tree changed after key (settled)\",\n    \"step 3 type verified: text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 195 chars into the focused editor\",\n    \"step 4 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 38378.85,\n  \"reads\": 38,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "297-terminal-network-diagnose",
+   "category": "terminal",
+   "difficulty": "T3",
+   "prompt": "Use ping (3 packets) and traceroute (max 5 hops) to diagnose connectivity to apple.com. Write a combined report to ~/Desktop/kinbench/297-diagnose.txt. Fast path: cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && (ping -c 3 apple.com; traceroute -m 5 apple.com) > ~/Desktop/kinbench/297-diagnose.txt 2>&1\"'.",
+   "prompt_used": "Use ping (3 packets) and traceroute (max 5 hops) to diagnose connectivity to apple.com. Write a combined report to ~/Desktop/kinbench/297-diagnose.txt.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "",
+   "eval_rc": 1,
+   "eval_out": "FAIL: /Users/huyan00/Desktop/kinbench/297-diagnose.txt missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 65.2,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [
+    [
+     "open",
+     null,
+     ""
+    ],
+    [
+     "type",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ]
+   ],
+   "agent_reason": null,
+   "agent_out": " unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 203 chars into the focused editor\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"mkdir -p ~/Desktop/kinbench; ping -c 3 apple.com > ~/Desktop/kinbench/297-diagnose.txt 2>&1; traceroute -m 5 apple.com >> ~/Desktop/kinbench/297-diagnose.txt 2>&1; cat ~/Desktop/kinbench/297-diagnose.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@657,421 (580x353, ax)\",\n        \"text\": \"mkdir -p ~/Desktop/kinbench; ping -c 3 apple.com > ~/Desktop/kinbench/297-diagnose.txt 2>&1; traceroute -m 5 apple.com >> ~/Desktop/kinbench/297-diagnose.txt 2>&1; cat ~/Desktop/kinbench/297-diagnose.txt\",\n        \"typed\": \"mkdir -p ~/Desktop/kinbench; ping -c 3 apple.com > ~/Desktop/kinbench/297-diagnose.txt 2>&1; traceroute -m 5 apple.com >> ~/Desktop/kinbench/297-diagnose.txt 2>&1; cat ~/Desktop/kinbench/297-diagnose.txt\",\n        \"characters\": 203,\n        \"unicode_fallback\": 18,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 5806.22,\n      \"outcome\": \"verified\",\n      \"at_ms\": 56371.7,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"return\",\n        \"key\": \"return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2340.02,\n      \"at_ms\": 62178.0,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type mkdir -p ~/Desktop/kinbench; ping -c 3 apple.com > ~/Desktop/kinbench/297-diagnose.txt 2>&1; traceroute -m 5 apple.com >> ~/Desktop/kinbench/297-diagnose.txt 2>&1; cat ~/Desktop/kinbench/297-diagnose.txt; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: text unreadable (read back 'screen-cleared > ~/Desktop/kinbench/285-confirm.txt\\\\n\\\\n[Process completed]\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'); verified by keystroke receipt of 203 chars into the focused editor\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 64518.15,\n  \"reads\": 19,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 6,
+  "ran": 6,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-wide62-after-f.json"
+ }
+}

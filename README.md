@@ -1,6 +1,6 @@
-# Skyfall
+# SkyDiveLab
 
-Skyfall is a **voice-first, local computer-use agent for macOS**. Press one
+SkyDiveLab is a **voice-first, local computer-use agent for macOS**. Press one
 hotkey, say one sentence; it plans the steps, acts on the real desktop,
 verifies every action by re-reading the Accessibility tree, and remembers
 what worked. No cloud, no paid model, no screenshot loop.
@@ -57,7 +57,9 @@ The voice loop is `tools/skydive` → `harness/voice_command.py`. The agent core
 is `harness/skyfall_agent.py` + `harness/skyfall_loop.py`; the macOS hand is
 `harness/driver_macos.py` (AX tree, CGEvent input, window-scoped capture).
 The always-on "stop / wait / cancel" listener (`harness/skyfall_barge.py`) is
-an opt-in side channel that can halt the loop mid-task.
+an opt-in side channel that can halt the loop mid-task. The internal module
+prefix is `skyfall_*` (for example `harness/skyfall_agent.py`,
+`harness/skyfall_loop.py`); the product name is SkyDiveLab.
 
 ## Headline numbers
 

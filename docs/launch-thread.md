@@ -15,7 +15,7 @@ until the publish switch is flipped.
 
 **1 / 8**
 
-Skyfall 开源了：一个本地、语音优先的 macOS computer-use agent。
+SkyDiveLab 开源了：一个本地、语音优先的 macOS computer-use agent。
 
 按一个快捷键，说一句话，它在真实桌面上执行，每一步都回读 AX tree 验证。不出网、不调云端模型、不花钱。
 

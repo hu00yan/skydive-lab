@@ -1,4 +1,4 @@
-# Skyfall on macOS — results (28 December 2026)
+# SkyDiveLab on macOS — results (28 December 2026)
 
 A local replica of OpenAI's Skydive on this Mac: say something, it acts on the
 screen, verifies every step, and remembers. Repo `hu00yan/skydive-lab`. Every

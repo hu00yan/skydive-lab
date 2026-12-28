@@ -1,10 +1,10 @@
-# Skyfall voice prototype: one hotkey, spoken instruction, done
+# SkyDiveLab voice prototype: one hotkey, spoken instruction, done
 
 > Voice prototype report, 2026-12-27. For current headline numbers see
 > `docs/skydive-results.md`; every measurement here is cited to its committed
 > results file in "Provenance" below.
 
-A voice-first front end for Skyfall (`~/mycode/skydive-lab`, main
+A voice-first front end for SkyDiveLab (`~/mycode/skydive-lab`, main
 `f974a27`+, 2026-12-27). Press one key, say one sentence, watch it verify each
 step and finish. No cloud, no paid model, no screenshot loop: accessibility
 tree, local whisper, deterministic planner, tree re-read verification.

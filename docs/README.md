@@ -1,6 +1,6 @@
-# Skyfall docs
+# SkyDiveLab docs
 
-Start with the [top-level README](../README.md) for what Skyfall is, the
+Start with the [top-level README](../README.md) for what SkyDiveLab is, the
 architecture diagram, the headline numbers and how to run it.
 
 ## Deep reports

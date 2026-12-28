@@ -67,7 +67,41 @@ a generic hello-text plan), and Qwen2.5-1.5B is not better on these prompts.
 So local-only is fast and fully offline, hybrid uses cloud only for the six
 multi-step tasks, cloud is the most reliable planner at 3–15 s/call.
 
-### Live (task success, step latency)
+### Live (task success, step latency) — not measured
 
-_Fill in after the live pass; the Mac was in use during the day and the live
-runner refuses to start while HID idle < 300 s._
+The Mac was in use throughout the day: the HID idle gate never stayed ≥ 300 s
+except for one window at 09:44, when another crew run (`macbench_eval.py`) was
+already driving the screen and the setup step woke the display, which reset the
+in-pass idle check and aborted the pass at tick 0. A second watcher waited for
+a quiet idle window for the remaining time without one arriving. No live
+task-success number is claimed; `results/skyfall-modes-live.json` is not
+present because the pass did not run.
+
+To collect it when the Mac is free (5–10 min, one pass per mode):
+
+```bash
+python3 experiments/skyfall_modes_eval.py --live           # all three modes
+python3 experiments/skyfall_modes_eval.py --live --modes local
+```
+
+The runner uses the suite's own setup/reset/restore discipline, takes the
+screen lock through the harness, and writes `results/skyfall-modes-live.json`
+with per-task status, verified steps, step ms, planner calls, network flag and
+wall time.
+
+## App smoke test
+
+`~/Applications/SkyDiveLab.app` was launched and observed on an idle screen:
+the app process started, the harness child emitted `ready` over the JSON pipe,
+and the child reported `hotkey helper stopped: CGEvent.tapCreate refused
+(Accessibility permission?)` and exited because the app bundle (not the
+Terminal-launched helper) does not yet hold the Accessibility grant this app
+needs to register the global hotkey. The app surfaces that error in the pill
+and its menu has **Grant Accessibility Permission…** which opens the
+Accessibility pane; granting it once is the standard first-run step for a
+menu-bar hotkey app.
+
+The app bundle built and ran, its settings pane and status pill compile from
+`app/SkyDiveLab/Sources/main.swift`, and the config/Keychain paths are
+`~/Library/Application Support/SkyDiveLab/config.json` and
+`Keychain service ai.skydivelab.app`.

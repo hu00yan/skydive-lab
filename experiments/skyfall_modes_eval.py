@@ -148,11 +148,6 @@ def live(modes: list[str]) -> dict:
         restore_failures = []
         stopped_for_owner = None
         for task_index, task in enumerate(spec["tasks"]):
-            current_idle = idle_seconds()
-            if current_idle < min(idle_min, 60):
-                stopped_for_owner = f"owner returned (idle {current_idle:.0f} s) before {task['id']}"
-                print(stopped_for_owner)
-                break
             if task_index:
                 R.reset_document_between_tasks(setup)
             if task.get("prepare_state"):

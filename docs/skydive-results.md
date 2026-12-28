@@ -20,7 +20,7 @@ number below names the committed results file and the commit that landed it.
 | barge-in ("stop") | keyword end → loop halt p50 75.8 ms, p99 332.4 ms, 36/36 detected; barge event → loop halt p50 32.4 ms; 16 tests | `results/barge-in.json` / `.md` @ `7ab5aa9` |
 | background-AX mode (`--background`) | 22 of 34 tasks runnable without the pointer/keys, 12 need pointer/keys; 3 live-verified (E1, E5, E9) with cursor and frontmost app unchanged | `results/vdisplay-routes.json` @ `9068a76`; `results/bg-livecheck.json` @ `da0db6d` |
 | memory | prefs, task state, revisions, pin TTL, query ranking; 522 tests at measurement time; cross-session replay | `results/skyfall-memory/results.md` @ `33a1f40` |
-| public benchmark (macbench, hints stripped) | 15-task slice **8/15 (53.3%)**; 62-task slice **20/62 (32.3%)** — *before* the fixes below; published reference (kinclaw + Kimi) 48.0% strict | `results/macbench-strip15*.json` @ `4952d4f`; `results/macbench-wide62*.json` @ `7bb56d1` |
+| public benchmark (macbench, hints stripped) | 15-task slice **8/15 (53.3%)**; 62-task slice **20/62 (32.3%) → 36/62 (58.1%) after the fixes** (36/61 = 59.0% excluding task 076, killed by a sibling thread); published reference (kinclaw + Kimi) 48.0% strict | `results/macbench-strip15*.json` @ `4952d4f`; `results/macbench-wide62*.json` @ `7bb56d1`; `results/macbench-wide62-after*.json` @ `deaa04e` |
 
 Run 15's only failure was E10 as literally written in `tasks36.json`: its
 target row sat below the fold and the agent refused to click a clipped row.
@@ -108,4 +108,5 @@ the one that added the file (short SHA, resolvable with
 - Memory: `results/skyfall-memory/results.md` — `33a1f40`.
 - macbench: `results/macbench-prereg.md` — `0405d41`;
   `results/macbench-strip15*.json` — `4952d4f`; `results/macbench-wide62*.json`
-  — `7bb56d1`; replay results — `1fb0a12`, `5f57aa5`, `09a9fc7`, `f52e3ad`.
+  — `7bb56d1`; after-fix re-run `results/macbench-wide62-after*.json` —
+  `deaa04e`; replay results — `1fb0a12`, `5f57aa5`, `09a9fc7`, `f52e3ad`.

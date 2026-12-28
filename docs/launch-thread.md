@@ -51,7 +51,7 @@ hotkey → mic → local whisper (whisper.cpp / mlx) → deterministic planner �
 公开基准 macbench（hints stripped，免费 text planner）：
 
 • 15-task slice：8/15 (53.3%)
-• 62-task Finder+Terminal slice：20/62 (32.3%)
+• 62-task Finder+Terminal slice：20/62 → 修完这些失败类之后 36/62 (58.1%)
 • 同榜发布参考 kinclaw + Kimi：48.0% STRICT
 
 还没到同水平，slice 也不同；失败主要是 Terminal readback 和 Finder menu。结果全在 repo。

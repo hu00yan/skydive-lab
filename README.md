@@ -78,14 +78,14 @@ committed results file and the commit that landed it.
 | screenshots | on-demand SCK window capture 100.9 ms / 21.3 KB vs full screen 237.3 ms / 2.37 MB | `results/crop-observation.md` @ `ebf1a1e` |
 | background-AX | 22 of 34 suite tasks runnable without pointer/keys; 12 need pointer/keys; 3 live-verified with cursor/front app unchanged | `results/vdisplay-routes.json` @ `9068a76`; `results/bg-livecheck.json` @ `da0db6d` |
 | memory | prefs, task state, revisions, pin TTL, query ranking; 522 tests at measurement time; cross-session replay | `results/skyfall-memory/results.md` @ `33a1f40` |
-| public macbench (hints stripped) | 15-task slice **8/15 (53.3%)**; 62-task Finder+Terminal slice **20/62 (32.3%)** — *before* the fixes below; published reference kinclaw + Kimi 48.0% strict | `results/macbench-strip15*.json` @ `4952d4f`; `results/macbench-wide62*.json` @ `7bb56d1`; `results/macbench-prereg.md` @ `0405d41` |
+| public macbench (hints stripped) | 15-task slice **8/15 (53.3%)**; 62-task Finder+Terminal slice **20/62 (32.3%) → 36/62 (58.1%) after the fixes** (36/61 = 59.0% excluding task 076, killed by a sibling thread); published reference kinclaw + Kimi 48.0% strict | `results/macbench-strip15*.json` @ `4952d4f`; `results/macbench-wide62*.json` @ `7bb56d1`; `results/macbench-wide62-after*.json` @ `deaa04e`; `results/macbench-prereg.md` @ `0405d41` |
 
-The harness fixes after the macbench run (dropped characters when switching
-input source, Finder menu-bar fallback, TextEdit template guard, wider
-timeouts) were validated by
-single-task replays — `291` FAIL → PASS (`1fb0a12`), `082` FAIL → PASS
-(`5f57aa5`) — not by a full re-run of the 62-task slice. The 20/62 figure is
-the before-measurement.
+The after-fix re-run of the same 62-task slice (hints stripped, same planner)
+moved **20/62 (32.3%) → 36/62 (58.1%)** (`results/macbench-wide62-after*.json`
+@ `deaa04e`): 18 tasks fixed, 2 regressed. Excluding task 076, which was
+killed by a sibling thread, it is 36/61 = 59.0%. The harness fixes were
+dropped characters when switching input source, Finder menu-bar fallback,
+TextEdit template guard and wider timeouts.
 
 ## What does not work
 

@@ -702,6 +702,35 @@ _ACTION_ALIASES = {"press": "key", "hotkey": "key", "shortcut": "key",
                    "write": "type", "input": "type", "launch": "open", "activate": "open"}
 
 
+_COMBO_SYMBOLS = {"\u2318": "cmd", "\u2325": "alt", "\u21e7": "shift", "\u2303": "ctrl",
+                  "\u23ce": "return", "\u21a9": "return", "\u232b": "delete",
+                  "\u21e5": "tab", "\u238b": "esc"}
+
+
+def _normalize_combo(text: str) -> str:
+    """Planner-written key combos: symbols to names, and no accidental Shift.
+
+    A model writes "Cmd+J" or "\u2318J" for what the keyboard means as cmd+j. The
+    platform parser reads a capital letter as Shift, so cmd+J would be delivered
+    as cmd+shift+j and do something else. Only an explicit shift modifier shifts.
+    """
+    raw = (text or "").strip()
+    if not raw:
+        return raw
+    for symbol, name in _COMBO_SYMBOLS.items():
+        if symbol in raw:
+            joiner = "+" if symbol in "\u2318\u2325\u21e7\u2303" else ""
+            raw = raw.replace(symbol, name + joiner)
+    parts = [part.strip() for part in raw.split("+") if part.strip()]
+    if not parts:
+        return raw
+    *modifiers, key = parts
+    modifiers = [modifier.lower() for modifier in modifiers]
+    if len(key) == 1 and key.isupper() and "shift" not in modifiers:
+        key = key.lower()
+    return "+".join(modifiers + [key])
+
+
 def _coerce_step_dict(raw: dict) -> dict:
     """Map the common LLM verb/field variants onto the plan schema."""
     if set(raw) & set(COORD_KEYS):
@@ -713,6 +742,7 @@ def _coerce_step_dict(raw: dict) -> dict:
     app = raw.get("app") or raw.get("application") or ""
     if action == "key":
         text = raw.get("keys") or raw.get("key") or raw.get("combo") or text
+        text = _normalize_combo(str(text))
     if action == "open" and not app:
         app = target or text
     step = {"action": action}
@@ -2650,13 +2680,18 @@ class SkyfallAgent:
                         return Verdict(True, str(focus.get("why") or "focused"), 0.9)
                 except Exception:  # noqa: BLE001 - fall through to the tree check
                     pass
-            if step.action in ("click", "press"):
-                toggled = _checkbox_toggle(before, after, getattr(choice, "element", None))
-                if toggled is not None:
-                    return toggled
-                noop = _selection_noop(before, after, getattr(choice, "element", None))
+            target = getattr(choice, "element", None)
+            if step.action in ("click", "press", "focus"):
+                if step.action in ("click", "press"):
+                    toggled = _checkbox_toggle(before, after, target)
+                    if toggled is not None:
+                        return toggled
+                noop = _selection_noop(before, after, target)
                 if noop is not None:
                     return noop
+                state = _state_verdict(before, after, target)
+                if state is not None:
+                    return state
             for needle in needles:
                 low = needle.lower()
                 hit = any(low in (el.label or "").lower()
@@ -3124,6 +3159,39 @@ def _selection_noop(before: list[Element], after: list[Element],
     if bool((was.meta or {}).get("selected")) and bool((now.meta or {}).get("selected")):
         return Verdict(True, f"target {target.role}:{target.label!r} was already selected; "
                               f"a click on a selected element is a no-op", 0.85)
+    return None
+
+
+def _state_verdict(before: list[Element], after: list[Element],
+                   target: Element | None) -> Verdict | None:
+    """The tree did not change, but the target's own state shows the action.
+
+    A click on an already-selected row leaves the tree identical, and a button
+    whose press only sets a flag can show it on itself: `focused`, `selected`,
+    `checked`, `expanded`, a changed `value`, or a control that became
+    disabled because the press consumed it. Every claim is read from the
+    element's own before/after state, so nothing here is guessed.
+    """
+    if target is None:
+        return None
+    sig = _element_sig(target)
+    was = next((e for e in before if _element_sig(e) == sig), None)
+    now = next((e for e in after if _element_sig(e) == sig), None)
+    if now is None:
+        return None
+    was_meta = (was.meta or {}) if was is not None else {}
+    now_meta = now.meta or {}
+    for key in ("focused", "selected", "checked", "expanded", "pressed"):
+        if now_meta.get(key) and not was_meta.get(key):
+            return Verdict(True, f"element state: {target.role}:{target.label!r} is now {key}",
+                           0.85)
+    if was is not None and was_meta.get("value") != now_meta.get("value") \
+            and now_meta.get("value") not in (None, ""):
+        return Verdict(True, f"element state: {target.role}:{target.label!r} value "
+                              f"{was_meta.get('value')!r} -> {now_meta.get('value')!r}", 0.85)
+    if was_meta.get("enabled") is not False and now_meta.get("enabled") is False:
+        return Verdict(True, f"element state: {target.role}:{target.label!r} is disabled "
+                              "after the action", 0.8)
     return None
 
 

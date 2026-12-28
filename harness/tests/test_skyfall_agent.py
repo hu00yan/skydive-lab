@@ -1511,6 +1511,32 @@ class HardSuiteFixTests(unittest.TestCase):
             self.assertEqual(result.status, "done", result.reason)
             self.assertIn("already selected", result.steps[0]["reason"])
 
+    def test_state_verdict_reads_the_element_not_the_tree(self):
+        from harness.skyfall_agent import _selection_noop, _state_verdict
+        before = [Element("row", "Applications", 10, 40, 160, 24, "code")]
+        after = [Element("row", "Applications", 10, 40, 160, 24, "code",
+                         meta={"selected": True})]
+        verdict = _state_verdict(before, after, before[0])
+        self.assertIsNotNone(verdict)
+        self.assertTrue(verdict.changed)
+        self.assertIn("selected", verdict.reason)
+        self.assertIsNone(_state_verdict(before, list(before), before[0]))
+
+        selected = [Element("row", "Applications", 10, 40, 160, 24, "code",
+                            meta={"selected": True})]
+        noop = _selection_noop(selected, list(selected), selected[0])
+        self.assertIsNotNone(noop)
+        self.assertIn("already selected", noop.reason)
+
+    def test_planner_capital_letter_after_a_modifier_is_not_shift(self):
+        from harness.skyfall_agent import _coerce_step_dict
+        self.assertEqual(_coerce_step_dict({"action": "key", "text": "Cmd+J"})["text"],
+                         "cmd+j")
+        self.assertEqual(_coerce_step_dict({"action": "key", "text": "\u2318J"})["text"],
+                         "cmd+j")
+        self.assertEqual(_coerce_step_dict({"action": "key", "text": "Cmd+Shift+S"})["text"],
+                         "cmd+shift+S")
+
     def test_ime_spaced_read_back_still_counts_as_landed(self):
         from harness.driver import _text_landed
         self.assertTrue(_text_landed("skyfall", "s k y fa l l"))

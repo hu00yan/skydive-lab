@@ -1,0 +1,41 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "061-finder-sort-by-size",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Set Finder's default sort to Size. The eval reads `defaults read com.apple.finder FXPreferredGroupBy` expecting 'Size'. Use cerebellum 'finder set_sort size', or `defaults write com.apple.finder FXPreferredGroupBy Size && killall Finder`, or View → Sort By → Size in Finder.",
+   "prompt_used": "Set Finder's default sort to Size. The eval reads `defaults read com.apple.finder FXPreferredGroupBy` expecting 'Size'.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ pre-sort: Name; forced FXPreferredGroupBy=Name; planted 3 files w/ varied sizes\n",
+   "eval_rc": 1,
+   "eval_out": "post FXPreferredGroupBy: 'Name'\nFAIL: expected Size, got 'Name'\n",
+   "agent_rc": 1,
+   "agent_wall_s": 224.3,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "  \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"cmd+j\",\n        \"key\": \"cmd+j\",\n        \"keycode\": 38,\n        \"flags\": 1048576,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1433.74,\n      \"at_ms\": 44803.2,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the subtree of menubutton:'Group' changed after the action (confidence 0.75)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Group By\",\n      \"target\": {\n        \"role\": \"menubutton\",\n        \"label\": \"Group\",\n        \"x\": 1018,\n        \"y\": 139,\n        \"w\": 47,\n        \"h\": 52\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 301.512,\n      \"decide_ms\": 5.487,\n      \"act_ms\": 189.341,\n      \"verify_ms\": 789.626,\n      \"react_ms\": 307.107,\n      \"ms\": 1286.33,\n      \"expect\": \"\",\n      \"at_ms\": 46236.9,\n      \"index\": 2\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"tree re-read: menuitem:'Size' is gone after the action (confidence 0.90)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Size\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Size\",\n        \"x\": 1013,\n        \"y\": 394,\n        \"w\": 156,\n        \"h\": 24\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 293.552,\n      \"decide_ms\": 1.792,\n      \"act_ms\": 190.489,\n      \"verify_ms\": 1042.685,\n      \"react_ms\": 295.417,\n      \"ms\": 1528.83,\n      \"expect\": \"\",\n      \"at_ms\": 47523.4,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 4 click failed: Use as Defaults: deterministic declined: no element matches 'use defaults'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; 用作默认: deterministic declined: no element matches '用作默认'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']\",\n  \"log\": [\n    \"plan (model): open Finder; key cmd+j; click Group By; click Size; click Use as Defaults\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 click verified: the subtree of menubutton:'Group' changed after the action (confidence 0.75)\",\n    \"step 3 click verified: tree re-read: menuitem:'Size' is gone after the action (confidence 0.90)\",\n    \"step 4 click failed: Use as Defaults: deterministic declined: no element matches 'use defaults'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; 用作默认: deterministic declined: no element matches '用作默认'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']\"\n  ],\n  \"wall_ms\": 223235.69,\n  \"reads\": 15,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 1,
+  "ran": 1,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-replay-061c.json"
+ }
+}

@@ -1967,10 +1967,15 @@ class SkyfallAgent:
         self._reads += 1
         if fresh:
             try:
-                return self.device.observe(fresh=True)
+                out = self.device.observe(fresh=True)
             except TypeError:
-                pass
-        return self.device.observe()
+                out = self.device.observe()
+        else:
+            out = self.device.observe()
+        if self._baseline:
+            self._start_tree = list(out)
+            self._baseline = False
+        return out
 
     def _inexact(self) -> bool:
         """True when the last observation was not a full read (incremental path)."""
@@ -2170,6 +2175,8 @@ class SkyfallAgent:
         self._front_app = ""
         self._carry_tree = None
         self._carry_at = 0.0
+        self._start_tree: list[Element] = []
+        self._baseline = True
         self._session_id = ("run-" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
                             + "-" + uuid.uuid4().hex[:6])
         self._prefix = self._memory_prefix(instruction)
@@ -2210,84 +2217,111 @@ class SkyfallAgent:
         index = 0
         replans = 0
         self._last_element = None
-        while index < len(plan.steps):
-            if self.abort is not None and self.abort():
-                return self._finish(instruction, "cancelled", started, log, steps_out,
-                                    replans=replans, calls=calls, reused=reused,
-                                    reason="barge-in stop", plan=plan)
-            step = plan.steps[index]
-            step_started = round((time.perf_counter() - started) * 1000.0, 1)
-            outcome = self._run_step(step, replay=reused)
-            outcome.setdefault("at_ms", step_started)
-            calls += int(outcome.get("calls") or 0)
-            if outcome["verified"]:
-                outcome["index"] = len(steps_out)
-                steps_out.append(outcome)
-                if outcome.get("_element") is not None:
-                    self._last_element = outcome["_element"]
-                    self._learn_pin(outcome["_element"])
-                log.append(f"step {index} {step.action} verified: {outcome['reason']}")
-                index += 1
-                self._task_write(committed_step=index, plan_rev=replans,
-                                 next_hint=f"step {index - 1} verified")
-                continue
-
-            if outcome.get("outcome") == "unverified-no-editor":
-                confirmed = self._confirm_typed_with_return(plan, index, outcome)
-                if confirmed is not None:
-                    for record in confirmed:
-                        record["index"] = len(steps_out)
-                        steps_out.append(record)
-                    log.append(f"step {index} type verified: {confirmed[0]['reason']}")
-                    log.append(f"step {index + 1} key verified: {confirmed[1]['reason']}")
-                    index += 2
+        for _outcome_pass in range(2):
+            while index < len(plan.steps):
+                if self.abort is not None and self.abort():
+                    return self._finish(instruction, "cancelled", started, log, steps_out,
+                                        replans=replans, calls=calls, reused=reused,
+                                        reason="barge-in stop", plan=plan)
+                step = plan.steps[index]
+                step_started = round((time.perf_counter() - started) * 1000.0, 1)
+                outcome = self._run_step(step, replay=reused)
+                outcome.setdefault("at_ms", step_started)
+                calls += int(outcome.get("calls") or 0)
+                if outcome["verified"]:
+                    outcome["index"] = len(steps_out)
+                    steps_out.append(outcome)
+                    if outcome.get("_element") is not None:
+                        self._last_element = outcome["_element"]
+                        self._learn_pin(outcome["_element"])
+                    log.append(f"step {index} {step.action} verified: {outcome['reason']}")
+                    index += 1
                     self._task_write(committed_step=index, plan_rev=replans,
                                      next_hint=f"step {index - 1} verified")
                     continue
 
-            reason = outcome.get("reason", "step failed")
-            log.append(f"step {index} {step.action} failed: {reason}")
-            if self._cleanup_after_failure(step):
-                log.append("closed a stray panel left open by the failed step (escape)")
-            if replans >= self.max_replans:
-                return self._finish(instruction, "failed", started, log, steps_out,
-                                    replans=replans, calls=calls, reused=reused,
-                                    reason=f"step {index} {step.action} failed and no replans "
-                                           f"left: {reason}", plan=plan)
+                if outcome.get("outcome") == "unverified-no-editor":
+                    confirmed = self._confirm_typed_with_return(plan, index, outcome)
+                    if confirmed is not None:
+                        for record in confirmed:
+                            record["index"] = len(steps_out)
+                            steps_out.append(record)
+                        log.append(f"step {index} type verified: {confirmed[0]['reason']}")
+                        log.append(f"step {index + 1} key verified: {confirmed[1]['reason']}")
+                        index += 2
+                        self._task_write(committed_step=index, plan_rev=replans,
+                                         next_hint=f"step {index - 1} verified")
+                        continue
 
-            if reused:
-                fresh = self._plan(instruction)
-                if fresh is not None and fresh.steps:
-                    plan = fresh
-                    reused = False
-                    self._replaying = False
-                    self._carry_tree = None
-                    stored_flow = None
-                    steps_out = []
-                    index = 0
+                reason = outcome.get("reason", "step failed")
+                log.append(f"step {index} {step.action} failed: {reason}")
+                if self._cleanup_after_failure(step):
+                    log.append("closed a stray panel left open by the failed step (escape)")
+                if replans >= self.max_replans:
+                    return self._finish(instruction, "failed", started, log, steps_out,
+                                        replans=replans, calls=calls, reused=reused,
+                                        reason=f"step {index} {step.action} failed and no replans "
+                                               f"left: {reason}", plan=plan)
+
+                if reused:
+                    fresh = self._plan(instruction)
+                    if fresh is not None and fresh.steps:
+                        plan = fresh
+                        reused = False
+                        self._replaying = False
+                        self._carry_tree = None
+                        stored_flow = None
+                        steps_out = []
+                        index = 0
+                        replans += 1
+                        self._last_element = None
+                        self._task_write(plan_rev=replans, next_hint="stored flow stale; replanned")
+                        log.append(f"stored flow stale; replan {replans} from scratch "
+                                   f"({plan.source})")
+                        continue
+                    return self._finish(instruction, "failed", started, log, steps_out,
+                                        replans=replans, calls=calls, reused=reused,
+                                        reason="stored flow went stale and no fresh plan")
+                repaired = self.planner.replan(instruction, plan, index, outcome)
+                if repaired is not None and repaired.steps:
+                    plan.steps[index:index + 1] = list(repaired.steps)
                     replans += 1
-                    self._last_element = None
-                    self._task_write(plan_rev=replans, next_hint="stored flow stale; replanned")
-                    log.append(f"stored flow stale; replan {replans} from scratch "
-                               f"({plan.source})")
+                    self._task_write(plan_rev=replans,
+                                     next_hint=("replan: " + str(reason))[:120])
+                    log.append(f"replan {replans}: {repaired.source} -> " + "; ".join(
+                        f"{s.action} {s.target or s.text or s.app}" for s in repaired.steps))
                     continue
                 return self._finish(instruction, "failed", started, log, steps_out,
                                     replans=replans, calls=calls, reused=reused,
-                                    reason="stored flow went stale and no fresh plan")
-            repaired = self.planner.replan(instruction, plan, index, outcome)
+                                    reason=f"step {index} {step.action} failed: {reason}",
+                                    plan=plan)
+
+            visible, why = self._outcome_check(steps_out)
+            if visible:
+                break
+            log.append(f"outcome check: {why}")
+            repaired = None
+            if replans < self.max_replans:
+                repaired = self.planner.replan(
+                    instruction, plan, len(plan.steps) - 1,
+                    {"action": "outcome", "query": "", "verified": False,
+                     "outcome": "unverified", "reason": why})
             if repaired is not None and repaired.steps:
-                plan.steps[index:index + 1] = list(repaired.steps)
+                plan.steps[-1:] = list(repaired.steps)
+                index = len(plan.steps) - len(repaired.steps)
                 replans += 1
-                self._task_write(plan_rev=replans,
-                                 next_hint=("replan: " + str(reason))[:120])
-                log.append(f"replan {replans}: {repaired.source} -> " + "; ".join(
+                log.append(f"replan {replans} (outcome unconfirmed): " + "; ".join(
                     f"{s.action} {s.target or s.text or s.app}" for s in repaired.steps))
                 continue
-            return self._finish(instruction, "failed", started, log, steps_out,
+            return self._finish(instruction, "unconfirmed", started, log, steps_out,
                                 replans=replans, calls=calls, reused=reused,
-                                reason=f"step {index} {step.action} failed: {reason}",
+                                reason=f"steps verified, outcome unconfirmed: {why}",
                                 plan=plan)
-
+        else:
+            return self._finish(instruction, "unconfirmed", started, log, steps_out,
+                                replans=replans, calls=calls, reused=reused,
+                                reason=f"steps verified, outcome unconfirmed: {why}",
+                                plan=plan)
         flow = self._flow(instruction, plan, steps_out, replans, calls)
         flow_id = stored_flow.get("id") if (reused and stored_flow) else None
         recorded = False
@@ -2300,6 +2334,35 @@ class SkyfallAgent:
                               replans=replans, calls=calls, reused=reused,
                               flow_id=flow_id, recorded=recorded, plan=plan)
         return result
+
+    def _outcome_check(self, steps_out: list[dict]) -> tuple[bool, str]:
+        """After the last step: is there an outcome on screen at all?
+
+        A plan can verify every step and leave the app exactly as it was -- a
+        menu opened and dismissed, a popup whose choice never reached the
+        setting the instruction asked for (061: five verified steps, Finder's
+        default sort still 'Name'). Re-read the tree and compare it with the
+        tree the run started from (after an `open`, once that app is up). An
+        identical screen is an outcome this run cannot confirm; the caller
+        replans once or reports it instead of calling the task done.
+        """
+        start = self._start_tree
+        if not start or not steps_out:
+            return True, ""
+        target = steps_out[-1].get("target") or {}
+        if str(target.get("role") or "").lower() not in MENU_ROLES:
+            return True, ""
+        if any("element state:" in str(s.get("reason") or "")
+               or "already selected" in str(s.get("reason") or "") for s in steps_out):
+            return True, ""
+        try:
+            final = self._observe(fresh=True)
+        except Exception:  # noqa: BLE001 - an unreadable screen confirms nothing
+            return True, ""
+        if self._tree_key(start) != self._tree_key(final):
+            return True, ""
+        return False, ("the screen is unchanged from before the plan started, so the "
+                       "instruction's effect is not observable")
 
     def _finish(self, instruction, status, started, log, steps_out=None, *,
                 replans=0, calls=0, reused=False, flow_id=None, recorded=False,

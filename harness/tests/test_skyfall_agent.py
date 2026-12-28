@@ -1302,6 +1302,54 @@ class MenuFallbackTests(unittest.TestCase):
             self.assertEqual(result.status, "done", result.reason)
             self.assertEqual(device.actions[-1]["target"], "Settings…")
 
+    def test_a_plan_that_leaves_no_visible_effect_is_not_done(self):
+        class NoopMenu(MenuPreviewDevice):
+            def act(self, action, element=None, text=""):
+                if element is not None and element.label == "Show Markup Toolbar":
+                    return {"did": "executed", "action": action}
+                return super().act(action, element, text)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            device = NoopMenu()
+            plan = Plan([PlanStep("click", "Markup",
+                                  alternatives=["Show Markup Toolbar"])], source="script")
+            agent = SkyfallAgent(device, planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("show the markup toolbar")
+            self.assertEqual(result.status, "unconfirmed", result.reason)
+            self.assertIn("outcome unconfirmed", result.reason)
+
+    def test_an_unconfirmed_outcome_asks_the_planner_for_the_missing_step(self):
+        class NoopMenu(MenuPreviewDevice):
+            def act(self, action, element=None, text=""):
+                if element is not None and element.label == "Show Markup Toolbar":
+                    return {"did": "executed", "action": action}
+                return super().act(action, element, text)
+
+        class RepairPlanner(ScriptPlanner):
+            def __init__(self, plan):
+                super().__init__(plan)
+                self.asked = 0
+
+            def replan(self, instruction, plan, index, failure):
+                self.asked += 1
+                if self.asked > 1:
+                    return None
+                return Plan([PlanStep("click", "Markup",
+                                      alternatives=["Show Markup Toolbar"])],
+                            source="model:replan")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            device = NoopMenu()
+            planner = RepairPlanner(Plan([PlanStep("click", "Markup",
+                                                   alternatives=["Show Markup Toolbar"])],
+                                         source="script"))
+            agent = SkyfallAgent(device, planner=planner,
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("show the markup toolbar")
+            self.assertGreaterEqual(planner.asked, 1)
+            self.assertEqual(result.status, "unconfirmed", result.reason)
+
     def test_driver_device_routes_a_menu_click_to_axpress(self):
         class MenuBoundDriver(FakeBoundDriver):
             def act(self, action, element=None, text=""):

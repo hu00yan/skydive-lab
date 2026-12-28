@@ -1,148 +1,131 @@
-# skydive-lite
+# Skyfall
 
-A minimal, dependency-free reference for the cheap half of a real-time
-computer-use agent: change-driven screen sampling, a two-tier visual token
-budget, a line DSL that executes while it is still being decoded, and a
-latency/cost harness that tells you where the milliseconds and the dollars go.
+Skyfall is a **voice-first, local computer-use agent for macOS**. Press one
+hotkey, say one sentence; it plans the steps, acts on the real desktop,
+verifies every action by re-reading the Accessibility tree, and remembers
+what worked. No cloud, no paid model, no screenshot loop.
 
-Personal experiment repo for the plan in `docs/skydive-plan.html`; `research/` holds a
-mirror of the Skydive-Research dissection it is based on.
+- **AX tree, no screenshots** — targets come from the macOS Accessibility
+  tree; a screenshot grounder is only an opt-in fallback (and is not good
+  enough yet).
+- **Local whisper** — speech-to-text runs locally: whisper.cpp
+  (`ggml-base.en.bin`) or mlx-whisper.
+- **Deterministic planner** — zero-model instant grammar and templates;
+  a free text model can plan when attached, but never picks coordinates.
+- **Tree re-read verification** — after every action the tree is re-read;
+  the re-read decides, not the input receipt.
+- **Memory** — pins, flows, session summaries, task state and prefs in
+  sqlite, reused across sessions.
+- **Safe by default** — background-AX first, virtual display second,
+  exclusive screen last; the foreground is gated on screen lock and idle time
+  and restores whoever was in front.
 
-It is deliberately *not* a Skydive clone. It is the skeleton you swap a real
-model into once the latency budget is understood.
+## 30-second demo
+
+```console
+$ tools/skydive
+  press ctrl+alt+space, say: "TextEdit, new document, type hello from skydive"
+  [pill] heard: TextEdit, new document, type hello from skydive  (stt 433 ms)
+  [pill] ✓ done: TextEdit, new document, type hello from skydive (4/4 steps, plan template:textedit, 4035 ms)
+```
+
+What it does: opens TextEdit, creates a new document, focuses the text area,
+types the sentence — each step verified by re-reading the AX tree. The live
+voice demo ran **4/4 tasks, 13/13 steps verified, 0 stale clicks, 0 replans**
+(`results/voice-demo.json`, commit `a7cc458`). The hotkey → mic → pill leg is
+in `results/voice-hotkey-smoke.json` (`77319af`). To record your own 60–90 s
+clip, see [docs/demo-script.md](docs/demo-script.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    H["hotkey<br/>ctrl+alt+space"] --> M["mic<br/>AVAudioEngine tap"]
+    M --> E["VAD endpoint"]
+    E --> S["local STT<br/>whisper.cpp / mlx-whisper"]
+    S --> P["planner<br/>instant grammar · templates · deterministic policy"]
+    P --> A["AX action<br/>press / click / type / key / scroll / open"]
+    A --> V{"tree re-read<br/>verify"}
+    V -->|yes| R[("memory<br/>pins · flows · summaries · prefs")]
+    V -->|no| T["settle · retry · replan"]
+    T --> P
+    R --> P
+    V -->|"next step"| P
+```
+
+The voice loop is `tools/skydive` → `harness/voice_command.py`. The agent core
+is `harness/skyfall_agent.py` + `harness/skyfall_loop.py`; the macOS hand is
+`harness/driver_macos.py` (AX tree, CGEvent input, window-scoped capture).
+The always-on "stop / wait / cancel" listener (`harness/skyfall_barge.py`) is
+an opt-in side channel that can halt the loop mid-task.
+
+## Headline numbers
+
+Measured on an M1 Pro MacBook Pro, 2026-12-27/28. Every figure is cited to its
+committed results file and the commit that landed it.
+
+| measure | result | source @ commit |
+| --- | --- | --- |
+| 34-task hard suite (`tasks36.json`) | **33/34 tasks, 128/129 steps** in run 15; the only miss (E10, a row below the fold) was refused honestly and then passed **3/3** after the scroll-into-view fix → **34/34 covered** | `results/skyfall-live-eval/summary36-run15.json`, `results-e10-scroll.md` @ `0136d4c`, `25500f9` |
+| step latency, run 15 | p50 **706.1 ms**, p95 1.70 s, p99 2.43 s; **0 model calls**, 0 replans, 0 stale clicks, 0 restore failures | `summary36-run15.json` @ `0136d4c` |
+| first 20-task suite | 20/20 tasks, 69/69 steps, p50 831.3 ms | `results/skyfall-live-eval/prereg-incremental-live.md` @ `55070c1` |
+| reaction path (AX notify → verified click) | p50 **28.7 ms**, p95 43.8 ms, 36 live trials, 0 stale | `results/reaction-harness-live.md` @ `8a6c063` |
+| voice input | STT p50 404 ms; speech end → transcript p50 647 ms; 4/4 tasks, 13/13 steps, per-step p50 571 ms | `results/voice-demo.json` @ `a7cc458` |
+| instant commands (no model) | grammar match p50 4.3 µs (12 000 lookups); live scroll 257 ms, open Calculator 480 ms | `results/instant/match-latency.json` @ `5b89954`; `results/instant/live-demo-20261227.json` @ `77f593f` |
+| barge-in ("stop") | keyword end → loop halt p50 **75.8 ms**, p99 332.4 ms, 36/36 detected; barge event → loop halt p50 32.4 ms | `results/barge-in.md` @ `7ab5aa9` |
+| screenshots | on-demand SCK window capture 100.9 ms / 21.3 KB vs full screen 237.3 ms / 2.37 MB | `results/crop-observation.md` @ `ebf1a1e` |
+| background-AX | 22 of 34 suite tasks runnable without pointer/keys; 12 need pointer/keys; 3 live-verified with cursor/front app unchanged | `results/vdisplay-routes.json` @ `9068a76`; `results/bg-livecheck.json` @ `da0db6d` |
+| memory | prefs, task state, revisions, pin TTL, query ranking; 522 tests at measurement time; cross-session replay | `results/skyfall-memory/results.md` @ `33a1f40` |
+| public macbench (hints stripped) | 15-task slice **8/15 (53.3%)**; 62-task Finder+Terminal slice **20/62 (32.3%)** — *before* the fixes below; published reference kinclaw + Kimi 48.0% strict | `results/macbench-strip15*.json` @ `4952d4f`; `results/macbench-wide62*.json` @ `7bb56d1`; `results/macbench-prereg.md` @ `0405d41` |
+
+The harness fixes after the macbench run (dropped characters when switching
+input source, Finder menu-bar fallback, TextEdit template guard, wider
+timeouts) were validated by
+single-task replays — `291` FAIL → PASS (`1fb0a12`), `082` FAIL → PASS
+(`5f57aa5`) — not by a full re-run of the 62-task slice. The 20/62 figure is
+the before-measurement.
+
+## What does not work
+
+- **Vision grounding.** On-device Gemma 4 E2B picked the target **0/5** times
+  and `sensenova-6.8-flash-lite` **1/4** on saved link crops
+  (`results/vision-grounder-http.md`, `results/link-vision-measure.json` @
+  `4f04679`). The AX-tree path carries the work; unnamed image-only targets
+  are named from `alt`/`src` or acknowledged as blocked.
+- **Virtual display pointer.** `CGVirtualDisplay` creates a head (368 ms) and
+  it is capturable and AX-addressable, but `CGEventPostToPid` is inert, so
+  there is no background pointer/key channel; pointer steps still need the
+  exclusive screen (`results/vdisplay-probe.json` @ `5d42579`).
+- **Windows.** The driver interface exists (`harness/driver_windows.py`) with
+  headless UIA tests and design notes in `docs/drivers.md`, but it has never
+  been run on Windows hardware.
+- **Free-form speech.** The voice prototype plans four template shapes (open
+  an app, a folder in Finder, TextEdit typing, Notes search) plus the instant
+  grammar; anything else returns `unplanned` unless a model planner is
+  attached.
+
+## How to run
+
+Requirements: macOS on Apple Silicon, Python 3 (stdlib for the harness), and
+Accessibility + Screen Recording (+ Microphone for the voice loop) grants.
 
 ```bash
-python3 -m unittest discover -s tests -v     # pipeline tests, stdlib only
-python3 -m unittest discover -s harness/tests -t .   # shell + drivers, headless
-python3 -m agentpipeline.bench --ticks 27    # latency + $/hour, mock model
-python3 -m agentpipeline.bench --source screen   # macOS, needs Screen Recording permission
-python3 -m agentpipeline.providers               # which model endpoints this shell can reach
-python3 -m agentpipeline.bench --provider dashscope --ticks 8   # real model instead of mock
+git clone https://github.com/hu00yan/skydive-lab.git
+cd skydive-lab
 
-python3 -m harness.cli --doctor                  # what this host can actually do
-python3 -m harness.cli --window Calculator --observe-only   # read + grab one window, no raise
-python3 -m harness.cli --foreground --app Calculator --live  # opt into real input
+python3 -m harness.cli --doctor          # what this Mac grants right now
+tools/skydive                            # voice: press ctrl+alt+space, speak, pause
+tools/skydive "open the notes app" --min-idle 0   # typed instruction, live
+tools/skydive probe                      # STT engine, model, hotkey helper
+
+python3 -m unittest discover -s harness/tests -t .   # headless test suite
+python3 -m unittest discover -s tests -v             # pipeline tests
 ```
 
-Sample output on an M-series MacBook, synthetic 2560x1440 source, mock model
-with a 320 ms time-to-first-token:
-
-```
-capture                p50     2.9 ms   p95    10.4 ms  n=27
-tile-diff              p50    12.6 ms   p95    15.5 ms  n=27
-budget plan            p50     0.0 ms   p95     0.1 ms  n=7
-model TTFT             p50   325.1 ms   p95   331.0 ms  n=7
-first action           p50   325.2 ms   p95   331.3 ms  n=7
-full reply             p50   663.0 ms   p95   665.3 ms  n=7
-```
-
-`first action == model TTFT` is the point of the line DSL: the first click
-executes on the first newline, not when the response finishes.
-
-## Modules
-
-| File | Role |
-| --- | --- |
-| `agentpipeline/frames.py` | `Frame` type, stdlib BMP parser, synthetic desktop, macOS `screencapture` backend |
-| `agentpipeline/sampler.py` | 32 px tile luma diff, changed-region bbox, action-receipt and speech heartbeats |
-| `agentpipeline/budget.py` | pixels <-> tokens at 32x32 px/token, cruise (768) vs inspect (2048) plans, region crops |
-| `agentpipeline/dsl.py` | streaming line parser (`begin`/`act`/`inspect`/`ready`) plus interpreter with click pacing and stale-context NACK |
-| `agentpipeline/model.py` | `MockVLM` and an OpenAI-compatible streaming adapter (works with local vLLM/SGLang too) |
-| `agentpipeline/bench.py` | end-to-end harness: per-stage p50/p95, frames/hour, tokens/hour, $/active-hour |
-| `harness/driver.py` | the platform seam: `capabilities/capture/elements/act`, plus a headless `FakeDriver` |
-| `harness/driver_macos.py` | macOS hands and eyes: Accessibility tree, CGEvent input, per-window `screencapture`, via `ctypes` only |
-| `harness/driver_windows.py` | the same interface for Windows: `SendInput` written, UI Automation planned, everything reported unverified |
-
-## Input is real now
-
-`harness/` used to observe through `osascript` and had no working input path.
-It now drives a `Driver` (`harness/driver.py`): the macOS implementation reads
-the Accessibility tree and posts CoreGraphics events with `ctypes`, so there is
-nothing to install. It can click, press, focus, type, send keys, scroll, launch
-in the background, and grab a single window without raising it.
-
-Two things are deliberately conservative:
-
-- **capabilities are measured.** `--doctor` prints what the OS admits to right
-  now, including *which* grant is missing and where to give it. An empty element
-  list is never the answer to a denied permission.
-- **the foreground is gated off by default.** Reading a tree and grabbing a
-  window are safe on someone's working machine; moving their pointer and typing
-  into their front window is not. `--foreground` (or
-  `MacDriver(allow_foreground=True)`) is the opt-in, and even then input only
-  starts when the machine has been idle for 120 s (`ioreg` `HIDIdleTime`) and
-  the console is unlocked (`CGSSessionScreenIsLocked`), runs inside a time
-  budget, and re-activates whoever was in front on the way out.
-
-On macOS every verb has a live run except `scroll`, and typing and focus are
-verified by reading the tree back rather than by trusting the receipt:
-`python3 -m harness.livecheck typing` is the check, and it refuses to launch
-anything when the gate is closed.
-
-Windows is a parity interface, not a claim: the verbs exist behind the same
-contract, the UI Automation element model / targeting / verification is
-unit-tested headless, the COM client is deliberately unwritten, and nothing
-from that driver may be reported until it has run on a Windows host. See
-`docs/drivers.md`.
-
-## MCP server: other apps call Skydive directly
-
-`python3 -m harness.skyfall_mcp` is a local **MCP server** over stdio
-(newline-delimited JSON-RPC 2.0, no SDK dependency). An MCP client — Claude
-Code, Cursor, Codex, any app that speaks MCP — gets the same
-observe -> decide -> act -> verify spine instead of its own screenshot loop:
-
-| Tool | What it does |
-| --- | --- |
-| `status` | mode, Accessibility / Screen Recording / input permissions (with the System Settings pane to enable when missing), screen lock, idle seconds, frontmost app |
-| `observe` | the accessibility tree as elements with short-lived refs (`e0`, `e1`, ...); optional `app`, `window`, `limit`, `query` |
-| `act` | one `click` / `press` / `focus` / `type` / `key` / `scroll` by `ref`, `query` or `x`/`y`, verified by re-reading the tree (typing verifies by read-back) |
-| `task` | a whole instruction through `skyfall_agent` (plan -> verified steps -> result) |
-| `listen` | recent audio transcripts from lane B's JSONL store; honest `available: false` until that file exists |
-
-```json
-{
-  "mcpServers": {
-    "skydive": {
-      "command": "python3",
-      "args": ["-m", "harness.skyfall_mcp", "--live", "--min-idle", "0"],
-      "cwd": "/Users/you/mycode/skydive-lab"
-    }
-  }
-}
-```
-
-Without `--live` the server runs a synthetic Finder/TextEdit screen (`--demo`),
-which is what the tests drive with a fake client over real pipes. With
-`--live` every call takes the shared `~/.capy/locks/screen.lock` flock and
-goes through `MacDriver`'s foreground gate (unlocked screen, idle/budget,
-frontmost app restored on exit). Point `listen` at lane B's store with
-`--transcripts PATH` or `SKYDIVE_TRANSCRIPTS`; the format is one JSON object
-per line: `{"ts": epoch, "text": "..."}` (optional `speaker`, `final`).
-
-## One hotkey, one spoken instruction
-
-`tools/skydive` registers a global shortcut (ctrl+alt+space), captures one
-utterance, transcribes it locally and runs it through `skyfall_agent`; a
-non-activating pill shows listening, transcript and result.
-`tools/skydive "instruction"` is the typed path and `tools/skydive once
-FILE.wav` replays a WAV as if spoken. See `docs/voice-command.md`.
-
-## Background first, virtual display second
-
-`harness/vdisplay.py` creates a headless `CGVirtualDisplay` head (private
-CoreGraphics class, same mechanism as BetterDisplay/DeskPad) through
-`harness/vdisplay.m`, and captures a display or one window through
-ScreenCaptureKit (`harness/sck_probe.swift`). `MacDriver.set_value()` writes a
-text control's `AXValue` without any key event or pointer move. The route a
-task should take (background AX -> virtual display -> exclusive screen) is
-the pure function `vdisplay.choose_mode`. See `docs/virtual-display.md`:
-22 of the 34 suite tasks can run purely through AX actions, 12 need pointer
-or key input; measured on this Mac (virtual head 368 ms create, SCK capture
-works, AX background switches work, one head at a time).
-
-## What is not here
-
-Transport, multi-display composition, and model quality. `--source screen` is
-wired but returns nothing until the host process holds Screen Recording
-permission.
+More detail: [docs/README.md](docs/README.md) is the docs index, including
+the [deep results](docs/skydive-results.md), the
+[voice prototype](docs/skydive-prototype.md), the
+[hard-suite failure analysis](docs/skydive-failures.md), the
+[public macbench report](docs/public-benchmark-first-run.md), the
+[demo script](docs/demo-script.md) and the
+[X launch thread draft](docs/launch-thread.md).

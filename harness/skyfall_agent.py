@@ -96,7 +96,7 @@ def _to_nodes(elements: list[Element]) -> list[TreeNode]:
         meta = el.meta or {}
         state = {k: meta[k] for k in ("color", "colour", "fill", "bg", "enabled",
                                       "title", "text", "actions", "value", "focused",
-                                      "window", "window_index") if k in meta}
+                                      "selected", "window", "window_index") if k in meta}
         path = meta.get("path")
         nodes.append(TreeNode(str(index), el.role, el.label,
                               Rect(el.x, el.y, el.w, el.h),
@@ -199,6 +199,43 @@ def _mirrored_in_windows(matches: list[Element]) -> tuple[Element | None, str]:
     return by_window[front_index][0], " (the same row in the frontmost window)"
 
 
+ROW_ROLES = frozenset({"row", "cell", "item", "text", "link", "tab", "menuitem",
+                       "statictext"})
+
+
+def _identical_row_choice(matches: list[Element]) -> tuple[Element | None, str]:
+    """Several rows with the same label and role: take the one a person sees first.
+
+    Finder's sidebar lists "Recents" twice, once under its smart folders and
+    once under Locations; both open the same folder, so the first row on screen
+    is the click a person makes. Prefer, in order: the focused or selected row,
+    the frontmost window, then the top-most/left-most row. Rows that are not
+    the same label (or are not rows at all, such as two files of one name) are
+    left to the caller's refusal.
+    """
+    if len(matches) < 2:
+        return None, ""
+    if len({re.sub(r"\s+", " ", (el.label or "").strip().lower()) for el in matches}) != 1:
+        return None, ""
+    if len({(el.role or "").lower() for el in matches}) != 1:
+        return None, ""
+    if (matches[0].role or "").lower() not in ROW_ROLES:
+        return None, ""
+    focused = [el for el in matches
+               if (el.meta or {}).get("focused") or (el.meta or {}).get("selected")]
+    if len(focused) == 1:
+        return focused[0], f" (the focused or selected one of {len(matches)} identical rows)"
+    windows = [(el.meta or {}).get("window_index") for el in matches]
+    if all(isinstance(w, int) for w in windows) and len(set(windows)) > 1:
+        in_front = [el for el in matches
+                    if (el.meta or {}).get("window_index") == min(windows)]
+        if len(in_front) == 1:
+            return in_front[0], f" (the same row in the frontmost of {len(matches)} rows)"
+        matches = in_front
+    top = min(matches, key=lambda el: (el.y, el.x))
+    return top, f" (the top-most of {len(matches)} identical rows at y={top.y})"
+
+
 def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | None:
     """Deterministic label match for trees the English-only pruner cannot read.
 
@@ -242,14 +279,21 @@ def unique_label_choice(query: str, elements: list[Element]) -> AgentChoice | No
             editable = _unique_editable(matches)
             if editable is None:
                 mirrored, why = _mirrored_in_windows(matches)
-                if mirrored is None:
-                    tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
-                    return AgentChoice(
-                        None, "none", 0.0,
-                        detail=f"unique-label declined: {len(matches)} {tier_name} matches for "
-                               f"{query!r} ({', '.join(e.label for e in matches[:4])}); ambiguous")
-                matches = [mirrored]
-                note = why
+                if mirrored is not None:
+                    matches = [mirrored]
+                    note = why
+                else:
+                    row, why = _identical_row_choice(matches)
+                    if row is None:
+                        tier_name = {3: "exact", 2: "prefix", 1: "substring"}[top]
+                        where = ", ".join(
+                            f"{e.label!r}[{e.role}@{e.x},{e.y}]" for e in matches[:4])
+                        return AgentChoice(
+                            None, "none", 0.0,
+                            detail=f"unique-label declined: {len(matches)} {tier_name} "
+                                   f"matches for {query!r} ({where}); ambiguous")
+                    matches = [row]
+                    note = why
             else:
                 matches = [editable]
                 note = " (focused or frontmost editable area)"

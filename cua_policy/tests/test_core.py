@@ -84,6 +84,30 @@ class DeterministicTests(unittest.TestCase):
         self.assertTrue(d.refused)
         self.assertIn("2 candidates", d.reason)
 
+    def test_identical_sidebar_rows_take_the_topmost(self):
+        tree = [node("fav", "text", "Recents", 428, 285, 60, 16),
+                node("loc", "text", "Recents", 428, 413, 60, 16)]
+        d = choose("click Recents", tree)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "fav")
+        self.assertEqual(d.by, "deterministic")
+        self.assertIn("top-most", d.reason)
+
+    def test_identical_rows_prefer_the_selected_one(self):
+        tree = [node("fav", "text", "Recents", 428, 285, 60, 16),
+                node("loc", "text", "Recents", 428, 413, 60, 16, selected=True)]
+        d = choose("click Recents", tree)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "loc")
+        self.assertIn("selected", d.reason)
+
+    def test_different_labels_at_one_tier_stay_refused(self):
+        tree = [node("a", "text", "Downloads folder", 428, 285, 160, 16),
+                node("b", "text", "Download queue", 428, 413, 160, 16)]
+        d = choose("click download", tree)
+        self.assertTrue(d.refused, d.reason)
+        self.assertIn("not the same row repeated", d.reason)
+
     def test_editable_area_prefers_the_focused_one(self):
         tree = [node("a", "editor", "editable area", 40, 100, 600, 320),
                 node("b", "editor", "editable area", 260, 100, 600, 320)]

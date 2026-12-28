@@ -534,6 +534,48 @@ def _editable_choice(matched: list[TreeNode]) -> tuple[TreeNode, str] | None:
     return None
 
 
+# Roles whose duplicated labels still name the same destination: Finder's
+# sidebar lists "Recents" twice (smart folders and Locations) and both rows open
+# the same folder. Two files called alpha.txt are different objects, so `image`
+# is not here and a same-name pair of files stays refused.
+SAME_TARGET_ROLES = frozenset({"row", "cell", "item", "text", "link", "tab",
+                               "menuitem", "menu item"})
+
+
+def _identical_choice(matched: list[TreeNode]) -> tuple[TreeNode, str] | None:
+    """Several rows with the same label and role: take the one a person sees first.
+
+    Prefer, in order: the focused/selected row, the frontmost window, then the
+    top-most (then left-most) row. Returns None when the candidates are not the
+    same row duplicated (different labels, or a role that names a distinct
+    object such as a file icon), so the caller refuses as before.
+    """
+    if len(matched) < 2:
+        return None
+    if len({_norm(e.label) for e in matched}) != 1:
+        return None
+    if len({_role_token(e.role) for e in matched}) != 1:
+        return None
+    if _role_token(matched[0].role) not in SAME_TARGET_ROLES:
+        return None
+    focused = [e for e in matched
+               if e.state.get("focused") or e.state.get("selected")]
+    if len(focused) == 1:
+        return focused[0], (f"the focused or selected {focused[0].role} of "
+                            f"{len(matched)} identically labelled rows")
+    windows = [e.state.get("window_index") for e in matched]
+    if all(isinstance(w, int) for w in windows) and len(set(windows)) > 1:
+        in_front = [e for e in matched
+                    if e.state.get("window_index") == min(windows)]
+        if len(in_front) == 1:
+            return in_front[0], (f"the {in_front[0].role} in the frontmost of "
+                                 f"{len(matched)} identically labelled rows")
+        matched = in_front
+    top = min(matched, key=lambda e: (e.y, e.x))
+    return top, (f"the top-most of {len(matched)} identically labelled "
+                 f"{top.role} rows ({top.label!r} at {top.x},{top.y})")
+
+
 # --------------------------------------------------------------------------- entry point
 def rank(instruction: str, elements: list[TreeNode], *,
          pointer: tuple[int, int] | None = None, depth: int = 0) -> Pruned:
@@ -721,11 +763,18 @@ def rank(instruction: str, elements: list[TreeNode], *,
             chosen, reason = editable
             ordered = [chosen]
 
+    if chosen is None and len(matched) > 1:
+        identical = _identical_choice(matched)
+        if identical is not None:
+            chosen, reason = identical
+            ordered = [chosen]
+
     if chosen is None:
         if len(matched) > 1:
+            where = ", ".join(f"{_name(e)} [{e.role}@{e.x},{e.y}]" for e in matched[:4])
             return Pruned(_score_all(elements, matched, None, [], excluded), False, "none",
-                          f"{len(matched)} candidates and the instruction does not say "
-                          f"which ({', '.join(_name(e) for e in matched)}); "
+                          f"{len(matched)} candidates, and they are not the same row "
+                          f"repeated ({where}); the instruction does not say which; "
                           "this one is the model's call", q, matched)
         chosen = matched[0]
         ordered = [chosen]

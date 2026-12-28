@@ -1028,7 +1028,13 @@ class PolicyTests(unittest.TestCase):
 
         tied = [Element("row", "下载", 10, 124, 160, 24, "code"),
                 Element("row", "下载", 10, 152, 160, 24, "code")]
-        refused = ElementPolicy().choose("下载", tied)
+        picked = ElementPolicy().choose("下载", tied)
+        self.assertEqual(picked.element.y, 124)
+        self.assertIn("top-most", picked.detail)
+
+        prefix_tie = [Element("row", "下载设置", 10, 124, 160, 24, "code"),
+                      Element("row", "下载历史", 10, 152, 160, 24, "code")]
+        refused = ElementPolicy().choose("下载", prefix_tie)
         self.assertIsNone(refused.element)
         self.assertIn("ambiguous", refused.detail)
 
@@ -1047,18 +1053,19 @@ class PolicyTests(unittest.TestCase):
         choice = ElementPolicy().choose("绿色", tree)
         self.assertIsNotNone(choice.element)
         self.assertEqual(choice.element.meta["window_index"], 0)
-        self.assertIn("frontmost window", choice.detail)
+        self.assertIn("frontmost", choice.detail)
 
-    def test_label_tie_inside_one_window_or_at_different_places_stays_refused(self):
+    def test_identical_label_inside_one_window_takes_the_top_most_row(self):
         same_window = [
             Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
                     {"window_index": 0, "path": (0, 0, 0, 18, 0, 0)}),
             Element("text", "绿色", 341, 900, 113, 18, "ax", 1.0,
                     {"window_index": 0, "path": (0, 0, 0, 19, 0, 0)}),
         ]
-        refused = ElementPolicy().choose("绿色", same_window)
-        self.assertIsNone(refused.element)
-        self.assertIn("ambiguous", refused.detail)
+        choice = ElementPolicy().choose("绿色", same_window)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.y, 806)
+        self.assertIn("top-most", choice.detail)
 
         different_places = [
             Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
@@ -1066,8 +1073,18 @@ class PolicyTests(unittest.TestCase):
             Element("text", "绿色", 341, 806, 113, 18, "ax", 1.0,
                     {"window_index": 1, "path": (0, 0, 0, 3, 0, 7)}),
         ]
-        refused = ElementPolicy().choose("绿色", different_places)
-        self.assertIsNone(refused.element)
+        choice = ElementPolicy().choose("绿色", different_places)
+        self.assertIsNotNone(choice.element)
+        self.assertEqual(choice.element.meta["window_index"], 0)
+
+    def test_two_files_with_one_name_stay_refused(self):
+        tree = [Element("image", "alpha.txt", 40, 80, 72, 72, "ax",
+                        meta={"actions": ["AXOpen"]}),
+                Element("image", "alpha.txt", 140, 80, 72, 72, "ax",
+                        meta={"actions": ["AXOpen"]})]
+        choice = ElementPolicy().choose("alpha.txt", tree)
+        self.assertIsNone(choice.element)
+        self.assertIn("ambiguous", choice.detail)
 
     def test_finder_file_icon_resolves_through_the_element_adapter(self):
         tree = [Element("window", "skyfall-eval", 0, 0, 900, 600, "code"),

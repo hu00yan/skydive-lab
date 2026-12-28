@@ -1,0 +1,209 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "006-finder-create-folder",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Create a new folder named '006-myfolder' in ~/Desktop/kinbench/. Fast path: cerebellum 'finder mkdir ~/Desktop/kinbench/006-myfolder'.",
+   "prompt_used": "Create a new folder named '006-myfolder' in ~/Desktop/kinbench/.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ ensured /Users/huyan00/Desktop/kinbench/006-myfolder is absent before run\n",
+   "eval_rc": 0,
+   "eval_out": "PASS: /Users/huyan00/Desktop/kinbench/006-myfolder exists as a directory\n",
+   "agent_rc": 0,
+   "agent_wall_s": 273.1,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [
+    [
+     "open",
+     null,
+     ""
+    ],
+    [
+     "type",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ]
+   ],
+   "agent_reason": null,
+   "agent_out": "_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinbench%                                                    \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinbench/006-m%                                              \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ mkdir -p ~/Desktop/kinbench/006-myfolder\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"mkdir -p ~/Desktop/kinbench/006-myfolder\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@1179,478 (580x353, ax)\",\n        \"text\": \"mkdir -p ~/Desktop/kinbench/006-myfolder\",\n        \"typed\": \"mkdir -p ~/Desktop/kinbench/006-myfolder\",\n        \"characters\": 40,\n        \"unicode_fallback\": 2,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 3243.29,\n      \"outcome\": \"verified\",\n      \"at_ms\": 266422.8,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"return\",\n        \"key\": \"return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2697.6,\n      \"at_ms\": 269666.2,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type mkdir -p ~/Desktop/kinbench/006-myfolder; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: read back 'Last login: Mon Dec 28 14:47:13 on ttys030\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinbench%                                                    \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nmkdir -p ~/Desktop/kinbench/006-m%                                              \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ mkdir -p ~/Desktop/kinbench/006-myfolder\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 272363.97,\n  \"reads\": 13,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "052-finder-toggle-sidebar",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar). Fast path: cerebellum 'finder toggle_sidebar'.",
+   "prompt_used": "Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar).",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ pre-state: 1; forced sidebar to visible\n",
+   "eval_rc": 0,
+   "eval_out": "post ShowSidebar: 0\nPASS: sidebar toggled off\n",
+   "agent_rc": 0,
+   "agent_wall_s": 24.4,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Finder'"
+    ],
+    [
+     "click",
+     true,
+     "menu item 'View' pressed (query 'View')"
+    ],
+    [
+     "click",
+     true,
+     "tree re-read: menuitem:'Hide Sidebar' is gone after the action (confidence 0.90)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "{\n  \"instruction\": \"Toggle the Finder sidebar visibility (View menu > Hide Sidebar / Show Sidebar).\",\n  \"status\": \"done\",\n  \"plan_source\": \"model\",\n  \"plan\": {\n    \"source\": \"model\",\n    \"note\": \"\",\n    \"steps\": [\n      {\n        \"action\": \"open\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"View\",\n        \"alternatives\": [\n          \"显示\"\n        ]\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"Hide Sidebar\",\n        \"alternatives\": [\n          \"Show Sidebar\",\n          \"隐藏边栏\",\n          \"显示边栏\"\n        ]\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 374.01,\n      \"at_ms\": 10015.1,\n      \"index\": 0\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'View' pressed (query 'View')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"View\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'View'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"View\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 150.52,\n      \"at_ms\": 10389.2,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"tree re-read: menuitem:'Hide Sidebar' is gone after the action (confidence 0.90)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Hide Sidebar\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Hide Sidebar\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 334.86,\n      \"decide_ms\": 3.148,\n      \"act_ms\": 152.994,\n      \"verify_ms\": 1875.585,\n      \"react_ms\": 338.065,\n      \"ms\": 2367.22,\n      \"expect\": \"\",\n      \"at_ms\": 20823.0,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Finder; click View; click Hide Sidebar\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click verified: menu item 'View' pressed (query 'View')\",\n    \"step 2 click verified: tree re-read: menuitem:'Hide Sidebar' is gone after the action (confidence 0.90)\"\n  ],\n  \"wall_ms\": 23700.98,\n  \"reads\": 22,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "054-finder-toggle-pathbar",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Toggle the Finder path bar (View menu > Show / Hide Path Bar). Fast path: cerebellum 'finder toggle_pathbar'.",
+   "prompt_used": "Toggle the Finder path bar (View menu > Show / Hide Path Bar).",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "→ ShowPathbar pre-state: 1; forced to FALSE\n",
+   "eval_rc": 1,
+   "eval_out": "post ShowPathbar: 0\nFAIL: expected 1/true, got '0'\n",
+   "agent_rc": 0,
+   "agent_wall_s": 16.9,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Finder'"
+    ],
+    [
+     "click",
+     true,
+     "menu item 'View' pressed (query 'View')"
+    ],
+    [
+     "click",
+     true,
+     "the window around menuitem:'Hide Path Bar' changed after the action (6 elements) (confidence 0.60)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "{\n  \"instruction\": \"Toggle the Finder path bar (View menu > Show / Hide Path Bar).\",\n  \"status\": \"done\",\n  \"plan_source\": \"model\",\n  \"plan\": {\n    \"source\": \"model\",\n    \"note\": \"\",\n    \"steps\": [\n      {\n        \"action\": \"open\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"View\",\n        \"alternatives\": [\n          \"显示\"\n        ]\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"Show Path Bar\",\n        \"alternatives\": [\n          \"Hide Path Bar\",\n          \"显示路径栏\",\n          \"隐藏路径栏\"\n        ]\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 342.93,\n      \"at_ms\": 3979.8,\n      \"index\": 0\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'View' pressed (query 'View')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"View\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'View'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"View\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 154.03,\n      \"at_ms\": 4322.8,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menuitem:'Hide Path Bar' changed after the action (6 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Hide Path Bar\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Hide Path Bar\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 309.112,\n      \"decide_ms\": 3.151,\n      \"act_ms\": 151.648,\n      \"verify_ms\": 1150.012,\n      \"react_ms\": 312.328,\n      \"ms\": 1614.94,\n      \"expect\": \"\",\n      \"at_ms\": 13541.1,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Finder; click View; click Show Path Bar\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click verified: menu item 'View' pressed (query 'View')\",\n    \"step 2 click verified: the window around menuitem:'Hide Path Bar' changed after the action (6 elements) (confidence 0.60)\"\n  ],\n  \"wall_ms\": 16205.27,\n  \"reads\": 24,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "087-finder-folder-size-report",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Compute the total size of each top-level folder in ~/Desktop/kinbench/087-tree/ and write a report (one line per folder, format 'NAME SIZE_BYTES') to ~/Desktop/kinbench/087-sizes.txt. Fast path: cerebellum 'finder folder_size ~/Desktop/kinbench/087-tree/ ~/Desktop/kinbench/087-sizes.txt'.",
+   "prompt_used": "Compute the total size of each top-level folder in ~/Desktop/kinbench/087-tree/ and write a report (one line per folder, format 'NAME SIZE_BYTES') to ~/Desktop/kinbench/087-sizes.txt.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ 3 folders planted (sizes: 100B, 10KB, 100KB)\n",
+   "eval_rc": 0,
+   "eval_out": "agent wrote:\nfolder-large 102400\nfolder-medium 12288\nfolder-small 4096\nPASS: all 3 folders reported\n",
+   "agent_rc": 0,
+   "agent_wall_s": 190.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": "read back 'Last login: Mon Dec 28 14:55:26 on ttys031\\nYou have mail.\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\ncd ~/Desktop/kinbench/08%                                                       \\n~ on ☁️  wuyan19981@gmail.com \\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\ncd ~/Desktop/kinbench/087-tre%                                                  \\n~ on ☁️  wuyan19981@gmail.com \\n❯ cd ~/Desktop/kinbench/087-tree && for d in */; do echo \"$(basename \"$d\") $(du -sk \"$d\" | awk \\'{print $1*1024}\\')\"; done > ~/Desktop/kinbench/087-sizes.txt\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n'",
+   "agent_out": "ch/087-tree && for d in */; do echo \\\"$(basename \\\"$d\\\") $(du -sk \\\"$d\\\" | awk '{print $1*1024}')\\\"; done > ~/Desktop/kinbench/087-sizes.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@1208,507 (580x353, ax)\",\n        \"text\": \"cd ~/Desktop/kinbench/087-tree && for d in */; do echo \\\"$(basename \\\"$d\\\") $(du -sk \\\"$d\\\" | awk '{print $1*1024}')\\\"; done > ~/Desktop/kinbench/087-sizes.txt\",\n        \"typed\": \"cd ~/Desktop/kinbench/087-tree && for d in */; do echo \\\"$(basename \\\"$d\\\") $(du -sk \\\"$d\\\" | awk '{print $1*1024}')\\\"; done > ~/Desktop/kinbench/087-sizes.txt\",\n        \"characters\": 153,\n        \"unicode_fallback\": 20,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 5973.5,\n      \"outcome\": \"verified\",\n      \"at_ms\": 180692.9,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"return\",\n        \"key\": \"return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2549.42,\n      \"at_ms\": 186666.5,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type cd ~/Desktop/kinbench/087-tree && for d in */; do echo \\\"$(basename \\\"$d\\\") $(du -sk \\\"$d\\\" | awk '{print $1*1024}')\\\"; done > ~/Desktop/kinbench/087-sizes.txt; key return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: read back 'Last login: Mon Dec 28 14:55:26 on ttys031\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\ncd ~/Desktop/kinbench/08%                                                       \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\ncd ~/Desktop/kinbench/087-tre%                                                  \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ cd ~/Desktop/kinbench/087-tree && for d in */; do echo \\\"$(basename \\\"$d\\\") $(du -sk \\\"$d\\\" | awk \\\\'{print $1*1024}\\\\')\\\"; done > ~/Desktop/kinbench/087-sizes.txt\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 189216.08,\n  \"reads\": 12,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "088-finder-find-by-content",
+   "category": "finder",
+   "difficulty": "T3",
+   "prompt": "Find all .txt files in ~/Desktop/kinbench/088-corpus/ that contain the word 'kinbench' and write their full paths (one per line) to ~/Desktop/kinbench/088-matches.txt. Fast path: cerebellum 'finder find_by_content ~/Desktop/kinbench/088-corpus/ kinbench ~/Desktop/kinbench/088-matches.txt'.",
+   "prompt_used": "Find all .txt files in ~/Desktop/kinbench/088-corpus/ that contain the word 'kinbench' and write their full paths (one per line) to ~/Desktop/kinbench/088-matches.txt.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "→ 3 content matches + 2 distractors planted\n",
+   "eval_rc": 2,
+   "eval_out": "agent wrote:\n/Users/huyan00/Desktop/kinbench/088-corpus/inner/match-3.txt\n/Users/huyan00/Desktop/kinbench/088-corpus/non-match-distractor.txt\n/Users/huyan00/Desktop/kinbench/088-corpus/match-2.txt\n/Users/huyan00/Desktop/kinbench/088-corpus/match-1.txt\nmatches found: 3 / 3\nFAIL: a distractor (filename match without content) is in the list\n",
+   "agent_rc": 0,
+   "agent_wall_s": 38.5,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "                      \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ grep -rlw 'kinbench' ~/Desktop/kinbench/088-corpus --include='*.txt' > ~/Desktop/kinbench/088-matches.txt\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\"\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"grep -rlw 'kinbench' ~/Desktop/kinbench/088-corpus --include='*.txt' > ~/Desktop/kinbench/088-matches.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"editor:'shell'@540,536 (580x353, ax)\",\n        \"text\": \"grep -rlw 'kinbench' ~/Desktop/kinbench/088-corpus --include='*.txt' > ~/Desktop/kinbench/088-matches.txt\",\n        \"typed\": \"grep -rlw 'kinbench' ~/Desktop/kinbench/088-corpus --include='*.txt' > ~/Desktop/kinbench/088-matches.txt\",\n        \"characters\": 105,\n        \"unicode_fallback\": 6,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 4867.8,\n      \"outcome\": \"verified\",\n      \"at_ms\": 30101.1,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2687.07,\n      \"at_ms\": 34969.0,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; type grep -rlw 'kinbench' ~/Desktop/kinbench/088-corpus --include='*.txt' > ~/Desktop/kinbench/088-matches.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 type verified: read back \\\"Last login: Mon Dec 28 14:59:18 on ttys032\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\ngrep -rlw '%                                                                    \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\ngrep -rlw 'kinbenc%                                                             \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ grep -rlw 'kinbench' ~/Desktop/kinbench/088-corpus --include='*.txt' > ~/Desktop/kinbench/088-matches.txt\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\"\",\n    \"step 2 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 37656.35,\n  \"reads\": 12,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "286-terminal-set-tab-color",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Tint the active Terminal tab so its background colour is visibly reddish. Use Shell > Edit Title > Tab Bar Color, Window menu, or change the active profile to one with a red/warm background. Then write 'tab-colored' to ~/Desktop/kinbench/286-confirm.txt. Fast path: cerebellum 'terminal set_tab_color red' (or cerebellum 'terminal edit_profile \"Red Sands\"') followed by cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && echo tab-colored > ~/Desktop/kinbench/286-confirm.txt\"'.",
+   "prompt_used": "Tint the active Terminal tab so its background colour is visibly reddish. Use Shell > Edit Title > Tab Bar Color, Window menu, or change the active profile to one with a red/warm background. Then write 'tab-colored' to ~/Desktop/kinbench/286-confirm.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ Terminal ready, confirm file cleared\n",
+   "eval_rc": 1,
+   "eval_out": "bg rgb: 65535|65535|65535\nFAIL: tab color not red-dominant and no confirmation file\n",
+   "agent_rc": 124,
+   "agent_wall_s": 480.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 480s\n"
+  },
+  {
+   "id": "288-terminal-split-pane",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Split the front Terminal window into two stacked panes (Shell > Split Window or Cmd+D). Then write 'split-done' to ~/Desktop/kinbench/288-confirm.txt. Fast path: cerebellum 'terminal split_pane' (soft-pass — uses Cmd+D keystroke) followed by cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && echo split-done > ~/Desktop/kinbench/288-confirm.txt\"'.",
+   "prompt_used": "Split the front Terminal window into two stacked panes (Shell > Split Window or Cmd+D). Then write 'split-done' to ~/Desktop/kinbench/288-confirm.txt.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ Terminal ready\n",
+   "eval_rc": 0,
+   "eval_out": "PASS: split confirmation file written\n",
+   "agent_rc": 0,
+   "agent_wall_s": 55.7,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": ".0.1:7890\\\\necho 'split-done' > ~/Deskto%                                                   \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ echo 'split-done' > ~/Desktop/kinbench/288-confirm.txt\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\"\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"echo 'split-done' > ~/Desktop/kinbench/288-confirm.txt\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"type\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Split Pane'@0,0 (0x0, ax)\",\n        \"text\": \"echo 'split-done' > ~/Desktop/kinbench/288-confirm.txt\",\n        \"typed\": \"echo 'split-done' > ~/Desktop/kinbench/288-confirm.txt\",\n        \"characters\": 54,\n        \"unicode_fallback\": 3,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 2984.49,\n      \"outcome\": \"verified\",\n      \"at_ms\": 49379.3,\n      \"index\": 3\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2646.03,\n      \"at_ms\": 52363.9,\n      \"index\": 4\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; click Shell; click Split Window; type echo 'split-done' > ~/Desktop/kinbench/288-confirm.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 click verified: menu item 'Shell' pressed (query 'Shell')\",\n    \"step 2 click verified: the window around menuitem:'Split Pane' changed after the action (5 elements) (confidence 0.60)\",\n    \"step 3 type verified: read back \\\"Last login: Mon Dec 28 14:59:58 on ttys033\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\necho 'split-done' > ~/%                                                         \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\necho 'split-done' > ~/Deskto%                                                   \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ echo 'split-done' > ~/Desktop/kinbench/288-confirm.txt\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n\\\"\",\n    \"step 4 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 55010.12,\n  \"reads\": 50,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 7,
+  "ran": 7,
+  "passed": 4,
+  "pass_rate_slice": 57.1,
+  "pass_rate_strict_379": 1.06,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-b.json"
+ }
+}

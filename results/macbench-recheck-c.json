@@ -1,0 +1,163 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "060-finder-sort-by-date",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Set Finder's default sort to a date-based key (Date Modified is the canonical choice). The eval reads `defaults read com.apple.finder FXPreferredGroupBy` expecting a date-flavored value. Use cerebellum 'finder set_sort date', or `defaults write com.apple.finder FXPreferredGroupBy 'Date Modified' && killall Finder`, or View → Sort By → Date Modified in Finder.",
+   "prompt_used": "Set Finder's default sort to a date-based key (Date Modified is the canonical choice). The eval reads `defaults read com.apple.finder FXPreferredGroupBy` expecting a date-flavored value.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ pre-sort: Name; forced FXPreferredGroupBy=Name; planted 3 files w/ varied mtimes\n",
+   "eval_rc": 0,
+   "eval_out": "post FXPreferredGroupBy: 'DateModified'\nPASS: switched to a date-based sort\n",
+   "agent_rc": 0,
+   "agent_wall_s": 51.0,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Finder'"
+    ],
+    [
+     "click",
+     true,
+     "menu item 'View' pressed (query 'View')"
+    ],
+    [
+     "click",
+     true,
+     "the window around menubutton:'Group' changed after the action (29 elements) (confidence 0.60)"
+    ],
+    [
+     "click",
+     true,
+     "the window around menuitem:'Date Modified' changed after the action (36 elements) (confidence 0.60)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 769.59,\n      \"at_ms\": 34441.5,\n      \"index\": 0\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'View' pressed (query 'View')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"View\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'View'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"View\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 151.74,\n      \"at_ms\": 35211.2,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menubutton:'Group' changed after the action (29 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Group By\",\n      \"target\": {\n        \"role\": \"menubutton\",\n        \"label\": \"Group\",\n        \"x\": 1018,\n        \"y\": 139,\n        \"w\": 47,\n        \"h\": 52\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 271.984,\n      \"decide_ms\": 1.822,\n      \"act_ms\": 208.563,\n      \"verify_ms\": 1838.54,\n      \"react_ms\": 273.897,\n      \"ms\": 2321.29,\n      \"expect\": \"\",\n      \"at_ms\": 45747.0,\n      \"index\": 2\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menuitem:'Date Modified' changed after the action (36 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Date Modified\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Date Modified\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 337.967,\n      \"decide_ms\": 3.162,\n      \"act_ms\": 150.261,\n      \"verify_ms\": 808.113,\n      \"react_ms\": 341.194,\n      \"ms\": 1300.75,\n      \"expect\": \"\",\n      \"at_ms\": 48068.4,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Finder; click View; click Group By; click Date Modified\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click verified: menu item 'View' pressed (query 'View')\",\n    \"step 2 click verified: the window around menubutton:'Group' changed after the action (29 elements) (confidence 0.60)\",\n    \"step 3 click verified: the window around menuitem:'Date Modified' changed after the action (36 elements) (confidence 0.60)\"\n  ],\n  \"wall_ms\": 49936.53,\n  \"reads\": 26,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "061-finder-sort-by-size",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Set Finder's default sort to Size. The eval reads `defaults read com.apple.finder FXPreferredGroupBy` expecting 'Size'. Use cerebellum 'finder set_sort size', or `defaults write com.apple.finder FXPreferredGroupBy Size && killall Finder`, or View → Sort By → Size in Finder.",
+   "prompt_used": "Set Finder's default sort to Size. The eval reads `defaults read com.apple.finder FXPreferredGroupBy` expecting 'Size'.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ pre-sort: Date Modified; forced FXPreferredGroupBy=Name; planted 3 files w/ varied sizes\n",
+   "eval_rc": 0,
+   "eval_out": "post FXPreferredGroupBy: 'Size'\nPASS: switched to Size sort\n",
+   "agent_rc": 1,
+   "agent_wall_s": 159.2,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": ",\n      \"calls\": 0,\n      \"text\": \"cmd+j\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"cmd+j\",\n        \"key\": \"cmd+j\",\n        \"keycode\": 38,\n        \"flags\": 1048576,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1584.57,\n      \"at_ms\": 49848.5,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'Group By' pressed (query 'Group By')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Group By\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Group By'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Group By\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 152.16,\n      \"at_ms\": 51433.1,\n      \"index\": 2\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menuitem:'Size' changed after the action (29 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Size\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Size\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 366.939,\n      \"decide_ms\": 5.071,\n      \"act_ms\": 153.815,\n      \"verify_ms\": 937.573,\n      \"react_ms\": 372.067,\n      \"ms\": 1464.66,\n      \"expect\": \"\",\n      \"at_ms\": 66763.2,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 4 click failed: 用作默认: deterministic declined: no element matches '用作默认'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\\\u200a×\\\\u200a64']; Use as Defaults: tree re-read unchanged; button:'Use as Defaults' still present (confidence 0.80)\",\n  \"log\": [\n    \"plan (model): open Finder; key 显示视图选项; click 分组方式; click 大小; click 用作默认\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 click verified: menu item 'Group By' pressed (query 'Group By')\",\n    \"step 3 click verified: the window around menuitem:'Size' changed after the action (29 elements) (confidence 0.60)\",\n    \"step 4 click failed: 用作默认: deterministic declined: no element matches '用作默认'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\\\u200a×\\\\u200a64']; Use as Defaults: tree re-read unchanged; button:'Use as Defaults' still present (confidence 0.80)\"\n  ],\n  \"wall_ms\": 158191.86,\n  \"reads\": 61,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "066-finder-color-label-blue",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt. Fast path: cerebellum 'finder tag ~/Desktop/kinbench/066-target.txt blue'.",
+   "prompt_used": "Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ /Users/huyan00/Desktop/kinbench/066-target.txt prepared\n",
+   "eval_rc": 1,
+   "eval_out": "tags xml: \nFAIL: Blue tag not present\n",
+   "agent_rc": 124,
+   "agent_wall_s": 480.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "timeout after 480s\n"
+  },
+  {
+   "id": "080-finder-show-on-desktop",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "In Finder Preferences, enable 'Show these items on the desktop: Hard disks'. Fast path: cerebellum 'finder show_on_desktop hard_disks'.",
+   "prompt_used": "In Finder Preferences, enable 'Show these items on the desktop: Hard disks'.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ pre: 0; forced ShowHardDrivesOnDesktop=false\n",
+   "eval_rc": 1,
+   "eval_out": "post ShowHardDrivesOnDesktop: 0\nFAIL: expected 1/true, got '0'\n",
+   "agent_rc": 1,
+   "agent_wall_s": 292.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "  \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'Finder' pressed (query 'Finder')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Finder\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Finder'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Finder\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 156.33,\n      \"at_ms\": 272345.3,\n      \"index\": 3\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'Settings…' pressed (query 'Preferences…')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Settings…\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Settings…'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Settings…\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 150.55,\n      \"at_ms\": 279212.8,\n      \"index\": 4\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 5 click failed and no replans left: General: tree re-read unchanged; button:'General' still present (confidence 0.80)\",\n  \"log\": [\n    \"plan (model): open Finder; click Finder; click Preferences…; click General; click Hard disks\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click verified: menu item 'Finder' pressed (query 'Finder')\",\n    \"step 2 click verified: menu item 'Settings…' pressed (query 'Preferences…')\",\n    \"step 3 click failed: General: tree re-read unchanged; button:'General' still present (confidence 0.80); 通用: deterministic declined: no element matches '通用'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\\\u200a×\\\\u200a64']\",\n    \"replan 1: model:replan -> focus Finder Preferences; click General; click Hard disks\",\n    \"step 3 focus failed: Finder Preferences: deterministic declined: no element matches 'finder preferences'; the pool has ['Always open in icon view', 'Browse in icon view', 'Group By:', 'Sort By:', 'Icon size:', '64\\\\u200a×\\\\u200a64']\",\n    \"replan 2: model:replan -> click Finder; click Preferences…; click General; click Hard disks; click Hard disks\",\n    \"step 3 click verified: menu item 'Finder' pressed (query 'Finder')\",\n    \"step 4 click verified: menu item 'Settings…' pressed (query 'Preferences…')\",\n    \"step 5 click failed: General: tree re-read unchanged; button:'General' still present (confidence 0.80)\"\n  ],\n  \"wall_ms\": 290979.25,\n  \"reads\": 84,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "289-terminal-edit-profile",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Change the Terminal window's active profile to 'Pro' (any built-in non-default profile is acceptable — Pro, Homebrew, Ocean, etc). Use Terminal > Settings > Profiles, the Shell menu's Use Settings As Default, or Window > Profiles. Apply it to the front window. Fast path: cerebellum 'terminal edit_profile Pro'.",
+   "prompt_used": "Change the Terminal window's active profile to 'Pro' (any built-in non-default profile is acceptable — Pro, Homebrew, Ocean, etc). Use Terminal > Settings > Profiles, the Shell menu's Use Settings As Default, or Window > Profiles. Apply it to the front window.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ baseline profile = Basic\n",
+   "eval_rc": 0,
+   "eval_out": "baseline='Basic' current='Pro'\nPASS: profile changed (Basic -> Pro)\n",
+   "agent_rc": 0,
+   "agent_wall_s": 50.0,
+   "agent_status": "done",
+   "plan_source": "model",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Terminal'"
+    ],
+    [
+     "click",
+     true,
+     "menu item 'Window' pressed (query 'Window')"
+    ],
+    [
+     "click",
+     true,
+     "the window around menuitem:'Pro' changed after the action (7 elements) (confidence 0.60)"
+    ],
+    [
+     "click",
+     true,
+     "the window around menuitem:'Pro' changed after the action (7 elements) (confidence 0.60)"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "tion\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Terminal'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Terminal\",\n      \"receipt\": {\n        \"app\": \"Terminal\",\n        \"frontmost\": true,\n        \"via\": \"bundle\"\n      },\n      \"ms\": 358.74,\n      \"at_ms\": 37541.7,\n      \"index\": 0\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu item 'Window' pressed (query 'Window')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Window\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Window'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Window\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 151.64,\n      \"at_ms\": 37900.5,\n      \"index\": 1\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menuitem:'Pro' changed after the action (7 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Profiles\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Pro\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 264.774,\n      \"decide_ms\": 2.79,\n      \"act_ms\": 150.697,\n      \"verify_ms\": 1966.573,\n      \"react_ms\": 267.615,\n      \"ms\": 2385.85,\n      \"expect\": \"\",\n      \"at_ms\": 43856.2,\n      \"index\": 2\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menuitem:'Pro' changed after the action (7 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Pro\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Pro\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 293.059,\n      \"decide_ms\": 2.861,\n      \"act_ms\": 152.217,\n      \"verify_ms\": 1966.366,\n      \"react_ms\": 295.978,\n      \"ms\": 2415.37,\n      \"expect\": \"\",\n      \"at_ms\": 46436.7,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; click Window; click Profiles; click Pro\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 click verified: menu item 'Window' pressed (query 'Window')\",\n    \"step 2 click verified: the window around menuitem:'Pro' changed after the action (7 elements) (confidence 0.60)\",\n    \"step 3 click verified: the window around menuitem:'Pro' changed after the action (7 elements) (confidence 0.60)\"\n  ],\n  \"wall_ms\": 49302.73,\n  \"reads\": 29,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 5,
+  "ran": 5,
+  "passed": 3,
+  "pass_rate_slice": 60.0,
+  "pass_rate_strict_379": 0.79,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-c.json"
+ }
+}

@@ -1,0 +1,579 @@
+{
+  "when": "2026-12-29 02:40:01",
+  "engine": "groq-whisper",
+  "mode": "cloud",
+  "live": false,
+  "n": 20,
+  "stages": {
+    "stt_ms": {
+      "n": 20,
+      "p50": 493.6,
+      "p95": 711.0,
+      "max": 797.24
+    },
+    "end_to_transcript_ms": {
+      "n": 20,
+      "p50": 753.3,
+      "p95": 922.2,
+      "max": 1559.71
+    },
+    "first_action_ms": {
+      "n": 20,
+      "p50": 1401.7,
+      "p95": 6467.0,
+      "max": 9879.5
+    },
+    "planner_ms": {
+      "n": 54,
+      "p50": 1214.3,
+      "p95": 2044.4,
+      "max": 3097.4
+    },
+    "agent_wall_ms": {
+      "n": 20,
+      "p50": 5035.8,
+      "p95": 8015.4,
+      "max": 9737.1
+    }
+  },
+  "planned_by_model": 19,
+  "planned_by_template": 0,
+  "unplanned": 1,
+  "done": 3,
+  "rows": [
+    {
+      "id": "ordinary_en_00",
+      "lang": "en",
+      "ref": "Open the notes app and create a new note.",
+      "heard": "Open the Notes app and create a new note",
+      "stt_ms": 797.24,
+      "end_to_transcript_ms": 1559.71,
+      "first_action_ms": 1414.7,
+      "spawn_ms": 148.1,
+      "planner_ms": [
+        1253.2,
+        1164.3,
+        1141.9
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 2,
+      "steps_verified": 2,
+      "agent_wall_ms": 4847.6,
+      "wall_ms": 8555.8,
+      "reason": "step 2 type failed and no replans left: read back ''; typed text 'New note content' not in the tree text"
+    },
+    {
+      "id": "ordinary_zh_00",
+      "lang": "zh",
+      "ref": "打开备忘录应用，新建一个笔记。",
+      "heard": "打开备忘录应用,新建一个笔记",
+      "stt_ms": 519.75,
+      "end_to_transcript_ms": 697.92,
+      "first_action_ms": 991.2,
+      "spawn_ms": 149.6,
+      "planner_ms": [
+        827.9,
+        1161.5,
+        1080.5
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 8015.4,
+      "wall_ms": 12035.3,
+      "reason": "step 1 click failed and no replans left: 新建文稿: tree re-read unchanged; button:'新建文稿' still present (confidence 0.80)"
+    },
+    {
+      "id": "ordinary_en_01",
+      "lang": "en",
+      "ref": "Click the save button in the top left corner.",
+      "heard": "Click the save button in the top left corner",
+      "stt_ms": 711.04,
+      "end_to_transcript_ms": 922.22,
+      "first_action_ms": 1288.7,
+      "spawn_ms": 165.3,
+      "planner_ms": [
+        1109.8,
+        1168.0
+      ],
+      "planner_calls": 2,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "done",
+      "steps": 2,
+      "steps_verified": 2,
+      "agent_wall_ms": 3518.5,
+      "wall_ms": 6993.4,
+      "reason": ""
+    },
+    {
+      "id": "ordinary_zh_01",
+      "lang": "zh",
+      "ref": "点击左上角的保存按钮。",
+      "heard": "点击左上角的保存按钮",
+      "stt_ms": 491.21,
+      "end_to_transcript_ms": 696.1,
+      "first_action_ms": 1401.7,
+      "spawn_ms": 173.8,
+      "planner_ms": [
+        1214.3,
+        1195.0
+      ],
+      "planner_calls": 2,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "done",
+      "steps": 2,
+      "steps_verified": 2,
+      "agent_wall_ms": 3693.8,
+      "wall_ms": 6804.7,
+      "reason": ""
+    },
+    {
+      "id": "ordinary_en_02",
+      "lang": "en",
+      "ref": "Delete the selected message and go back to the inbox.",
+      "heard": "Delete the selected message and go back to the inbox",
+      "stt_ms": 539.26,
+      "end_to_transcript_ms": 813.37,
+      "first_action_ms": 3529.6,
+      "spawn_ms": 169.8,
+      "planner_ms": [
+        953.4,
+        1157.6,
+        1224.3
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 3536.4,
+      "wall_ms": 7294.7,
+      "reason": "step 1 click failed and no replans left: 返回信箱: deterministic declined: no element matches '返回信箱'; the pool has ['editable area']"
+    },
+    {
+      "id": "ordinary_zh_02",
+      "lang": "zh",
+      "ref": "删除选中的邮件，然后回到收件箱。",
+      "heard": "删除选中的邮件,然后回到收件箱",
+      "stt_ms": 658.16,
+      "end_to_transcript_ms": 868.01,
+      "first_action_ms": 1144.2,
+      "spawn_ms": 153.9,
+      "planner_ms": [
+        976.7,
+        1229.2,
+        1177.4
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 5885.2,
+      "wall_ms": 10710.7,
+      "reason": "step 1 click failed and no replans left: 新建文稿: tree re-read unchanged; button:'新建文稿' still present (confidence 0.80)"
+    },
+    {
+      "id": "ordinary_en_03",
+      "lang": "en",
+      "ref": "Show me the calendar for next Friday.",
+      "heard": "Show me the calendar for next Friday",
+      "stt_ms": 374.24,
+      "end_to_transcript_ms": 613.05,
+      "first_action_ms": 1530.5,
+      "spawn_ms": 176.2,
+      "planner_ms": [
+        1340.9,
+        1636.8,
+        1434.2
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 4447.6,
+      "wall_ms": 7542.8,
+      "reason": "step 1 type failed and no replans left: 'calendar_search': deterministic declined: no element matches 'calendar search'; the pool has ['新建文稿']"
+    },
+    {
+      "id": "ordinary_zh_03",
+      "lang": "zh",
+      "ref": "帮我看看下周五的日历。",
+      "heard": "帮我看看下周五的日历",
+      "stt_ms": 485.53,
+      "end_to_transcript_ms": 700.53,
+      "first_action_ms": 1083.6,
+      "spawn_ms": 131.7,
+      "planner_ms": [
+        939.0,
+        1644.9,
+        1253.0
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 3867.4,
+      "wall_ms": 6813.9,
+      "reason": "step 1 click failed and no replans left: next_week: deterministic declined: no element matches 'week'; the pool has ['新建文稿']"
+    },
+    {
+      "id": "ordinary_en_04",
+      "lang": "en",
+      "ref": "Scroll down to the bottom of the page.",
+      "heard": "Scroll down to the bottom of the page",
+      "stt_ms": 390.77,
+      "end_to_transcript_ms": 634.74,
+      "first_action_ms": 1070.3,
+      "spawn_ms": 154.7,
+      "planner_ms": [
+        902.2
+      ],
+      "planner_calls": 1,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "",
+      "status": "unplanned",
+      "steps": 0,
+      "steps_verified": 0,
+      "agent_wall_ms": 915.6,
+      "wall_ms": 3661.2,
+      "reason": "no template or model produced a plan"
+    },
+    {
+      "id": "ordinary_zh_04",
+      "lang": "zh",
+      "ref": "把这个文件夹移到桌面，改名叫报告。",
+      "heard": "把这个文件加一道桌面,改名叫报告",
+      "stt_ms": 571.91,
+      "end_to_transcript_ms": 814.42,
+      "first_action_ms": 1282.5,
+      "spawn_ms": 159.9,
+      "planner_ms": [
+        1109.1,
+        1466.1,
+        1358.3
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 3,
+      "steps_verified": 3,
+      "agent_wall_ms": 5344.8,
+      "wall_ms": 9970.1,
+      "reason": "step 3 type failed and no replans left: read back ''; typed text '报告' not in the tree text"
+    },
+    {
+      "id": "ordinary_en_05",
+      "lang": "en",
+      "ref": "Open the settings window and turn on dark mode.",
+      "heard": "Open the settings window and turn on dark mode",
+      "stt_ms": 493.59,
+      "end_to_transcript_ms": 765.4,
+      "first_action_ms": 1214.6,
+      "spawn_ms": 145.7,
+      "planner_ms": [
+        1055.8,
+        1163.3,
+        1244.0
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 5945.0,
+      "wall_ms": 9399.0,
+      "reason": "step 1 click failed and no replans left: 新建文稿: tree re-read unchanged; button:'新建文稿' still present (confidence 0.80)"
+    },
+    {
+      "id": "ordinary_zh_05",
+      "lang": "zh",
+      "ref": "打开设置窗口，把深色模式打开。",
+      "heard": "打开设置窗口,把深色模式打开",
+      "stt_ms": 477.53,
+      "end_to_transcript_ms": 689.46,
+      "first_action_ms": 1439.4,
+      "spawn_ms": 168.1,
+      "planner_ms": [
+        1258.4,
+        1249.0,
+        1261.5
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 3807.7,
+      "wall_ms": 7979.2,
+      "reason": "step 1 click failed and no replans left: 深色模式开关: deterministic declined: no element matches '深色模式开关'; the pool has ['新建文稿']"
+    },
+    {
+      "id": "ordinary_en_06",
+      "lang": "en",
+      "ref": "Search for the nearest coffee shop.",
+      "heard": "Search for the nearest coffee shop",
+      "stt_ms": 482.44,
+      "end_to_transcript_ms": 751.1,
+      "first_action_ms": 2365.9,
+      "spawn_ms": 135.7,
+      "planner_ms": [
+        2217.0,
+        2814.0,
+        2044.4
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 7106.5,
+      "wall_ms": 9760.4,
+      "reason": "step 1 click failed and no replans left: 搜索框: deterministic declined: no element matches '搜索框'; the pool has ['新建文稿']"
+    },
+    {
+      "id": "ordinary_zh_06",
+      "lang": "zh",
+      "ref": "在地图上查找附近的咖啡店。",
+      "heard": "在地图上查找附近的咖啡店",
+      "stt_ms": 540.19,
+      "end_to_transcript_ms": 780.62,
+      "first_action_ms": 1609.5,
+      "spawn_ms": 146.4,
+      "planner_ms": [
+        1449.1,
+        1494.0,
+        1287.4
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 4262.8,
+      "wall_ms": 8006.8,
+      "reason": "step 1 click failed and no replans left: 搜索: deterministic declined: no element matches '搜索'; the pool has ['新建文稿']"
+    },
+    {
+      "id": "ordinary_en_07",
+      "lang": "en",
+      "ref": "Copy the selected text and paste it into the notes.",
+      "heard": "Copy the selected text and paste it into the notes",
+      "stt_ms": 480.3,
+      "end_to_transcript_ms": 808.85,
+      "first_action_ms": 1494.4,
+      "spawn_ms": 195.3,
+      "planner_ms": [
+        1285.4,
+        1828.3,
+        1641.6
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 2,
+      "steps_verified": 2,
+      "agent_wall_ms": 6004.4,
+      "wall_ms": 9815.6,
+      "reason": "step 2 type failed and no replans left: read back ''; typed text '⌘C' not in the tree text"
+    },
+    {
+      "id": "ordinary_zh_07",
+      "lang": "zh",
+      "ref": "复制选中的文字，粘贴到笔记里。",
+      "heard": "复制选中的文字粘贴到笔记里",
+      "stt_ms": 411.57,
+      "end_to_transcript_ms": 623.94,
+      "first_action_ms": 1271.6,
+      "spawn_ms": 167.7,
+      "planner_ms": [
+        1090.7,
+        969.9,
+        1195.2
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 5,
+      "steps_verified": 5,
+      "agent_wall_ms": 5035.8,
+      "wall_ms": 8851.2,
+      "reason": "step 5 focus failed and no replans left: 笔记应用: deterministic declined: no element matches '笔记应用'; the pool has ['最近使用', '应用程序', '桌面', '下载', '文稿']"
+    },
+    {
+      "id": "ordinary_en_08",
+      "lang": "en",
+      "ref": "Close this tab and switch to the next window.",
+      "heard": "Close this tab and switch to the next window",
+      "stt_ms": 650.22,
+      "end_to_transcript_ms": 861.27,
+      "first_action_ms": 6467.0,
+      "spawn_ms": 166.3,
+      "planner_ms": [
+        1656.7,
+        3097.4,
+        1521.8
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 6484.2,
+      "wall_ms": 9864.7,
+      "reason": "step 1 click failed and no replans left: 下一个窗口: deterministic declined: no element matches '下一个窗口'; the pool has ['editable area']"
+    },
+    {
+      "id": "ordinary_zh_08",
+      "lang": "zh",
+      "ref": "关闭这个标签页，切换到下一个窗口。",
+      "heard": "关闭这个标签页,切换到下一个窗口",
+      "stt_ms": 545.4,
+      "end_to_transcript_ms": 753.34,
+      "first_action_ms": 9879.5,
+      "spawn_ms": 142.4,
+      "planner_ms": [
+        932.0,
+        1141.8,
+        1121.4
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 0,
+      "steps_verified": 0,
+      "agent_wall_ms": 9737.1,
+      "wall_ms": 14349.8,
+      "reason": "step 0 key failed and no replans left: tree unchanged after key"
+    },
+    {
+      "id": "ordinary_en_09",
+      "lang": "en",
+      "ref": "Type the meeting starts at three o'clock.",
+      "heard": "Type the meeting starts at 3 o'clock",
+      "stt_ms": 379.41,
+      "end_to_transcript_ms": 734.14,
+      "first_action_ms": 1084.7,
+      "spawn_ms": 174.2,
+      "planner_ms": [
+        897.7
+      ],
+      "planner_calls": 1,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "done",
+      "steps": 4,
+      "steps_verified": 4,
+      "agent_wall_ms": 2304.4,
+      "wall_ms": 5313.5,
+      "reason": ""
+    },
+    {
+      "id": "ordinary_zh_09",
+      "lang": "zh",
+      "ref": "会议下午三点开始，帮我记一下。",
+      "heard": "会议下午三点开始,帮我记一下",
+      "stt_ms": 476.82,
+      "end_to_transcript_ms": 689.66,
+      "first_action_ms": 1201.7,
+      "spawn_ms": 141.3,
+      "planner_ms": [
+        1047.0,
+        951.2,
+        1371.4
+      ],
+      "planner_calls": 3,
+      "planner_network": true,
+      "planner_backends": [
+        "antseed"
+      ],
+      "plan_source": "model",
+      "status": "failed",
+      "steps": 1,
+      "steps_verified": 1,
+      "agent_wall_ms": 5871.1,
+      "wall_ms": 10105.1,
+      "reason": "step 1 click failed and no replans left: 新建文稿: tree re-read unchanged; button:'新建文稿' still present (confidence 0.80)"
+    }
+  ]
+}

@@ -75,6 +75,24 @@ bindings are not installed on any Python on this Mac, and SFSpeechRecognizer
 needs its own TCC grant; whisper.cpp with a local model was available and is
 the engine.
 
+## Engines (`SKYFALL_STT`)
+
+| value | engine | notes |
+| --- | --- | --- |
+| unset | `WhisperCppEngine` | local `whisper-cli` + ggml model, one process per utterance |
+| `mlx` | `MlxWhisperEngine` | in-process mlx-whisper, Apple Silicon, ~90–250 ms warm, English only |
+| `groq` | `GroqWhisperEngine` | `whisper-large-v3-turbo` or `whisper-large-v3` on Groq's OpenAI-compatible endpoint; key `GROQ_API_KEY`, model `SKYFALL_GROQ_MODEL`, proxy `SKYFALL_GROQ_PROXY` (this Mac's TUN fake-IP needs `http://127.0.0.1:7890`), `language` `auto` for en+zh |
+
+Groq numbers (TTS corpus, 2026-12-28/29): `whisper-large-v3` WER **2.1 %** en
+(32/32) and CER **1.7 %** zh (20/20), STT p50 0.5–1.7 s (run-to-run) and
+p95 3.1 s; `whisper-large-v3-turbo` WER 3.7 % en / CER 0.9 % zh on the subset
+that got through, STT p50 ~0.7 s — but its free tier is 100 requests/day
+(`whisper-large-v3` is 10 RPM, so pace requests ~7 s apart). A 429 is retried
+after the `Retry-After` / "try again in …" hint, up to `tries`. The HTTP
+connection is kept alive between calls (through the local proxy a fresh TLS
+handshake fails often). See `experiments/groq_stt_bench.py` and
+`experiments/voice_chain_bench.py`.
+
 ## CLI
 
 ```bash

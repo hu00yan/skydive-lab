@@ -40,6 +40,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
+import urllib.request
+import uuid
 import threading
 import time
 import wave
@@ -47,7 +50,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from io import BytesIO
 from pathlib import Path
-from typing import Callable, Iterator, Protocol
+from typing import Any, Callable, Iterator, Protocol
 
 from .skyfall_loop import Change, QueueSource
 
@@ -672,6 +675,184 @@ class MlxWhisperEngine:
         return EngineResult(_clean_whisper_text(raw), stt_ms, 0.0, self.name)
 
 
+def _groq_retry_after(header: str | None, body: str = "") -> float | None:
+    """Seconds to wait after a Groq 429: the retry-after header, or 'try again in 1m2s'."""
+    import re
+
+    if header:
+        try:
+            return max(0.5, float(header))
+        except ValueError:
+            pass
+    match = re.search(r"try again in ((?:\d+h)?(?:\d+m)?(?:[\d.]+s)?)", body or "")
+    if match and match.group(1):
+        text = match.group(1)
+        total = 0.0
+        for value, unit in re.findall(r"([\d.]+)([hms])", text):
+            total += float(value) * {"h": 3600.0, "m": 60.0, "s": 1.0}[unit]
+        if total > 0:
+            return total
+    return None
+
+
+def _multipart(fields: dict, files: dict) -> tuple[bytes, str]:
+    boundary = "----skyfall" + uuid.uuid4().hex
+    parts: list[bytes] = []
+    for name, value in fields.items():
+        parts.append((f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n"
+                      f"{value}\r\n").encode("utf-8"))
+    for name, (filename, data, ctype) in files.items():
+        parts.append((f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"; "
+                      f"filename=\"{filename}\"\r\nContent-Type: {ctype}\r\n\r\n").encode("utf-8"))
+        parts.append(data + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+    return b"".join(parts), f"multipart/form-data; boundary={boundary}"
+
+
+class GroqWhisperEngine:
+    """whisper-large-v3-turbo on Groq's OpenAI-compatible transcription API.
+
+    Enabled with `SKYFALL_STT=groq`. Key from GROQ_API_KEY (or the file named by
+    SKYFALL_GROQ_KEY_FILE), model from SKYFALL_GROQ_MODEL (default
+    whisper-large-v3-turbo), endpoint from SKYFALL_GROQ_URL. Language "auto"
+    (or None) lets the service detect it, so Chinese and English go through the
+    same path. Proxy from SKYFALL_GROQ_PROXY or HTTPS_PROXY (this Mac's TUN
+    fake-IP needs the local mihomo on 127.0.0.1:7890); `tries` retries ride
+    out the dropped TLS handshakes the proxy is known for. Each call uploads a
+    16 kHz mono WAV of the whole endpointed utterance — there is no streaming
+    variant of the endpoint, so latency = upload + decode + download.
+
+    The connection is kept alive between calls (one TLS handshake, then plain
+    HTTP requests): through the local proxy a fresh handshake fails often
+    (measured ~4 attempts per call without keep-alive, 1 with it). A 429 (the
+    free tier's daily request cap) is reported immediately, not retried.
+    """
+
+    name = "groq-whisper"
+    DEFAULT_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
+    DEFAULT_MODEL = "whisper-large-v3-turbo"
+
+    def __init__(self, *, api_key: str | None = None, model: str | None = None,
+                 url: str | None = None, proxy: str | None = None,
+                 timeout: float = 20.0, tries: int = 5, language: str = "en",
+                 keep_alive: bool = True):
+        self.api_key = api_key or os.environ.get("GROQ_API_KEY", "")
+        if not self.api_key:
+            key_file = os.environ.get("SKYFALL_GROQ_KEY_FILE", "")
+            if key_file and Path(key_file).exists():
+                self.api_key = Path(key_file).read_text(encoding="utf-8").strip()
+        self.model = model or os.environ.get("SKYFALL_GROQ_MODEL") or self.DEFAULT_MODEL
+        self.url = url or os.environ.get("SKYFALL_GROQ_URL") or self.DEFAULT_URL
+        self.proxy = proxy if proxy is not None else (
+            os.environ.get("SKYFALL_GROQ_PROXY") or os.environ.get("HTTPS_PROXY")
+            or os.environ.get("https_proxy") or "")
+        self.timeout = float(timeout)
+        self.tries = max(1, int(tries))
+        self.language = language
+        self.keep_alive = bool(keep_alive)
+        self.calls = 0
+        self.attempts = 0
+        self.rate_limited = ""
+        self.last_error = ""
+        self._conn: Any = None
+        self._path = "/"
+
+    def available(self) -> tuple[bool, str]:
+        if not self.api_key:
+            return False, "GROQ_API_KEY is not set"
+        return True, "ok"
+
+    def _connection(self) -> Any:
+        import http.client
+        import ssl
+        from urllib.parse import urlsplit
+
+        parts = urlsplit(self.url)
+        host = parts.hostname or "api.groq.com"
+        port = parts.port or 443
+        if parts.scheme == "http":
+            conn = http.client.HTTPConnection(host, port, timeout=self.timeout)
+            return conn, parts.path or "/"
+        if self.proxy:
+            pparts = urlsplit(self.proxy if "://" in self.proxy else "http://" + self.proxy)
+            conn = http.client.HTTPSConnection(pparts.hostname, pparts.port or 80,
+                                               timeout=self.timeout,
+                                               context=ssl.create_default_context())
+            conn.set_tunnel(host, port)
+        else:
+            conn = http.client.HTTPSConnection(host, port, timeout=self.timeout,
+                                               context=ssl.create_default_context())
+        return conn, parts.path or "/"
+
+    def _close(self) -> None:
+        if self._conn is not None:
+            try:
+                self._conn.close()
+            except Exception:  # noqa: BLE001
+                pass
+        self._conn = None
+
+    def transcribe(self, pcm: bytes, rate: int = SAMPLE_RATE,
+                   language: str | None = None) -> EngineResult:
+        import http.client
+
+        ok, why = self.available()
+        if not ok:
+            raise STTUnavailable(why)
+        lang = self.language if language is None else language
+        fields = {"model": self.model, "response_format": "json", "temperature": "0"}
+        if lang and str(lang).strip().lower() not in ("auto", "none", "any"):
+            fields["language"] = str(lang).strip()
+        body, ctype = _multipart(fields, {"file": ("speech.wav", pcm_to_wav_bytes(pcm, rate), "audio/wav")})
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": ctype,
+                   "User-Agent": "SkyDiveLab/1.0 (voice-lane)", "Connection": "keep-alive"}
+        last: Exception | None = None
+        for attempt in range(self.tries):
+            self.attempts += 1
+            started = time.perf_counter()
+            try:
+                if self._conn is None or not self.keep_alive:
+                    self._conn, path = self._connection()
+                else:
+                    path = self._path or "/"
+                self._path = path
+                self._conn.request("POST", path, body=body, headers=headers)
+                resp = self._conn.getresponse()
+                raw = resp.read()
+                stt_ms = (time.perf_counter() - started) * 1000.0
+                if resp.status == 200:
+                    payload = json.loads(raw.decode("utf-8"))
+                    self.calls += 1
+                    text = _clean_whisper_text(str(payload.get("text", "")))
+                    if not self.keep_alive:
+                        self._close()
+                    return EngineResult(text, stt_ms, 0.0, self.name)
+                if resp.status == 429:
+                    self.rate_limited = raw.decode("utf-8", "replace")[:300]
+                    self._close()
+                    wait = _groq_retry_after(resp.getheader("retry-after"), self.rate_limited)
+                    if attempt + 1 < self.tries and wait is not None:
+                        time.sleep(min(wait, 90.0))
+                        last = RuntimeError(f"429 rate limit, waited {wait:.0f}s")
+                        continue
+                    raise STTUnavailable(f"groq rate limit: {self.rate_limited}")
+                if 400 <= resp.status < 500:
+                    self.last_error = raw.decode("utf-8", "replace")[:200]
+                    self._close()
+                    raise STTUnavailable(f"groq HTTP {resp.status}: {self.last_error}")
+                last = RuntimeError(f"groq HTTP {resp.status}: {raw[:120]!r}")
+                self._close()
+            except STTUnavailable:
+                raise
+            except (http.client.HTTPException, OSError, ValueError) as exc:
+                last = exc
+                self.last_error = str(exc)
+                self._close()
+            if attempt + 1 < self.tries:
+                time.sleep(0.35 * (attempt + 1))
+        raise STTUnavailable(f"groq stt failed after {self.tries} tries: {last}")
+
+
 def find_whisper_cli(explicit: str | None = None) -> str | None:
     for cand in (explicit, os.environ.get("SKYFALL_WHISPER_CLI"), shutil.which("whisper-cli"),
                  "/opt/homebrew/bin/whisper-cli", "/usr/local/bin/whisper-cli"):
@@ -711,7 +892,14 @@ def discover_engine(*, whisper_cli: str | None = None, model: str | Path | None 
     `SKYFALL_STT=mlx` selects the in-process mlx-whisper engine instead (run the
     interpreter that has mlx_whisper; SKYFALL_MLX_MODEL overrides the HF repo).
     """
-    if os.environ.get("SKYFALL_STT", "").strip().lower() in ("mlx", "mlx-whisper"):
+    choice = os.environ.get("SKYFALL_STT", "").strip().lower()
+    if choice in ("groq", "groq-whisper", "cloud"):
+        engine = GroqWhisperEngine(language=language)
+        ok, why = engine.available()
+        if ok:
+            return engine
+        return StubEngine("groq STT requested but " + why)
+    if choice in ("mlx", "mlx-whisper"):
         engine = MlxWhisperEngine(model=os.environ.get("SKYFALL_MLX_MODEL") or None, language=language)
         ok, why = engine.available()
         if ok:

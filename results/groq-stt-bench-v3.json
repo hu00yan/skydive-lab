@@ -1,0 +1,563 @@
+{
+  "when": "2026-12-29 02:17:41",
+  "engine": "groq-whisper",
+  "model": "whisper-large-v3",
+  "url": "https://api.groq.com/openai/v1/audio/transcriptions",
+  "corpus": "/Users/huyan00/.capy/work/barge-eval",
+  "kind": "ordinary",
+  "calls": 52,
+  "attempts": 52,
+  "summary": {
+    "en": {
+      "n": 32,
+      "ok": 32,
+      "metric": "WER",
+      "err": 0.0214,
+      "stt_ms": {
+        "p50": 1704.3,
+        "p95": 3116.3,
+        "max": 7438.7
+      }
+    },
+    "zh": {
+      "n": 20,
+      "ok": 20,
+      "metric": "CER",
+      "err": 0.0167,
+      "stt_ms": {
+        "p50": 1670.3,
+        "p95": 3603.0,
+        "max": 3714.9
+      }
+    },
+    "end_to_transcript_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    }
+  },
+  "rows": [
+    {
+      "id": "ordinary_en_00",
+      "lang": "en",
+      "ref": "Open the notes app and create a new note.",
+      "hyp": "Open the notes app and create a new note",
+      "stt_ms": 1683.8,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_01",
+      "lang": "en",
+      "ref": "Click the save button in the top left corner.",
+      "hyp": "Click the save button in the top left corner.",
+      "stt_ms": 1447.4,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_02",
+      "lang": "en",
+      "ref": "Delete the selected message and go back to the inbox.",
+      "hyp": "Delete the selected message and go back to the inbox.",
+      "stt_ms": 2046.6,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_03",
+      "lang": "en",
+      "ref": "Show me the calendar for next Friday.",
+      "hyp": "Show me the calendar for next Friday.",
+      "stt_ms": 1487.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_04",
+      "lang": "en",
+      "ref": "Scroll down to the bottom of the page.",
+      "hyp": "Scroll down to the bottom of the page.",
+      "stt_ms": 2866.5,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_05",
+      "lang": "en",
+      "ref": "Open the settings window and turn on dark mode.",
+      "hyp": "Open the settings window and turn on dark mode.",
+      "stt_ms": 1602.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_06",
+      "lang": "en",
+      "ref": "Search for the nearest coffee shop.",
+      "hyp": "Search for the nearest coffee shop.",
+      "stt_ms": 838.5,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_07",
+      "lang": "en",
+      "ref": "Copy the selected text and paste it into the notes.",
+      "hyp": "Copy the selected text and paste it into the notes.",
+      "stt_ms": 3649.9,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_08",
+      "lang": "en",
+      "ref": "Close this tab and switch to the next window.",
+      "hyp": "Close this tab and switch to the next window.",
+      "stt_ms": 1753.5,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_09",
+      "lang": "en",
+      "ref": "Type the meeting starts at three o'clock.",
+      "hyp": "Type the meeting starts at 3 o'clock.",
+      "stt_ms": 923.0,
+      "attempts": 1,
+      "err": 0.1429,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_10",
+      "lang": "en",
+      "ref": "Save the file and quit the application.",
+      "hyp": "Save the file and quit the application",
+      "stt_ms": 1405.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_11",
+      "lang": "en",
+      "ref": "Mute the volume and play some music.",
+      "hyp": "Mute the volume and play some music.",
+      "stt_ms": 1473.9,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_12",
+      "lang": "en",
+      "ref": "Move the folder to the desktop and rename it to reports.",
+      "hyp": "move the folder to the desktop and rename it to reports",
+      "stt_ms": 1010.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_13",
+      "lang": "en",
+      "ref": "Select the first row in the table and sort by date.",
+      "hyp": "Select the first row in the table and sort by date.",
+      "stt_ms": 1209.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_14",
+      "lang": "en",
+      "ref": "Turn up the brightness a little and show the dock.",
+      "hyp": "Turn up the brightness a little and show the dock.",
+      "stt_ms": 2259.9,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_15",
+      "lang": "en",
+      "ref": "Take a screenshot of this window.",
+      "hyp": "Take a screenshot of this window.",
+      "stt_ms": 1414.8,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_16",
+      "lang": "en",
+      "ref": "Open the downloads folder in Finder.",
+      "hyp": "Open the Downloads folder in Finder",
+      "stt_ms": 1078.9,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_17",
+      "lang": "en",
+      "ref": "Create a new document in TextEdit and type hello world.",
+      "hyp": "Create a new document in TextEdit and type Hello World.",
+      "stt_ms": 3116.3,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_18",
+      "lang": "en",
+      "ref": "What is the weather like tomorrow afternoon?",
+      "hyp": "What is the weather like tomorrow afternoon?",
+      "stt_ms": 2747.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_19",
+      "lang": "en",
+      "ref": "Set a timer for ten minutes.",
+      "hyp": "Set a timer for 10 minutes.",
+      "stt_ms": 1704.3,
+      "attempts": 1,
+      "err": 0.1667,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_20",
+      "lang": "en",
+      "ref": "Add eggs and milk to the shopping list.",
+      "hyp": "Add eggs and milk to the shopping list.",
+      "stt_ms": 1247.7,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_21",
+      "lang": "en",
+      "ref": "Remind me to call my brother at seven.",
+      "hyp": "Remind me to call my brother at 7.",
+      "stt_ms": 745.5,
+      "attempts": 1,
+      "err": 0.125,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_22",
+      "lang": "en",
+      "ref": "Go to the next slide and zoom in.",
+      "hyp": "Go to the next slide and zoom in.",
+      "stt_ms": 2081.6,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_23",
+      "lang": "en",
+      "ref": "Share this document with the design team.",
+      "hyp": "Share this document with the design team.",
+      "stt_ms": 2209.6,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_24",
+      "lang": "en",
+      "ref": "How many unread emails do I have?",
+      "hyp": "How many unread emails do I have?",
+      "stt_ms": 1142.7,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_25",
+      "lang": "en",
+      "ref": "Play the next song and turn the volume down.",
+      "hyp": "Play the next song and turn the volume down.",
+      "stt_ms": 2288.5,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_26",
+      "lang": "en",
+      "ref": "Find the photo from last summer in the library.",
+      "hyp": "Find the photo from last summer in the library.",
+      "stt_ms": 1950.5,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_27",
+      "lang": "en",
+      "ref": "Open the map and show the route home.",
+      "hyp": "Open the map and show the route home.",
+      "stt_ms": 1969.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_28",
+      "lang": "en",
+      "ref": "Book a table for two at seven thirty.",
+      "hyp": "Book a table for two at 7.30.",
+      "stt_ms": 920.1,
+      "attempts": 1,
+      "err": 0.25,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_29",
+      "lang": "en",
+      "ref": "Translate this paragraph into Spanish.",
+      "hyp": "Translate this paragraph into Spanish.",
+      "stt_ms": 2426.6,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_30",
+      "lang": "en",
+      "ref": "The city council approved the new budget on Tuesday. Construction on the bridge will begin next spring and should finish by the end of the year. Residents can review the plans at the library.",
+      "hyp": "The City Council approved the new budget on Tuesday. Construction on the bridge will begin next spring and should finish by the end of the year. Residents can review the plans at the library.",
+      "stt_ms": 7438.7,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_en_31",
+      "lang": "en",
+      "ref": "In the morning I usually check my email, review the calendar, and make a list of tasks for the day. After lunch I meet with the team to go over the project schedule and then spend the afternoon writing documentation.",
+      "hyp": "In the morning I usually check my email, review the calendar, and make a list of tasks for the day. After lunch I meet with the team to go over the project schedule and then spend the afternoon writing documentation.",
+      "stt_ms": 2154.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_00",
+      "lang": "zh",
+      "ref": "打开备忘录应用，新建一个笔记。",
+      "hyp": "打开备忘录应用,新建一个笔记。",
+      "stt_ms": 3603.0,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_01",
+      "lang": "zh",
+      "ref": "点击左上角的保存按钮。",
+      "hyp": "点击左上角的保存按钮。",
+      "stt_ms": 1765.6,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_02",
+      "lang": "zh",
+      "ref": "删除选中的邮件，然后回到收件箱。",
+      "hyp": "删除选中的邮件,然后回到收件箱。",
+      "stt_ms": 1407.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_03",
+      "lang": "zh",
+      "ref": "帮我看看下周五的日历。",
+      "hyp": "帮我看看下周五的日历。",
+      "stt_ms": 1123.9,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_04",
+      "lang": "zh",
+      "ref": "把这个文件夹移到桌面，改名叫报告。",
+      "hyp": "把这个文件加移到桌面,改名叫报告。",
+      "stt_ms": 1503.6,
+      "attempts": 1,
+      "err": 0.0667,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_05",
+      "lang": "zh",
+      "ref": "打开设置窗口，把深色模式打开。",
+      "hyp": "打开设置窗口,把深色模式打开。",
+      "stt_ms": 2249.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_06",
+      "lang": "zh",
+      "ref": "在地图上查找附近的咖啡店。",
+      "hyp": "在地图上查找附近的咖啡店。",
+      "stt_ms": 1289.8,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_07",
+      "lang": "zh",
+      "ref": "复制选中的文字，粘贴到笔记里。",
+      "hyp": "复制选中的文字,粘贴到笔记里。",
+      "stt_ms": 1559.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_08",
+      "lang": "zh",
+      "ref": "关闭这个标签页，切换到下一个窗口。",
+      "hyp": "关闭这个标签页,切换到下一个窗口。",
+      "stt_ms": 1475.1,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_09",
+      "lang": "zh",
+      "ref": "会议下午三点开始，帮我记一下。",
+      "hyp": "会议下午三点开始,帮我记一下。",
+      "stt_ms": 2276.3,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_10",
+      "lang": "zh",
+      "ref": "保存文件，然后退出应用程序。",
+      "hyp": "保存文件,然后退出应用程序。",
+      "stt_ms": 3514.5,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_11",
+      "lang": "zh",
+      "ref": "把音量调大一点，再播放一些音乐。",
+      "hyp": "把音量调大一点,再播放一些音乐。",
+      "stt_ms": 3714.9,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_12",
+      "lang": "zh",
+      "ref": "明天天气怎么样？",
+      "hyp": "明天天气怎么样?",
+      "stt_ms": 1539.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_13",
+      "lang": "zh",
+      "ref": "设一个十分钟的定时器。",
+      "hyp": "设一个10分钟的定时器",
+      "stt_ms": 1396.6,
+      "attempts": 1,
+      "err": 0.2,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_14",
+      "lang": "zh",
+      "ref": "把鸡蛋和牛奶加到购物清单里。",
+      "hyp": "把鸡蛋和牛奶加到购物清单里。",
+      "stt_ms": 1144.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_15",
+      "lang": "zh",
+      "ref": "今天下午我要去图书馆还书。",
+      "hyp": "今天下午我要去图书馆还书。",
+      "stt_ms": 1149.3,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_16",
+      "lang": "zh",
+      "ref": "这个项目的进度已经完成了一半。",
+      "hyp": "这个项目的进度已经完成了一半。",
+      "stt_ms": 1670.3,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_17",
+      "lang": "zh",
+      "ref": "请把这个段落翻译成英文。",
+      "hyp": "请把这个段落翻译成英文。",
+      "stt_ms": 1673.0,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_18",
+      "lang": "zh",
+      "ref": "我想订一张明天早上八点的高铁票。",
+      "hyp": "我想订一张明天早上8点的高铁票。",
+      "stt_ms": 3415.9,
+      "attempts": 1,
+      "err": 0.0667,
+      "ok": true
+    },
+    {
+      "id": "ordinary_zh_19",
+      "lang": "zh",
+      "ref": "帮我把亮度调低一点。",
+      "hyp": "帮我把亮度调低一点",
+      "stt_ms": 2050.2,
+      "attempts": 1,
+      "err": 0.0,
+      "ok": true
+    }
+  ],
+  "stream": []
+}

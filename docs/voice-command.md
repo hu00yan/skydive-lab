@@ -163,6 +163,31 @@ Carbon `RegisterEventHotKey`: Carbon hotkeys never saw synthetic CGEvent
 presses (tried CGEvent post and System Events), the tap sees both synthetic
 and real key-downs and needs the host's Accessibility grant.
 
+### Cloud STT (Groq, `SKYFALL_STT=groq`, 2026-12-28/29)
+
+`whisper-large-v3` on Groq's transcription API (key already on the machine;
+no signup). Numbers from `experiments/groq_stt_bench.py` (the 52-sentence
+ordinary TTS corpus en+zh) and `experiments/voice_chain_bench.py` (20 of them
+through the whole voice loop with the Antseed planner, demo device):
+
+| measure | whisper-large-v3 | whisper-large-v3-turbo |
+| --- | --- | --- |
+| WER en (32) | **2.1 %** (32/32) | 3.7 % (23 ok before the cap) |
+| CER zh (20) | **1.7 %** (20/20) | 0.9 % (15 ok before the cap) |
+| STT ms (load-respecting pace 7 s, n=52) | p50 1670, p95 3116–3603 | p50 ~700 |
+| STT ms (chain bench, n=20) | **p50 494, p95 711** | – |
+| end → transcript (chain bench, incl. 420 ms silence) | **p50 753, p95 922** | – |
+| transcript → first action (Antseed planner) | **p50 1402, p95 6467** | – |
+| planner call ms (n=54) | p50 1214, p95 2044 | – |
+
+`whisper-large-v3-turbo` is faster (~0.7 s) but its free tier caps at 100
+requests/day; `whisper-large-v3` is 10 RPM (pace requests), so it is the one
+that sustained a whole benchmark. The chain bench's p95 is two Antseed
+outliers (6.5 s, 9.9 s: extra plan/replan calls from the peer); 18 of 20 were
+1.0–2.4 s. The 17 failures there are the demo device refusing the actions,
+not the pipeline. Local mlx/whisper.cpp remain the fallback (default
+unchanged); `SKYFALL_STT=groq` selects this engine.
+
 ## Spoken instruction shapes (template planner)
 
 | Say | Plan |

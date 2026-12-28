@@ -195,3 +195,25 @@ WAVs in `~/.capy/work/skydive-voice/fixtures/` (say + afconvert, 16 kHz mono).
 - No spoken confirmation (TTS) and no sound cue; the pill is the only feedback.
 - Whisper's trailing period is stripped everywhere, including the body of a
   `type` instruction.
+
+## SkyDiveLab menu-bar app and planning modes (2026-12-28)
+
+`app/SkyDiveLab/` is the Swift/AppKit menu-bar wrapper: `build.sh` writes
+`~/Applications/SkyDiveLab.app`; double-click it, press `ctrl+alt+space`, speak.
+The app launches `python -m harness.voice_command listen --json --mode <mode>`
+as a child process and renders its JSON events as the status pill; it owns the
+menu bar icon, start/stop, mode switch, settings pane (model, cloud endpoint and
+API key in Keychain) and the hotkey through that child. Details:
+`docs/skydive-lab-app.md`.
+
+Planning modes (`--mode local|hybrid|cloud`, or the app's Mode menu):
+
+* `local` — deterministic fast path (instant grammar + templates, strict
+  open-app) then a local GGUF via `llama-server` (default MiniCPM4-0.5B).
+* `hybrid` — deterministic, then local for simple instructions and the cloud
+  planner for hard/multi-step ones, each falling back to the other.
+* `cloud` — deterministic, then any OpenAI-compatible endpoint with a key
+  (the checkout defaults to the local Magpie gateway with free models).
+
+Every result JSON reports `planner_calls`, `planner_network`, `planner_backends`
+and `planner_ms`. Speech recognition stays local in every mode.

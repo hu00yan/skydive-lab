@@ -1,0 +1,964 @@
+{
+  "slice": "/Users/huyan00/mycode/skydive-lab/results/skyfall-live-eval/tasks-modes-slice.json",
+  "modes": {
+    "local": {
+      "tasks": [
+        {
+          "id": "E9",
+          "instruction": "close the Finder window",
+          "planned": true,
+          "source": "instant:close",
+          "steps": 1,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 4.4,
+          "steps_preview": [
+            [
+              "key",
+              "cmd+w"
+            ]
+          ]
+        },
+        {
+          "id": "E11",
+          "instruction": "open Notes and search for skyfall",
+          "planned": true,
+          "source": "template:notes-search",
+          "steps": 3,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.1,
+          "steps_preview": [
+            [
+              "open",
+              "Notes"
+            ],
+            [
+              "click",
+              "Notes"
+            ],
+            [
+              "type",
+              "skyfall"
+            ]
+          ]
+        },
+        {
+          "id": "T21",
+          "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            342.5
+          ],
+          "wall_ms": 1625.1,
+          "steps_preview": [
+            [
+              "open",
+              "Calculator"
+            ],
+            [
+              "click",
+              "7"
+            ],
+            [
+              "click",
+              "8"
+            ]
+          ]
+        },
+        {
+          "id": "T26",
+          "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            721.6
+          ],
+          "wall_ms": 722.7,
+          "steps_preview": [
+            [
+              "open",
+              "Finder"
+            ],
+            [
+              "click",
+              "archive"
+            ],
+            [
+              "focus",
+              "archive"
+            ],
+            [
+              "type",
+              "目录"
+            ]
+          ]
+        },
+        {
+          "id": "E17",
+          "instruction": "open System Settings, show the General pane, then show About",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            775.1
+          ],
+          "wall_ms": 776.3,
+          "steps_preview": [
+            [
+              "open",
+              "System Settings"
+            ],
+            [
+              "click",
+              "General pane"
+            ],
+            [
+              "focus",
+              "About"
+            ]
+          ]
+        },
+        {
+          "id": "E13",
+          "instruction": "open Preview and show then hide the markup toolbar",
+          "planned": true,
+          "source": "model",
+          "steps": 6,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            2086.1
+          ],
+          "wall_ms": 2087.1,
+          "steps_preview": [
+            [
+              "open",
+              "Preview"
+            ],
+            [
+              "click",
+              "标记"
+            ],
+            [
+              "focus",
+              "文本框"
+            ],
+            [
+              "type",
+              "标记"
+            ],
+            [
+              "click",
+              "标记"
+            ],
+            [
+              "focus",
+              "文本框"
+            ]
+          ]
+        },
+        {
+          "id": "T33",
+          "instruction": "on the local Safari page open the vision lab and return to home",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            805.0
+          ],
+          "wall_ms": 806.1,
+          "steps_preview": [
+            [
+              "open",
+              "Safari"
+            ],
+            [
+              "click",
+              "vision lab"
+            ],
+            [
+              "focus",
+              "vision 实验室"
+            ],
+            [
+              "type",
+              " Vision 实验室"
+            ]
+          ]
+        },
+        {
+          "id": "E1",
+          "instruction": "show the skyfall-eval Finder window in list view",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            748.5
+          ],
+          "wall_ms": 749.4,
+          "steps_preview": [
+            [
+              "open",
+              "Finder"
+            ],
+            [
+              "click",
+              "下载"
+            ],
+            [
+              "focus",
+              "editable area"
+            ],
+            [
+              "type",
+              "hello"
+            ]
+          ]
+        },
+        {
+          "id": "E5",
+          "instruction": "type wave4 line one into the TextEdit scratch document",
+          "planned": true,
+          "source": "template:textedit",
+          "steps": 3,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.4,
+          "steps_preview": [
+            [
+              "open",
+              "TextEdit"
+            ],
+            [
+              "focus",
+              "editable area"
+            ],
+            [
+              "type",
+              "wave4 line one"
+            ]
+          ]
+        },
+        {
+          "id": "T24",
+          "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+          "planned": true,
+          "source": "model",
+          "steps": 6,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            1088.3
+          ],
+          "wall_ms": 1089.4,
+          "steps_preview": [
+            [
+              "open",
+              "Safari"
+            ],
+            [
+              "click",
+              "Alert 实验室"
+            ],
+            [
+              "focus",
+              "Alert 实验室"
+            ],
+            [
+              "type",
+              "Alert 实验室"
+            ],
+            [
+              "focus",
+              "Alert 实验室"
+            ],
+            [
+              "type",
+              "实验室"
+            ]
+          ]
+        }
+      ],
+      "planned_rate": 1.0,
+      "model_calls_total": 7,
+      "network_tasks": 0,
+      "wall_ms_p50": 749.4,
+      "wall_ms_p95": 2087.1
+    },
+    "hybrid": {
+      "tasks": [
+        {
+          "id": "E9",
+          "instruction": "close the Finder window",
+          "planned": true,
+          "source": "instant:close",
+          "steps": 1,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.4,
+          "steps_preview": [
+            [
+              "key",
+              "cmd+w"
+            ]
+          ]
+        },
+        {
+          "id": "E11",
+          "instruction": "open Notes and search for skyfall",
+          "planned": true,
+          "source": "template:notes-search",
+          "steps": 3,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.0,
+          "steps_preview": [
+            [
+              "open",
+              "Notes"
+            ],
+            [
+              "click",
+              "Notes"
+            ],
+            [
+              "type",
+              "skyfall"
+            ]
+          ]
+        },
+        {
+          "id": "T21",
+          "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+          "planned": true,
+          "source": "model",
+          "steps": 5,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            4665.4
+          ],
+          "wall_ms": 4665.6,
+          "steps_preview": [
+            [
+              "open",
+              "Calculator"
+            ],
+            [
+              "click",
+              "7"
+            ],
+            [
+              "click",
+              "+"
+            ],
+            [
+              "click",
+              "8"
+            ],
+            [
+              "click",
+              "="
+            ]
+          ]
+        },
+        {
+          "id": "T26",
+          "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+          "planned": true,
+          "source": "model",
+          "steps": 5,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            15257.8
+          ],
+          "wall_ms": 15258.0,
+          "steps_preview": [
+            [
+              "open",
+              "Finder"
+            ],
+            [
+              "click",
+              "前往"
+            ],
+            [
+              "click",
+              "前往文件夹"
+            ],
+            [
+              "type",
+              "archive"
+            ],
+            [
+              "key",
+              "Return"
+            ]
+          ]
+        },
+        {
+          "id": "E17",
+          "instruction": "open System Settings, show the General pane, then show About",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            7814.3
+          ],
+          "wall_ms": 7814.5,
+          "steps_preview": [
+            [
+              "open",
+              "System Settings"
+            ],
+            [
+              "click",
+              "General"
+            ],
+            [
+              "click",
+              "About"
+            ]
+          ]
+        },
+        {
+          "id": "E13",
+          "instruction": "open Preview and show then hide the markup toolbar",
+          "planned": true,
+          "source": "model",
+          "steps": 5,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            8060.8
+          ],
+          "wall_ms": 8061.0,
+          "steps_preview": [
+            [
+              "open",
+              "Preview"
+            ],
+            [
+              "click",
+              "显示"
+            ],
+            [
+              "click",
+              "显示标记工具栏"
+            ],
+            [
+              "click",
+              "显示"
+            ],
+            [
+              "click",
+              "隐藏标记工具栏"
+            ]
+          ]
+        },
+        {
+          "id": "T33",
+          "instruction": "on the local Safari page open the vision lab and return to home",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            4773.9
+          ],
+          "wall_ms": 4774.1,
+          "steps_preview": [
+            [
+              "open",
+              "Safari"
+            ],
+            [
+              "click",
+              "vision lab"
+            ],
+            [
+              "click",
+              "home"
+            ]
+          ]
+        },
+        {
+          "id": "E1",
+          "instruction": "show the skyfall-eval Finder window in list view",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": false,
+          "planner_backends": [
+            "local"
+          ],
+          "planner_ms": [
+            973.8
+          ],
+          "wall_ms": 977.8,
+          "steps_preview": [
+            [
+              "open",
+              "Finder"
+            ],
+            [
+              "click",
+              "下载"
+            ],
+            [
+              "focus",
+              "editable area"
+            ],
+            [
+              "type",
+              "hello"
+            ]
+          ]
+        },
+        {
+          "id": "E5",
+          "instruction": "type wave4 line one into the TextEdit scratch document",
+          "planned": true,
+          "source": "template:textedit",
+          "steps": 3,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.1,
+          "steps_preview": [
+            [
+              "open",
+              "TextEdit"
+            ],
+            [
+              "focus",
+              "editable area"
+            ],
+            [
+              "type",
+              "wave4 line one"
+            ]
+          ]
+        },
+        {
+          "id": "T24",
+          "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            7216.3
+          ],
+          "wall_ms": 7216.6,
+          "steps_preview": [
+            [
+              "open",
+              "Safari"
+            ],
+            [
+              "click",
+              "alert lab"
+            ],
+            [
+              "click",
+              "show alert"
+            ],
+            [
+              "click",
+              "OK"
+            ]
+          ]
+        }
+      ],
+      "planned_rate": 1.0,
+      "model_calls_total": 7,
+      "network_tasks": 6,
+      "wall_ms_p50": 4665.6,
+      "wall_ms_p95": 15258.0
+    },
+    "cloud": {
+      "tasks": [
+        {
+          "id": "E9",
+          "instruction": "close the Finder window",
+          "planned": true,
+          "source": "instant:close",
+          "steps": 1,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.7,
+          "steps_preview": [
+            [
+              "key",
+              "cmd+w"
+            ]
+          ]
+        },
+        {
+          "id": "E11",
+          "instruction": "open Notes and search for skyfall",
+          "planned": true,
+          "source": "template:notes-search",
+          "steps": 3,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.1,
+          "steps_preview": [
+            [
+              "open",
+              "Notes"
+            ],
+            [
+              "click",
+              "Notes"
+            ],
+            [
+              "type",
+              "skyfall"
+            ]
+          ]
+        },
+        {
+          "id": "T21",
+          "instruction": "open Calculator and compute 7 plus 8 using its buttons",
+          "planned": true,
+          "source": "model",
+          "steps": 5,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            2801.1
+          ],
+          "wall_ms": 2801.3,
+          "steps_preview": [
+            [
+              "open",
+              "Calculator"
+            ],
+            [
+              "click",
+              "7"
+            ],
+            [
+              "click",
+              "+"
+            ],
+            [
+              "click",
+              "8"
+            ],
+            [
+              "click",
+              "="
+            ]
+          ]
+        },
+        {
+          "id": "T26",
+          "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+          "planned": true,
+          "source": "model",
+          "steps": 5,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            12826.6
+          ],
+          "wall_ms": 12826.9,
+          "steps_preview": [
+            [
+              "open",
+              "Finder"
+            ],
+            [
+              "click",
+              "前往"
+            ],
+            [
+              "click",
+              "前往文件夹..."
+            ],
+            [
+              "type",
+              "~/archive"
+            ],
+            [
+              "key",
+              "return"
+            ]
+          ]
+        },
+        {
+          "id": "E17",
+          "instruction": "open System Settings, show the General pane, then show About",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            3424.6
+          ],
+          "wall_ms": 3424.9,
+          "steps_preview": [
+            [
+              "open",
+              "System Settings"
+            ],
+            [
+              "click",
+              "General"
+            ],
+            [
+              "click",
+              "About"
+            ]
+          ]
+        },
+        {
+          "id": "E13",
+          "instruction": "open Preview and show then hide the markup toolbar",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            9146.0
+          ],
+          "wall_ms": 9146.3,
+          "steps_preview": [
+            [
+              "open",
+              "Preview"
+            ],
+            [
+              "click",
+              "显示标记工具栏"
+            ],
+            [
+              "click",
+              "隐藏标记工具栏"
+            ]
+          ]
+        },
+        {
+          "id": "T33",
+          "instruction": "on the local Safari page open the vision lab and return to home",
+          "planned": true,
+          "source": "model",
+          "steps": 3,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            6155.6
+          ],
+          "wall_ms": 6155.9,
+          "steps_preview": [
+            [
+              "open",
+              "Safari"
+            ],
+            [
+              "click",
+              "vision lab"
+            ],
+            [
+              "click",
+              "home"
+            ]
+          ]
+        },
+        {
+          "id": "E1",
+          "instruction": "show the skyfall-eval Finder window in list view",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            8391.6
+          ],
+          "wall_ms": 8391.8,
+          "steps_preview": [
+            [
+              "open",
+              "Finder"
+            ],
+            [
+              "click",
+              "skyfall-eval"
+            ],
+            [
+              "click",
+              "显示"
+            ],
+            [
+              "click",
+              "为列表"
+            ]
+          ]
+        },
+        {
+          "id": "E5",
+          "instruction": "type wave4 line one into the TextEdit scratch document",
+          "planned": true,
+          "source": "template:textedit",
+          "steps": 3,
+          "planner_calls": 0,
+          "planner_network": false,
+          "planner_backends": [],
+          "planner_ms": [],
+          "wall_ms": 0.1,
+          "steps_preview": [
+            [
+              "open",
+              "TextEdit"
+            ],
+            [
+              "focus",
+              "editable area"
+            ],
+            [
+              "type",
+              "wave4 line one"
+            ]
+          ]
+        },
+        {
+          "id": "T24",
+          "instruction": "on the local Safari page open the alert lab and show then close the alert dialog",
+          "planned": true,
+          "source": "model",
+          "steps": 4,
+          "planner_calls": 1,
+          "planner_network": true,
+          "planner_backends": [
+            "cloud"
+          ],
+          "planner_ms": [
+            5968.4
+          ],
+          "wall_ms": 5968.6,
+          "steps_preview": [
+            [
+              "open",
+              "Safari"
+            ],
+            [
+              "click",
+              "Alert Lab"
+            ],
+            [
+              "click",
+              "Show alert"
+            ],
+            [
+              "click",
+              "OK"
+            ]
+          ]
+        }
+      ],
+      "planned_rate": 1.0,
+      "model_calls_total": 7,
+      "network_tasks": 7,
+      "wall_ms_p50": 3424.9,
+      "wall_ms_p95": 12826.9
+    }
+  }
+}

@@ -388,6 +388,9 @@ class AgentOutcome:
     reused: bool = False
     recorded: bool = False
     flow_id: str | None = None
+    planner_calls: int = 0
+    planner_network: bool = False
+    planner_backends: list[str] = field(default_factory=list)
     raw: dict = field(default_factory=dict)
 
     def summary(self) -> str:
@@ -409,6 +412,9 @@ class AgentOutcome:
             "steps_total": self.steps_total, "reason": self.reason,
             "wall_ms": round(self.wall_ms, 1), "reused": self.reused,
             "recorded": self.recorded, "flow_id": self.flow_id,
+            "planner_calls": self.planner_calls,
+            "planner_network": self.planner_network,
+            "planner_backends": list(self.planner_backends),
         }
 
 
@@ -417,6 +423,7 @@ class AgentRunner:
 
     def __init__(self, *, live: bool = False, min_idle: int = 300, budget: float = 60.0,
                  max_replans: int = 2, flows: str | None = "none",
+                 mode: str | None = None, config: str | Path | None = None,
                  python: str = sys.executable, cwd: str | Path = REPO_ROOT,
                  timeout_s: float = 240.0,
                  run: Callable[..., subprocess.CompletedProcess] = subprocess.run):
@@ -425,6 +432,8 @@ class AgentRunner:
         self.budget = budget
         self.max_replans = max_replans
         self.flows = flows
+        self.mode = mode
+        self.config = str(config) if config else None
         self.python = python
         self.cwd = str(cwd)
         self.timeout_s = timeout_s
@@ -437,6 +446,10 @@ class AgentRunner:
             cmd += ["--live", "--min-idle", str(self.min_idle), "--budget", str(self.budget)]
         if self.flows is not None:
             cmd += ["--flows", self.flows]
+        if self.mode:
+            cmd += ["--mode", self.mode]
+        if self.config:
+            cmd += ["--config", self.config]
         return cmd
 
     def __call__(self, instruction: str) -> AgentOutcome:
@@ -466,6 +479,9 @@ class AgentRunner:
             reused=bool(raw.get("reused")),
             recorded=bool(raw.get("recorded")),
             flow_id=raw.get("flow_id"),
+            planner_calls=int(raw.get("planner_calls") or 0),
+            planner_network=bool(raw.get("planner_network")),
+            planner_backends=list(raw.get("planner_backends") or []),
             raw=raw,
         )
 
@@ -645,20 +661,22 @@ class VoiceCommandLoop:
 
 
 def run_once(wav: str | Path, *, live: bool = False, min_idle: int = 300,
-             silence_ms: float = 420.0, engine=None, runner=None) -> list[dict]:
+             silence_ms: float = 420.0, engine=None, runner=None,
+             mode: str | None = None, config: str | Path | None = None) -> list[dict]:
     """One WAV as if it had been spoken after a hotkey press."""
     engine = engine or discover_engine()
     make_session = lambda: AudioListenSession(  # noqa: E731
         engine, lambda: WavCapture(wav, realtime=False), silence_ms=silence_ms)
     hotkeys = ListHotkeys(["press"])
-    loop = VoiceCommandLoop(hotkeys, make_session, runner or AgentRunner(live=live, min_idle=min_idle),
-                            listen_timeout_s=30.0)
+    runner = runner or AgentRunner(live=live, min_idle=min_idle, mode=mode, config=config)
+    loop = VoiceCommandLoop(hotkeys, make_session, runner, listen_timeout_s=30.0)
     return loop.run(max_instructions=1)
 
 
 def run_listen(*, live: bool, min_idle: int, key: str, mods: str,
                engine=None, runner=None, emit=None, hud: bool = False,
-               hotkeys: Hotkeys | None = None, make_session=None) -> list[dict]:
+               hotkeys: Hotkeys | None = None, make_session=None,
+               mode: str | None = None, config: str | Path | None = None) -> list[dict]:
     engine = engine or discover_engine()
     if hotkeys is None:
         binary = ensure_hotkey_binary()
@@ -678,8 +696,8 @@ def run_listen(*, live: bool, min_idle: int, key: str, mods: str,
 
         emit = emit_both
     try:
-        loop = VoiceCommandLoop(hotkeys, make_session,
-                                runner or AgentRunner(live=live, min_idle=min_idle), emit=emit)
+        runner = runner or AgentRunner(live=live, min_idle=min_idle, mode=mode, config=config)
+        loop = VoiceCommandLoop(hotkeys, make_session, runner, emit=emit)
         return loop.run()
     finally:
         if hud_proc is not None:
@@ -706,6 +724,8 @@ def main(argv: list[str] | None = None) -> int:
     once.add_argument("--live", action="store_true", help="act on the real screen")
     once.add_argument("--min-idle", type=int, default=300)
     once.add_argument("--json", action="store_true")
+    once.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"))
+    once.add_argument("--config", default=None)
 
     listen = sub.add_parser("listen", help="the hotkey loop")
     listen.add_argument("--offline", action="store_true", help="use the offline demo device")
@@ -716,23 +736,31 @@ def main(argv: list[str] | None = None) -> int:
     listen.add_argument("--no-hud", action="store_true", help="no status pill on screen")
     listen.add_argument("--stdin-hotkeys", action="store_true",
                         help="debug: a press per stdin line instead of the global hotkey")
+    listen.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"),
+                        help="planning mode (default: config, else deterministic only)")
+    listen.add_argument("--config", default=None, help="Skyfall config JSON")
 
-    sub.add_parser("probe", help="engine, model and hotkey helper status")
+    probe_p = sub.add_parser("probe", help="engine, model, mode and hotkey helper status")
+    probe_p.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"))
+    probe_p.add_argument("--config", default=None)
 
     args = parser.parse_args(argv)
 
     if args.cmd == "probe":
         engine = discover_engine()
         binary = ensure_hotkey_binary()
+        from .skyfall_modes import probe as mode_probe
+
         print(json.dumps({
             "engine": type(engine).__name__, "available": engine.available()[0],
             "engine_detail": engine.available()[1], "hotkey_binary": str(binary),
-            "hotkey_source": str(HOTKEY_SRC),
+            "hotkey_source": str(HOTKEY_SRC), "modes": mode_probe(args.mode, args.config),
         }, indent=2))
         return 0
 
     if args.cmd == "once":
-        events = run_once(args.wav, live=args.live, min_idle=args.min_idle)
+        events = run_once(args.wav, live=args.live, min_idle=args.min_idle,
+                          mode=args.mode, config=args.config)
     else:
         def emit(event: dict) -> None:
             if args.json:
@@ -742,7 +770,8 @@ def main(argv: list[str] | None = None) -> int:
         events = run_listen(live=not args.offline, min_idle=args.min_idle,
                             key=args.key, mods=args.mods, emit=emit,
                             hud=not args.no_hud and not args.json,
-                            hotkeys=StdinHotkeys() if args.stdin_hotkeys else None)
+                            hotkeys=StdinHotkeys() if args.stdin_hotkeys else None,
+                            mode=args.mode, config=args.config)
 
     if args.json and args.cmd == "once":
         for event in events:

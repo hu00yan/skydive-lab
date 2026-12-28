@@ -488,7 +488,8 @@ TYPE_BODY = re.compile(
 NEW_DOC_HINT = re.compile(r"新建|新文档|新的?文档|new\s*(?:document|doc|file)", re.I)
 NOTES_HINT = re.compile(r"\bnotes?\b|备忘录", re.I)
 NOTES_SEARCH_ASK = re.compile(
-    r"(?:search\s+(?:the\s+)?notes\s+for|搜索备忘录(?:里的|中的)?|在备忘录里?(?:搜索|找))"
+    r"(?:search\s+(?:the\s+)?notes\s+for|(?:open\s+)?notes\s+(?:and\s+)?search\s+for"
+    r"|搜索备忘录(?:里的|中的)?|在备忘录里?(?:搜索|找))"
     r"\s*(?P<query>.+?)\s*$", re.I)
 OPEN_APP = re.compile(
     r"^(?:请|please)?\s*(?:(?:打开|启动)\s*|(?:open|launch|start)\s+)"
@@ -524,6 +525,8 @@ def _textedit_steps(instruction: str) -> Plan | None:
     if not match:
         return None
     body = match.group("body").strip().strip("\"'“”「」『』")
+    body = re.split(r"\s+into\s+(?:the\s+)?(?:textedit|scratch|plain[- ]?text|document|doc)\b",
+                    body, maxsplit=1, flags=re.I)[0].strip()
     if not body:
         return None
     steps = [PlanStep("open", app="TextEdit")]
@@ -552,7 +555,7 @@ def _notes_search_steps(instruction: str) -> Plan | None:
                 source="template:notes-search")
 
 
-def _open_app_steps(instruction: str) -> Plan | None:
+def _open_app_steps(instruction: str, strict: bool = False) -> Plan | None:
     match = OPEN_APP.match(instruction.strip())
     if not match:
         return None
@@ -562,6 +565,9 @@ def _open_app_steps(instruction: str) -> Plan | None:
     if app in APP_ALIASES:
         app = APP_ALIASES[app]
     if FOLDER_WORD.search(app) or any(k in app.lower() for k in FOLDERS):
+        return None
+    if strict and (re.search(r"\b(and|then|with|using|for|into|from|after|before|about)\b|[,;:!?]",
+                              app, re.I) or re.search(r"\bsearch\b", instruction, re.I)):
         return None
     if app.lower() in ("the downloads folder", "downloads folder"):
         return None
@@ -578,15 +584,23 @@ TEMPLATES: tuple[tuple[str, Callable[[str], Plan | None]], ...] = (
 
 
 class TemplatePlanner:
-    """Plans the common shapes without a model; anything else is unplanned."""
+    """Plans the common shapes without a model; anything else is unplanned.
+
+    `strict` stops the greedy open-app template from swallowing a compound
+    task ("open Calculator and compute 7 plus 8"): it is used whenever a model
+    planner sits behind the templates, so those instructions reach the model.
+    """
+
+    def __init__(self, strict: bool = False):
+        self.strict = strict
 
     def plan(self, instruction: str, prefix: str = "") -> Plan | None:
         from . import instant
         quick = instant.plan(instruction)
         if quick is not None:
             return quick
-        for _name, builder in TEMPLATES:
-            plan = builder(instruction)
+        for name, builder in TEMPLATES:
+            plan = builder(instruction, strict=self.strict) if name == "open-app" else builder(instruction)
             if plan is not None and plan.steps:
                 return plan
         return None
@@ -1757,6 +1771,10 @@ class AgentResult:
     pins_learned: int = 0
     summary_id: str = ""
     memory_prefix: str = ""
+    planner_calls: int = 0
+    planner_network: bool = False
+    planner_backends: list[str] = field(default_factory=list)
+    planner_ms: list[float] = field(default_factory=list)
 
     def as_dict(self) -> dict:
         return {
@@ -1768,6 +1786,10 @@ class AgentResult:
             "reads": self.reads, "pins_reused": self.pins_reused,
             "pins_learned": self.pins_learned, "summary_id": self.summary_id,
             "memory_prefix": self.memory_prefix,
+            "planner_calls": self.planner_calls,
+            "planner_network": self.planner_network,
+            "planner_backends": list(self.planner_backends),
+            "planner_ms": list(self.planner_ms),
         }
 
 
@@ -3117,7 +3139,13 @@ def screen_lock(path: str | Path = SCREEN_LOCK, timeout: float = 600.0,
         handle.close()
 
 
-def _print_result(result: AgentResult, as_json: bool) -> None:
+def _print_result(result: AgentResult, as_json: bool,
+                  planner_stats: object | None = None) -> None:
+    if planner_stats is not None:
+        result.planner_calls = int(getattr(planner_stats, "model_calls", 0))
+        result.planner_network = int(getattr(planner_stats, "network_calls", 0)) > 0
+        result.planner_backends = list(getattr(planner_stats, "backends", []))
+        result.planner_ms = list(getattr(planner_stats, "ms", []))
     if as_json:
         print(json.dumps(result.as_dict(), ensure_ascii=False, indent=2))
         return
@@ -3125,7 +3153,10 @@ def _print_result(result: AgentResult, as_json: bool) -> None:
     print(f"status: {result.status}  plan: {result.plan_source}  "
           f"steps: {sum(1 for s in result.steps if s.get('verified'))}/{len(result.steps)}  "
           f"reads: {result.reads}  pins: {result.pins_reused} reused/{result.pins_learned} learned  "
-          f"calls: {result.calls}  replans: {result.replans}  wall: {result.wall_ms:.1f} ms")
+          f"calls: {result.calls}  replans: {result.replans}  wall: {result.wall_ms:.1f} ms  "
+          f"planner: {result.planner_calls} call(s)"
+          + (f" {result.planner_backends}" if result.planner_backends else "")
+          + (" net" if result.planner_network else ""))
     for line in result.log:
         print(f"  {line}")
     if result.flow_id:
@@ -3206,11 +3237,17 @@ def main(argv: list[str] | None = None) -> int:
         "SKYFALL_PLANNER_BASE_URL", "http://127.0.0.1:3425/v1"))
     parser.add_argument("--planner-max-tokens", type=int, default=3000)
     parser.add_argument("--planner-steps", type=int, default=6)
+    parser.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"),
+                        help="Skyfall planning mode: deterministic fast path first, then "
+                             "a local model (local), local then cloud (hybrid), or cloud (cloud)")
+    parser.add_argument("--config", default=None,
+                        help="Skyfall config JSON (mode, local model, cloud endpoint/key)")
     args = parser.parse_args(argv)
     bindings = parse_window_bindings(args.window)
 
     library = None if args.flows == "none" else open_library(args.flows)
     agent_kwargs = {"library": library, "max_replans": args.max_replans}
+    planner_stats = None
     if args.plan:
         planner = ScriptPlanner(load_script_plan(args.plan))
     elif args.planner_model:
@@ -3219,6 +3256,13 @@ def main(argv: list[str] | None = None) -> int:
             ModelPlanner(magpie_complete(args.planner_model, args.planner_base_url,
                                          args.planner_max_tokens),
                          max_steps=args.planner_steps))
+    elif args.mode or args.config:
+        from .skyfall_modes import PlannerStats, build_planner, load_config
+
+        cfg = load_config(args.config)
+        mode = args.mode or cfg.get("mode")
+        planner_stats = PlannerStats()
+        planner = build_planner(mode, cfg, stats=planner_stats)
     else:
         planner = TemplatePlanner()
 
@@ -3226,7 +3270,7 @@ def main(argv: list[str] | None = None) -> int:
         device = DemoDevice()
         agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
         result = agent.run(args.instruction)
-        _print_result(result, args.json)
+        _print_result(result, args.json, planner_stats)
         return 0 if result.status == "done" else 1
 
     from .driver_macos import MacDriver
@@ -3238,7 +3282,7 @@ def main(argv: list[str] | None = None) -> int:
             if locked:
                 result = AgentResult(args.instruction, "failed",
                                      reason="screen is locked; AX hides every window")
-                _print_result(result, args.json)
+                _print_result(result, args.json, planner_stats)
                 return 3
             if args.background:
                 device = DriverDevice(driver, window_bindings=bindings, background=True)
@@ -3261,9 +3305,9 @@ def main(argv: list[str] | None = None) -> int:
                     result = agent.run(args.instruction)
     except TimeoutError as exc:
         result = AgentResult(args.instruction, "failed", reason=str(exc))
-        _print_result(result, args.json)
+        _print_result(result, args.json, planner_stats)
         return 4
-    _print_result(result, args.json)
+    _print_result(result, args.json, planner_stats)
     return 0 if result.status == "done" else 1
 
 

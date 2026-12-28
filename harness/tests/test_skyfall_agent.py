@@ -293,6 +293,32 @@ class ClippedRowFinder(DemoDevice):
         return super().act(action, element, text)
 
 
+class DeadClickFinder(DemoDevice):
+    """Finder whose pointer click on the button does nothing; AXPress does."""
+
+    def __init__(self, *, press_works: bool = True):
+        super().__init__()
+        self.app = "Finder"
+        self.opened = False
+        self.press_works = press_works
+
+    def _finder_elements(self):
+        out = super()._finder_elements()
+        out.append(Element("button", "Show details", 300, 80, 100, 24, "code",
+                           meta={"actions": []}))
+        if self.opened:
+            out.append(Element("text", "Details shown", 300, 120, 120, 20, "code"))
+        return out
+
+    def act(self, action, element=None, text=""):
+        if (element is not None and element.label == "Show details"
+                and action == "press" and self.press_works):
+            self.actions.append({"action": "press", "target": element.label, "text": text})
+            self.opened = True
+            return {"did": "pressed"}
+        return super().act(action, element, text)
+
+
 class BurstSource:
     """Delivers one list item per poll: the trigger, then a newer event."""
 
@@ -638,6 +664,46 @@ class AgentRunTests(unittest.TestCase):
             self.assertEqual(result.status, "done", result.reason)
             self.assertEqual([a["action"] for a in device.actions], ["scroll", "click"])
             self.assertIn("scrolled into view", result.steps[0]["reason"])
+
+    def test_recovery_plan_is_per_action_class(self):
+        from harness import skyfall_recover as recover
+
+        click = recover.plan_for("click", "tree re-read unchanged; button still present")
+        self.assertIn(recover.AXPRESS, click.alternatives)
+        self.assertIn(recover.ESCAPE, click.undo)
+        self.assertIn(recover.MENU, click.alternatives)
+
+        typed = recover.plan_for("type", "read back 'hello'")
+        self.assertEqual(typed.undo, (recover.CLEAR_FIELD,))
+        self.assertEqual(typed.alternatives, (recover.REFOCUS, recover.RETYPE))
+
+        key = recover.plan_for("key", "tree unchanged after key")
+        self.assertIn(recover.MENU, key.alternatives)
+        self.assertEqual(recover.plan_for("scroll").alternatives, (recover.RETYPE,))
+        self.assertEqual(recover.plan_for("unknown"), recover.Recovery())
+
+    def test_a_click_that_does_nothing_is_recovered_by_axpress(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DeadClickFinder()
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("click", target="Show details")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("show the details")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(result.steps[0]["verified"], True)
+            self.assertIn("[recovered: axpress]", result.steps[0]["reason"])
+            self.assertTrue(device.opened)
+
+    def test_recovery_gives_up_and_the_step_still_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DeadClickFinder(press_works=False)
+            planner = ScriptPlanner(Plan(
+                source="script", steps=[PlanStep("click", target="Show details")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("show the details")
+            self.assertEqual(result.status, "failed")
+            self.assertTrue(any("recovery:" in line for line in result.log))
+            self.assertFalse(device.opened)
 
     def test_typing_verifies_from_tree_text_when_ax_value_is_unreadable(self):
         with tempfile.TemporaryDirectory() as tmp:

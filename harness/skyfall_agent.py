@@ -63,6 +63,7 @@ from cua_policy import Policy as CuaPolicy
 from cua_policy import Rect, TreeNode
 
 from .elements import Element
+from . import skyfall_recover as recover
 from .skyfall_loop import (Change, ListSource, SkyfallLoop, SystemClock, settle_tree,
                            tree_verify)
 from .verify import Verdict
@@ -1911,6 +1912,7 @@ class SkyfallAgent:
         self.library = library
         self.clock = clock or SystemClock()
         self.max_replans = max(0, int(max_replans))
+        self._recovery_notes: list[str] = []
         self.max_attempts = max(1, int(max_attempts))
         self.settle_retry_s = max(0.0, float(settle_retry_s))
         self.source_factory = source_factory or (
@@ -2273,6 +2275,20 @@ class SkyfallAgent:
                                          next_hint=f"step {index - 1} verified")
                         continue
 
+                self._recovery_notes = []
+                recovered = self._recover(step, outcome)
+                if recovered is not None:
+                    recovered["index"] = len(steps_out)
+                    steps_out.append(recovered)
+                    log.append(f"step {index} {step.action} recovered: {recovered['reason']}")
+                    if recovered.get("_element") is not None:
+                        self._last_element = recovered["_element"]
+                    index += 1
+                    self._task_write(committed_step=index, plan_rev=replans,
+                                     next_hint=f"step {index - 1} recovered")
+                    continue
+                if self._recovery_notes:
+                    log.append("recovery: " + "; ".join(self._recovery_notes))
                 reason = outcome.get("reason", "step failed")
                 log.append(f"step {index} {step.action} failed: {reason}")
                 if self._cleanup_after_failure(step):
@@ -2451,6 +2467,120 @@ class SkyfallAgent:
         }
 
     # ------------------------------------------------------------- steps
+
+    # ------------------------------------------------------- failure recovery
+
+    def _recover(self, step: PlanStep, outcome: dict) -> dict | None:
+        """Undo a failed step and retry it by an alternative.
+
+        The undo runs first so the alternative starts from a clean screen (a
+        panel closed, a half-typed field cleared); the alternatives are tried
+        in the order `skyfall_recover.plan_for` gives for this action class.
+        Returns the verified outcome (its reason names the alternative) or
+        None when the list is exhausted, which leaves the caller to replan or
+        fail honestly.
+        """
+        rec = recover.plan_for(step.action, str(outcome.get("reason") or ""))
+        if not rec.alternatives and not rec.undo:
+            return None
+        notes: list[str] = self._recovery_notes
+        protected = False
+        try:
+            protected = _is_permission_card(self._observe())
+        except Exception:  # noqa: BLE001 - an unreadable tree is not a card
+            protected = False
+        for undo in rec.undo:
+            if protected and undo.kind == "key" and undo.text == "escape":
+                # A permission card is the task's own target, never dismissed.
+                continue
+            self._undo(undo, notes)
+        for alternative in rec.alternatives:
+            try:
+                result = self._run_alternative(step, alternative)
+            except Exception:  # noqa: BLE001 - a refused alternative is just not it
+                continue
+            if result is not None and result.get("verified"):
+                result["reason"] = (f"{result.get('reason', '')} "
+                                    f"[recovered: {alternative}]")
+                notes.append(f"alternative {alternative} verified")
+                return result
+            notes.append(f"alternative {alternative} failed")
+        return None
+
+    def _undo(self, undo, notes: list[str] | None = None) -> None:
+        """Run one rollback: a key combo, or clearing a half-typed field."""
+        try:
+            if undo.kind == "key":
+                self.device.act("key", None, undo.text)
+                if notes is not None and undo.text == "escape":
+                    try:
+                        if not _stray_panel(self._observe()):
+                            notes.append("undo escape: closed a stray panel")
+                    except Exception:  # noqa: BLE001 - the note is optional
+                        pass
+            elif undo.kind == "clear":
+                self.device.act("key", None, "cmd+a")
+                self.device.act("key", None, "delete")
+                if notes is not None:
+                    notes.append("undo: cleared the field")
+        except Exception:  # noqa: BLE001 - a refused undo leaves the retry to fail
+            pass
+
+    def _run_alternative(self, step: PlanStep, alternative: str) -> dict | None:
+        """One recovery attempt for `step`; None when this way is not available."""
+        if alternative in (recover.RETYPE, recover.REOPEN):
+            return self._run_step(step)
+        queries = step.queries()
+        if alternative == recover.REFOCUS:
+            return self._refocus_and_retry(step, queries)
+        if alternative == recover.AXPRESS:
+            return self._press_alternative(step, queries)
+        if alternative == recover.MENU:
+            for query in queries:
+                pressed = self._menu_click(step, query)
+                if pressed is not None and pressed.get("verified"):
+                    return pressed
+            return None
+        if alternative == recover.SCROLL:
+            for query in queries:
+                scrolled = self._scroll_and_retry(step, query)
+                if scrolled is not None:
+                    return scrolled
+            return None
+        return None
+
+    def _press_alternative(self, step: PlanStep, queries: list[str]) -> dict | None:
+        """Act on the target through AXPress instead of the pointer."""
+        for query in queries:
+            picked = self._pick([query])
+            element = picked.get("element")
+            if element is None:
+                continue
+            try:
+                before = self._observe()
+                self.device.act("press", element, step.text)
+                after = self._observe()
+            except Exception:  # noqa: BLE001 - the next alternative gets its turn
+                continue
+            verdict = self._verify_for(step)(before, after, _Choice(element))
+            if verdict.changed:
+                return _step_outcome(step.action, True, verdict.reason,
+                                     _element=element, by="recover:axpress")
+        return None
+
+    def _refocus_and_retry(self, step: PlanStep, queries: list[str]) -> dict | None:
+        """Give the field the focus again, then retry the step."""
+        for query in queries:
+            picked = self._pick([query])
+            element = picked.get("element")
+            if element is None:
+                continue
+            try:
+                self.device.act("focus", element, "")
+            except Exception:  # noqa: BLE001 - retrying without focus is still worth it
+                pass
+            return self._run_step(step)
+        return self._run_step(step)
 
     def _cleanup_after_failure(self, step: PlanStep) -> bool:
         """Close a panel/dialog a failed step left open so the next task is not poisoned."""
@@ -3193,6 +3323,15 @@ class SkyfallAgent:
                       (e.meta or {}).get("value"), bool((e.meta or {}).get("focused")),
                       bool((e.meta or {}).get("selected")))
                      for e in elements)
+
+
+class _Choice:
+    """The bit of a policy choice the verifier reads: the element it picked."""
+
+    __slots__ = ("element",)
+
+    def __init__(self, element: Element):
+        self.element = element
 
 
 def _element_sig(el: Element) -> tuple:

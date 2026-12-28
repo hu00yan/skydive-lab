@@ -1,0 +1,121 @@
+{
+  "instruction": "skylive E8: move gamma.txt to the Trash from Finder",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "gamma.txt"
+      },
+      {
+        "action": "key",
+        "text": "cmd+delete"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 647.45,
+      "at_ms": 6.0,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "target image:'gamma.txt' was already selected; a click on a selected element is a no-op (confidence 0.85)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "gamma.txt",
+      "target": {
+        "role": "image",
+        "label": "gamma.txt",
+        "x": 630,
+        "y": 203,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 578.567,
+      "decide_ms": 4.565,
+      "act_ms": 204.64,
+      "verify_ms": 1403.298,
+      "react_ms": 583.36,
+      "ms": 2191.31,
+      "expect": "",
+      "at_ms": 655.6,
+      "index": 1
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settle poll)",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+delete",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+delete",
+        "key": "cmd+delete",
+        "keycode": 51,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1417.53,
+      "at_ms": 2850.3,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e8: move gamma.txt to the trash from finder",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 13 lines, 1097 chars",
+    "plan (script): open Finder; click gamma.txt; key cmd+delete",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: target image:'gamma.txt' was already selected; a click on a selected element is a no-op (confidence 0.85)",
+    "step 2 key verified: tree changed after key (settle poll)"
+  ],
+  "wall_ms": 4271.8,
+  "reads": 16,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261228T164330-6a4b0d",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261227T200327-df8aad] task: skylive E8: move gamma.txt to the Trash from Finder / outcome: done via script; steps 3/3; reads 17; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyfall:skyl…\n- [run-20261228T164321-71c989] task: skylive E7: rename alpha.txt to gamma in the Finder window / outcome: done via script; steps 5/5; reads 16; replans 0; calls 0 / memory: pins reused 0, learned 2; flow skyfa…\n- [run-20261227T200440-988c18] task: skylive E19: in the batch Finder window, select all three files and move them to the Trash / outcome: done via script; steps 4/4; reads 7; replans 0; calls 0 / memory: pins…\n## Pins\n- Finder/skyfall-eval image 'gamma.txt' at 522,205 64x64\n- Finder/skyfall-eval image 'alpha.txt' at 516,193 64x64\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Safari/Skyfall Safari Lab link 'Back to home' at 229,285 89x19\n- Finder/scroll-lab field 'zulu-target.txt' at 538,443 93x18\n- Finder/scroll-lab field 'item-03.txt' at 538,326 74x18\n- Finder/skyfall-eval field 'alpha.txt' at 534,225 59x18",
+  "task_id": "E8",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 3,
+  "returncode": 0,
+  "wall_seconds": 5.1,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
+}

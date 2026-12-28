@@ -2661,10 +2661,41 @@ class SkyfallAgent:
             f"{app!r} is not frontmost after activate (frontmost {front!r})",
             app=app, receipt=receipt, ms=round(ms, 2))
 
+    def _revive_dead_terminal(self) -> bool:
+        """Reopen a Terminal window whose shell has exited ("[Process completed]")."""
+        try:
+            front = str(self.device.frontmost() or "")
+        except Exception:  # noqa: BLE001
+            return False
+        if "terminal" not in front.lower():
+            return False
+        try:
+            tree = self._observe()
+        except Exception:  # noqa: BLE001
+            return False
+
+        def dead(el: Element) -> bool:
+            texts = [el.label or ""]
+            for key in ("value", "title", "text"):
+                value = (el.meta or {}).get(key)
+                if isinstance(value, str):
+                    texts.append(value)
+            return any("process completed" in text.lower() for text in texts)
+
+        if not any(dead(el) for el in tree):
+            return False
+        try:
+            self.device.act("key", None, "cmd+n")
+            time.sleep(0.8)
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+
     def _run_type(self, step: PlanStep) -> dict:
         started = time.perf_counter()
         calls = 0
         element = None
+        self._revive_dead_terminal()
         try:
             before = self._observe()
         except Exception:  # noqa: BLE001 - a failed pre-read only removes one witness

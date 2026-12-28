@@ -1,0 +1,160 @@
+{
+  "instruction": "skylive E3: create a folder named wave4-scratch in the current Finder folder",
+  "status": "done",
+  "plan_source": "script",
+  "plan": {
+    "source": "script",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "key",
+        "text": "cmd+shift+n"
+      },
+      {
+        "action": "type",
+        "text": "wave4-scratch"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 630.4,
+      "at_ms": 5.3,
+      "index": 0
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+shift+n",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+shift+n",
+        "key": "cmd+shift+n",
+        "keycode": 45,
+        "flags": 1179648,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 963.03,
+      "at_ms": 637.6,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'wave4-scratch'",
+      "by": "direct",
+      "calls": 0,
+      "text": "wave4-scratch",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "field:'untitled folder 2'@662,543 (92x15, ax)",
+        "text": "wave4-scratch",
+        "typed": "wave4-scratch",
+        "characters": 13,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 814.01,
+      "outcome": "verified",
+      "at_ms": 1602.3,
+      "index": 2
+    },
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key (settled)",
+      "by": "direct",
+      "calls": 0,
+      "text": "Return",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "Return",
+        "key": "Return",
+        "keycode": 36,
+        "flags": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1515.36,
+      "at_ms": 2418.8,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": "skyfall:skylive e3: create a folder named wave4-scratch in the current finder folder",
+  "recorded": true,
+  "reason": "",
+  "log": [
+    "memory prefix injected: 12 lines, 1146 chars",
+    "plan (script): open Finder; key cmd+shift+n; type wave4-scratch; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 key verified: tree changed after key",
+    "step 2 type verified: read back 'wave4-scratch'",
+    "step 3 key verified: tree changed after key (settled)"
+  ],
+  "wall_ms": 3937.3,
+  "reads": 10,
+  "pins_reused": 0,
+  "pins_learned": 1,
+  "summary_id": "run-20261228T170901-8eda74",
+  "memory_prefix": "# Skydive memory\n## Recent sessions\n- [run-20261228T164249-3ff275] task: skylive E3: create a folder named wave4-scratch in the current Finder folder / outcome: done via script; steps 4/4; reads 10; replans 0; calls 0 / memory: pins reused 0, lea…\n- [run-20261227T200536-0166bf] task: skylive T26: open Finder and go to the archive folder in the same window with Go to Folder / outcome: done via script; steps 4/4; reads 5; replans 0; calls 0 / memory: pins…\n- [run-20261228T170843-8eec7a] task: skylive E1: show the skyfall-eval Finder window in list view / outcome: done via script; steps 2/2; reads 3; replans 0; calls 0 / memory: pins reused 0, learned 1; flow skyf…\n## Pins\n- TextEdit/scratch.txt editor 'editable area' at 221,105 656x384\n- Finder/skyfall-eval field 'untitled folder 2' at 616,536 92x15\n- Notes/* editor 'Skyfall note line中文笔记一行skyfall note lineSkyfall…' at 685,199 571x602\n- Notes/* editor 'Skyfall note line中文笔记一行Skyfall-eval-scratch Sky…' at 685,199 571x602\n- Notes/* editor 'Skyfall note lineSkyfall-eval-scratch Skyfall b…' at 685,199 571x602\n- Notes/* editor 'Skyfall-eval-scratch Skyfall base line' at 685,199 571x602",
+  "planner_calls": 0,
+  "planner_network": false,
+  "planner_backends": [],
+  "planner_ms": [],
+  "task_id": "E3",
+  "repeat_of": null,
+  "expected_success": true,
+  "expected_steps": 4,
+  "returncode": 0,
+  "wall_seconds": 4.76,
+  "window_bindings": {
+    "Finder": "skyfall-eval",
+    "TextEdit": "scratch.txt"
+  }
+}

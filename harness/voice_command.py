@@ -435,7 +435,7 @@ class AgentOutcome:
 class AgentRunner:
     """Runs one instruction through `python -m harness.skyfall_agent`."""
 
-    def __init__(self, *, live: bool = False, min_idle: int = 300, budget: float = 60.0,
+    def __init__(self, *, live: bool = False, min_idle: int = 300, budget: float = 120.0,
                  max_replans: int = 2, flows: str | None = "none",
                  mode: str | None = None, config: str | Path | None = None,
                  python: str = sys.executable, cwd: str | Path = REPO_ROOT,

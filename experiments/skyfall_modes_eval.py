@@ -187,7 +187,7 @@ def live(modes: list[str]) -> dict:
                 proc = subprocess.run(
                     [sys.executable, "-m", "harness.skyfall_agent", task["instruction"],
                      "--live", "--min-idle", "0", "--json", "--flows", "none",
-                     "--mode", mode, "--config", str(CONFIG),
+                     "--mode", mode, "--config", str(CONFIG), "--budget", "180",
                      *R.window_args(bindings)],
                     cwd=ROOT, capture_output=True, text=True, timeout=300)
                 stdout, stderr = proc.stdout, proc.stderr

@@ -1,0 +1,134 @@
+{
+  "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "text": "打开",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "archive",
+        "alternatives": [
+          "archive",
+          "archive folder"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "archive"
+      },
+      {
+        "action": "type",
+        "text": "目录"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 560.38,
+      "at_ms": 1248.5,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: image:'archive' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "archive",
+      "target": {
+        "role": "image",
+        "label": "archive",
+        "x": 634,
+        "y": 205,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 587.88,
+      "decide_ms": 4.422,
+      "act_ms": 209.948,
+      "verify_ms": 309.986,
+      "react_ms": 592.485,
+      "ms": 1112.55,
+      "expect": "",
+      "at_ms": 1809.0,
+      "index": 1
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'archive' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "archive",
+      "target": {
+        "role": "image",
+        "label": "archive",
+        "x": 634,
+        "y": 205,
+        "w": 64,
+        "h": 64
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 110.218,
+      "decide_ms": 1.133,
+      "act_ms": 151.679,
+      "verify_ms": 340.938,
+      "react_ms": 111.426,
+      "ms": 611.95,
+      "expect": "",
+      "at_ms": 2921.7,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 3 type failed: read-back failed: Unsupported: 'archive' exposes no readable AXValue; typed text '目录' not in the tree text",
+  "log": [
+    "plan (model): open 打开; click archive; focus archive; type 目录",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: tree re-read: image:'archive' is gone after the action (confidence 0.90)",
+    "step 2 focus verified: 'archive' has keyboard focus (confidence 0.90)",
+    "step 3 type failed: read-back failed: Unsupported: 'archive' exposes no readable AXValue; typed text '目录' not in the tree text"
+  ],
+  "wall_ms": 7538.05,
+  "reads": 10,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 2,
+  "planner_network": false,
+  "planner_backends": [
+    "local"
+  ],
+  "planner_ms": [
+    1226.4,
+    2938.3
+  ],
+  "wall_seconds": 186.52
+}

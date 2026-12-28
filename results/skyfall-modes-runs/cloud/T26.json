@@ -1,0 +1,174 @@
+{
+  "instruction": "open Finder and go to the archive folder in the same window with Go to Folder",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Finder"
+      },
+      {
+        "action": "click",
+        "target": "前往",
+        "alternatives": [
+          "Go"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "前往文件夹…",
+        "alternatives": [
+          "Go to Folder…"
+        ]
+      },
+      {
+        "action": "type",
+        "text": "archive"
+      },
+      {
+        "action": "key",
+        "text": "Return"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Finder'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Finder",
+      "receipt": {
+        "app": "Finder",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-eval"
+      },
+      "ms": 537.33,
+      "at_ms": 12385.1,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "menu item 'Go' pressed (query '前往')",
+      "by": "menu",
+      "calls": 0,
+      "target": {
+        "role": "menuitem",
+        "label": "Go",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "receipt": {
+        "did": "executed",
+        "action": "press",
+        "driver": "macos",
+        "target": "menuitem:'Go'@0,0 (0x0, ax)",
+        "text": "",
+        "pressed": "Go",
+        "via": "AXPress"
+      },
+      "ms": 151.13,
+      "at_ms": 12922.5,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "menu item 'Go to Folder…' pressed (query 'Go to Folder…')",
+      "by": "menu",
+      "calls": 0,
+      "target": {
+        "role": "menuitem",
+        "label": "Go to Folder…",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "receipt": {
+        "did": "executed",
+        "action": "press",
+        "driver": "macos",
+        "target": "menuitem:'Go to Folder…'@0,0 (0x0, ax)",
+        "text": "",
+        "pressed": "Go to Folder…",
+        "via": "AXPress"
+      },
+      "ms": 154.21,
+      "at_ms": 15348.6,
+      "index": 2
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'archive'",
+      "by": "direct",
+      "calls": 0,
+      "text": "archive",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "menuitem:'Go to Folder…'@0,0 (0x0, ax)",
+        "text": "archive",
+        "typed": "archive",
+        "characters": 7,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.bytedance.inputmethod.doubaoime.pinyin",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 777.06,
+      "outcome": "verified",
+      "at_ms": 16753.2,
+      "index": 3
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 4 key failed: key: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['Recents', 'Recents', 'Google Drive', '']",
+  "log": [
+    "plan (model): open Finder; click 前往; click 前往文件夹…; type archive; key Return",
+    "step 0 open verified: frontmost is 'Finder'",
+    "step 1 click verified: menu item 'Go' pressed (query '前往')",
+    "step 2 click verified: menu item 'Go to Folder…' pressed (query 'Go to Folder…')",
+    "step 3 type verified: read back 'archive'",
+    "step 4 key failed: key: WindowMismatch: bound window 'skyfall-eval' is not open in 'Finder'; open windows are ['Recents', 'Recents', 'Google Drive', '']"
+  ],
+  "wall_ms": 118264.75,
+  "reads": 11,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 2,
+  "planner_network": true,
+  "planner_backends": [
+    "cloud"
+  ],
+  "planner_ms": [
+    12377.9,
+    100618.7
+  ],
+  "wall_seconds": 119.03
+}

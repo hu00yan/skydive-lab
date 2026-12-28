@@ -1,0 +1,129 @@
+{
+  "instruction": "on the local Safari page open the vision lab and return to home",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Safari"
+      },
+      {
+        "action": "click",
+        "target": "Vision Lab",
+        "alternatives": [
+          "视觉实验室"
+        ]
+      },
+      {
+        "action": "click",
+        "target": "Home",
+        "alternatives": [
+          "主页"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Safari'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Safari",
+      "receipt": {
+        "app": "Safari",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "Skyfall Safari Lab"
+      },
+      "ms": 564.9,
+      "at_ms": 5948.1,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Vision Lab",
+      "target": {
+        "role": "link",
+        "label": "Vision lab",
+        "x": 229,
+        "y": 293,
+        "w": 66,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 429.495,
+      "decide_ms": 4.324,
+      "act_ms": 203.992,
+      "verify_ms": 542.92,
+      "react_ms": 434.193,
+      "ms": 1180.98,
+      "expect": "",
+      "at_ms": 6513.1,
+      "index": 1
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: link:'Back to home' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Home",
+      "target": {
+        "role": "link",
+        "label": "Back to home",
+        "x": 229,
+        "y": 285,
+        "w": 89,
+        "h": 19
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 59.857,
+      "decide_ms": 0.53,
+      "act_ms": 188.903,
+      "verify_ms": 522.207,
+      "react_ms": 60.448,
+      "ms": 771.73,
+      "expect": "",
+      "at_ms": 7694.4,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open Safari; click Vision Lab; click Home",
+    "step 0 open verified: frontmost is 'Safari'",
+    "step 1 click verified: tree re-read: link:'Vision lab' is gone after the action (confidence 0.90)",
+    "step 2 click verified: tree re-read: link:'Back to home' is gone after the action (confidence 0.90)"
+  ],
+  "wall_ms": 8466.45,
+  "reads": 12,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 1,
+  "planner_network": true,
+  "planner_backends": [
+    "cloud"
+  ],
+  "planner_ms": [
+    5943.1
+  ],
+  "wall_seconds": 9.15
+}

@@ -3270,6 +3270,16 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
     return complete
 
 
+def _run_agent(agent: SkyfallAgent, instruction: str) -> AgentResult:
+    """A driver exception (e.g. ForegroundBusy) becomes a JSON failure, not a traceback."""
+    try:
+        return agent.run(instruction)
+    except Exception as exc:  # noqa: BLE001 - the CLI must always emit a result
+        return AgentResult(instruction, "failed",
+                           reason=f"{type(exc).__name__}: {exc}",
+                           log=[f"driver exception: {type(exc).__name__}: {exc}"])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m harness.skyfall_agent",
@@ -3344,7 +3354,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.live:
         device = DemoDevice()
         agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
-        result = agent.run(args.instruction)
+        result = _run_agent(agent, args.instruction)
         _print_result(result, args.json, planner_stats)
         return 0 if result.status == "done" else 1
 
@@ -3362,7 +3372,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.background:
                 device = DriverDevice(driver, window_bindings=bindings, background=True)
                 agent = SkyfallAgent(device, planner=planner, **agent_kwargs)
-                result = agent.run(args.instruction)
+                result = _run_agent(agent, args.instruction)
             else:
                 with driver.foreground(budget=args.budget):
                     device = DriverDevice(driver, window_bindings=bindings,
@@ -3377,7 +3387,7 @@ def main(argv: list[str] | None = None) -> int:
                             grounder=make_grounder(args.vision_grounder),
                             max_nodes=args.crop_threshold)
                     agent = SkyfallAgent(device, policy=policy, planner=planner, **agent_kwargs)
-                    result = agent.run(args.instruction)
+                    result = _run_agent(agent, args.instruction)
     except TimeoutError as exc:
         result = AgentResult(args.instruction, "failed", reason=str(exc))
         _print_result(result, args.json, planner_stats)

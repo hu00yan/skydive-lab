@@ -1,0 +1,62 @@
+{
+  "instruction": "close the Finder window",
+  "status": "done",
+  "plan_source": "instant:close",
+  "plan": {
+    "source": "instant:close",
+    "note": "close window",
+    "steps": [
+      {
+        "action": "key",
+        "text": "cmd+w",
+        "note": "close window"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "key",
+      "verified": true,
+      "reason": "tree changed after key",
+      "by": "direct",
+      "calls": 0,
+      "text": "cmd+w",
+      "receipt": {
+        "did": "executed",
+        "action": "key",
+        "driver": "macos",
+        "target": null,
+        "text": "cmd+w",
+        "key": "cmd+w",
+        "keycode": 13,
+        "flags": 1048576,
+        "modifiers_before": 0,
+        "modifiers_after": 0
+      },
+      "ms": 1233.54,
+      "at_ms": 5.5,
+      "index": 0
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (instant:close): key cmd+w",
+    "step 0 key verified: tree changed after key"
+  ],
+  "wall_ms": 1239.2,
+  "reads": 2,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 0,
+  "planner_network": false,
+  "planner_backends": [],
+  "planner_ms": [],
+  "wall_seconds": 4.62
+}

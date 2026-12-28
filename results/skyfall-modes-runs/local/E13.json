@@ -1,0 +1,117 @@
+{
+  "instruction": "open Preview and show then hide the markup toolbar",
+  "status": "failed",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "text": "预览",
+        "app": "Preview"
+      },
+      {
+        "action": "focus",
+        "target": "文本框",
+        "text": "文本框"
+      },
+      {
+        "action": "type",
+        "alternatives": [
+          "标记",
+          "编辑标记"
+        ],
+        "text": "标记"
+      },
+      {
+        "action": "click",
+        "target": "标记",
+        "alternatives": [
+          "标记",
+          "编辑标记"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "文本框",
+        "text": "文本框"
+      },
+      {
+        "action": "focus",
+        "target": "文本框",
+        "text": "文本框"
+      },
+      {
+        "action": "type",
+        "alternatives": [
+          "标记",
+          "编辑标记"
+        ],
+        "text": "标记"
+      },
+      {
+        "action": "click",
+        "target": "标记",
+        "alternatives": [
+          "标记",
+          "编辑标记"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "文本框",
+        "text": "文本框"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Preview'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Preview",
+      "receipt": {
+        "app": "Preview",
+        "frontmost": true,
+        "via": "bundle",
+        "window": "skyfall-preview-lab.png"
+      },
+      "ms": 850.55,
+      "at_ms": 3694.2,
+      "index": 0
+    }
+  ],
+  "replans": 1,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "step 1 focus failed: 文本框: deterministic declined: no element matches '文本框'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']",
+  "log": [
+    "plan (model): open 预览; click 标记; focus 文本框; type 标记; click 标记; focus 文本框",
+    "step 0 open verified: frontmost is 'Preview'",
+    "step 1 click failed: 标记: deterministic declined: no element matches '标记'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']; 编辑标记: deterministic declined: no element matches '编辑标记'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']",
+    "replan 1: model:replan -> focus 文本框; type 标记; click 标记; focus 文本框",
+    "step 1 focus failed: 文本框: deterministic declined: no element matches '文本框'; the pool has ['View', 'zoom out', 'zoom to actual size', 'zoom in', 'highlight', 'Remove Background']"
+  ],
+  "wall_ms": 15221.99,
+  "reads": 8,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 3,
+  "planner_network": false,
+  "planner_backends": [
+    "local"
+  ],
+  "planner_ms": [
+    3669.4,
+    1328.0,
+    7713.9
+  ],
+  "wall_seconds": 196.98
+}

@@ -1,0 +1,128 @@
+{
+  "instruction": "open System Settings, show the General pane, then show About",
+  "status": "done",
+  "plan_source": "model",
+  "plan": {
+    "source": "model",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "text": "系统设置",
+        "app": "System Settings"
+      },
+      {
+        "action": "click",
+        "target": "General pane",
+        "alternatives": [
+          "打开",
+          "显示",
+          "显示"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "About"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'System Settings'",
+      "by": "direct",
+      "calls": 0,
+      "app": "System Settings",
+      "receipt": {
+        "app": "System Settings",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 338.6,
+      "at_ms": 953.9,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: button:'General' is gone after the action (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "General pane",
+      "target": {
+        "role": "button",
+        "label": "General",
+        "x": 459,
+        "y": 638,
+        "w": 76,
+        "h": 24
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 681.045,
+      "decide_ms": 4.929,
+      "act_ms": 205.25,
+      "verify_ms": 462.726,
+      "react_ms": 686.118,
+      "ms": 1354.19,
+      "expect": "",
+      "at_ms": 1292.6,
+      "index": 1
+    },
+    {
+      "action": "focus",
+      "verified": true,
+      "reason": "'About' has keyboard focus (confidence 0.90)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "About",
+      "target": {
+        "role": "button",
+        "label": "About",
+        "x": 694,
+        "y": 433,
+        "w": 468,
+        "h": 48
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 92.756,
+      "decide_ms": 0.526,
+      "act_ms": 153.052,
+      "verify_ms": 360.269,
+      "react_ms": 93.352,
+      "ms": 614.97,
+      "expect": "",
+      "at_ms": 2646.9,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (model): open 系统设置; click General pane; focus About",
+    "step 0 open verified: frontmost is 'System Settings'",
+    "step 1 click verified: tree re-read: button:'General' is gone after the action (confidence 0.90)",
+    "step 2 focus verified: 'About' has keyboard focus (confidence 0.90)"
+  ],
+  "wall_ms": 3262.06,
+  "reads": 7,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 1,
+  "planner_network": false,
+  "planner_backends": [
+    "local"
+  ],
+  "planner_ms": [
+    933.5
+  ],
+  "wall_seconds": 39.91
+}

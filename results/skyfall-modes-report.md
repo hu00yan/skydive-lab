@@ -67,46 +67,49 @@ a generic hello-text plan), and Qwen2.5-1.5B is not better on these prompts.
 So local-only is fast and fully offline, hybrid uses cloud only for the six
 multi-step tasks, cloud is the most reliable planner at 3–15 s/call.
 
-### Live on the real screen — partial, contended
+### Live on the real screen (10-task slice, `--mode`, no frozen plan)
 
-The live pass ran while another crew benchmark (`macbench_eval.py` / kinbench,
-62 tasks) was continuously driving the same screen and taking the harness
-screen lock. The runner queues behind that lock, so wall times include lock
-waits and some tasks fail on state disturbed by the other pass. Raw rows:
-`results/skyfall-modes-live.json`.
+`python3 experiments/skyfall_modes_eval.py --live` (setup/reset/restore from the
+suite; rows in `results/skyfall-modes-live.json`; raw per-task payloads in
+`results/skyfall-modes-runs/<mode>/`).
 
-**Local mode (full 10-task pass, contended):**
+| mode | task success | steps verified | step p50 / p95 | planner calls | tasks needing network | wall total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| local | 7/10 | 29/32 | 649.1 / 1383.2 | 13 (1.3/task) | 0/10 | 940 s |
+| hybrid | 6/10 | 28/32 | 598.3 / 1258.5 | 19 (1.9/task) | 7/10 | 1006 s |
+| cloud | 7/10 | 26/32 | 713.7 / 1305.6 | 11 (1.1/task) | 7/10 | 478 s |
 
-| metric | value |
-| --- | --- |
-| tasks passed | **7 / 10** |
-| steps verified | 29 / 32 |
-| step p50 / p95 | **649.1 ms / 1383.2 ms** |
-| planner model calls | 13 total (1.3 per task; 3 tasks used the deterministic path) |
-| tasks needing network | 0 / 10 |
-| wall time total | 940.3 s (mean 94 s; inflated by 1.5–3 min lock waits) |
+Local mode's pass ran while another crew benchmark held the screen lock for
+long stretches (wall times include minute-scale lock waits, hence 940 s vs
+477 s for cloud). The hybrid pass started under the same contention and its
+E11 row, T21/T24 re-runs ran on a quiet screen.
 
-Per task: E9 done (instant, 6.7 s), E11 done (template, 3.3 s), T21 done (137 s),
-T26 failed (186 s; local plan typed `目录` into the Go-to-Folder field), E17 done
-(39.9 s), E13 failed (197 s; local plan focused a non-existent `文本框`), T33
-done (4.6 s), E1 failed (204 s; bound Finder window missing after the other
-pass moved it), E5 done (template, 54 s), T24 done (107 s). Lock waiting, not
-the planner, dominates the wall times.
+Per-task outcomes (`done` / `failed` / cause):
 
-**Hybrid / cloud:** only hybrid E11 completed (3/3 steps, template, 0 calls,
-no network); hybrid E9 timed out at 300 s purely waiting for the lock, and the
-remaining hybrid / cloud tasks could not be run cleanly while the other
-benchmark held the screen. No live success number is claimed for those modes;
-their clean comparison is the planner-only table above. To collect them in a
-quiet ~10 min window:
+- **E9 close the Finder window** — done in all three (instant `cmd+w`, 0 calls).
+- **E11 open Notes and search for skyfall** — done in all three (template, 0 calls).
+- **E5 type wave4 line one into …** — done in all three (template, 0 calls).
+- **T21 Calculator 7 plus 8** — local done (1 local call); hybrid failed (5
+  cloud calls, the `+` step refused by the element policy; 225.9 s); cloud
+  failed (2 calls, `+` refused the same way).
+- **T26 Go to Folder archive** — failed in all three; cloud got 4/4 steps but
+  the final key hit a `WindowMismatch` because extra Finder windows (Recents,
+  Google Drive) were open; local typed the wrong Chinese label.
+- **E17 System Settings General → About** — local done (1 call); hybrid failed
+  (3 calls, `General` label not in the tree); cloud done (1 call, 10.9 s).
+- **E13 Preview markup toolbar** — local failed (wrong local label, 3 calls);
+  hybrid and cloud done (1 call each, 12.7 / 13.5 s).
+- **T33 Safari vision lab → home** — done in all three (1 call each).
+- **E1 Finder list view** — failed in all three (`WindowMismatch`: the bound
+  `skyfall-eval` window was missing behind other Finder windows from the
+  shared screen).
+- **T24 Safari alert lab** — local done (2 calls); hybrid done (1 call, 10.4 s);
+  cloud done on the retry (2 calls, 46.6 s; the first run hit ForegroundBusy).
 
-```bash
-python3 experiments/skyfall_modes_eval.py --live --modes hybrid,cloud
-```
-
-The runner resumes already-recorded tasks, uses the suite's setup/reset/restore
-discipline, and writes per-task status, verified steps, step ms, planner calls,
-network flag and wall time into `results/skyfall-modes-live.json`.
+Two harness fixes came out of the live pass: a driver exception
+(`ForegroundBusy`) from `skyfall_agent` is now returned as a JSON failure
+instead of an empty-stdout traceback, and the voice runner's foreground budget
+default is 120 s instead of 60 s.
 
 ## App smoke test
 

@@ -1,0 +1,132 @@
+{
+  "instruction": "open Notes and search for skyfall",
+  "status": "done",
+  "plan_source": "template:notes-search",
+  "plan": {
+    "source": "template:notes-search",
+    "note": "",
+    "steps": [
+      {
+        "action": "open",
+        "app": "Notes"
+      },
+      {
+        "action": "click",
+        "target": "Search",
+        "alternatives": [
+          "Search field",
+          "Search notes",
+          "搜索"
+        ],
+        "app": "Notes"
+      },
+      {
+        "action": "type",
+        "text": "skyfall",
+        "expect": "skyfall"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "open",
+      "verified": true,
+      "reason": "frontmost is 'Notes'",
+      "by": "direct",
+      "calls": 0,
+      "app": "Notes",
+      "receipt": {
+        "app": "Notes",
+        "frontmost": true,
+        "via": "bundle"
+      },
+      "ms": 488.52,
+      "at_ms": 5.2,
+      "index": 0
+    },
+    {
+      "action": "click",
+      "verified": true,
+      "reason": "tree re-read: tree changed, button:'Search' still present (confidence 0.50)",
+      "by": "pruner",
+      "calls": 0,
+      "query": "Search",
+      "target": {
+        "role": "button",
+        "label": "Search",
+        "x": 1011,
+        "y": 155,
+        "w": 29,
+        "h": 36
+      },
+      "outcome": "verified",
+      "cancelled": 0,
+      "observe_ms": 572.365,
+      "decide_ms": 4.867,
+      "act_ms": 213.659,
+      "verify_ms": 279.576,
+      "react_ms": 577.437,
+      "ms": 1070.75,
+      "expect": "",
+      "at_ms": 493.8,
+      "index": 1
+    },
+    {
+      "action": "type",
+      "verified": true,
+      "reason": "read back 'skyfall'",
+      "by": "direct",
+      "calls": 0,
+      "text": "skyfall",
+      "receipt": {
+        "did": "executed",
+        "action": "type",
+        "driver": "macos",
+        "target": "button:'Search'@1025,173 (29x36, ax)",
+        "text": "skyfall",
+        "typed": "skyfall",
+        "characters": 7,
+        "unicode_fallback": 0,
+        "modifiers_before": 0,
+        "modifiers_after": 0,
+        "input_source": {
+          "previous": "com.apple.inputmethod.SCIM.ITABC",
+          "selected": "com.apple.keylayout.ABC",
+          "switched": true
+        },
+        "input_source_restored": {
+          "restored": "com.apple.inputmethod.SCIM.ITABC",
+          "ok": true,
+          "status": 0
+        }
+      },
+      "ms": 598.28,
+      "outcome": "verified",
+      "at_ms": 1564.8,
+      "index": 2
+    }
+  ],
+  "replans": 0,
+  "calls": 0,
+  "reused": false,
+  "flow_id": null,
+  "recorded": false,
+  "reason": "",
+  "log": [
+    "plan (template:notes-search): open Notes; click Search; type skyfall",
+    "step 0 open verified: frontmost is 'Notes'",
+    "step 1 click verified: tree re-read: tree changed, button:'Search' still present (confidence 0.50)",
+    "step 2 type verified: read back 'skyfall'"
+  ],
+  "wall_ms": 2163.35,
+  "reads": 4,
+  "pins_reused": 0,
+  "pins_learned": 0,
+  "summary_id": "",
+  "memory_prefix": "",
+  "planner_calls": 0,
+  "planner_network": false,
+  "planner_backends": [],
+  "planner_ms": [],
+  "wall_seconds": 247.24
+}

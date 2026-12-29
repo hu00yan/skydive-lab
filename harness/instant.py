@@ -213,12 +213,12 @@ _FINDER_TOGGLES = {
     "sidebar": ("Hide Sidebar", ["Show Sidebar"]),
     "侧边栏": ("隐藏边栏", ["隐藏侧边栏", "Show Sidebar", "Hide Sidebar"]),
     "状态栏": ("Hide Status Bar", ["Show Status Bar"]),
-    "路径栏": ("Hide Path Bar", ["Show Path Bar"]),
+    "路径栏": ("Show Path Bar", ["Hide Path Bar"]),
     "工具栏": ("Hide Toolbar", ["Show Toolbar"]),
     "side bar": ("Hide Sidebar", ["Show Sidebar"]),
     "side panel": ("Hide Sidebar", ["Show Sidebar"]),
     "status bar": ("Hide Status Bar", ["Show Status Bar"]),
-    "path bar": ("Hide Path Bar", ["Show Path Bar"]),
+    "path bar": ("Show Path Bar", ["Hide Path Bar"]),
     "toolbar": ("Hide Toolbar", ["Show Toolbar"]),
 }
 _VIEW_KEYS = {"list": "2", "column": "3", "gallery": "4", "icon": "1"}

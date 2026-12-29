@@ -2330,7 +2330,12 @@ class SkyfallAgent:
                                         reason="stored flow went stale and no fresh plan")
                 repaired = self.planner.replan(instruction, plan, index, outcome)
                 if repaired is not None and repaired.steps:
-                    plan.steps[index:index + 1] = list(repaired.steps)
+                    # The replan answers with the failed step *and what follows
+                    # it* (REPLAN_PROMPT), so it replaces the tail: keeping the
+                    # old later steps re-ran an action the plan already covered
+                    # (080: a replanned "click Hard disks" followed by the
+                    # original "click 硬盘" flipped the checkbox back off).
+                    plan.steps[index:] = list(repaired.steps)
                     replans += 1
                     self._task_write(plan_rev=replans,
                                      next_hint=("replan: " + str(reason))[:120])

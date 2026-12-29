@@ -2836,7 +2836,17 @@ class SkyfallAgent:
                     self.device.act("press", opposite)
                 except Exception:  # noqa: BLE001
                     return None
-                time.sleep(0.4)
+                # The menu label flips only once Finder has applied the press:
+                # wait for the requested item to appear before pressing again.
+                wanted = (query or "").strip().lower()
+                for _ in range(10):
+                    time.sleep(0.25)
+                    try:
+                        now = list(menu() or [])
+                    except Exception:  # noqa: BLE001
+                        break
+                    if any((e.label or "").strip().lower() == wanted for e in now):
+                        break
                 again = self._menu_click(step, query, allow_toggle=False)
                 if again is not None:
                     again["reason"] = (f"menu offered {opposite.label!r}, so the state was "

@@ -356,6 +356,84 @@ class StdinHotkeyTests(unittest.TestCase):
         self.assertTrue(hotkeys.exhausted)
 
 
+class PlannerFallbackTests(unittest.TestCase):
+    def test_second_provider_is_tried_when_the_first_is_unplanned(self):
+        calls: list[str] = []
+
+        def fake_run(cmd, **kwargs):
+            provider = kwargs["env"].get("SKYFALL_PLANNER_PROVIDER")
+            calls.append(provider)
+            payload = {"status": "unplanned", "reason": "no template or model produced a plan: planner model x: HTTP Error 502"}
+            if provider == "magpie":
+                payload = {"status": "done", "steps": [{"action": "open", "verified": True}],
+                           "plan_source": "model", "wall_ms": 12.0}
+            return subprocess.CompletedProcess(args=cmd, returncode=0, stdout=json.dumps(payload),
+                                               stderr="")
+
+        runner = AgentRunner(mode="cloud", provider="antseed,magpie", run=fake_run)
+        outcome = runner("open the settings window and turn on dark mode")
+        self.assertEqual(calls, ["antseed", "magpie"])
+        self.assertEqual(outcome.status, "done")
+
+    def test_single_provider_does_not_fall_back(self):
+        calls: list[str] = []
+
+        def fake_run(cmd, **kwargs):
+            calls.append(kwargs["env"].get("SKYFALL_PLANNER_PROVIDER"))
+            return subprocess.CompletedProcess(
+                args=cmd, returncode=0,
+                stdout=json.dumps({"status": "unplanned", "reason": "no template"}), stderr="")
+
+        outcome = AgentRunner(mode="cloud", provider="antseed", run=fake_run)("whatever")
+        self.assertEqual(calls, ["antseed"])
+        self.assertEqual(outcome.status, "unplanned")
+
+
+class PlannerDefaultTests(unittest.TestCase):
+    def test_runner_sets_the_antseed_provider_env(self):
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            seen["env"] = kwargs.get("env")
+            return subprocess.CompletedProcess(args=cmd, returncode=0,
+                                               stdout=json.dumps({"status": "done", "steps": []}),
+                                               stderr="")
+
+        runner = AgentRunner(mode="cloud", provider="antseed", run=fake_run)
+        runner("open the notes app")
+        self.assertEqual(seen["env"].get("SKYFALL_PLANNER_PROVIDER"), "antseed")
+        self.assertIn("--mode", runner.command("x"))
+
+    def test_runner_provider_none_leaves_env_alone(self):
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            seen["env"] = kwargs.get("env")
+            return subprocess.CompletedProcess(args=cmd, returncode=0,
+                                               stdout=json.dumps({"status": "done", "steps": []}),
+                                               stderr="")
+
+        import os as _os
+        saved = _os.environ.pop("SKYFALL_PLANNER_PROVIDER", None)
+        try:
+            AgentRunner(mode=None, provider=None, run=fake_run)("x")
+        finally:
+            if saved is not None:
+                _os.environ["SKYFALL_PLANNER_PROVIDER"] = saved
+        self.assertNotIn("SKYFALL_PLANNER_PROVIDER", seen["env"])
+
+    def test_unplanned_done_event_carries_a_hint(self):
+        session = FakeSession(final=Transcript("make me a sandwich"))
+        runner = FakeRunner(AgentOutcome("make me a sandwich", status="unplanned",
+                                         reason="no template or model produced a plan"))
+        loop = VoiceCommandLoop(ListHotkeys(["press"]), lambda: session, runner)
+        events = loop.run(max_instructions=1)
+        done = [e for e in events if e["kind"] == "done"][-1]
+        self.assertEqual(done["status"], "unplanned")
+        self.assertIn("hint", done)
+        self.assertIn("open the notes app", done["hint"])
+
+
 class RunnerTests(unittest.TestCase):
     def test_command_offline_flags(self):
         cmd = AgentRunner(live=False).command("open the notes app")

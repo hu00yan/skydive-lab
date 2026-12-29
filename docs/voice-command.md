@@ -201,6 +201,33 @@ Whisper writes app names the way they sound ("text edit") — `clean_transcript`
 maps that back to `TextEdit` before planning. Other utterances are
 *unplanned* (u2–u4).
 
+## Planning: template fast path -> free-form -> unplanned fallback
+
+The voice CLI (`listen`, `once`, `tools/skydive`) now defaults to
+`--mode cloud --provider antseed,magpie`:
+
+1. **Template fast path** — the instant grammar and the strict templates above
+   plan without a model call (0 network, ~ms).
+2. **Free-form planner** — anything else goes to the plan-level `ModelPlanner`
+   (same `skyfall_modes.build_planner` path the app uses). First provider:
+   the local **Antseed** gateway (`http://127.0.0.1:8379/v1`, model
+   `nvidia-nemotron-3.5-lightning-30b-a3b` — the gateway renamed it from the
+   dashed `-3-5-` id; `~/.config/antseed/key.txt`). If that provider returns
+   an error, the runner tries the next one in the list — **magpie**, i.e.
+   Magpie's free `prime-inference/PrimeIntellect/INTELLECT-4-free` (slow:
+   ~9 s per plan, up to ~100 s for a replan).
+3. **Unplanned fallback** — if no provider produced a plan the loop emits
+   `done` with `status: "unplanned"`, a `hint` string ("try: ..." with the four
+   example phrases) and the planner's error in `reason`; the pill shows
+   `⚠︎ unplanned: ...`; nothing is acted on (no pointer, no keys); the loop is
+   back to idle and the next press starts a fresh attempt.
+
+2026-12-29 state of the backends: the Antseed workspace was out of credits
+(every request `antseed_buyer_fault`), so every free-form plan in that window
+went through the Magpie fallback. Planned-by-model rate on the 20-utterance
+chain bench (when Antseed still answered): 19/20 planned, 1 unplanned; planner
+call p50 1.2 s / p95 2.0 s.
+
 ## Demo run
 
 `python3 experiments/voice_demo.py --live --min-idle 0` (the Mac is ours)
@@ -212,11 +239,9 @@ WAVs in `~/.capy/work/skydive-voice/fixtures/` (say + afconvert, 16 kHz mono).
 
 ## Known gaps
 
-- **Templates only.** The templates above are the whole vocabulary; anything
-  else is *unplanned*. Free-form speech needs the plan-level `ModelPlanner`
-  wired into `skyfall_agent`'s CLI (via the local Magpie gateway, ~1–5 s per
-  plan on a free model). That is the next piece of work, not a tweak to this
-  loop.
+- **Free-form plans depend on the model backend.** Antseed was out of credits
+  on 2026-12-29; the Magpie fallback works but is slow (~9 s+ per plan), and a
+  bad reply ends as *unplanned* (see the fallback above).
 - No spoken confirmation (TTS) and no sound cue; the pill is the only feedback.
 - Whisper's trailing period is stripped everywhere, including the body of a
   `type` instruction.

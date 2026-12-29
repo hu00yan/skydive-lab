@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import queue
 import re
 import subprocess
@@ -147,6 +148,8 @@ class HotkeyProcess:
         self._queue: queue.Queue = queue.Queue()
         self._reader: threading.Thread | None = None
         self.presses = 0
+        self.presses_mono: list[float] = []
+        self.presses_unix: list[float] = []
         self.stderr: list[dict] = []
         self.error: str = ""
 
@@ -184,6 +187,9 @@ class HotkeyProcess:
                     continue
                 if msg.get("type") == "press":
                     self.presses += 1
+                    self.presses_mono.append(time.perf_counter())
+                    if msg.get("at") is not None:
+                        self.presses_unix.append(float(msg["at"]))
                     self._queue.put("press")
         except ValueError:      # pipe closed under the reader on shutdown
             return
@@ -432,12 +438,26 @@ class AgentOutcome:
         }
 
 
+EXAMPLE_INSTRUCTIONS = (
+    "open the notes app",
+    "open the documents folder in Finder",
+    "TextEdit, new document, type hello from skydive",
+    "search notes for skyfall",
+)
+
+
+def unplanned_hint() -> str:
+    """Fallback after neither template nor planner produced a plan: say one of these."""
+    return "try: " + "; ".join(f'"{e}"' for e in EXAMPLE_INSTRUCTIONS)
+
+
 class AgentRunner:
     """Runs one instruction through `python -m harness.skyfall_agent`."""
 
     def __init__(self, *, live: bool = False, min_idle: int = 300, budget: float = 120.0,
                  max_replans: int = 2, flows: str | None = "none",
                  mode: str | None = None, config: str | Path | None = None,
+                 provider: str | None = "antseed",
                  python: str = sys.executable, cwd: str | Path = REPO_ROOT,
                  timeout_s: float = 240.0,
                  run: Callable[..., subprocess.CompletedProcess] = subprocess.run):
@@ -448,6 +468,8 @@ class AgentRunner:
         self.flows = flows
         self.mode = mode
         self.config = str(config) if config else None
+        self.provider = provider
+        self.providers = [p.strip() for p in str(provider or "").split(",") if p.strip()]
         self.python = python
         self.cwd = str(cwd)
         self.timeout_s = timeout_s
@@ -467,10 +489,24 @@ class AgentRunner:
         return cmd
 
     def __call__(self, instruction: str) -> AgentOutcome:
+        if not self.providers:
+            return self._invoke(instruction, None)
+        outcome = None
+        for provider in self.providers:
+            outcome = self._invoke(instruction, provider)
+            if outcome.status == "unplanned" and len(self.providers) > 1:
+                continue        # the planner backend failed; try the next provider
+            return outcome
+        return outcome or AgentOutcome(instruction, status="error", reason="no provider")
+
+    def _invoke(self, instruction: str, provider: str | None) -> AgentOutcome:
         t0 = time.perf_counter()
+        env = dict(os.environ)
+        if provider:
+            env["SKYFALL_PLANNER_PROVIDER"] = provider
         try:
             res = self._run(self.command(instruction), cwd=self.cwd, capture_output=True,
-                            text=True, timeout=self.timeout_s)
+                            text=True, timeout=self.timeout_s, env=env)
         except subprocess.TimeoutExpired:
             return AgentOutcome(instruction, status="error",
                                 reason=f"agent timed out after {self.timeout_s:.0f} s",
@@ -634,8 +670,11 @@ class VoiceCommandLoop:
         self.last = outcome
         self.finished += 1
         self.state = IDLE
-        self._emit({"kind": "done", "elapsed_ms": round((self.clock() - started) * 1000.0, 1),
-                    **outcome.as_dict()})
+        event = {"kind": "done", "elapsed_ms": round((self.clock() - started) * 1000.0, 1),
+                 **outcome.as_dict()}
+        if outcome.status == "unplanned":
+            event["hint"] = unplanned_hint()
+        self._emit(event)
         self.hotkeys.poll()   # presses that arrived while acting are ignored
 
     def _on_hotkey(self, event: str) -> None:
@@ -679,13 +718,15 @@ class VoiceCommandLoop:
 
 def run_once(wav: str | Path, *, live: bool = False, min_idle: int = 300,
              silence_ms: float = 420.0, engine=None, runner=None,
-             mode: str | None = None, config: str | Path | None = None) -> list[dict]:
+             mode: str | None = "cloud", config: str | Path | None = None,
+             provider: str | None = "antseed") -> list[dict]:
     """One WAV as if it had been spoken after a hotkey press."""
     engine = engine or discover_engine()
     make_session = lambda: AudioListenSession(  # noqa: E731
         engine, lambda: WavCapture(wav, realtime=False), silence_ms=silence_ms)
     hotkeys = ListHotkeys(["press"])
-    runner = runner or AgentRunner(live=live, min_idle=min_idle, mode=mode, config=config)
+    runner = runner or AgentRunner(live=live, min_idle=min_idle, mode=mode, config=config,
+                                   provider=provider)
     loop = VoiceCommandLoop(hotkeys, make_session, runner, listen_timeout_s=30.0)
     return loop.run(max_instructions=1)
 
@@ -693,7 +734,8 @@ def run_once(wav: str | Path, *, live: bool = False, min_idle: int = 300,
 def run_listen(*, live: bool, min_idle: int, key: str, mods: str,
                engine=None, runner=None, emit=None, hud: bool = False,
                hotkeys: Hotkeys | None = None, make_session=None,
-               mode: str | None = None, config: str | Path | None = None) -> list[dict]:
+               mode: str | None = "cloud", config: str | Path | None = None,
+               provider: str | None = "antseed") -> list[dict]:
     engine = engine or discover_engine()
     if hotkeys is None:
         binary = ensure_hotkey_binary()
@@ -713,7 +755,8 @@ def run_listen(*, live: bool, min_idle: int, key: str, mods: str,
 
         emit = emit_both
     try:
-        runner = runner or AgentRunner(live=live, min_idle=min_idle, mode=mode, config=config)
+        runner = runner or AgentRunner(live=live, min_idle=min_idle, mode=mode, config=config,
+                                   provider=provider)
         loop = VoiceCommandLoop(hotkeys, make_session, runner, emit=emit)
         return loop.run()
     finally:
@@ -727,6 +770,8 @@ def _print_event(event: dict) -> None:
         print(f"heard: {event.get('text')}  (stt {event.get('stt_ms', 0):.0f} ms)")
     elif kind == "done":
         print(event.get("summary", ""))
+        if event.get("hint"):
+            print(f"  {event['hint']}")
     elif kind == "error":
         print(f"error: {event.get('reason')}")
     sys.stdout.flush()
@@ -741,7 +786,11 @@ def main(argv: list[str] | None = None) -> int:
     once.add_argument("--live", action="store_true", help="act on the real screen")
     once.add_argument("--min-idle", type=int, default=300)
     once.add_argument("--json", action="store_true")
-    once.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"))
+    once.add_argument("--mode", default="cloud", choices=("local", "hybrid", "cloud"),
+                      help="cloud (default): template fast path, then the model planner")
+    once.add_argument("--provider", default="antseed,magpie",
+                      help="cloud planner provider, or a comma list to fall back through "
+                           "(default antseed,magpie)")
     once.add_argument("--config", default=None)
 
     listen = sub.add_parser("listen", help="the hotkey loop")
@@ -753,8 +802,11 @@ def main(argv: list[str] | None = None) -> int:
     listen.add_argument("--no-hud", action="store_true", help="no status pill on screen")
     listen.add_argument("--stdin-hotkeys", action="store_true",
                         help="debug: a press per stdin line instead of the global hotkey")
-    listen.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"),
-                        help="planning mode (default: config, else deterministic only)")
+    listen.add_argument("--mode", default="cloud", choices=("local", "hybrid", "cloud"),
+                        help="cloud (default): template fast path, then the model planner")
+    listen.add_argument("--provider", default="antseed,magpie",
+                        help="cloud planner provider, or a comma list to fall back through "
+                             "(default antseed,magpie)")
     listen.add_argument("--config", default=None, help="Skyfall config JSON")
 
     probe_p = sub.add_parser("probe", help="engine, model, mode and hotkey helper status")
@@ -777,7 +829,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "once":
         events = run_once(args.wav, live=args.live, min_idle=args.min_idle,
-                          mode=args.mode, config=args.config)
+                          mode=args.mode, config=args.config, provider=args.provider)
     else:
         def emit(event: dict) -> None:
             if args.json:
@@ -788,7 +840,7 @@ def main(argv: list[str] | None = None) -> int:
                             key=args.key, mods=args.mods, emit=emit,
                             hud=not args.no_hud and not args.json,
                             hotkeys=StdinHotkeys() if args.stdin_hotkeys else None,
-                            mode=args.mode, config=args.config)
+                            mode=args.mode, config=args.config, provider=args.provider)
 
     if args.json and args.cmd == "once":
         for event in events:

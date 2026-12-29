@@ -1639,6 +1639,108 @@ class MenuChurnDevice(DemoDevice):
         return super().act(action, element, text)
 
 
+class ToggleMenuDevice(MenuPreviewDevice):
+    """Finder whose View menu offers the opposite of the requested Show/Hide item."""
+
+    def __init__(self):
+        super().__init__()
+        self.app = "Finder"
+        self.pathbar = True
+
+    def observe(self):
+        out = [Element("window", "Recents", 0, 0, 400, 30, "code")]
+        if self.pathbar:
+            out.append(Element("text", "Macintosh HD > Users > huyan00", 0, 30, 300, 16, "code"))
+        return out
+
+    def menu_elements(self):
+        label = "Hide Path Bar" if self.pathbar else "Show Path Bar"
+        return [Element("menuitem", label, 0, 0, 0, 0, "ax", 1.0, {"menu": True})]
+
+    def act(self, action, element=None, text=""):
+        if element is not None and element.label in ("Hide Path Bar", "Show Path Bar") \
+                and action in ("click", "press"):
+            self.pathbar = not self.pathbar
+            self.actions.append({"action": action, "target": element.label})
+            return {"did": "executed", "action": action}
+        return super().act(action, element, text)
+
+
+class MenuToggleTests(unittest.TestCase):
+    def test_a_show_query_on_an_offering_hide_menu_toggles_twice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = ToggleMenuDevice()
+            plan = Plan([PlanStep("click", "Show Path Bar")], source="script")
+            agent = SkyfallAgent(device, planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            agent.run("show the path bar")
+            self.assertTrue(device.pathbar)
+            self.assertEqual([a["target"] for a in device.actions],
+                             ["Hide Path Bar", "Show Path Bar"])
+
+    def test_the_requested_item_is_pressed_once_when_it_is_offered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = ToggleMenuDevice()
+            device.pathbar = False
+            plan = Plan([PlanStep("click", "Show Path Bar")], source="script")
+            agent = SkyfallAgent(device, planner=ScriptPlanner(plan),
+                                 library=JsonlFlowLibrary(Path(tmp) / "flows.jsonl"))
+            result = agent.run("show the path bar")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertTrue(device.pathbar)
+            self.assertEqual([a["target"] for a in device.actions], ["Show Path Bar"])
+
+
+class PlannerGatewayTests(unittest.TestCase):
+    def test_planner_call_gives_up_within_its_deadline(self):
+        import time as _time
+        from unittest import mock
+        from harness.skyfall_agent import magpie_complete
+
+        def hang(req, timeout=None):
+            raise OSError("timed out")
+
+        with mock.patch("urllib.request.urlopen", side_effect=hang):
+            complete = magpie_complete("primary", timeout=1.0, retries=4,
+                                       deadline=3.0, backoff=0.01)
+            t0 = _time.monotonic()
+            with self.assertRaises(RuntimeError) as ctx:
+                complete("hi")
+            self.assertLess(_time.monotonic() - t0, 6.0)
+            self.assertIn("gave up", str(ctx.exception))
+
+    def test_planner_falls_back_to_the_second_model(self):
+        from unittest import mock
+        from harness.skyfall_agent import magpie_complete
+
+        seen = []
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps({"choices": [{"message": {
+                    "content": "{\"steps\": []}"}}]}).encode()
+
+        def fake(req, timeout=None):
+            model = json.loads(req.data.decode())["model"]
+            seen.append(model)
+            if model == "primary":
+                raise OSError("timed out")
+            return Resp()
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake):
+            complete = magpie_complete("primary", timeout=1.0, retries=2, deadline=10.0,
+                                       fallback_model="backup", backoff=0.01)
+            out = complete("hi")
+        self.assertEqual(seen, ["primary", "primary", "backup"])
+        self.assertIn("steps", out)
+
+
 class HardSuiteFixTests(unittest.TestCase):
     def test_a_click_on_an_already_selected_item_verifies_as_a_noop(self):
         with tempfile.TemporaryDirectory() as tmp:

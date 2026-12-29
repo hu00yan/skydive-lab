@@ -1979,6 +1979,14 @@ class SkyfallAgent:
         except Exception:  # noqa: BLE001 - task state must not break the run
             pass
 
+    def _planner_error(self) -> str:
+        planners = getattr(self.planner, "planners", [self.planner])
+        errors: list[str] = []
+        for planner in planners:
+            errors.extend(getattr(planner, "errors", None) or [])
+
+        return str(errors[-1]) if errors else ""
+
     def _plan(self, instruction: str) -> Plan | None:
         try:
             return self.planner.plan(instruction, prefix=self._prefix)
@@ -2229,8 +2237,10 @@ class SkyfallAgent:
             from . import instant
             return instant.run_scroll_x(self, instruction, plan, started, log)
         if plan is None or not plan.steps:
+            detail = self._planner_error()
             return self._finish(instruction, "unplanned", started, log,
-                                reason="no template or model produced a plan")
+                                reason="no template or model produced a plan"
+                                       + (f": {detail}" if detail else ""))
         log.append(f"plan ({plan.source}): " + "; ".join(
             f"{s.action} {s.target or s.text or s.app}" for s in plan.steps))
         self._task_write(goal=instruction, plan_rev=0, committed_step=0, status="active")
@@ -2774,7 +2784,30 @@ class SkyfallAgent:
                 out.append(re.sub(re.escape(old), new, query.strip(), flags=re.I))
         return out
 
-    def _menu_click(self, step: PlanStep, query: str) -> dict | None:
+    TOGGLE_PAIRS = (("show ", "hide "), ("hide ", "show "),
+                    ("\u663e\u793a", "\u9690\u85cf"), ("\u9690\u85cf", "\u663e\u793a"))
+
+    @classmethod
+    def _toggle_opposite(cls, query: str, elements: list[Element]) -> Element | None:
+        """The other half of a Show/Hide menu pair, when the query itself is absent.
+
+        Finder's View menu carries one of "Show Path Bar" / "Hide Path Bar",
+        whichever is the opposite of the current state. A plan that asks for
+        "Show Path Bar" while the menu offers "Hide Path Bar" means the feature
+        is already on; pressing the Hide item would switch it off.
+        """
+        low = (query or "").strip().lower()
+        raw = query or ""
+        for mine, theirs in cls.TOGGLE_PAIRS:
+            if low.startswith(mine) or raw.startswith(mine):
+                wanted = theirs + (low[len(mine):] if low.startswith(mine) else raw[len(mine):])
+                for el in elements:
+                    if (el.label or "").strip().lower() == wanted.strip().lower():
+                        return el
+        return None
+
+    def _menu_click(self, step: PlanStep, query: str,
+                    allow_toggle: bool = True) -> dict | None:
         """Press a menu-bar item by name; the window tree carries no menubar items."""
         menu = getattr(self.device, "menu_elements", None)
         if not callable(menu):
@@ -2785,6 +2818,30 @@ class SkyfallAgent:
             return None
         if not elements:
             return None
+        exact = [e for e in elements
+                 if (e.label or "").strip().lower() == (query or "").strip().lower()]
+        if not exact and allow_toggle:
+            opposite = self._toggle_opposite(query, elements)
+            if opposite is not None:
+                # "Show X" asked of a menu that offers "Hide X": the feature is
+                # already on, and the fuzzy matcher would press the Hide item
+                # (the word "show" is a light word, so only X is compared).
+                # Flip it off, then press the item that now reads "Show X".
+                try:
+                    self.device.act("press", opposite)
+                except Exception:  # noqa: BLE001
+                    return None
+                time.sleep(0.4)
+                again = self._menu_click(step, query, allow_toggle=False)
+                if again is not None:
+                    again["reason"] = (f"menu offered {opposite.label!r}, so the state was "
+                                       f"already on; toggled it off then on: {again['reason']}")
+                    again["by"] = "menu"
+                    return again
+                return _step_outcome(
+                    step.action, True,
+                    f"menu offered {opposite.label!r} for {query!r}: that state was already "
+                    f"on, so the toggle was flipped off", by="menu", _element=opposite)
         try:
             choice = self.policy.choose(query, elements)
         except Exception:  # noqa: BLE001
@@ -3638,31 +3695,56 @@ def _print_result(result: AgentResult, as_json: bool,
 
 
 def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
-                    max_tokens: int = 3000, timeout: float = 180.0,
-                    retries: int = 5) -> Callable[[str], str]:
-    """`complete(prompt) -> str` for the local Magpie gateway (no API key)."""
+                    max_tokens: int = 3000, timeout: float = 45.0,
+                    retries: int = 3, deadline: float = 120.0,
+                    fallback_model: str | None = None,
+                    backoff: float = 1.5) -> Callable[[str], str]:
+    """`complete(prompt) -> str` for the local Magpie gateway (no API key).
+
+    Bounded in wall time: every request has its own `timeout`, retries back
+    off exponentially, and the whole call gives up after `deadline` seconds so
+    a hung gateway is reported as a failed planner call (a decidable result)
+    instead of eating the task's whole budget. `fallback_model` is one last
+    attempt on another model when the primary never answered.
+    """
     import urllib.error
     import urllib.request
 
     url = base_url.rstrip("/") + "/chat/completions"
 
-    def complete(prompt: str) -> str:
-        body = json.dumps({"model": model,
+    def _call(prompt: str, which: str, tokens: int, wait: float) -> str:
+        body = json.dumps({"model": which,
                            "messages": [{"role": "user", "content": prompt}],
-                           "max_tokens": max_tokens,
+                           "max_tokens": tokens,
                            "temperature": 0}).encode("utf-8")
+        req = urllib.request.Request(
+            url, data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=wait) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return (data["choices"][0]["message"].get("content") or "")
+
+    def complete(prompt: str) -> str:
+        started = time.monotonic()
         last: Exception | None = None
-        for attempt in range(retries):
+        for attempt in range(max(1, retries)):
+            left = deadline - (time.monotonic() - started)
+            if left <= 1.0:
+                break
             try:
-                req = urllib.request.Request(
-                    url, data=body, headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                return (data["choices"][0]["message"].get("content") or "")
-            except (urllib.error.HTTPError, urllib.error.URLError, OSError) as exc:
+                return _call(prompt, model, max_tokens, min(timeout, left))
+            except (urllib.error.HTTPError, urllib.error.URLError, OSError,
+                    ValueError, KeyError, IndexError) as exc:
                 last = exc
-                time.sleep(3.0 * (attempt + 1))
-        raise RuntimeError(f"planner model {model}: {last}")
+                time.sleep(max(0.0, min(backoff * (2 ** attempt), 8.0)))
+        left = deadline - (time.monotonic() - started)
+        if fallback_model and fallback_model != model and left > 1.0:
+            try:
+                return _call(prompt, fallback_model, max_tokens, min(timeout, left))
+            except (urllib.error.HTTPError, urllib.error.URLError, OSError,
+                    ValueError, KeyError, IndexError) as exc:
+                last = exc
+        raise RuntimeError(f"planner model {model}: {type(last).__name__}: {last} "
+                           f"(gave up after {time.monotonic() - started:.0f}s)")
 
     return complete
 
@@ -3718,6 +3800,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--planner-base-url", default=os.environ.get(
         "SKYFALL_PLANNER_BASE_URL", "http://127.0.0.1:3425/v1"))
     parser.add_argument("--planner-max-tokens", type=int, default=3000)
+    parser.add_argument("--planner-timeout", type=float, default=45.0,
+                        help="seconds one planner request may take")
+    parser.add_argument("--planner-retries", type=int, default=3)
+    parser.add_argument("--planner-deadline", type=float, default=120.0,
+                        help="seconds the whole planner call may take before it gives up")
+    parser.add_argument("--planner-fallback-model", default=os.environ.get(
+        "SKYFALL_PLANNER_FALLBACK_MODEL", ""),
+        help="second model tried once when the primary never answered")
     parser.add_argument("--planner-steps", type=int, default=6)
     parser.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"),
                         help="Skyfall planning mode: deterministic fast path first, then "
@@ -3736,7 +3826,11 @@ def main(argv: list[str] | None = None) -> int:
         planner = CompositePlanner(
             TemplatePlanner(),
             ModelPlanner(magpie_complete(args.planner_model, args.planner_base_url,
-                                         args.planner_max_tokens),
+                                         args.planner_max_tokens,
+                                         timeout=args.planner_timeout,
+                                         retries=args.planner_retries,
+                                         deadline=args.planner_deadline,
+                                         fallback_model=args.planner_fallback_model or None),
                          max_steps=args.planner_steps))
     elif args.mode or args.config:
         from .skyfall_modes import PlannerStats, build_planner, load_config

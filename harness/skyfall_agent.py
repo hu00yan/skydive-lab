@@ -3713,7 +3713,7 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
                     max_tokens: int = 3000, timeout: float = 45.0,
                     retries: int = 3, deadline: float = 120.0,
                     fallback_model: str | None = None,
-                    fallback_max_tokens: int = 2000,
+                    fallback_max_tokens: int = 4000,
                     backoff: float = 1.5) -> Callable[[str], str]:
     """`complete(prompt) -> str` for the local Magpie gateway (no API key).
 
@@ -3744,10 +3744,11 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
         last: Exception | None = None
         routes: list[tuple[str, int]] = [(model, max_tokens)]
         if fallback_model and fallback_model != model:
-            # A backup model is asked for a short answer: the plan is a few
-            # hundred tokens of JSON, and a big max_tokens makes a free
-            # provider hang (measured 2026-12-30: opencode-zen deepseek answered
-            # 5/5 prompts at 2000 tokens in 2-15 s, 2 of 3 timed out at 16000).
+            # The backup gets a bounded answer: the plan is a few hundred
+            # tokens of JSON, and a large max_tokens makes a free provider hang
+            # (measured 2026-12-30: opencode-zen deepseek timed out 2/3 at 16000;
+            # at 2000 its JSON was sometimes cut off, at 4000 it answered in
+            # 6-24 s with complete JSON).
             backup = (fallback_model, min(max_tokens, fallback_max_tokens))
             routes.extend([backup, backup, (model, max_tokens)])
         else:
@@ -3757,7 +3758,11 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
             if left <= 1.0:
                 break
             try:
-                return _call(prompt, which, tokens, min(timeout, left))
+                text = _call(prompt, which, tokens, min(timeout, left))
+                if not (text or "").strip():
+                    # an empty answer (a tool-call reply, say) is not a plan
+                    raise ValueError("empty planner reply")
+                return text
             except (urllib.error.HTTPError, urllib.error.URLError, OSError,
                     ValueError, KeyError, IndexError) as exc:
                 last = exc

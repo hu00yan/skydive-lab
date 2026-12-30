@@ -2407,6 +2407,7 @@ class SkyfallAgent:
                                     reason=f"step {index} {step.action} failed: {reason}",
                                     plan=plan)
 
+            self._settle_after_last_step()
             visible, why = self._outcome_check(steps_out)
             if visible:
                 break
@@ -2445,6 +2446,21 @@ class SkyfallAgent:
                               replans=replans, calls=calls, reused=reused,
                               flow_id=flow_id, recorded=recorded, plan=plan)
         return result
+
+    def _settle_after_last_step(self) -> None:
+        """Let a command just submitted in Terminal finish before reporting done.
+
+        The verification of a `key return` comes back as soon as the terminal
+        echoes; a command that takes a second or two (056: `qlmanage ... &
+        sleep 2; printf ... > confirm.txt`) would still be running when the
+        evaluator reads the disk.
+        """
+        try:
+            front = str(self.device.frontmost() or "").lower()
+        except Exception:  # noqa: BLE001
+            return
+        if "terminal" in front:
+            time.sleep(2.0)
 
     def _outcome_check(self, steps_out: list[dict]) -> tuple[bool, str]:
         """After the last step: is there an outcome on screen at all?

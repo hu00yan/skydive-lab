@@ -436,7 +436,8 @@ class PlannerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan_step_from_dict({"action": "open"})
         ok = plan_step_from_dict({"action": "click", "target": "下载"})
-        self.assertEqual(ok.queries(), ["下载"])
+        self.assertEqual(ok.queries()[0], "下载")
+        self.assertIn("Downloads", ok.queries())
 
     def test_composite_prefers_template_then_model(self):
         model = ModelPlanner(lambda prompt: json.dumps(
@@ -1689,6 +1690,18 @@ class MenuToggleTests(unittest.TestCase):
             self.assertEqual(result.status, "done", result.reason)
             self.assertTrue(device.pathbar)
             self.assertEqual([a["target"] for a in device.actions], ["Show Path Bar"])
+
+
+class LabelAliasTests(unittest.TestCase):
+    def test_chinese_ui_labels_become_english_queries(self):
+        from harness.skyfall_agent import label_aliases
+        self.assertEqual(label_aliases("\u91cd\u65b0\u547d\u540d 3 \u4e2a\u9879\u76ee\u2026"),
+                         ["Rename 3 Items\u2026", "Rename 3 Items"])
+        self.assertEqual(label_aliases("\u7ea2\u8272"), ["Red"])
+        self.assertEqual(label_aliases("Rename"), [])
+        step = PlanStep("click", target="\u6807\u7b7e")
+        self.assertIn("Tags", step.queries())
+        self.assertEqual(step.queries()[0], "\u6807\u7b7e")
 
 
 class PlannerGatewayTests(unittest.TestCase):

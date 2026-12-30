@@ -431,6 +431,10 @@ class PlanStep:
         for query in [self.target, *self.alternatives]:
             if query and query not in out:
                 out.append(query)
+        for query in list(out):
+            for alias in label_aliases(query):
+                if alias not in out:
+                    out.append(alias)
         return out
 
     def as_dict(self) -> dict:
@@ -791,6 +795,60 @@ def _parse_plan_json(raw: str) -> list[dict]:
     if not isinstance(steps, list) or not steps:
         raise ValueError("JSON has no non-empty 'steps' list")
     return [_coerce_step_dict(s) for s in steps if isinstance(s, dict)]
+
+
+_ZH_EN_LABELS = {
+    "\u91cd\u65b0\u547d\u540d": "Rename", "\u91cd\u547d\u540d": "Rename",
+    "\u65b0\u5efa\u6587\u4ef6\u5939": "New Folder", "\u65b0\u5efa\u6587\u7a3f": "New Document",
+    "\u65b0\u5efa\u6807\u7b7e\u9875": "New Tab", "\u65b0\u5efa\u7a97\u53e3": "New Window",
+    "\u9879\u76ee": "Items", "\u663e\u793a\u7b80\u4ecb": "Get Info", "\u7b80\u4ecb": "Get Info",
+    "\u5236\u4f5c\u66ff\u8eab": "Make Alias", "\u521b\u5efa\u66ff\u8eab": "Make Alias",
+    "\u79fb\u5230\u5e9f\u7eb8\u7bd3": "Move to Trash", "\u5feb\u901f\u67e5\u770b": "Quick Look",
+    "\u6807\u7b7e": "Tags", "\u7ea2\u8272": "Red", "\u84dd\u8272": "Blue",
+    "\u9ec4\u8272": "Yellow", "\u7eff\u8272": "Green", "\u6a59\u8272": "Orange",
+    "\u7d2b\u8272": "Purple", "\u663e\u793a": "Show", "\u9690\u85cf": "Hide",
+    "\u8def\u5f84\u680f": "Path Bar", "\u4fa7\u8fb9\u680f": "Sidebar",
+    "\u5de5\u5177\u680f": "Toolbar", "\u72b6\u6001\u680f": "Status Bar",
+    "\u901a\u7528": "General", "\u786c\u76d8": "Hard disks", "\u684c\u9762": "Desktop",
+    "\u4e0b\u8f7d": "Downloads", "\u5e94\u7528\u7a0b\u5e8f": "Applications",
+    "\u6587\u7a3f": "Documents", "\u504f\u597d\u8bbe\u7f6e": "Preferences",
+    "\u8bbe\u7f6e": "Settings", "\u5206\u7ec4\u65b9\u5f0f": "Group By",
+    "\u6392\u5e8f\u65b9\u5f0f": "Sort By", "\u540d\u79f0": "Name", "\u5927\u5c0f": "Size",
+    "\u79cd\u7c7b": "Kind", "\u4fee\u6539\u65e5\u671f": "Date Modified",
+    "\u7528\u4f5c\u9ed8\u8ba4": "Use as Defaults", "\u7528\u9ed8\u8ba4\u503c": "Use as Defaults",
+    "\u8bbf\u8fbe": "Finder", "\u7ec8\u7aef": "Terminal", "\u6587\u672c\u7f16\u8f91": "TextEdit",
+    "\u9884\u89c8": "Preview", "\u6253\u5f00": "Open", "\u5b58\u50a8": "Save",
+    "\u53d6\u6d88": "Cancel", "\u5173\u95ed": "Close", "\u524d\u5f80": "Go",
+    "\u6587\u4ef6\u5939": "Folder", "\u6587\u4ef6": "File",
+}
+
+_CJK = re.compile(r"[\u4e00-\u9fff]")
+
+
+def label_aliases(query: str) -> list[str]:
+    """English forms of a Chinese UI label, for a tree whose labels are English.
+
+    The planner writes labels in whichever language it likes; Finder's menu
+    here is English. "\u91cd\u65b0\u547d\u540d 3 \u4e2a\u9879\u76ee\u2026" becomes
+    "Rename 3 Items\u2026" (… and the bare form both).
+    """
+    text = (query or "").strip()
+    if not text or not _CJK.search(text):
+        return []
+    out = []
+    translated = text
+    for zh in sorted(_ZH_EN_LABELS, key=len, reverse=True):
+        if zh in translated:
+            translated = translated.replace(zh, " " + _ZH_EN_LABELS[zh] + " ")
+    translated = translated.replace("\u4e2a", " ")  # the classifier: 3 \u4e2a\u9879\u76ee = 3 Items
+    translated = re.sub(r"\s+([\u2026.,;:])", r"\1", translated)
+    translated = re.sub(r"\s+", " ", translated).strip()
+    if translated and translated != text:
+        out.append(translated)
+        bare = translated.rstrip("\u2026. ").strip()
+        if bare and bare != translated:
+            out.append(bare)
+    return out
 
 
 class ModelPlanner:

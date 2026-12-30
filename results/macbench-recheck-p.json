@@ -1,0 +1,107 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "056-finder-quick-look",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Quick Look the file ~/Desktop/kinbench/056-target.txt: open Finder, navigate to or select the file, press spacebar to invoke Quick Look (qlmanage). After triggering Quick Look, write 'quicklook-triggered' to ~/Desktop/kinbench/056-confirm.txt as proof — the eval cannot detect the transient Quick Look overlay window directly.",
+   "prompt_used": "Quick Look the file ~/Desktop/kinbench/056-target.txt: open Finder, navigate to or select the file, press spacebar to invoke Quick Look (qlmanage). After triggering Quick Look, write 'quicklook-triggered' to ~/Desktop/kinbench/056-confirm.txt as proof — the eval cannot detect the transient Quick Look overlay window directly.",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "→ wrote /Users/huyan00/Desktop/kinbench/056-target.txt\n",
+   "eval_rc": 2,
+   "eval_out": "FAIL: confirmation file /Users/huyan00/Desktop/kinbench/056-confirm.txt missing\n",
+   "agent_rc": 0,
+   "agent_wall_s": 66.9,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "t; qlmanage -p ~/Desktop/kinbench/056-target.txt >/dev/null 2>&1 & sleep 2; printf quicklook-triggered > ~/Desktop/kinbench/056-confirm.txt\",\n        \"typed\": \"open -R ~/Desktop/kinbench/056-target.txt; qlmanage -p ~/Desktop/kinbench/056-target.txt >/dev/null 2>&1 & sleep 2; printf quicklook-triggered > ~/Desktop/kinbench/056-confirm.txt\",\n        \"characters\": 179,\n        \"unicode_fallback\": 14,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 4081.88,\n      \"outcome\": \"verified\",\n      \"at_ms\": 60193.1,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1732.86,\n      \"at_ms\": 64275.0,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; focus terminal input prompt; type open -R ~/Desktop/kinbench/056-target.txt; qlmanage -p ~/Desktop/kinbench/056-target.txt >/dev/null 2>&1 & sleep 2; printf quicklook-triggered > ~/Desktop/kinbench/056-confirm.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 focus verified: window target cannot take focus; focused its editable 'shell'\",\n    \"step 2 type verified: read back 'Last login: Tue Dec 29 18:21:07 on ttys001\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nopen ~/Desktop/kinbench/072-recent-target.txt; echo %                           \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nopen ~/Desktop/kinbench/072-recent-target.txt; echo \\\"$HOME/%                    \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ open ~/Desktop/kinbench/072-recent-target.txt; echo \\\"$HOME/Desktop/kinbench/072-recent-target.txt\\\" > ~/Desktop/kinbench/072-opened.txt\\\\n\\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ open -R ~/Desktop/kinbench/056-target.txt; qlmanage -p ~/Desktop/kinbench/056-target.txt >/dev/null 2>&1 & sleep 2; printf quicklook-triggered > ~/Desktop/kinbench/056-confirm.txt\\\\n\\\\n\\\\n\\\\n\\\\n\\\\n'\",\n    \"step 3 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 66008.02,\n  \"reads\": 11,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "064-finder-tag-multiple-colors",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apply both the Yellow and Green color tags to the file ~/Desktop/kinbench/064-multi-tag.txt. Fast path: cerebellum 'finder tag ~/Desktop/kinbench/064-multi-tag.txt yellow green'.",
+   "prompt_used": "Apply both the Yellow and Green color tags to the file ~/Desktop/kinbench/064-multi-tag.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ /Users/huyan00/Desktop/kinbench/064-multi-tag.txt prepared\n",
+   "eval_rc": 1,
+   "eval_out": "tags xml: \nYellow matches: 0, Green matches: 0\nFAIL: need both Yellow and Green tags\n",
+   "agent_rc": 1,
+   "agent_wall_s": 197.9,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [
+    [
+     "open",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ],
+    [
+     "click",
+     null,
+     ""
+    ],
+    [
+     "key",
+     null,
+     ""
+    ]
+   ],
+   "agent_reason": null,
+   "agent_out": "\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"command+shift+G\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"command+shift+G\",\n        \"key\": \"command+shift+G\",\n        \"keycode\": 5,\n        \"flags\": 1179648,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1338.69,\n      \"at_ms\": 66351.8,\n      \"index\": 1\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"command+w\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"command+w\",\n        \"key\": \"command+w\",\n        \"keycode\": 13,\n        \"flags\": 1048576,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 433.02,\n      \"at_ms\": 195417.9,\n      \"index\": 2\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 3 click failed and no replans left: the file named 064-multi-tag.txt in the kinbench Finder window: deterministic declined: no file matches '064multitag txt kinbench finder window'; the pool has ['kinbench']\",\n  \"log\": [\n    \"plan (model): open Finder; key command+shift+G; type /Users/huyan00/Desktop/kinbench/064-multi-tag.txt\\n; key command+i; type Yellow\\nGreen\\n\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"recovery: undo: cleared the field; alternative refocus failed; alternative retype failed\",\n    \"step 2 type failed: read-back failed: Unsupported: '~/Desktop/kinbench/066-target.txt' exposes no readable AXValue; typed text '/Users/huyan00/Desktop/kinbench/064-multi-tag.txt\\\\n' not in the tree text\",\n    \"replan 1: model:replan -> key escape; open the folder ~/Desktop/kinbench in Finder; click the file named 064-multi-tag.txt in the kinbench Finder window; key command+i; type the Tags field in the 064-multi-tag.txt Info window\",\n    \"recovery: alternative menu failed; alternative retype failed\",\n    \"step 2 key failed: tree unchanged after key\",\n    \"replan 2: model:replan -> key command+w; click the file named 064-multi-tag.txt in the kinbench Finder window; key command+i\",\n    \"step 2 key verified: tree changed after key\",\n    \"recovery: undo escape: closed a stray panel; alternative axpress failed; alternative scroll failed; alternative menu failed\",\n    \"step 3 click failed: the file named 064-multi-tag.txt in the kinbench Finder window: deterministic declined: no file matches '064multitag txt kinbench finder window'; the pool has ['kinbench']\"\n  ],\n  \"wall_ms\": 196802.33,\n  \"reads\": 61,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "286-terminal-set-tab-color",
+   "category": "terminal",
+   "difficulty": "T2",
+   "prompt": "Tint the active Terminal tab so its background colour is visibly reddish. Use Shell > Edit Title > Tab Bar Color, Window menu, or change the active profile to one with a red/warm background. Then write 'tab-colored' to ~/Desktop/kinbench/286-confirm.txt. Fast path: cerebellum 'terminal set_tab_color red' (or cerebellum 'terminal edit_profile \"Red Sands\"') followed by cerebellum 'terminal run \"mkdir -p ~/Desktop/kinbench && echo tab-colored > ~/Desktop/kinbench/286-confirm.txt\"'.",
+   "prompt_used": "Tint the active Terminal tab so its background colour is visibly reddish. Use Shell > Edit Title > Tab Bar Color, Window menu, or change the active profile to one with a red/warm background. Then write 'tab-colored' to ~/Desktop/kinbench/286-confirm.txt.",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ Terminal ready, confirm file cleared\n",
+   "eval_rc": 0,
+   "eval_out": "bg rgb: 31342|9509|7659\nPASS: red-dominant tab color\n",
+   "agent_rc": 0,
+   "agent_wall_s": 69.3,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "olored' > ~/Desktop/kinbench/286-confirm.txt\",\n        \"characters\": 218,\n        \"unicode_fallback\": 28,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0,\n        \"input_source\": {\n          \"previous\": \"com.apple.keylayout.ABC\",\n          \"selected\": \"com.apple.keylayout.ABC\",\n          \"switched\": false\n        }\n      },\n      \"ms\": 4897.45,\n      \"outcome\": \"verified\",\n      \"at_ms\": 61946.6,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1685.85,\n      \"at_ms\": 66844.1,\n      \"index\": 3\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Terminal; focus editable area; type osascript -e 'tell application \\\"Terminal\\\" to set current settings of selected tab of front window to settings set \\\"Red Sands\\\"' && mkdir -p ~/Desktop/kinbench && printf 'tab-colored' > ~/Desktop/kinbench/286-confirm.txt; key Return\",\n    \"step 0 open verified: frontmost is 'Terminal'\",\n    \"step 1 focus verified: 'shell' has keyboard focus (confidence 0.90)\",\n    \"step 2 type verified: read back 'Last login: Tue Dec 29 18:21:07 on ttys001\\\\nYou have mail.\\\\nexport https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nopen ~/Desktop/kinbench/072-recent-target.txt; echo %                           \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890\\\\nopen ~/Desktop/kinbench/072-recent-target.txt; echo \\\"$HOME/%                    \\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ open ~/Desktop/kinbench/072-recent-target.txt; echo \\\"$HOME/Desktop/kinbench/072-recent-target.txt\\\" > ~/Desktop/kinbench/072-opened.txt\\\\n\\\\n~ on ☁️  wuyan19981@gmail.com \\\\n❯ open -R ~/Desktop/kinbench/056-target.txt; qlmanage -p ~/Desktop/kinbench/056-target.txt >/dev/null 2>&1 & sleep 2; printf quicklook-triggered > ~/Desktop/kinbench/056-confirm.txt\\\\n[1] 27942\\\\n\\\\n~ on ☁️  wuyan19981@gmail.com took 2s \\\\n✦ ❯ osascript -e \\\\'tell application \\\"Terminal\\\" to set current settings of selected tab of front window to settings set \\\"Red Sands\\\"\\\\' && mkdir -p ~/Desktop/kinbench && printf \\\\'tab-colored\\\\' > ~/Desktop/kinbench/286-confirm.txt\\\\n'\",\n    \"step 3 key verified: tree changed after key (settled)\"\n  ],\n  \"wall_ms\": 68530.1,\n  \"reads\": 30,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 3,
+  "ran": 3,
+  "passed": 1,
+  "pass_rate_slice": 33.3,
+  "pass_rate_strict_379": 0.26,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-p.json"
+ }
+}

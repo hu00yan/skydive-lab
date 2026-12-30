@@ -700,7 +700,7 @@ PLAN_PROMPT = """You plan a short sequence of GUI steps for a macOS computer-use
 Reply with JSON only, no prose:
 {{"steps": [{{"action": "open|click|focus|type|key", "target": "what to click (words, never coordinates)", "text": "text to type or key combo", "app": "app name"}}]}}
 Rules: open launches or focuses an app; click/focus name an element by its visible label;
-type writes the given text into the focused field; keep the plan to at most 5 steps;
+type writes the given text into the focused field; keep the plan to at most {limit} steps;
 never include coordinates. Use Chinese or English labels as they appear on screen.
 Examples:
 - "打开 Finder 的下载文件夹" -> {{"steps": [{{"action": "open", "app": "Finder"}}, {{"action": "click", "target": "下载", "alternatives": ["Downloads"]}}]}}
@@ -807,7 +807,8 @@ class ModelPlanner:
 
     def plan(self, instruction: str, prefix: str = "") -> Plan | None:
         memory = f"{prefix.rstrip()}\n\n" if prefix and prefix.strip() else ""
-        prompt = PLAN_PROMPT.format(instruction=instruction, memory=memory)
+        prompt = PLAN_PROMPT.format(instruction=instruction, memory=memory,
+                                    limit=self.max_steps)
         try:
             steps = _parse_plan_json(self.complete(prompt))
             plan = plan_from_dicts(steps[:self.max_steps], source="model")
@@ -821,7 +822,8 @@ class ModelPlanner:
         prompt = REPLAN_PROMPT.format(
             instruction=instruction, remaining=json.dumps(remaining, ensure_ascii=False),
             failed=json.dumps(plan.steps[index].as_dict(), ensure_ascii=False),
-            reason=failure.get("reason", ""))
+            reason=failure.get("reason", ""),
+            limit=str(self.max_steps))
         try:
             steps = _parse_plan_json(self.complete(prompt))
             return plan_from_dicts(steps[:self.max_steps], source="model:replan")
@@ -2811,6 +2813,24 @@ class SkyfallAgent:
                         return el
         return None
 
+    @staticmethod
+    def _menubar_parent(element: Element, elements: list[Element]) -> Element | None:
+        """The menubar item whose menu holds `element` (by tree path prefix)."""
+        path = tuple((element.meta or {}).get("path") or ())
+        if not path:
+            return None
+        best: Element | None = None
+        best_len = 0
+        for cand in elements:
+            meta = cand.meta or {}
+            if not meta.get("menubar"):
+                continue
+            cpath = tuple(meta.get("path") or ())
+            if cpath and len(cpath) < len(path) and path[:len(cpath)] == cpath \
+                    and len(cpath) > best_len:
+                best, best_len = cand, len(cpath)
+        return best
+
     def _menu_click(self, step: PlanStep, query: str,
                     allow_toggle: bool = True) -> dict | None:
         """Press a menu-bar item by name; the window tree carries no menubar items."""
@@ -2884,6 +2904,28 @@ class SkyfallAgent:
                 time.sleep(0.6)
             except Exception:  # noqa: BLE001
                 pass
+        if not (element.meta or {}).get("menubar"):
+            # A menu item lives in a menu that has to be open for its AXPress
+            # to do anything: press its menubar parent first, re-read the items
+            # and press the one we picked (Finder's View > Show Path Bar is a
+            # no-op when the menu was never opened).
+            parent = self._menubar_parent(element, elements)
+            if parent is not None:
+                try:
+                    self.device.act("press", parent)
+                except Exception:  # noqa: BLE001 - opening the menu is best effort
+                    parent = None
+                if parent is not None:
+                    time.sleep(0.35)
+                    try:
+                        fresh = list(menu() or [])
+                    except Exception:  # noqa: BLE001
+                        fresh = []
+                    wanted = (element.label or "").strip().lower()
+                    again = next((e for e in fresh
+                                  if (e.label or "").strip().lower() == wanted), None)
+                    if again is not None:
+                        element = again
         started = time.perf_counter()
         try:
             receipt = self.device.act("click" if step.action == "click" else "press",
@@ -3835,7 +3877,7 @@ def main(argv: list[str] | None = None) -> int:
         "SKYFALL_PLANNER_FALLBACK_MODEL",
         "opencode-zen-free/deepseek-v4.1-flash-free"),
         help="backup planner model, tried as soon as the primary fails to answer")
-    parser.add_argument("--planner-steps", type=int, default=6)
+    parser.add_argument("--planner-steps", type=int, default=8)
     parser.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"),
                         help="Skyfall planning mode: deterministic fast path first, then "
                              "a local model (local), local then cloud (hybrid), or cloud (cloud)")

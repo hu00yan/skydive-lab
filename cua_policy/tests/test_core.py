@@ -84,6 +84,13 @@ class DeterministicTests(unittest.TestCase):
         self.assertTrue(d.refused)
         self.assertIn("2 candidates", d.reason)
 
+    def test_same_file_name_in_two_windows_takes_the_frontmost(self):
+        tree = [node("back", "image", "kinbench", 750, 321, 72, 72, window_index=1),
+                node("front", "image", "kinbench", 1414, 377, 72, 72, window_index=0)]
+        d = choose("click kinbench", tree)
+        self.assertTrue(d.ok, d.reason)
+        self.assertEqual(d.node_id, "front")
+
     def test_identical_sidebar_rows_take_the_topmost(self):
         tree = [node("fav", "text", "Recents", 428, 285, 60, 16),
                 node("loc", "text", "Recents", 428, 413, 60, 16)]

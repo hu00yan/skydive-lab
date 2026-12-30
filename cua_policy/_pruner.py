@@ -556,15 +556,20 @@ def _identical_choice(matched: list[TreeNode]) -> tuple[TreeNode, str] | None:
         return None
     if len({_role_token(e.role) for e in matched}) != 1:
         return None
-    if _role_token(matched[0].role) not in SAME_TARGET_ROLES:
+    windows = [e.state.get("window_index") for e in matched]
+    in_two_windows = (all(isinstance(w, int) for w in windows)
+                      and len(set(windows)) > 1)
+    if _role_token(matched[0].role) not in SAME_TARGET_ROLES and not in_two_windows:
+        # Two files of one name in one window are different objects; the same
+        # name in two windows is one item shown twice (Finder opened a second
+        # window on the same folder), so the frontmost window decides.
         return None
     focused = [e for e in matched
                if e.state.get("focused") or e.state.get("selected")]
     if len(focused) == 1:
         return focused[0], (f"the focused or selected {focused[0].role} of "
                             f"{len(matched)} identically labelled rows")
-    windows = [e.state.get("window_index") for e in matched]
-    if all(isinstance(w, int) for w in windows) and len(set(windows)) > 1:
+    if in_two_windows:
         in_front = [e for e in matched
                     if e.state.get("window_index") == min(windows)]
         if len(in_front) == 1:

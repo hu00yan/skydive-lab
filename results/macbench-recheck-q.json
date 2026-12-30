@@ -1,0 +1,52 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "054-finder-toggle-pathbar",
+   "category": "finder",
+   "difficulty": "T1",
+   "prompt": "Toggle the Finder path bar (View menu > Show / Hide Path Bar). Fast path: cerebellum 'finder toggle_pathbar'.",
+   "prompt_used": "Toggle the Finder path bar (View menu > Show / Hide Path Bar).",
+   "pass": true,
+   "failed_phase": null,
+   "setup_rc": 0,
+   "setup_out": "→ ShowPathbar pre-state: 1; forced to FALSE\n",
+   "eval_rc": 0,
+   "eval_out": "post ShowPathbar: 1\nPASS: ShowPathbar toggled on\n",
+   "agent_rc": 0,
+   "agent_wall_s": 8.1,
+   "agent_status": "done",
+   "plan_source": "instant:toggle",
+   "steps": [
+    [
+     "open",
+     true,
+     "frontmost is 'Finder'"
+    ],
+    [
+     "click",
+     true,
+     "menu offered 'Hide Path Bar', so the state was already on; toggled it off then on: menu item 'Hide Path Bar' pressed (qu"
+    ]
+   ],
+   "agent_reason": "",
+   "agent_out": "{\n  \"instruction\": \"Toggle the Finder path bar (View menu > Show / Hide Path Bar).\",\n  \"status\": \"done\",\n  \"plan_source\": \"instant:toggle\",\n  \"plan\": {\n    \"source\": \"instant:toggle\",\n    \"note\": \"toggle Show Path Bar\",\n    \"steps\": [\n      {\n        \"action\": \"open\",\n        \"app\": \"Finder\"\n      },\n      {\n        \"action\": \"click\",\n        \"target\": \"Show Path Bar\",\n        \"alternatives\": [\n          \"Hide Path Bar\"\n        ],\n        \"app\": \"Finder\"\n      }\n    ]\n  },\n  \"steps\": [\n    {\n      \"action\": \"open\",\n      \"verified\": true,\n      \"reason\": \"frontmost is 'Finder'\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"app\": \"Finder\",\n      \"receipt\": {\n        \"app\": \"Finder\",\n        \"frontmost\": true,\n        \"via\": \"bundle\",\n        \"window_opened\": true\n      },\n      \"ms\": 436.3,\n      \"at_ms\": 16.6,\n      \"index\": 0\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"menu offered 'Hide Path Bar', so the state was already on; toggled it off then on: menu item 'Hide Path Bar' pressed (query 'Show Path Bar') [recovered: menu]\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Hide Path Bar\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Hide Path Bar'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Hide Path Bar\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 155.15,\n      \"index\": 1\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (instant:toggle): open Finder; click Show Path Bar\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 click recovered: menu offered 'Hide Path Bar', so the state was already on; toggled it off then on: menu item 'Hide Path Bar' pressed (query 'Show Path Bar') [recovered: menu]\"\n  ],\n  \"wall_ms\": 7361.47,\n  \"reads\": 7,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 1,
+  "ran": 1,
+  "passed": 1,
+  "pass_rate_slice": 100.0,
+  "pass_rate_strict_379": 0.26,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-q.json"
+ }
+}

@@ -3713,6 +3713,7 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
                     max_tokens: int = 3000, timeout: float = 45.0,
                     retries: int = 3, deadline: float = 120.0,
                     fallback_model: str | None = None,
+                    fallback_max_tokens: int = 2000,
                     backoff: float = 1.5) -> Callable[[str], str]:
     """`complete(prompt) -> str` for the local Magpie gateway (no API key).
 
@@ -3741,25 +3742,30 @@ def magpie_complete(model: str, base_url: str = "http://127.0.0.1:3425/v1",
     def complete(prompt: str) -> str:
         started = time.monotonic()
         last: Exception | None = None
-        for attempt in range(max(1, retries)):
+        routes: list[tuple[str, int]] = [(model, max_tokens)]
+        if fallback_model and fallback_model != model:
+            # A backup model is asked for a short answer: the plan is a few
+            # hundred tokens of JSON, and a big max_tokens makes a free
+            # provider hang (measured 2026-12-30: opencode-zen deepseek answered
+            # 5/5 prompts at 2000 tokens in 2-15 s, 2 of 3 timed out at 16000).
+            backup = (fallback_model, min(max_tokens, fallback_max_tokens))
+            routes.extend([backup, backup, (model, max_tokens)])
+        else:
+            routes.extend([(model, max_tokens)] * (max(1, retries) - 1))
+        for index, (which, tokens) in enumerate(routes):
             left = deadline - (time.monotonic() - started)
             if left <= 1.0:
                 break
             try:
-                return _call(prompt, model, max_tokens, min(timeout, left))
+                return _call(prompt, which, tokens, min(timeout, left))
             except (urllib.error.HTTPError, urllib.error.URLError, OSError,
                     ValueError, KeyError, IndexError) as exc:
                 last = exc
-                time.sleep(max(0.0, min(backoff * (2 ** attempt), 8.0)))
-        left = deadline - (time.monotonic() - started)
-        if fallback_model and fallback_model != model and left > 1.0:
-            try:
-                return _call(prompt, fallback_model, max_tokens, min(timeout, left))
-            except (urllib.error.HTTPError, urllib.error.URLError, OSError,
-                    ValueError, KeyError, IndexError) as exc:
-                last = exc
-        raise RuntimeError(f"planner model {model}: {type(last).__name__}: {last} "
-                           f"(gave up after {time.monotonic() - started:.0f}s)")
+            time.sleep(max(0.0, min(backoff * (2 ** min(index, 3)), 8.0)))
+        raise RuntimeError(f"planner model {model}"
+                           + (f" (fallback {fallback_model})" if fallback_model else "")
+                           + f": {type(last).__name__}: {last} "
+                             f"(gave up after {time.monotonic() - started:.0f}s)")
 
     return complete
 
@@ -3821,8 +3827,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--planner-deadline", type=float, default=120.0,
                         help="seconds the whole planner call may take before it gives up")
     parser.add_argument("--planner-fallback-model", default=os.environ.get(
-        "SKYFALL_PLANNER_FALLBACK_MODEL", ""),
-        help="second model tried once when the primary never answered")
+        "SKYFALL_PLANNER_FALLBACK_MODEL",
+        "opencode-zen-free/deepseek-v4.1-flash-free"),
+        help="backup planner model, tried as soon as the primary fails to answer")
     parser.add_argument("--planner-steps", type=int, default=6)
     parser.add_argument("--mode", default=None, choices=("local", "hybrid", "cloud"),
                         help="Skyfall planning mode: deterministic fast path first, then "

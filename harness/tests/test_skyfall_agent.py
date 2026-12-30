@@ -1737,7 +1737,7 @@ class PlannerGatewayTests(unittest.TestCase):
             complete = magpie_complete("primary", timeout=1.0, retries=2, deadline=10.0,
                                        fallback_model="backup", backoff=0.01)
             out = complete("hi")
-        self.assertEqual(seen, ["primary", "primary", "backup"])
+        self.assertEqual(seen, ["primary", "backup"])
         self.assertIn("steps", out)
 
 

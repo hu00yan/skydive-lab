@@ -1692,6 +1692,30 @@ class MenuToggleTests(unittest.TestCase):
             self.assertEqual([a["target"] for a in device.actions], ["Show Path Bar"])
 
 
+class RightClickTests(unittest.TestCase):
+    def test_a_right_click_hint_sends_a_right_click(self):
+        device = DemoDevice()
+        device.app = "Finder"
+        device.observe = lambda: [Element("window", "Finder", 0, 0, 400, 30, "code"),
+                                  Element("image", "031-tag-me.txt", 40, 80, 72, 72, "code")]
+        agent = SkyfallAgent(device, planner=ScriptPlanner(Plan(
+            [PlanStep("click", target="031-tag-me.txt (right-click)")], source="script")),
+            library=None)
+        agent._run_step(PlanStep("click", target="031-tag-me.txt (right-click)"))
+        self.assertEqual(device.actions[-1]["action"], "rightclick")
+
+    def test_a_double_click_hint_sends_a_double_click(self):
+        device = DemoDevice()
+        device.app = "Finder"
+        device.observe = lambda: [Element("window", "Finder", 0, 0, 400, 30, "code"),
+                                  Element("image", "kinbench", 40, 80, 72, 72, "code")]
+        agent = SkyfallAgent(device, planner=ScriptPlanner(Plan(
+            [PlanStep("click", target="kinbench (double-click)")], source="script")),
+            library=None)
+        agent._run_step(PlanStep("click", target="kinbench (double-click)"))
+        self.assertEqual(device.actions[-1]["action"], "doubleclick")
+
+
 class LabelAliasTests(unittest.TestCase):
     def test_chinese_ui_labels_become_english_queries(self):
         from harness.skyfall_agent import label_aliases

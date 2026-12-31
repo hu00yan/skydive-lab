@@ -1658,11 +1658,18 @@ class DriverDevice:
             return self._act_background(action, element, text)
         if action == "click" and element is not None and (element.meta or {}).get("menu"):
             return self.driver.act("press", element, text)
-        if element is not None and action in ("click", "press", "focus"):
+        if element is not None and action in ("click", "rightclick", "doubleclick",
+                                              "press", "focus"):
             fresh = self._refresh_target(element, action)
             if fresh is None:
                 return {"did": "missed", "stale": True, "target": element.label}
             element = fresh
+        if action in ("rightclick", "doubleclick") and element is not None:
+            # A right-click opens the context menu (Finder's Tags live there);
+            # a double-click opens a folder or a document.
+            return self.driver.click(element.cx, element.cy,
+                                     button="right" if action == "rightclick" else "left",
+                                     double=action == "doubleclick")
         return self.driver.act(action, element, text)
 
     def _act_background(self, action: str, element: Element | None, text: str) -> dict:
@@ -1988,6 +1995,8 @@ class SkyfallAgent:
         self._pins_reused = 0
         self._pins_learned = 0
         self._session_id = ""
+        self._start_tree: list[Element] = []
+        self._baseline = False
 
     def _link_vision(self):
         """The local vision grounder for image-only links, when this host has one."""
@@ -3088,9 +3097,18 @@ class SkyfallAgent:
             cancelled=cancelled, by=final.by, observe_ms=final.observe_ms,
             decide_ms=final.decide_ms, ms=round(ms, 2), expect=step.expect or "")
 
+    RIGHT_CLICK_HINTS = ("right-click", "right click", "rightclick", "\u53f3\u952e")
+    DOUBLE_CLICK_HINTS = ("double-click", "double click", "doubleclick", "\u53cc\u51fb")
+
     def _act_target(self, step: PlanStep, element: Element | None,
                     kind: str = "") -> dict:
         verb = "press" if kind == "press" else step.action
+        if verb == "click" and element is not None:
+            hint = f"{step.target} {step.text}".lower()
+            if any(word in hint for word in self.RIGHT_CLICK_HINTS):
+                return self.device.act("rightclick", element, step.text)
+            if any(word in hint for word in self.DOUBLE_CLICK_HINTS):
+                return self.device.act("doubleclick", element, step.text)
         return self.device.act(verb, element, step.text)
 
     EXPECT_ROLES = frozenset({"window", "heading", "title"})

@@ -1,0 +1,61 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "064-finder-tag-multiple-colors",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apply both the Yellow and Green color tags to the file ~/Desktop/kinbench/064-multi-tag.txt. Fast path: cerebellum 'finder tag ~/Desktop/kinbench/064-multi-tag.txt yellow green'.",
+   "prompt_used": "Apply both the Yellow and Green color tags to the file ~/Desktop/kinbench/064-multi-tag.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ /Users/huyan00/Desktop/kinbench/064-multi-tag.txt prepared\n",
+   "eval_rc": 1,
+   "eval_out": "tags xml: \nYellow matches: 0, Green matches: 0\nFAIL: need both Yellow and Green tags\n",
+   "agent_rc": 1,
+   "agent_wall_s": 205.8,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": " open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 type verified: read back '/Users/huyan00/Desktop/kinbench/064-multi-tag.txt'\",\n    \"step 3 key verified: tree changed after key (settled)\",\n    \"step 4 click verified: element state: image:'076-files' is now selected (confidence 0.85)\",\n    \"step 5 click verified: menu item 'Tags' pressed (query 'Tags...')\",\n    \"recovery: alternative axpress failed; alternative scroll failed; alternative menu failed\",\n    \"step 6 click failed: Yellow: deterministic declined: 53 candidates, and they are not the same row repeated (Favorites [text@427,237], AirDrop [text@457,264], Recents [text@457,296], Applications [text@457,328]); the instruction does not say which; this one is the model's call; 黄色: deterministic declined: no element matches '黄色'; the pool has ['Favorites', 'AirDrop', 'Recents', 'Applications', 'Downloads', 'Desktop']\",\n    \"replan 1: model:replan -> click the 'Tags…' menu item in the right-click context menu of 064-multi-tag.txt (the item with the tag icon that opens the Tags popover, not any sidebar Favorite); type the Tags input field in the Tags popover for 064-multi-tag.txt; key the Tags input field, confirming the typed tag; type the Tags input field in the Tags popover for 064-multi-tag.txt; key the Tags input field, confirming the typed tag; key the Tags popover, dismissing it to apply both tags\",\n    \"step 6 click verified: tree re-read: menuitem:'Tags' is gone after the action (confidence 0.90)\",\n    \"recovery: alternative refocus failed; alternative retype failed\",\n    \"step 7 type failed: 'the Tags input field in the Tags popover for 064-multi-tag.txt': deterministic declined: no element has role 'field'; the tree has ['window']\",\n    \"replan 2: model:replan -> key the Tags popover, dismissing it before reopening the file's Tags control cleanly; click the file 064-multi-tag.txt in the Desktop folder window to select it again; key Finder's contextual menu button on the selected file 064-multi-tag.txt; click the Tags… item in the quick actions menu for 064-multi-tag.txt; type the Tags input field in the Tags popover for 064-multi-tag.txt; key the Tags input field, confirming the typed tag; type the Tags input field in the Tags popover for 064-multi-tag.txt; key the Tags input field, confirming the typed tag\",\n    \"step 7 key verified: tree changed after key\",\n    \"recovery: undo escape: closed a stray panel; alternative axpress failed; alternative scroll failed; alternative menu failed\",\n    \"step 8 click failed: the file 064-multi-tag.txt in the Desktop folder window to select it again: deterministic declined: no element has role 'file'; the tree has ['button', 'field', 'image', 'menubutton', 'text', 'window']\"\n  ],\n  \"wall_ms\": 191036.91,\n  \"reads\": 111,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "066-finder-color-label-blue",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt. Fast path: cerebellum 'finder tag ~/Desktop/kinbench/066-target.txt blue'.",
+   "prompt_used": "Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt.",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ /Users/huyan00/Desktop/kinbench/066-target.txt prepared\n",
+   "eval_rc": 1,
+   "eval_out": "tags xml: \nFAIL: Blue tag not present\n",
+   "agent_rc": 3,
+   "agent_wall_s": 0.4,
+   "agent_status": "failed",
+   "plan_source": "",
+   "steps": [],
+   "agent_reason": "screen is locked; AX hides every window",
+   "agent_out": "{\n  \"instruction\": \"Apply the Blue color tag (specifically Blue, not Red) to ~/Desktop/kinbench/066-target.txt.\",\n  \"status\": \"failed\",\n  \"plan_source\": \"\",\n  \"plan\": null,\n  \"steps\": [],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"screen is locked; AX hides every window\",\n  \"log\": [],\n  \"wall_ms\": 0.0,\n  \"reads\": 0,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 2,
+  "ran": 2,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-aa.json"
+ }
+}

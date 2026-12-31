@@ -1921,3 +1921,22 @@ class HardSuiteFixTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WordEdgeLabelTests(unittest.TestCase):
+    """A short colour name must not pick a different menu word: `click Red`
+    once pressed the Edit-menu item "Redo" because "red" is a prefix of it."""
+
+    def test_red_does_not_match_redo(self):
+        from harness.skyfall_agent import _label_tier
+        self.assertEqual(_label_tier("Red", "Redo"), 0)
+        self.assertEqual(_label_tier("Red", "Red"), 3)
+        self.assertEqual(_label_tier("Red", "Red tag"), 2)
+        self.assertEqual(_label_tier("Red", "Dark Red"), 1)
+
+    def test_plural_and_prefix_still_match(self):
+        from harness.skyfall_agent import _label_tier
+        self.assertEqual(_label_tier("tag", "Tags"), 2)
+        self.assertEqual(_label_tier("Save", "Save As\u2026"), 2)
+        self.assertEqual(_label_tier("\u5b58\u50a8", "\u5b58\u50a8\u2026"), 2)
+        self.assertEqual(_label_tier("\u5b58\u50a8", "\u672c\u5730\u5b58\u50a8"), 1)

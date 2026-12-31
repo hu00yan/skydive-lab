@@ -158,18 +158,45 @@ def _editable_role_for(query: str) -> str:
     return ""
 
 
+_WORD_CHAR = re.compile(r"[0-9a-z]")
+_PLURAL_TAILS = frozenset({"s", "es", "'s"})
+
+
+def _starts_word(text: str, at: int) -> bool:
+    return at <= 0 or not _WORD_CHAR.match(text[at - 1])
+
+
+def _ends_word(text: str, at: int) -> bool:
+    """True when `text[:at]` ends on a word edge (a plain plural suffix is an edge)."""
+    if at >= len(text):
+        return True
+    if not _WORD_CHAR.match(text[at]):
+        return True
+    return text[at:] in _PLURAL_TAILS
+
+
 def _label_tier(query: str, label: str) -> int:
-    """3 exact, 2 prefix, 1 substring, 0 none - Unicode-safe, case-folded."""
+    """3 exact, 2 word-edge prefix, 1 word-edge substring, 0 none.
+
+    Matching stays on word edges so a short name cannot pick a different word:
+    "Red" must not match the menu item "Redo". A plain plural suffix ("Tags"
+    for "tag") still counts as a prefix. Unicode-safe, case-folded; CJK has no
+    word edges, so a CJK neighbour never breaks a match.
+    """
     q = re.sub(r"\s+", " ", (query or "").strip().lower())
     text = re.sub(r"\s+", " ", (label or "").strip().lower())
     if not q or not text:
         return 0
     if q == text:
         return 3
-    if text.startswith(q) or q.startswith(text):
+    if text.startswith(q) and _ends_word(text, len(q)):
         return 2
-    if len(q) >= 2 and q in text:
-        return 1
+    if q.startswith(text) and _ends_word(q, len(text)):
+        return 2
+    for at in range(len(text)):
+        if (text.startswith(q, at) and _starts_word(text, at)
+                and _ends_word(text, at + len(q))):
+            return 1 if len(q) >= 2 else 0
     return 0
 
 

@@ -450,13 +450,22 @@ def _role_ok(el: TreeNode, role: str) -> bool:
 
 
 def _stem_ok(tok: str, words: list[str], low: str) -> bool:
-    if tok in low:
+    """A token hits a word, its plural, or a stem of four letters or more.
+
+    Short tokens match on word edges only: "tag" hits "Tags" but "red" does
+    not hit "Redo" (a menu item named for a different word).
+    """
+    if tok in words:
         return True
     for word in words:
         shorter = min(len(tok), len(word))
         if shorter >= 4 and (word.startswith(tok) or tok.startswith(word)):
             return True
-    return False
+        if word.startswith(tok) and word[len(tok):] in ("s", "es", "'s"):
+            return True
+    if " " in tok and f" {tok} " in f" {low} ":
+        return True
+    return len(tok) >= 4 and tok in low
 
 
 def _label_ok(el: TreeNode, tokens: tuple[str, ...]) -> bool:
@@ -643,8 +652,17 @@ def rank(instruction: str, elements: list[TreeNode], *,
     if q.role is not None:
         pool = [e for e in elements if _role_ok(e, q.role)]
         if not pool:
-            seen = sorted({e.role for e in elements})
-            return stop(f"no element has role {q.role!r}; the tree has {seen}")
+            # The role word can be part of the element's own name: "Rename 3
+            # Items\u2026" names a menu item, and the tree has no `item` role.
+            # Read that word as a label word when doing so finds a name.
+            probe = (q.labels or q.labels_full) + (q.role,)
+            pool = [e for e in elements if _actionable(e)] or list(elements)
+            if any(_label_ok(e, probe) for e in pool):
+                q.labels = q.labels_full = probe
+                q.notes.append(f"the word {q.role!r} is part of a name, not a role")
+            else:
+                seen = sorted({e.role for e in elements})
+                return stop(f"no element has role {q.role!r}; the tree has {seen}")
     elif q.extreme:
         # "The smaller one" with no role named: compare clickable things only.
         # A divider bar is smaller than every button and is never the answer.

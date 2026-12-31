@@ -273,3 +273,32 @@ class FallbackTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WordEdgeStemTests(unittest.TestCase):
+    """`_stem_ok` matched substrings: the query "Red" passed the filter for the
+    menu item "Redo". Short tokens now need a word edge."""
+
+    def test_red_does_not_hit_redo(self):
+        from cua_policy._pruner import _stem_ok
+        self.assertFalse(_stem_ok("red", ["redo"], "redo"))
+        self.assertTrue(_stem_ok("red", ["red"], "red"))
+        self.assertTrue(_stem_ok("tag", ["tags"], "tags"))
+        self.assertTrue(_stem_ok("rename", ["rename3"], "rename3"))
+
+
+class RoleWordInNameTests(unittest.TestCase):
+    """Finder's "Rename 3 Items…" names a menu item; the tree has no `item`
+    role, so the role word has to be read as part of the name."""
+
+    def test_rename_items_menu_item_resolves(self):
+        tree = [node("m", "menuitem", "Rename 3 Items\u2026", 400, 120, 180, 22),
+                node("n", "menuitem", "New Folder", 400, 150, 180, 22)]
+        d = choose("click Rename 3 Items", tree)
+        self.assertTrue(d.ok)
+        self.assertEqual(d.node_id, "m")
+
+    def test_missing_role_still_declines_without_a_named_match(self):
+        tree = [node("m", "menuitem", "Rename 3 Items\u2026", 400, 120, 180, 22)]
+        d = choose("click the orange item", tree)
+        self.assertFalse(d.ok)

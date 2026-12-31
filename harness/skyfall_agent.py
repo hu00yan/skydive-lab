@@ -3295,12 +3295,28 @@ class SkyfallAgent:
                        and (el.meta or {}).get("focused")]
             if len(focused) == 1:
                 element = focused[0]
+        # A plan often ends a type step with a newline to submit a sheet
+        # ("type /path/to/folder\n" in Go-to-Folder). Typed in one go, the
+        # sheet closes on the Return and the text is no longer anywhere to
+        # read back, so the step looks like a failure after it worked. Type
+        # the text, verify it, then press Return.
+        text = step.text or ""
+        submit = text.endswith("\n") or text.endswith("\r")
+        if submit:
+            text = text[:-1]
         try:
-            receipt = self.device.act("type", element, step.text)
+            receipt = self.device.act("type", element, text)
         except Exception as exc:  # noqa: BLE001
             return _step_outcome("type", False, f"type: {type(exc).__name__}: {exc}",
                                  calls=calls)
-        ok, why = self._verify_typed(element, step.text, before, receipt=receipt)
+        ok, why = self._verify_typed(element, text, before, receipt=receipt)
+        if ok and submit:
+            try:
+                self.device.act("key", None, "return")
+                why += "; then Return (the step text ended with a newline)"
+                time.sleep(0.25)
+            except Exception as exc:  # noqa: BLE001
+                why += f"; the trailing Return failed: {type(exc).__name__}: {exc}"
         outcome = "verified" if ok else ("unverified-no-editor" if element is None else "unverified")
         ms = (time.perf_counter() - started) * 1000.0
         return _step_outcome("type", ok, why, calls=calls, text=step.text,

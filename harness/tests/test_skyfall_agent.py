@@ -1940,3 +1940,36 @@ class WordEdgeLabelTests(unittest.TestCase):
         self.assertEqual(_label_tier("Save", "Save As\u2026"), 2)
         self.assertEqual(_label_tier("\u5b58\u50a8", "\u5b58\u50a8\u2026"), 2)
         self.assertEqual(_label_tier("\u5b58\u50a8", "\u672c\u5730\u5b58\u50a8"), 1)
+
+
+class TrailingNewlineTypeTests(unittest.TestCase):
+    """A Go-to-Folder plan step "type /path\n" used to fail its read-back:
+    the newline submitted the sheet, so nothing was left to read."""
+
+    def test_trailing_newline_types_then_presses_return(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = SilentEditor()
+            device.document = True
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("focus", target="editable area"),
+                PlanStep("type", text="wave4 line one\n")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("type into scratch")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.editor_text, "wave4 line one")
+            keys = [a["text"] for a in device.actions if a["action"] == "key"]
+            self.assertIn("return", keys)
+            self.assertIn("then Return", result.steps[1]["reason"])
+
+    def test_text_without_newline_presses_no_return(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = SilentEditor()
+            device.document = True
+            planner = ScriptPlanner(Plan(source="script", steps=[
+                PlanStep("focus", target="editable area"),
+                PlanStep("type", text="wave4 line one")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("type into scratch")
+            self.assertEqual(result.status, "done", result.reason)
+            keys = [a["text"] for a in device.actions if a["action"] == "key"]
+            self.assertNotIn("return", keys)

@@ -2812,6 +2812,10 @@ class SkyfallAgent:
 
     def _run_targeted(self, step: PlanStep) -> dict:
         queries = step.queries()
+        for query in list(queries):
+            for variant in self._menu_query_variants(query):
+                if variant not in queries:
+                    queries.append(variant)
         if not queries:
             return _step_outcome(step.action, False, "no target to resolve")
         attempts: list[dict] = []

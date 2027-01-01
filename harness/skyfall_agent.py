@@ -2951,6 +2951,45 @@ class SkyfallAgent:
     # older name still has to find the item on a newer system.
     MENU_RENAMES = (("preferences", "settings…"), ("偏好设置", "设置…"))
 
+    MENU_IN = re.compile(r"\s+(?:in|on|from)\s+(?:the\s+)?", re.I)
+    MENU_BAR_NAME = re.compile(r"(?:the\s+)?([A-Za-z\u4e00-\u9fff]+)\s+menu\b", re.I)
+
+    @classmethod
+    def _menu_query_variants(cls, query: str) -> list[str]:
+        """Shorter readings of a menu click phrasing.
+
+        "click the Make Alias menu item in the Finder File menu" names the item
+        first and where it lives second; the head phrase is the item's label.
+        "click the File menu in the Finder menu bar" names the menubar item.
+        """
+        text = (query or "").strip()
+        variants: list[str] = []
+        head = cls.MENU_IN.split(text)[0].strip()
+        if head and head != text:
+            variants.append(head)
+        for match in cls.MENU_BAR_NAME.finditer(text):
+            name = match.group(1)
+            if name.lower() not in ("menu", "item", "bar", "the"):
+                variants.append(name)
+        return variants
+
+    @staticmethod
+    def _menu_exact_name(query: str, elements: list[Element]) -> Element | None:
+        """The menubar item whose label is a capitalised word of the query.
+
+        "click the File menu in the Finder menu bar" names File; a menubar
+        label is short and exact, so an exact word match is a safe last resort.
+        """
+        words = [w.strip() for w in re.split(r"[\s,]+", query or "") if w.strip()]
+        lowered = {w.lower() for w in words}
+        for el in elements:
+            if not (el.meta or {}).get("menubar"):
+                continue
+            label = (el.label or "").strip()
+            if label and label.lower() in lowered:
+                return el
+        return None
+
     def _menu_aliases(self, query: str) -> list[str]:
         low = query.strip().lower()
         out = list(self.MENU_LOCALE_ALIASES.get(low, ()))
@@ -3059,6 +3098,18 @@ class SkyfallAgent:
                 if getattr(choice, "element", None) is not None:
                     element = choice.element
                     break
+        if element is None:
+            for variant in self._menu_query_variants(query):
+                try:
+                    choice = self.policy.choose(variant, elements)
+                except Exception:  # noqa: BLE001
+                    continue
+                found = getattr(choice, "element", None)
+                if found is not None:
+                    element = found
+                    break
+        if element is None:
+            element = self._menu_exact_name(query, elements)
         if element is None:
             return None
         # a menu-bar command needs a key window to act on: open one if the app has none

@@ -2024,3 +2024,28 @@ class TagEditorColourTests(unittest.TestCase):
             result = SkyfallAgent(device, planner=planner,
                                   library=_library(tmp)).run("apply the Red tag")
             self.assertEqual(result.status, "failed")
+
+
+class MenuQueryVariantTests(unittest.TestCase):
+    """A plan names a menu click as a sentence: the item first, its menu
+    second ("the Make Alias menu item in the Finder File menu")."""
+
+    def test_head_phrase_and_menubar_name_are_offered(self):
+        from harness.skyfall_agent import SkyfallAgent
+        self.assertEqual(
+            SkyfallAgent._menu_query_variants("click the File menu in the Finder menu bar")[:1],
+            ["click the File menu"])
+        variants = SkyfallAgent._menu_query_variants(
+            "click the Make Alias menu item in the Finder File menu")
+        self.assertIn("click the Make Alias menu item", variants)
+        self.assertIn("File", variants)
+
+    def test_menubar_item_is_found_by_an_exact_word(self):
+        from harness.skyfall_agent import SkyfallAgent
+        elements = [Element("menuitem", "File", 0, 0, 0, 0, "code",
+                            meta={"menubar": True}),
+                    Element("menuitem", "Edit", 0, 0, 0, 0, "code",
+                            meta={"menubar": True})]
+        hit = SkyfallAgent._menu_exact_name("click the File menu in the Finder menu bar", elements)
+        self.assertIsNotNone(hit)
+        self.assertEqual(hit.label, "File")

@@ -2971,24 +2971,11 @@ class SkyfallAgent:
             name = match.group(1)
             if name.lower() not in ("menu", "item", "bar", "the"):
                 variants.append(name)
+        if ">" in text or "\u2192" in text:
+            parts = [p.strip() for p in re.split(r">|\u2192", text) if p.strip()]
+            if len(parts) >= 2:
+                variants.extend([parts[-1], parts[0]])
         return variants
-
-    @staticmethod
-    def _menu_exact_name(query: str, elements: list[Element]) -> Element | None:
-        """The menubar item whose label is a capitalised word of the query.
-
-        "click the File menu in the Finder menu bar" names File; a menubar
-        label is short and exact, so an exact word match is a safe last resort.
-        """
-        words = [w.strip() for w in re.split(r"[\s,]+", query or "") if w.strip()]
-        lowered = {w.lower() for w in words}
-        for el in elements:
-            if not (el.meta or {}).get("menubar"):
-                continue
-            label = (el.label or "").strip()
-            if label and label.lower() in lowered:
-                return el
-        return None
 
     def _menu_aliases(self, query: str) -> list[str]:
         low = query.strip().lower()
@@ -3109,7 +3096,14 @@ class SkyfallAgent:
                     element = found
                     break
         if element is None:
-            element = self._menu_exact_name(query, elements)
+            for name in self._menu_query_variants(query):
+                hit = next((e for e in elements
+                            if (e.meta or {}).get("menubar")
+                            and (e.label or "").strip().lower() == name.strip().lower()),
+                           None)
+                if hit is not None:
+                    element = hit
+                    break
         if element is None:
             return None
         # a menu-bar command needs a key window to act on: open one if the app has none

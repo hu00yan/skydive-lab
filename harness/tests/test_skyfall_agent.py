@@ -2040,12 +2040,8 @@ class MenuQueryVariantTests(unittest.TestCase):
         self.assertIn("click the Make Alias menu item", variants)
         self.assertIn("File", variants)
 
-    def test_menubar_item_is_found_by_an_exact_word(self):
+    def test_menu_path_names_its_item_and_its_menubar(self):
         from harness.skyfall_agent import SkyfallAgent
-        elements = [Element("menuitem", "File", 0, 0, 0, 0, "code",
-                            meta={"menubar": True}),
-                    Element("menuitem", "Edit", 0, 0, 0, 0, "code",
-                            meta={"menubar": True})]
-        hit = SkyfallAgent._menu_exact_name("click the File menu in the Finder menu bar", elements)
-        self.assertIsNotNone(hit)
-        self.assertEqual(hit.label, "File")
+        variants = SkyfallAgent._menu_query_variants("File > Rename\u2026")
+        self.assertEqual(variants[0], "Rename\u2026")
+        self.assertIn("File", variants)

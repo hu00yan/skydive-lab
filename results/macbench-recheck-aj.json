@@ -1,0 +1,61 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "032-finder-create-alias",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "In Finder, make an alias of ~/Desktop/kinbench/032-target.txt and place the alias in ~/Desktop/kinbench/032-aliases/ (use Finder File menu → Make Alias, or Cmd+L, or right-click). Fast path: cerebellum 'finder create_alias ~/Desktop/kinbench/032-target.txt ~/Desktop/kinbench/032-aliases/'.",
+   "prompt_used": "In Finder, make an alias of ~/Desktop/kinbench/032-target.txt and place the alias in ~/Desktop/kinbench/032-aliases/ (use Finder File menu → Make Alias, or Cmd+L, or right-click).",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ wrote /Users/huyan00/Desktop/kinbench/032-target.txt + cleared /Users/huyan00/Desktop/kinbench/032-aliases/\n",
+   "eval_rc": 1,
+   "eval_out": "entries in /Users/huyan00/Desktop/kinbench/032-aliases: 0\nFAIL: no alias / link in /Users/huyan00/Desktop/kinbench/032-aliases\n",
+   "agent_rc": 1,
+   "agent_wall_s": 225.5,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": "element state: image:'032-aliases' is now selected (confidence 0.85)",
+   "agent_out": "txt alias\\\" in the Finder window showing ~/Desktop/kinbench: deterministic declined: no element matches 'newly made alias 032target txt alias finder window showing desktop kinbench'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; the newly made alias \\\"032-target.txt alias\\\": deterministic declined: no element matches 'newly made alias 032target txt alias'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']\",\n  \"log\": [\n    \"plan (model): open Finder; key cmd+shift+g; type ~/Desktop/kinbench/032-target.txt; key Return; key cmd+l; key cmd+c; click 032-aliases; key cmd+option+v\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 type verified: read back '~/Desktop/kinbench/032-target.txt'\",\n    \"step 3 key verified: tree changed after key (settled)\",\n    \"recovery: alternative menu failed; alternative retype failed\",\n    \"step 4 key failed: tree unchanged after key\",\n    \"replan 1: model:replan -> click 032-target.txt in the kinbench Finder window (secondary/right-click); click Make Alias in the context menu; key cmd+c; click 032-aliases folder in the kinbench Finder window; key cmd+option+v\",\n    \"step 4 click verified: target image:'032-target.txt' was already selected; a click on a selected element is a no-op (confidence 0.85)\",\n    \"step 5 click verified: tree re-read: menuitem:'Make Alias' is gone after the action (confidence 0.90)\",\n    \"step 6 key verified: focus was already on field:'032-target.txt alias'; 'cmd+c' changed nothing\",\n    \"step 7 click verified: element state: image:'032-aliases' is now selected (confidence 0.85)\",\n    \"recovery: alternative menu failed; alternative retype failed\",\n    \"step 8 key failed: tree unchanged after key\",\n    \"replan 2: model:replan -> click the newly made alias \\\"032-target.txt alias\\\" in the Finder window showing ~/Desktop/kinbench; key selected alias in Finder window showing ~/Desktop/kinbench; open the folder ~/Desktop/kinbench/032-aliases in Finder; key Finder window showing ~/Desktop/kinbench/032-aliases\",\n    \"recovery: alternative axpress failed; alternative scroll failed; alternative menu failed\",\n    \"step 8 click failed: the newly made alias \\\"032-target.txt alias\\\" in the Finder window showing ~/Desktop/kinbench: deterministic declined: no element matches 'newly made alias 032target txt alias finder window showing desktop kinbench'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']; the newly made alias \\\"032-target.txt alias\\\": deterministic declined: no element matches 'newly made alias 032target txt alias'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']\"\n  ],\n  \"wall_ms\": 224318.09,\n  \"reads\": 94,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "076-finder-batch-rename-replace",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "In ~/Desktop/kinbench/076-files/, batch-rename: replace 'draft' with 'final' in 3 file names (Finder's Rename feature). Fast path: cerebellum 'finder batch_rename_replace ~/Desktop/kinbench/076-files/ draft final'.",
+   "prompt_used": "In ~/Desktop/kinbench/076-files/, batch-rename: replace 'draft' with 'final' in 3 file names (Finder's Rename feature).",
+   "pass": false,
+   "failed_phase": "eval",
+   "setup_rc": 0,
+   "setup_out": "→ wrote draft-alpha/beta/gamma.txt to /Users/huyan00/Desktop/kinbench/076-files\n",
+   "eval_rc": 1,
+   "eval_out": "draft-* remaining: 3  final-*: 0\nFAIL: 3 files still have draft- prefix\n",
+   "agent_rc": 1,
+   "agent_wall_s": 128.0,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "ms\": 67216.5,\n      \"index\": 2\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settled)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"Return\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"Return\",\n        \"key\": \"Return\",\n        \"keycode\": 36,\n        \"flags\": 0,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2150.6,\n      \"at_ms\": 68589.1,\n      \"index\": 3\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"command+a\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"command+a\",\n        \"key\": \"command+a\",\n        \"keycode\": 0,\n        \"flags\": 1048576,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 791.39,\n      \"at_ms\": 70739.8,\n      \"index\": 4\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"the window around menuitem:'Rename…' changed after the action (8 elements) (confidence 0.60)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"Rename\",\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Rename…\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 399.162,\n      \"decide_ms\": 2.822,\n      \"act_ms\": 151.134,\n      \"verify_ms\": 1805.48,\n      \"react_ms\": 402.035,\n      \"ms\": 2359.66,\n      \"expect\": \"\",\n      \"at_ms\": 71531.2,\n      \"index\": 5\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"step 6 type failed: read back 'final'; typed text 'draft\\\\tfinal' not in the tree text\",\n  \"log\": [\n    \"plan (model): open Finder; key command+shift+G; type ~/Desktop/kinbench/076-files/; key Return; key command+a; click Rename...; type draft\\tfinal; click Rename\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 type verified: read back '~/Desktop/kinbench/076-files/'\",\n    \"step 3 key verified: tree changed after key (settled)\",\n    \"step 4 key verified: tree changed after key\",\n    \"step 5 click verified: the window around menuitem:'Rename…' changed after the action (8 elements) (confidence 0.60)\",\n    \"recovery: undo: cleared the field; alternative refocus failed; alternative retype failed\",\n    \"step 6 type failed: read back 'final'; typed text 'draft\\\\tfinal' not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\"\n  ],\n  \"wall_ms\": 126741.75,\n  \"reads\": 34,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 2,
+  "ran": 2,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-aj.json"
+ }
+}

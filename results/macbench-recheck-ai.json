@@ -1,0 +1,61 @@
+{
+ "benchmark": "macbench",
+ "slice": "results/macbench.slice-wide.json",
+ "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+ "strip_hints": true,
+ "results": [
+  {
+   "id": "032-finder-create-alias",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "In Finder, make an alias of ~/Desktop/kinbench/032-target.txt and place the alias in ~/Desktop/kinbench/032-aliases/ (use Finder File menu → Make Alias, or Cmd+L, or right-click). Fast path: cerebellum 'finder create_alias ~/Desktop/kinbench/032-target.txt ~/Desktop/kinbench/032-aliases/'.",
+   "prompt_used": "In Finder, make an alias of ~/Desktop/kinbench/032-target.txt and place the alias in ~/Desktop/kinbench/032-aliases/ (use Finder File menu → Make Alias, or Cmd+L, or right-click).",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "→ wrote /Users/huyan00/Desktop/kinbench/032-target.txt + cleared /Users/huyan00/Desktop/kinbench/032-aliases/\n",
+   "eval_rc": 1,
+   "eval_out": "entries in /Users/huyan00/Desktop/kinbench/032-aliases: 0\nFAIL: no alias / link in /Users/huyan00/Desktop/kinbench/032-aliases\n",
+   "agent_rc": 0,
+   "agent_wall_s": 76.6,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": "tree changed after key (settled)",
+   "agent_out": "press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Make Alias'@0,0 (0x0, ax)\",\n        \"text\": \"cmd+l\",\n        \"pressed\": \"Make Alias\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 151.13,\n      \"index\": 4\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"cmd+c\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"cmd+c\",\n        \"key\": \"cmd+c\",\n        \"keycode\": 8,\n        \"flags\": 1048576,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 1224.94,\n      \"at_ms\": 70435.2,\n      \"index\": 5\n    },\n    {\n      \"action\": \"click\",\n      \"verified\": true,\n      \"reason\": \"element state: field:'032-aliases' is now selected (confidence 0.85)\",\n      \"by\": \"pruner\",\n      \"calls\": 0,\n      \"query\": \"032-aliases\",\n      \"target\": {\n        \"role\": \"field\",\n        \"label\": \"032-aliases\",\n        \"x\": 650,\n        \"y\": 341,\n        \"w\": 78,\n        \"h\": 18\n      },\n      \"outcome\": \"verified\",\n      \"cancelled\": 0,\n      \"observe_ms\": 348.335,\n      \"decide_ms\": 1.559,\n      \"act_ms\": 184.372,\n      \"verify_ms\": 758.139,\n      \"react_ms\": 350.038,\n      \"ms\": 1292.61,\n      \"expect\": \"\",\n      \"at_ms\": 71660.2,\n      \"index\": 6\n    },\n    {\n      \"action\": \"key\",\n      \"verified\": true,\n      \"reason\": \"tree changed after key (settle poll)\",\n      \"by\": \"direct\",\n      \"calls\": 0,\n      \"text\": \"cmd+v\",\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"key\",\n        \"driver\": \"macos\",\n        \"target\": null,\n        \"text\": \"cmd+v\",\n        \"key\": \"cmd+v\",\n        \"keycode\": 9,\n        \"flags\": 1048576,\n        \"modifiers_before\": 0,\n        \"modifiers_after\": 0\n      },\n      \"ms\": 2655.21,\n      \"at_ms\": 72952.9,\n      \"index\": 7\n    }\n  ],\n  \"replans\": 0,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Finder; key Go to Folder shortcut; type ~/Desktop/kinbench/032-target.txt; key Go to Folder sheet; key Make Alias; key Copy alias; click 032-aliases; key Paste alias\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 type verified: read back '~/Desktop/kinbench/032-target.txt'\",\n    \"step 3 key verified: tree changed after key (settled)\",\n    \"step 4 key recovered: menu item 'Make Alias' pressed (query 'Make Alias') [recovered: menu]\",\n    \"step 5 key verified: tree changed after key\",\n    \"step 6 click verified: element state: field:'032-aliases' is now selected (confidence 0.85)\",\n    \"step 7 key verified: tree changed after key (settle poll)\"\n  ],\n  \"wall_ms\": 75627.11,\n  \"reads\": 34,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  },
+  {
+   "id": "076-finder-batch-rename-replace",
+   "category": "finder",
+   "difficulty": "T2",
+   "prompt": "In ~/Desktop/kinbench/076-files/, batch-rename: replace 'draft' with 'final' in 3 file names (Finder's Rename feature). Fast path: cerebellum 'finder batch_rename_replace ~/Desktop/kinbench/076-files/ draft final'.",
+   "prompt_used": "In ~/Desktop/kinbench/076-files/, batch-rename: replace 'draft' with 'final' in 3 file names (Finder's Rename feature).",
+   "pass": false,
+   "failed_phase": "exec",
+   "setup_rc": 0,
+   "setup_out": "→ wrote draft-alpha/beta/gamma.txt to /Users/huyan00/Desktop/kinbench/076-files\n",
+   "eval_rc": 1,
+   "eval_out": "draft-* remaining: 3  final-*: 0\nFAIL: 3 files still have draft- prefix\n",
+   "agent_rc": 0,
+   "agent_wall_s": 212.1,
+   "agent_status": null,
+   "plan_source": null,
+   "steps": [],
+   "agent_reason": null,
+   "agent_out": "n the Rename Finder Items dialog')\",\n      \"by\": \"menu\",\n      \"calls\": 0,\n      \"target\": {\n        \"role\": \"menuitem\",\n        \"label\": \"Rename\",\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 0,\n        \"h\": 0\n      },\n      \"receipt\": {\n        \"did\": \"executed\",\n        \"action\": \"press\",\n        \"driver\": \"macos\",\n        \"target\": \"menuitem:'Rename'@0,0 (0x0, ax)\",\n        \"text\": \"\",\n        \"pressed\": \"Rename\",\n        \"via\": \"AXPress\"\n      },\n      \"ms\": 151.1,\n      \"at_ms\": 201010.7,\n      \"index\": 10\n    }\n  ],\n  \"replans\": 2,\n  \"calls\": 0,\n  \"reused\": false,\n  \"flow_id\": null,\n  \"recorded\": false,\n  \"reason\": \"\",\n  \"log\": [\n    \"plan (model): open Finder; key cmd+shift+g; type ~/Desktop/kinbench/076-files/; key Return; key cmd+a; click Rename 3 Items; click Replace Text; type draft\\tfinal\\n\",\n    \"step 0 open verified: frontmost is 'Finder'\",\n    \"step 1 key verified: tree changed after key\",\n    \"step 2 type verified: read back '~/Desktop/kinbench/076-files/'\",\n    \"step 3 key verified: tree changed after key (settled)\",\n    \"step 4 key verified: tree changed after key\",\n    \"step 5 click verified: the window around menuitem:'Rename…' changed after the action (8 elements) (confidence 0.60)\",\n    \"recovery: alternative axpress failed; alternative scroll failed; alternative menu failed\",\n    \"step 6 click failed: Replace Text: tree re-read unchanged; text:'Replace with:' still present (confidence 0.80); 替换文本: deterministic declined: no element matches '替换文本'; the pool has ['Recents', 'Shared', 'Favorites', 'AirDrop', 'Recents', 'Applications']\",\n    \"replan 1: model:replan -> click Find: text field in the Rename Finder Items dialog; type Find: text field in the Rename Finder Items dialog; click Rename button in the Rename Finder Items dialog\",\n    \"step 6 click verified: the window around field:'tag editor' changed after the action (130 elements) (confidence 0.60)\",\n    \"recovery: undo: cleared the field; alternative refocus failed; alternative retype failed\",\n    \"step 7 type failed: read back 'draft'; typed text 'draft\\\\tfinal' not in the tree text\",\n    \"closed a stray panel left open by the failed step (escape)\",\n    \"replan 2: model:replan -> type Find: text field in the Rename Finder Items dialog; click Replace with: text field in the Rename Finder Items dialog; type Replace with: text field in the Rename Finder Items dialog; click Rename button in the Rename Finder Items dialog\",\n    \"step 7 type verified: read back 'draft'\",\n    \"step 8 click verified: the window around field:'draft' changed after the action (12 elements) (confidence 0.60)\",\n    \"step 9 type verified: read back 'draftfinal'\",\n    \"step 10 click verified: menu item 'Rename' pressed (query 'Rename button in the Rename Finder Items dialog')\"\n  ],\n  \"wall_ms\": 211147.11,\n  \"reads\": 79,\n  \"pins_reused\": 0,\n  \"pins_learned\": 0,\n  \"summary_id\": \"\",\n  \"memory_prefix\": \"\",\n  \"planner_calls\": 0,\n  \"planner_network\": false,\n  \"planner_backends\": [],\n  \"planner_ms\": []\n}\n"
+  }
+ ],
+ "paused": "",
+ "summary": {
+  "benchmark": "macbench",
+  "slice_size": 2,
+  "ran": 2,
+  "passed": 0,
+  "pass_rate_slice": 0.0,
+  "pass_rate_strict_379": 0.0,
+  "paused": "",
+  "planner_model": "prime-inference/PrimeIntellect/INTELLECT-4-free",
+  "strip_hints": true,
+  "out": "results/macbench-recheck-ai.json"
+ }
+}

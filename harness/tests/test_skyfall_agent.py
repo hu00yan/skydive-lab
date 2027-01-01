@@ -1973,3 +1973,54 @@ class TrailingNewlineTypeTests(unittest.TestCase):
             self.assertEqual(result.status, "done", result.reason)
             keys = [a["text"] for a in device.actions if a["action"] == "key"]
             self.assertNotIn("return", keys)
+
+
+class TagEditorFinder(DemoDevice):
+    """Finder with File > Tags open: a `tag editor` field, no colour dots."""
+
+    def __init__(self, colour: str | None = None):
+        super().__init__()
+        self.app = "Finder"
+        self.folder = "桌面"
+        self.tag_colour = colour
+
+    def observe(self):
+        out = super().observe()
+        out.append(Element("field", "tag editor", 1121, 580, 222, 35, "code"))
+        if self.tag_colour:
+            out.append(Element("field", self.tag_colour, 1122, 581, 31, 16, "code"))
+        return out
+
+    def act(self, action, element=None, text=""):
+        receipt = super().act(action, element, text)
+        if action == "type" and (element is not None and element.label == "tag editor"):
+            self.tag_colour = text
+            receipt = {"did": "typed", "landed": True}
+        return receipt
+
+
+class TagEditorColourTests(unittest.TestCase):
+    """Finder's Tags popover exposes no colour dots: a colour named in the
+    step goes into the tag editor and is verified by the tag chip."""
+
+    def test_click_red_types_the_colour_into_the_tag_editor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = TagEditorFinder()
+            planner = ScriptPlanner(Plan(source="script",
+                                         steps=[PlanStep("click", target="Red")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("apply the Red tag")
+            self.assertEqual(result.status, "done", result.reason)
+            self.assertEqual(device.tag_colour, "Red")
+            self.assertIn("tag editor", result.steps[0]["reason"])
+
+    def test_no_tag_editor_leaves_the_step_failed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            device = DemoDevice()
+            device.app = "Finder"
+            device.folder = "桌面"
+            planner = ScriptPlanner(Plan(source="script",
+                                         steps=[PlanStep("click", target="Red")]))
+            result = SkyfallAgent(device, planner=planner,
+                                  library=_library(tmp)).run("apply the Red tag")
+            self.assertEqual(result.status, "failed")

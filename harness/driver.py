@@ -258,10 +258,29 @@ class ForegroundGate:
             yield {"previous": previous, "budget": budget}
         finally:
             self._session = None
+            self.park_pointer()
             if previous:
                 with contextlib.suppress(Unsupported, OSError, RuntimeError):
                     self._restore(previous)
             self.last_foreground_seconds = time.monotonic() - started
+
+    def park_pointer(self) -> None:
+        """Move the synthetic pointer to the middle of the screen.
+
+        This Mac has hot corners armed (bottom-right starts the screen saver
+        and locks the session at once); a run that ends with the pointer in one
+        locks the machine for everyone. Parking it mid-screen ends every
+        session the same way.
+        """
+        events = getattr(self, "events", None)
+        display = getattr(self, "display", None)
+        if events is None or display is None:
+            return
+        try:
+            width, height = display.size()
+            events.move(int(width) // 2, int(height) // 2)
+        except Exception:  # noqa: BLE001 - parking is courtesy, never a failure
+            pass
 
     def _restore(self, app: str) -> dict:
         raise Unsupported(f"{self.name}: cannot give the front back to {app!r}")

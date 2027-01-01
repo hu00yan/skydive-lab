@@ -2836,6 +2836,9 @@ class SkyfallAgent:
                 scrolled = self._scroll_and_retry(step, query)
                 if scrolled is not None:
                     return scrolled
+            tagged = self._tag_editor_colour(step, queries)
+            if tagged is not None:
+                return tagged
             for query in queries:
                 pressed = self._menu_click(step, query)
                 if pressed is not None:
@@ -2844,6 +2847,61 @@ class SkyfallAgent:
         chosen = real or attempts[-1]
         chosen["reason"] = "; ".join(f"{o.get('query')}: {o.get('reason')}" for o in attempts)
         return chosen
+
+    TAG_COLOURS = ("red", "orange", "yellow", "green", "blue", "purple",
+                   "gray", "grey")
+
+    def _tag_editor_colour(self, step: PlanStep, queries: list[str]) -> dict | None:
+        """Found a colour name, no element by it: type it into Finder's tag editor.
+
+        Finder's Tags popover exposes no colour dots to accessibility. With
+        File > Tags open the tree carries one `tag editor` field, and a person
+        writes the colour name there and confirms it (two Returns: the first
+        accepts the completion, the second commits it). Verified by the tree
+        showing a tag chip with the colour name that was not there before.
+        """
+        colour = next((w for query in queries
+                       for w in re.findall(r"[a-z]+", (query or "").lower())
+                       if w in self.TAG_COLOURS), None)
+        if colour is None:
+            return None
+        try:
+            tree = list(self._observe() or [])
+        except Exception:  # noqa: BLE001
+            return None
+        field = next((el for el in tree
+                      if (el.label or "").strip().lower() == "tag editor"), None)
+        if field is None:
+            return None
+        was = sum(1 for el in tree if (el.label or "").strip().lower() == colour)
+        name = colour.capitalize()
+        started = time.perf_counter()
+        try:
+            self.device.act("click", field)
+            receipt = self.device.act("type", field, name)
+            time.sleep(0.35)
+            for _ in range(2):
+                self.device.act("key", None, "return")
+                time.sleep(0.45)
+            after = list(self._observe() or [])
+        except Exception as exc:  # noqa: BLE001
+            return None
+        chips = [el for el in after
+                 if (el.label or "").strip().lower() == colour
+                 and (el.role or "").lower() in ("field", "button", "text", "group",
+                                                 "statictext", "checkbox")]
+        if len(chips) <= was:
+            return None
+        chip = chips[0]
+        self._last_element = chip
+        return _step_outcome(
+            step.action, True,
+            f"typed {name!r} into Finder's tag editor and confirmed it; the tree "
+            f"now shows the tag {chip.label!r}",
+            target={"role": chip.role, "label": chip.label,
+                    "x": chip.x, "y": chip.y, "w": chip.w, "h": chip.h},
+            receipt=receipt, by="tag-editor",
+            ms=round((time.perf_counter() - started) * 1000.0, 2), _element=chip)
 
     def _scroll_and_retry(self, step: PlanStep, query: str) -> dict | None:
         """A target that exists but sits below the fold: scroll it in, then act.
